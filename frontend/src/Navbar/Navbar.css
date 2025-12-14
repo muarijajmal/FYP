@@ -1,0 +1,97 @@
+.navbar-container {
+  width: 100%;
+  height: 15vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(192, 189, 189);
+
+  .logo {
+    h1 {
+      padding: 0 20px;
+      text-transform: capitalize;
+      font-size: 25px;
+    }
+  }
+
+  .right-container {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+    .pages {
+      display: flex;
+      gap: 20px;
+
+      a {
+        text-transform: capitalize;
+        text-decoration: none;
+        color: black;
+
+        &:hover {
+          color: aqua;
+        }
+      }
+
+      .drop-links {
+        position: relative;
+
+        span {
+          &:hover{
+            color: aqua;
+          }
+          .links {
+            width: 150px;
+            position: absolute;
+            display: none;
+            border: 1px solid black;
+            padding: 5px;
+            border-radius: 10px;
+            background-color: antiquewhite;
+            ul {
+              list-style: none;
+              text-align: center;
+
+              a {
+                display: block;
+                text-decoration: none;
+                text-transform: capitalize;
+                font-size: 16px;
+               padding-top: 10px ;
+              }
+            }
+          }
+          &:hover .links {
+            display: block;
+            color: aqua;
+          }
+        }
+      }
+    }
+
+    .search,
+    .cart {
+      i {
+        padding: 0 20px;
+        font-size: 25px;
+
+        &:hover {
+          color: aqua;
+        }
+      }
+    }
+
+    .slider-contact {
+      span {
+        padding: 10px 20px;
+        background-color: antiquewhite;
+        border-radius: 10px;
+
+
+        &:hover {
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
