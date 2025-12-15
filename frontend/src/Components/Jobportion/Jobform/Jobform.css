@@ -60,7 +60,6 @@
           padding: 10px 20px;
           text-transform: capitalize;
           font-size: 14px;
-          border: 1px solid black;
 
           input,
           select,
@@ -86,21 +85,46 @@
         padding: 10px 0;
         text-transform: capitalize;
       }
-      label{
+
+      p {
+        padding: 0 20px;
+        text-transform: capitalize;
+        font-size: 18px;
+        text-align: center;
+      }
+      label {
+       
         padding: 10px 20px;
         text-transform: capitalize;
         font-size: 16px;
 
-        input{
+        input {
           width: 40%;
-          padding: 5px 0;
+          padding: 5px 10px;
+          margin: 10px;
 
+          &::placeholder {
+            text-transform: capitalize;
+          }
         }
       }
 
-      .checkboxs{
+      .checkboxs {
+        position: relative;
         display: grid;
-        grid-template-columns: repeat(3, 2fr);
+        gap: 10px;
+        grid-template-columns: repeat(4, 2fr);
+        margin: 10px 5px;
+
+        label {
+          padding: 5px ;
+          border: 2px solid red;
+
+          input {
+            width: 20px;
+            text-decoration: none;
+          }
+        }
       }
     }
   }
