@@ -128,7 +128,6 @@ const Jobform = () => {
               </div>
             </div>
           </div>
-
           <div className="btn">
             <button>Submit</button>
           </div>

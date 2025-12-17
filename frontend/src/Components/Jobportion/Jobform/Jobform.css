@@ -21,9 +21,9 @@
     }
     .pages {
       a {
-        padding: 0 10px;
-        text-transform: capitalize;
+        padding: 10px;
         text-decoration: none;
+        text-transform: capitalize;
         &:hover {
           color: brown;
         }
