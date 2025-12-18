@@ -1,5 +1,6 @@
 import React from "react";
 import "./Home.css";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
@@ -10,17 +11,17 @@ const Home = () => {
             <h1>helping devs</h1>
           </div>
           <div className="pages">
-            <a href="">Home</a>
-            <a href="">Candidate</a>
-            <a href="">Employee</a>
-          </div>
-          <div className="btn">
-            <button>post a job</button>
+            <Link href="">Home</Link>
+            <Link href="">Candidate</Link>
+            <Link href="">Employee</Link>
           </div>
           <div className="signup-section">
+            <div className="btn">
+              <button>post a job</button>
+            </div>
             <div className="signup">
               <i className="fa-regular fa-user"></i>
-              <a href="">signup</a>
+              <Link href="">signup</Link>
             </div>
             <div className="login">
               <i className="fa-solid fa-lock"></i>
@@ -31,20 +32,22 @@ const Home = () => {
         <div className="hero-section">
           <h1>hire an expert helpers</h1>
           <p>we offer thousands of jobs</p>
-          <input type="text" placeholder="job title" />
-          <input type="text" placeholder="city" />
-          <select name="" id="">
-            select any category
-            <option value="">cleaning</option>
-            <option value="">dash washing</option>
-            <option value="">babysitting</option>
-            <option value="">elder care</option>
-            <option value="">patient care</option>
-            <option value="">lundrey</option>
-          </select>
-          <button>
-            <i className="fa-solid fa-magnifying-glass"></i>
-          </button>
+          <div className="search-portion">
+            <input type="text" placeholder="job title" />
+            <input type="text" placeholder="city" />
+            <select name="" id="">
+              select any category
+              <option value="">cleaning</option>
+              <option value="">dash washing</option>
+              <option value="">babysitting</option>
+              <option value="">elder care</option>
+              <option value="">patient care</option>
+              <option value="">lundrey</option>
+            </select>
+            <button>
+              <i className="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
         </div>
         <div className="category-section">
           <h1>top Trending Categories</h1>
@@ -232,20 +235,20 @@ const Home = () => {
           </p>
           <div className="blogs">
             <div className="blog1">
-                <p>date</p>
-                <p>some contant about the blog</p>
+              <p>date</p>
+              <p>some contant about the blog</p>
             </div>
             <div className="blog2">
-                <p>date</p>
-                <p>some contant about the blog</p>
+              <p>date</p>
+              <p>some contant about the blog</p>
             </div>
             <div className="blog3">
-                <p>date</p>
-                <p>some contant about the blog</p>
+              <p>date</p>
+              <p>some contant about the blog</p>
             </div>
             <div className="blog4">
-                <p>date</p>
-                <p>some contant about the blog</p>
+              <p>date</p>
+              <p>some contant about the blog</p>
             </div>
           </div>
         </div>

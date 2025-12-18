@@ -1,0 +1,98 @@
+.home-container {
+  width: 100%;
+  height: 100%;
+
+  .job-navbar-container {
+    width: 100%;
+    height: 10vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(218, 210, 210, 0.45);
+
+    .logo {
+      h1 {
+        font-size: 30px;
+        padding: 0 15px;
+        text-transform: capitalize;
+      }
+    }
+    .pages {
+      display: flex;
+      gap: 20px;
+
+      a {
+        text-decoration: none;
+        text-transform: capitalize;
+        color: black;
+        font-size: 16px;
+      }
+    }
+    .signup-section {
+      display: flex;
+      gap: 10px;
+      text-transform: capitalize;
+
+      .btn {
+        button {
+          padding: 10px 20px;
+          border-radius: 10px;
+          border: none;
+          text-transform: capitalize;
+          background-color: green;
+          color: white;
+        }
+      }
+      .signup,
+      .login {
+        padding: 10px 20px;
+        a {
+          text-decoration: none;
+          font-size: 16px;
+          color: black;
+        }
+      }
+    }
+  }
+  .hero-section {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-transform: capitalize;
+    background-color: gray;
+    color: white;
+    h1 {
+      font-size: 40px;
+      padding: 20px 0;
+    }
+    p {
+      font-size: 20px;
+      padding: 0 0 10px 0;
+    }
+    .search-portion {
+      input,
+      select,
+      button {
+        padding: 10px 20px;
+        border-radius: 1px;
+        border: none;
+      }
+      button {
+        background-color: green;
+        i {
+          color: white;
+        }
+      }
+      input,
+      select {
+        &::placeholder {
+          text-transform: capitalize;
+        }
+      }
+    }
+  }
+  
+}
