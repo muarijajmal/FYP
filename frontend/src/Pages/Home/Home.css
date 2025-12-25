@@ -80,6 +80,7 @@
         border-radius: 1px;
         border: none;
         outline: none;
+        border-radius: 3px;
       }
       button {
         background-color: green;
@@ -95,5 +96,51 @@
       }
     }
   }
+  .category-section {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px 0;
+    text-transform: capitalize;
 
+    .category-content {
+      width: 80%;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, 3fr);
+      grid-template-rows: repeat(2, 3fr);
+      .same {
+        width: 100%;
+        height: 30vh;
+        border: 2px solid red;
+        display: flex;
+        gap: 10px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        a {
+          font-size: 16px;
+          text-decoration: none;
+        }
+        i {
+          color: green;
+          font-size: 30px;
+        }
+      }
+    }
+    .btn {
+      button {
+        padding: 10px 20px;
+        border-radius: 5px;
+        border: 1px solid green;
+        background: none;
+        text-transform: capitalize;
+      }
+    }
+  }
+  
 }
