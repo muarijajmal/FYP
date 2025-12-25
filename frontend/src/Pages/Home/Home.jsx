@@ -66,7 +66,7 @@ const Home = () => {
               <Link href="">cooking</Link>
             </div>
             <div className="job3 same">
-             <i className="fa-solid fa-shirt"></i>
+              <i className="fa-solid fa-shirt"></i>
               <Link href="">Laundry</Link>
             </div>
             <div className="job4 same">
@@ -162,7 +162,7 @@ const Home = () => {
             </div>
             <button>broswer more companies</button>
           </div>
-          <div className="job-opening">
+          {/* <div className="job-opening">
             <div className="section2">
               <div className="company-logo">
                 <h1>image</h1>
@@ -211,6 +211,8 @@ const Home = () => {
                 </div>
               </div>
             </div>
+          </div> */}
+          <div className="btn">
             <button>broswer more jobs</button>
           </div>
         </div>
