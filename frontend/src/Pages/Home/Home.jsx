@@ -118,48 +118,29 @@ const Home = () => {
               </div>
               <div className="company-details">
                 <h3 className="name">company name</h3>
-                <div className="location">
-                  <i className="fa-solid fa-location-dot"></i>
-                  <p>Chicago, Michigan</p>
+                <div className="sub-companydetails-data">
+                  <div className="location">
+                    <i className="fa-solid fa-location-dot"></i>
+                    <p>Chicago, Michigan</p>
+                  </div>
+                  <div className="seats">
+                    <i className="fa-solid fa-bag-shopping"></i>
+                    <p>32 open position</p>
+                  </div>
+                  <div className="verify">
+                    <i className="fa-solid fa-check"></i>
+                    <p>Verified</p>
+                  </div>
+                  <div className="rating">
+                    <p>4.9</p>
+                  </div>
                 </div>
-                <div className="seats">
-                  <i className="fa-solid fa-bag-shopping"></i>
-                  <p>32 open position</p>
-                </div>
-                <div className="verify">
-                  <i className="fa-solid fa-check"></i>
-                  <p>Verified</p>
-                </div>
-                <p className="rating">4.9</p>
-                <div className="company-list button">
-                  <button>view profile</button>
-                </div>
+              </div>
+              <div className="company-list button">
+                <button>view profile</button>
               </div>
             </div>
-            <div className="section1">
-              <div className="company-logo">
-                <h1>image</h1>
-              </div>
-              <div className="company-details">
-                <h3 className="name">company name</h3>
-                <div className="location">
-                  <i className="fa-solid fa-location-dot"></i>
-                  <p>Chicago, Michigan</p>
-                </div>
-                <div className="seats">
-                  <i className="fa-solid fa-bag-shopping"></i>
-                  <p>32 open position</p>
-                </div>
-                <div className="verify">
-                  <i className="fa-solid fa-check"></i>
-                  <p>Verified</p>
-                </div>
-                <p className="rating">4.9</p>
-                <div className="company-list button">
-                  <button>view profile</button>
-                </div>
-              </div>
-            </div>
+
             <button>broswer more companies</button>
           </div>
           {/* <div className="job-opening">
