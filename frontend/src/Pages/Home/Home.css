@@ -166,7 +166,6 @@
       }
     }
   }
-
   .offer-section {
     width: 100%;
     height: 100%;
@@ -209,7 +208,7 @@
         grid-template-columns: repeat(6, 2fr);
         /* border: 2px solid red; */
         padding: 10px 0;
-        
+
         .company-details {
           grid-column: span 4;
           background-color: lightcyan;
@@ -217,12 +216,13 @@
             width: 90%;
             text-transform: capitalize;
             display: grid;
-            grid-template-columns: repeat(4,2fr);
+            grid-template-columns: repeat(4, 2fr);
             /* border: 2px solid black; */
 
             .location,
             .seats,
-            .verify , .rating {
+            .verify,
+            .rating {
               /* border: 2px solid purple; */
               display: flex;
               align-items: center;
@@ -232,18 +232,102 @@
                 position: absolute;
                 /* border: 1px solid red; */
                 font-size: 14px;
-
               }
             }
           }
         }
-        .company-list button{
+        .company-list button {
           padding: 10px 20px;
           background: none;
           border-radius: 5px;
           text-transform: capitalize;
           border: 2px solid greenyellow;
-          
+        }
+      }
+      .btn {
+        text-align: center;
+        padding: 10px 0;
+        button {
+          padding: 10px 20px;
+          border-radius: 10px;
+          border: none;
+          text-transform: capitalize;
+          &:hover {
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+  .working-section {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(216, 211, 211, 0.454);
+    text-transform: capitalize;
+    .working-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      .guide {
+        width: 100%;
+        /* height: 30vh; */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+
+        .guide1 {
+          border: 2px solid gray;
+          /* width: 100%;
+          height: 30vh;
+          text-align: center; */
+          margin: 20px 10px;
+          padding: 70px 50px;
+          border-radius: 50%;
+        }
+      }
+    }
+  }
+  .blog-section {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-transform: capitalize;
+
+    .blogs {
+      width: 60%;
+      height: 50vh;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, 2fr);
+      /* grid-template-rows: repeat(2, 2fr); */
+      margin: 20px 0;
+
+      .same {
+        width: 100%;
+        height: 100%;
+        position: relative;
+
+        .date {
+          position: absolute;
+          top: 0;
+          left: 0;
+          padding: 10px 20px;
+          background-color: green;
+          border-radius: 0 5px;
+        }
+        .some-content {
+          position: absolute;
+          bottom: 0;
+          padding: 10px 20px;
         }
       }
     }

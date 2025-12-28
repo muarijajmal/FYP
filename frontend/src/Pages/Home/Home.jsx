@@ -140,8 +140,65 @@ const Home = () => {
                 <button>view profile</button>
               </div>
             </div>
-
-            <button>broswer more companies</button>
+            <div className="section1">
+              <div className="company-logo">
+                <h1>image</h1>
+              </div>
+              <div className="company-details">
+                <h3 className="name">company name</h3>
+                <div className="sub-companydetails-data">
+                  <div className="location">
+                    <i className="fa-solid fa-location-dot"></i>
+                    <p>Chicago, Michigan</p>
+                  </div>
+                  <div className="seats">
+                    <i className="fa-solid fa-bag-shopping"></i>
+                    <p>32 open position</p>
+                  </div>
+                  <div className="verify">
+                    <i className="fa-solid fa-check"></i>
+                    <p>Verified</p>
+                  </div>
+                  <div className="rating">
+                    <p>4.9</p>
+                  </div>
+                </div>
+              </div>
+              <div className="company-list button">
+                <button>view profile</button>
+              </div>
+            </div>
+            <div className="section1">
+              <div className="company-logo">
+                <h1>image</h1>
+              </div>
+              <div className="company-details">
+                <h3 className="name">company name</h3>
+                <div className="sub-companydetails-data">
+                  <div className="location">
+                    <i className="fa-solid fa-location-dot"></i>
+                    <p>Chicago, Michigan</p>
+                  </div>
+                  <div className="seats">
+                    <i className="fa-solid fa-bag-shopping"></i>
+                    <p>32 open position</p>
+                  </div>
+                  <div className="verify">
+                    <i className="fa-solid fa-check"></i>
+                    <p>Verified</p>
+                  </div>
+                  <div className="rating">
+                    <p>4.9</p>
+                  </div>
+                </div>
+              </div>
+              <div className="company-list button">
+                <button>view profile</button>
+              </div>
+            </div>
+            <div className="btn">
+              <button>broswer more companies</button>
+            </div>
           </div>
           {/* <div className="job-opening">
             <div className="section2">
@@ -192,17 +249,17 @@ const Home = () => {
                 </div>
               </div>
             </div>
-          </div> */}
+          </div>
           <div className="btn">
             <button>broswer more jobs</button>
-          </div>
+          </div> */}
         </div>
         <div className="working-section">
-          <div className="video">
+          {/* <div className="video">
             <h1>Hire experts freelancers today for any job, any time.</h1>
             <p>how it works</p>
-            {/* yaha per aik video add karni ha */}
-          </div>
+             yaha per aik video add karni ha 
+          </div> */}
           <div className="working-content">
             <h1>how it works</h1>
             <p>
@@ -214,11 +271,11 @@ const Home = () => {
                 <i className="fa-regular fa-user"></i>
                 <p>sign up</p>
               </div>
-              <div className="guide2">
+              <div className="guide1">
                 <i className="fa-solid fa-gavel"></i>
                 <p>post a job</p>
               </div>
-              <div className="guide2">
+              <div className="guide1">
                 <i className="fa-regular fa-thumbs-up"></i>
                 <p>hire a expert</p>
               </div>
@@ -232,21 +289,29 @@ const Home = () => {
             competitive bids from freelancers within minutes
           </p>
           <div className="blogs">
-            <div className="blog1">
-              <p>date</p>
-              <p>some contant about the blog</p>
+            <div className="blog1 same">
+              <div className="date">
+                <p>date</p>
+              </div>
+              <div className="some-content">
+                <p>some contant about the blog</p>
+              </div>
             </div>
-            <div className="blog2">
-              <p>date</p>
-              <p>some contant about the blog</p>
+            <div className="blog2 same">
+              <div className="date">
+                <p>date</p>
+              </div>
+              <div className="some-content">
+                <p>some contant about the blog</p>
+              </div>
             </div>
-            <div className="blog3">
-              <p>date</p>
-              <p>some contant about the blog</p>
-            </div>
-            <div className="blog4">
-              <p>date</p>
-              <p>some contant about the blog</p>
+            <div className="blog3 same">
+              <div className="date">
+                <p>date</p>
+              </div>
+              <div className="some-content">
+                <p>some contant about the blog</p>
+              </div>
             </div>
           </div>
         </div>
