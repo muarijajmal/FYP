@@ -98,7 +98,7 @@ const Home = () => {
             <button>sign up as a customer</button>
           </div>
           <div className="right-empside">
-            <img src="/yfsdfysd" alt="here is a image" />
+            <img src="/serviesphoto/jobhomepage.avif" alt="here is a image" />
           </div>
         </div>
         <div className="offer-section">
