@@ -122,6 +122,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        background-color: rgba(235, 232, 232, 0.404);
         a {
           font-size: 16px;
           text-decoration: none;
@@ -129,6 +130,63 @@
         i {
           color: green;
           font-size: 30px;
+        }
+      }
+      .job1 {
+        width: 100%;
+        height: inherit;
+        &:hover {
+          cursor: pointer;
+          background: url("/serviesphoto/cleaning.avif");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+      }
+      .job2 {
+        width: 100%;
+        height: inherit;
+        &:hover {
+          background: url("/serviesphoto/cooking.avif");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+      }
+      .job3 {
+        width: 100%;
+        &:hover {
+          background: url("/serviesphoto/laundry.avif");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+      }
+      .job4 {
+        width: 100%;
+        &:hover {
+          background: url("/serviesphoto/babysitting.avif");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+      }
+      .job5 {
+        width: 100%;
+        &:hover {
+          background: url("/serviesphoto/elderlycare.avif");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+      }
+      .job6 {
+        width: 100%;
+        &:hover {
+          background: url("/serviesphoto/fumigation.avif");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
         }
       }
     }
@@ -308,7 +366,6 @@
       display: grid;
       gap: 10px;
       grid-template-columns: repeat(3, 2fr);
-      /* grid-template-rows: repeat(2, 2fr); */
       margin: 20px 0;
 
       .same {
