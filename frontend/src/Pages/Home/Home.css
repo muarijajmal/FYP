@@ -2,6 +2,18 @@
   width: 100%;
   height: 100%;
 
+  .overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 99;
+    transition: 0.3s ease;
+  }
+
   .job-navbar-container {
     width: 100%;
     height: 10vh;
@@ -53,7 +65,17 @@
         }
       }
     }
+    .menu {
+      i {
+        display: none;
+      }
+    }
   }
+
+  .sidebar {
+    display: none;
+  }
+
   .hero-section {
     width: 100%;
     height: 80vh;
@@ -233,7 +255,7 @@
       img {
         position: absolute;
         width: 100%;
-        height: 100%;  
+        height: 100%;
       }
     }
   }
@@ -339,6 +361,7 @@
     justify-content: center;
     background-color: rgba(216, 211, 211, 0.454);
     text-transform: capitalize;
+
     .working-content {
       display: flex;
       flex-direction: column;
@@ -353,17 +376,24 @@
         gap: 40px;
 
         .guide1 {
+          display: flex;
+          gap: 20px;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
           border: 2px solid gray;
-          /* width: 100%;
-          height: 30vh;
-          text-align: center; */
+          width: 200px;
+          height: 200px;
           margin: 20px 10px;
-          padding: 70px 50px;
           border-radius: 50%;
+          i {
+            font-size: 30px;
+          }
         }
       }
     }
   }
+
   .blog-section {
     width: 100%;
     height: 80vh;
@@ -385,6 +415,7 @@
         width: 100%;
         height: 100%;
         position: relative;
+        border: 2px solid red;
 
         .date {
           position: absolute;
@@ -400,6 +431,85 @@
           padding: 10px 20px;
         }
       }
+    }
+  }
+}
+
+/* use media query for responsivness */
+
+@media (max-width: 768px) {
+  .home-container {
+    .overlay {
+      display: block;
+    }
+    .job-navbar-container {
+      height: 7vh;
+      .logo {
+        h1 {
+          font-size: 20px;
+          padding: 0 10px;
+        }
+      }
+      .pages {
+        display: none;
+      }
+      .signup-section {
+        display: none;
+      }
+      .menu {
+        margin-right: 15px;
+        i {
+          display: block;
+          font-size: 25px;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .sidebar {
+      display: block;
+      background: rgba(0, 0, 0, 0.5);
+      height: 100vh;
+      width: 300px;
+      position: fixed;
+      top: 0;
+      right: -300px;
+      padding: 20px;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: 0.3s ease;
+      z-index: 100;
+
+      .close-btn {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+
+        i {
+          font-size: 25px;
+          color: white;
+        }
+      }
+
+      .sidebar-pages {
+        display: block;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        gap: 20px;
+        border: 2px solid white;
+        margin-top: 100px;
+
+        a {
+          text-decoration: none;
+          font-size: 14px;
+          color: black;
+          text-transform: capitalize;
+        }
+      }
+    }
+    .sidebar-open {
+      right: 0;
     }
   }
 }
