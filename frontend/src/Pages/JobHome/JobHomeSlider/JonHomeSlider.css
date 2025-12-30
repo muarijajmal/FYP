@@ -1,0 +1,34 @@
+.main-slider {
+  width: 100%;
+  height: 100vh;
+
+  .slider {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100vh;
+      border: 5px solid red;
+    }
+  }
+
+  /* Style next button */
+  .swiper-button-next {
+    color: rgb(216, 8, 8); /* arrow color */
+    right: 20px; /* move right */
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Style previous button */
+  .swiper-button-prev {
+    color: rgb(183, 32, 32);
+    left: 20px; /* move left */
+    width: 20px;
+    height: 20px;
+  }
+}
