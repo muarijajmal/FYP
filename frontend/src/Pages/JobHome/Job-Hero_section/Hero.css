@@ -1,0 +1,43 @@
+.hero-section {
+  width: 100%;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-transform: capitalize;
+  color: white;
+  background-color: yellowgreen;
+
+  h1 {
+    font-size: 40px;
+    padding: 20px 0;
+  }
+  p {
+    font-size: 20px;
+    padding: 0 0 10px 0;
+  }
+  .search-portion {
+    input,
+    select,
+    button {
+      padding: 10px 20px;
+      border-radius: 1px;
+      border: none;
+      outline: none;
+      border-radius: 3px;
+    }
+    button {
+      background-color: green;
+      i {
+        color: white;
+      }
+    }
+    input,
+    select {
+      &::placeholder {
+        text-transform: capitalize;
+      }
+    }
+  }
+}

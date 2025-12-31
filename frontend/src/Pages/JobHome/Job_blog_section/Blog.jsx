@@ -1,0 +1,44 @@
+import React from "react";
+import "./Blog.css"
+
+const Blog = () => {
+  return (
+    <>
+      <div className="blog-section">
+        <h1>some blogs</h1>
+        <p>
+          It's easy. Simply post a job you need completed and receive
+          competitive bids from freelancers within minutes
+        </p>
+        <div className="blogs">
+          <div className="blog1 same">
+            <div className="date">
+              <p>date</p>
+            </div>
+            <div className="some-content">
+              <p>some contant about the blog</p>
+            </div>
+          </div>
+          <div className="blog2 same">
+            <div className="date">
+              <p>date</p>
+            </div>
+            <div className="some-content">
+              <p>some contant about the blog</p>
+            </div>
+          </div>
+          <div className="blog3 same">
+            <div className="date">
+              <p>date</p>
+            </div>
+            <div className="some-content">
+              <p>some contant about the blog</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export { Blog };
