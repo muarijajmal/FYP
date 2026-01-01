@@ -1,42 +1,58 @@
 .hero-section {
   width: 100%;
-  height: 100vh;
+  height: 80vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-transform: capitalize;
   color: white;
-  background-color: yellowgreen;
+  position: relative;
 
-  h1 {
-    font-size: 40px;
-    padding: 20px 0;
+  .slider{
+    position: fixed;
+    width: 100%;
+    height: 80vh;
+
   }
-  p {
-    font-size: 20px;
-    padding: 0 0 10px 0;
-  }
-  .search-portion {
-    input,
-    select,
-    button {
-      padding: 10px 20px;
-      border-radius: 1px;
-      border: none;
-      outline: none;
+
+  .hero-content {
+
+    position: absolute;
+    top: center;
+    right: center;
+    h1 {
+      color: red;
+      font-size: 40px;
+      padding: 20px 0;
+    }
+    p {
+      color: red;
+      font-size: 20px;
+      padding: 0 0 10px 0;
+    }
+    .search-portion {
+      /* border-top-left-radius: 5px;
+      border-bottom-right-radius: 5px; */
       border-radius: 3px;
-    }
-    button {
-      background-color: green;
-      i {
-        color: white;
+      input,
+      select,
+      button {
+        padding: 10px 20px;
+        border: none;
+        outline: none;
       }
-    }
-    input,
-    select {
-      &::placeholder {
-        text-transform: capitalize;
+      button {
+        background-color: green;
+        i {
+          color: white;
+        }
+      }
+      input,
+      select {
+        &::placeholder {
+          text-transform: capitalize;
+        }
       }
     }
   }

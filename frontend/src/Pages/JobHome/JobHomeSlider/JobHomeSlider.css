@@ -17,7 +17,7 @@
 
   /* Style next button */
   .swiper-button-next {
-    color: rgb(216, 8, 8); /* arrow color */
+    color: white; /* arrow color */
     right: 20px; /* move right */
     width: 20px;
     height: 20px;
@@ -25,7 +25,7 @@
 
   /* Style previous button */
   .swiper-button-prev {
-    color: rgb(183, 32, 32);
+    color: white;
     left: 20px; /* move left */
     width: 20px;
     height: 20px;

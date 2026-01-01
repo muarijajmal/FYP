@@ -15,7 +15,7 @@ const JobHomeSlider = () => {
         spaceBetween={30}
         slidesPerView={1}
         navigation
-        pagination={{ clickable: true }}
+        // pagination={{ clickable: true }}
         autoplay={{ delay: 3000 }}
         loop
       >

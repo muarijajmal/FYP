@@ -7,13 +7,14 @@ import { JobHome } from "./Pages/JobHome/JobHome";
 import { JobHomeSlider } from "./Pages/JobHome/JobHomeSlider/JobHomeSlider";
 import { JobNavbar } from "./Components/Jobportion/JobNavBar/JobNavbar";
 import { Offers } from "./Pages/JobHome/Job_offers_section/Offers";
+import { Hero } from "./Pages/JobHome/Job-Hero_section/Hero";
 
 const App = () => {
   return (
     <>
       <Routes>
         {/* <Route path="/" element={<Offers/>} /> */}
-        <Route path="/" element={<JobHome/>} />
+        <Route path="/" element={<Hero/>} />
         {/* <Route path="/" element={<JobHomeSlider/>} /> */}
       </Routes>
     </>

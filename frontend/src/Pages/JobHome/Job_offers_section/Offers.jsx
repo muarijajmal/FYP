@@ -39,7 +39,7 @@ const Offers = () => {
           <div className="top-companies">
             <div className="section1">
               <div className="company-logo">
-                <img src="" alt="" />
+                <img src="/" alt="" />
               </div>
               <div className="company-details">
                 <h3 className="name">company name</h3>
