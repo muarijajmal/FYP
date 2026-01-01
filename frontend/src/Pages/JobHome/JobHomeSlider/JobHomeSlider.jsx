@@ -17,7 +17,7 @@ const JobHomeSlider = () => {
         navigation
         // pagination={{ clickable: true }}
         autoplay={{ delay: 3000 }}
-        loop
+        loop= {true}
       >
         <SwiperSlide className="slider">
           <img src="/serviesphoto/slider1.avif" alt="slider" />
