@@ -14,7 +14,7 @@ const App = () => {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Blog/>} />
+        <Route path="/" element={<Offers/>} />
         {/* <Route path="/" element={<JobHome/>} /> */}
         {/* <Route path="/" element={<JobHomeSlider/>} /> */}
       </Routes>

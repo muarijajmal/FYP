@@ -1,5 +1,5 @@
 import React from "react";
-import "./Blog.css"
+import "./Blog.css";
 
 const Blog = () => {
   return (
@@ -19,29 +19,29 @@ const Blog = () => {
               <p>date</p>
             </div>
             <div className="some-content">
-              <p>some contant about the blog</p>
+              <h2>some contant about the blog</h2>
             </div>
           </div>
           <div className="blog2 same">
-             <div className="image">
+            <div className="image">
               <img src="/serviesphoto/hireemployee.avif" alt="" />
             </div>
             <div className="date">
               <p>date</p>
             </div>
             <div className="some-content">
-              <p>some contant about the blog</p>
+              <h2>some contant about the blog</h2>
             </div>
           </div>
           <div className="blog3 same">
-             <div className="image">
+            <div className="image">
               <img src="/ReferanceLogos/serviveslogo.jpg" alt="" />
             </div>
             <div className="date">
               <p>date</p>
             </div>
             <div className="some-content">
-              <p>some contant about the blog</p>
+              <h2>some contant about the blog</h2>
             </div>
           </div>
         </div>

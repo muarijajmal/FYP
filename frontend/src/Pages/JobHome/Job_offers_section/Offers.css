@@ -33,18 +33,33 @@
   .top-companies,
   .job-opening {
     width: 90%;
+
     .section1 {
       display: grid;
       align-items: center;
       justify-content: center;
       gap: 20px;
       grid-template-columns: repeat(6, 2fr);
-      /* border: 2px solid red; */
-      padding: 10px 0;
+      border: 2px solid red;
+      padding: 10px 10px;
+
+      .company-logo {
+        display: flex;
+        align-items: center;
+        border: 2px solid black;
+        justify-content: center;
+        img {
+          width: 70px;
+          height: 80px;
+        }
+      }
 
       .company-details {
         grid-column: span 4;
         background-color: lightcyan;
+
+        border: 2px solid black;
+
         .sub-companydetails-data {
           width: 90%;
           text-transform: capitalize;
@@ -70,6 +85,8 @@
         }
       }
       .company-list button {
+        border: 2px solid black;
+
         padding: 10px 20px;
         background: none;
         border-radius: 5px;

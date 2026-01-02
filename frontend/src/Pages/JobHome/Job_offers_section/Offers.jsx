@@ -39,7 +39,7 @@ const Offers = () => {
           <div className="top-companies">
             <div className="section1">
               <div className="company-logo">
-                <img src="/" alt="" />
+                <img src="/Referpics/cleaninglogo.jpg" alt="" />
               </div>
               <div className="company-details">
                 <h3 className="name">company name</h3>
@@ -67,7 +67,7 @@ const Offers = () => {
             </div>
             <div className="section1">
               <div className="company-logo">
-                <h1>image</h1>
+                <img src="/Referpics/cleaninglogo.jpg" alt="" />
               </div>
               <div className="company-details">
                 <h3 className="name">company name</h3>
@@ -95,7 +95,7 @@ const Offers = () => {
             </div>
             <div className="section1">
               <div className="company-logo">
-                <h1>image</h1>
+                <img src="/Referpics/cleaninglogo.jpg" alt="" />
               </div>
               <div className="company-details">
                 <h3 className="name">company name</h3>
@@ -131,7 +131,7 @@ const Offers = () => {
           <div className="job-opening">
             <div className="section1">
               <div className="company-logo">
-                <h1>image</h1>
+                <img src="/Referpics/cleaninglogo.jpg" alt="" />
               </div>
               <div className="company-details">
                 <h3 className="name">company name</h3>
@@ -159,7 +159,7 @@ const Offers = () => {
             </div>
             <div className="section1">
               <div className="company-logo">
-                <h1>image</h1>
+                <img src="/Referpics/cleaninglogo.jpg" alt="" />
               </div>
               <div className="company-details">
                 <h3 className="name">company name</h3>
@@ -187,7 +187,7 @@ const Offers = () => {
             </div>
             <div className="section1">
               <div className="company-logo">
-                <h1>image</h1>
+                <img src="/Referpics/cleaninglogo.jpg" alt="" />
               </div>
               <div className="company-details">
                 <h3 className="name">company name</h3>
