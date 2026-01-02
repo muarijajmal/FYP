@@ -6,8 +6,7 @@ const Hero = () => {
   return (
     <>
       <div className="hero-section">
-        <div className="overlay">
-          
+        <div className="overlay">        
         </div>
         <div className="slider">
           <JobHomeSlider />

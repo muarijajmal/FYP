@@ -12,6 +12,9 @@ const Blog = () => {
         </p>
         <div className="blogs">
           <div className="blog1 same">
+            <div className="image">
+              <img src="/serviesphoto/cooking.avif" alt="" />
+            </div>
             <div className="date">
               <p>date</p>
             </div>
@@ -20,6 +23,9 @@ const Blog = () => {
             </div>
           </div>
           <div className="blog2 same">
+             <div className="image">
+              <img src="/serviesphoto/hireemployee.avif" alt="" />
+            </div>
             <div className="date">
               <p>date</p>
             </div>
@@ -28,6 +34,9 @@ const Blog = () => {
             </div>
           </div>
           <div className="blog3 same">
+             <div className="image">
+              <img src="/ReferanceLogos/serviveslogo.jpg" alt="" />
+            </div>
             <div className="date">
               <p>date</p>
             </div>
