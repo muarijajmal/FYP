@@ -140,8 +140,8 @@ const Offers = () => {
                     <i className="fa-solid fa-location-dot"></i>
                     <p>Chicago, Michigan</p>
                   </div>
-                  <div className="seats">
-                    <i class="fa-regular fa-clock"></i>
+                  <div className="timing">
+                    <i className="fa-regular fa-clock"></i>
                     <p>4.00 AM</p>
                   </div>
                   <div className="verify">
@@ -168,8 +168,8 @@ const Offers = () => {
                     <i className="fa-solid fa-location-dot"></i>
                     <p>Chicago, Michigan</p>
                   </div>
-                  <div className="seats">
-                    <i class="fa-regular fa-clock"></i>
+                  <div className="timing">
+                    <i className="fa-regular fa-clock"></i>
                     <p>3.00 AM</p>
                   </div>
                   <div className="verify">
@@ -196,8 +196,8 @@ const Offers = () => {
                     <i className="fa-solid fa-location-dot"></i>
                     <p>Chicago, Michigan</p>
                   </div>
-                  <div className="seats">
-                    <i class="fa-regular fa-clock"></i>
+                  <div className="timing">
+                    <i className="fa-regular fa-clock"></i>
                     <p>2.00 AM</p>
                   </div>
                   <div className="verify">

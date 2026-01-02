@@ -25,9 +25,10 @@
   }
 
   /* Style previous button */
+  /* move left */
   .swiper-button-prev {
     color: white;
-    left: 20px; /* move left */
+    left: 20px; 
     width: 20px;
     height: 20px;
   }

@@ -35,7 +35,7 @@ const Blog = () => {
           </div>
           <div className="blog3 same">
             <div className="image">
-              <img src="/ReferanceLogos/serviveslogo.jpg" alt="" />
+              <img src="/serviesphoto/fumigation.avif" alt="" />
             </div>
             <div className="date">
               <p>date</p>

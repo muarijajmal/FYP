@@ -11,12 +11,12 @@ import { Working } from "./Job_Working_section/Working";
 import { Blog } from "./Job_blog_section/Blog";
 
 const JobHome = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  // const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <>
       <div className="home-container">
-        <div className={sidebarOpen ? "overlay" : ""}></div>
+        {/* <div className={sidebarOpen ? "overlay" : ""}></div> */}
         <JobNavbar/>
         <Hero/>
         <Category/>

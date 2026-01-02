@@ -5,9 +5,11 @@
   justify-content: space-between;
   align-items: center;
   gap: 100px;
-  background-color: rgba(218, 210, 210, 0.45);
-  border: 2px solid pink;
+  background-color: lightgray;
   padding: 0 25px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 
   .logo {
     h1 {

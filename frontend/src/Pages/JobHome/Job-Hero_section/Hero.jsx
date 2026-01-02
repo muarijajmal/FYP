@@ -2,6 +2,7 @@ import React from "react";
 import "./Hero.css";
 import { JobHomeSlider } from "../JobHomeSlider/JobHomeSlider";
 
+
 const Hero = () => {
   return (
     <>
@@ -11,7 +12,7 @@ const Hero = () => {
         <div className="slider">
           <JobHomeSlider />
         </div>
-        <div className="hero-content">
+        {/* <div className="hero-content">
           <h1>hire an expert helpers</h1>
           <p>we offer thousands of jobs</p>
           <div className="search-portion">
@@ -30,7 +31,7 @@ const Hero = () => {
               <i className="fa-solid fa-magnifying-glass"></i>
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </>
   );
