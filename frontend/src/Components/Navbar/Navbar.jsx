@@ -1,8 +1,9 @@
 import React from "react";
 import "./Navbar.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
+ 
   return (
     <>
       <div className="navbar-container">
@@ -11,29 +12,28 @@ const Navbar = () => {
         </div>
         <div className="right-container">
           <div className="pages">
-            <a href="">about us </a>
+            <Link to="">about us </Link>
             <div className="drop-links">
               <span>
                 Services
                 <div className="links">
-                              
                   <ul>
                     <li>
-                      <Link href="">Cleaning Services</Link>
+                      <Link to="" >Cleaning Services</Link>
                     </li>
                     <li>
-                      <Link href="">Job Finder</Link>
+                      <Link to="/Jobhome">Job Finder</Link>
                     </li>
                     <li>
-                      <Link href="">market</Link>
+                      <Link to="">market</Link>
                     </li>
                   </ul>
                 </div>
               </span>
             </div>
-            <Link href=""> blog </Link>
-            <Link href=""> pages </Link>
-            <Link href=""> contact us </Link>
+            <Link to=""> blog </Link>
+            <Link to=""> pages </Link>
+            <Link to=""> contact us </Link>
           </div>
           <div className="search">
             <i className="fa-solid fa-magnifying-glass"></i>

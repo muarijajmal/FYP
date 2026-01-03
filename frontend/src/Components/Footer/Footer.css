@@ -1,0 +1,129 @@
+.footer-container {
+  width: 100%;
+  height: 50vh;
+  display: grid;
+  grid-template-columns: repeat(5, 2fr);
+  grid-template-rows: repeat(2, 2fr);
+  gap: 10px;
+  padding: 20px 20px 20px 100px;
+  text-transform: capitalize;
+  color: white;
+  background: gray;
+
+  .company {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    padding: 5px 10px 10px 10px;
+    h1,
+    p {
+      padding: 10px 0 0 0;
+    }
+    h1 {
+      a {
+        text-decoration: none;
+        color: white;
+        font-size: 28px;
+      }
+    }
+    p {
+      font-size: 12px;
+    }
+  }
+
+  .pages,
+  .services {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    padding: 0 20px;
+
+    a {
+      font-size: 14px;
+      text-decoration: none;
+      padding: 5px 0 0 0;
+      color: white;
+
+      &:hover {
+        color: black;
+      }
+    }
+  }
+
+  .about {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+
+    .location,
+    .phone,
+    .email,
+    .timing {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+
+      &:hover {
+        color: black;
+      }
+
+      p {
+        font-size: 14px;
+        padding: 5px 0 0 0;
+      }
+    }
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: start;
+    justify-content: center;
+
+    .icon {
+      i {
+        font-size: 20px;
+
+        &:hover {
+          cursor: pointer;
+          color: black;
+          transform: scaleY(1.3);
+        }
+      }
+    }
+
+    button {
+      padding: 10px 20px;
+      text-transform: capitalize;
+      border-radius: 20px;
+      background: palevioletred;
+      color: white;
+      border: none;
+
+      &:hover {
+        cursor: pointer;
+        background: rgba(255, 192, 203, 0.316);
+        color: black;
+      }
+    }
+  }
+
+  .copyright {
+    grid-column: span 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    p {
+      width: 70%;
+      border-top: 1px solid white;
+      border-radius: 2px;
+      text-align: center;
+      padding: 10px 0;
+    }
+  }
+}

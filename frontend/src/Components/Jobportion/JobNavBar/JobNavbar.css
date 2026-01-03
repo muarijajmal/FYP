@@ -13,9 +13,13 @@
 
   .logo {
     h1 {
-      font-size: 30px;
-      padding: 0 15px;
-      text-transform: capitalize;
+      a {
+        font-size: 30px;
+        padding: 0 15px;
+        text-transform: capitalize;
+        text-decoration: none;
+        color: black;
+      }
     }
   }
   .pages {
@@ -63,76 +67,74 @@
   display: none;
 }
 
-@media (max-width : 768px){
-
- .job-navbar-container {
-      height: 7vh;
-      .logo {
-        h1 {
-          font-size: 20px;
-          padding: 0 10px;
-        }
-      }
-      .pages {
-        display: none;
-      }
-      .signup-section {
-        display: none;
-      }
-      .menu {
-        margin-right: 15px;
-        i {
-          display: block;
-          font-size: 25px;
-          cursor: pointer;
-        }
+@media (max-width: 768px) {
+  .job-navbar-container {
+    height: 7vh;
+    .logo {
+      h1 {
+        font-size: 20px;
+        padding: 0 10px;
       }
     }
-
-    .sidebar {
-      display: block;
-      background: rgba(0, 0, 0, 0.5);
-      height: 100vh;
-      width: 300px;
-      position: fixed;
-      top: 0;
-      right: -300px;
-      padding: 20px;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      transition: 0.3s ease;
-      z-index: 100;
-
-      .close-btn {
-        position: absolute;
-        top: 15px;
-        left: 15px;
-
-        i {
-          font-size: 25px;
-          color: white;
-        }
-      }
-
-      .sidebar-pages {
+    .pages {
+      display: none;
+    }
+    .signup-section {
+      display: none;
+    }
+    .menu {
+      margin-right: 15px;
+      i {
         display: block;
-        display: flex;
-        flex-direction: column;
-        justify-content: start;
-        gap: 20px;
-        border: 2px solid white;
-        margin-top: 100px;
-
-        a {
-          text-decoration: none;
-          font-size: 14px;
-          color: black;
-          text-transform: capitalize;
-        }
+        font-size: 25px;
+        cursor: pointer;
       }
-    }
-    .sidebar-open {
-      right: 0;
     }
   }
 
+  .sidebar {
+    display: block;
+    background: rgba(0, 0, 0, 0.5);
+    height: 100vh;
+    width: 300px;
+    position: fixed;
+    top: 0;
+    right: -300px;
+    padding: 20px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+    z-index: 100;
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+
+      i {
+        font-size: 25px;
+        color: white;
+      }
+    }
+
+    .sidebar-pages {
+      display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      gap: 20px;
+      border: 2px solid white;
+      margin-top: 100px;
+
+      a {
+        text-decoration: none;
+        font-size: 14px;
+        color: black;
+        text-transform: capitalize;
+      }
+    }
+  }
+  .sidebar-open {
+    right: 0;
+  }
+}

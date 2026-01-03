@@ -9,6 +9,7 @@ import { Empolyee } from "./Job_empolyee_section/Empolyee";
 import { Offers } from "./Job_offers_section/Offers";
 import { Working } from "./Job_Working_section/Working";
 import { Blog } from "./Job_blog_section/Blog";
+import { Footer } from "../../Components/Footer/Footer";
 
 const JobHome = () => {
   // const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -24,6 +25,7 @@ const JobHome = () => {
         <Offers/>
         <Working/>
         <Blog/>
+        <Footer/>
       </div>
     </>
   );

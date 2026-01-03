@@ -10,9 +10,9 @@ const Hero = () => {
         <div className="overlay">        
         </div>
         <div className="slider">
-          <JobHomeSlider />
+          {/* <JobHomeSlider /> */}
         </div>
-        {/* <div className="hero-content">
+        <div className="hero-content">
           <h1>hire an expert helpers</h1>
           <p>we offer thousands of jobs</p>
           <div className="search-portion">
@@ -31,7 +31,7 @@ const Hero = () => {
               <i className="fa-solid fa-magnifying-glass"></i>
             </button>
           </div>
-        </div> */}
+        </div>
       </div>
     </>
   );

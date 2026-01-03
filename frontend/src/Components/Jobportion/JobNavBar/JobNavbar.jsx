@@ -3,17 +3,19 @@ import "./JobNavbar.css";
 import { Link } from "react-router-dom";
 
 const JobNavbar = () => {
-    const [sidebarOpen , setSidebarOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <>
       <div className="job-navbar-container">
         <div className="logo">
-          <h1>helping devs</h1>
+          <h1>
+            <Link to="/">helping devs</Link>
+          </h1>
         </div>
         <div className="pages">
-          <Link href="">Home</Link>
-          <Link href="">Candidate</Link>
-          <Link href="">Employee</Link>
+          <Link to="/Jobhome">Home</Link>
+          <Link to="">Candidate</Link>
+          <Link to="">Employee</Link>
         </div>
         <div className="signup-section">
           <div className="btn">
@@ -21,11 +23,11 @@ const JobNavbar = () => {
           </div>
           <div className="signup">
             <i className="fa-regular fa-user"></i>
-            <Link href="">signup</Link>
+            <Link to="">signup</Link>
           </div>
           <div className="login">
             <i className="fa-solid fa-lock"></i>
-            <a href="">login</a>
+            <Link to="">login</Link>
           </div>
         </div>
         <div className="menu" onClick={() => setSidebarOpen(true)}>
@@ -38,9 +40,9 @@ const JobNavbar = () => {
         </div>
 
         <div className="sidebar-pages">
-          <Link href="">Home</Link>
-          <Link href="">Candidate</Link>
-          <Link href="">Employee</Link>
+          <Link to="">Home</Link>
+          <Link to="">Candidate</Link>
+          <Link to="">Employee</Link>
         </div>
         <div className="sidebar-signup-section">
           <div className="btn">
@@ -48,11 +50,11 @@ const JobNavbar = () => {
           </div>
           <div className="signup">
             <i className="fa-regular fa-user"></i>
-            <Link href="">signup</Link>
+            <Link to="">signup</Link>
           </div>
           <div className="login">
             <i className="fa-solid fa-lock"></i>
-            <a href="">login</a>
+            <Link to="">login</Link>
           </div>
         </div>
       </div>
