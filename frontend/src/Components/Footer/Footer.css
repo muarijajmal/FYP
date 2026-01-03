@@ -9,6 +9,8 @@
   text-transform: capitalize;
   color: white;
   background: gray;
+  position: relative;
+  z-index: 100;
 
   .company {
     display: flex;

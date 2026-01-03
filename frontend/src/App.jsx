@@ -10,15 +10,17 @@ import { Offers } from "./Pages/JobHome/Job_offers_section/Offers";
 import { Hero } from "./Pages/JobHome/Job-Hero_section/Hero";
 import { Blog } from "./Pages/JobHome/Job_blog_section/Blog";
 import { Footer } from "./Components/Footer/Footer";
+import { Signup } from "./Components/Sign_up/Signup";
+import { Login } from "./Components/Login/Login";
 
 const App = () => {
   return (
     <>
       <Routes>
-        <Route path="/" element={<JobHome />} />
-        {/* <Route path="/" element={<Offers/>} /> */}
-        {/* <Route path="/Jobhome" element={<JobHome />} /> */}
-        {/* <Route path="/" element={<Navbar />} /> */}
+        <Route path="/" element={<Navbar />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/Jobhome" element={<JobHome />} />
+        <Route path="/login" element={<Login/>} />
       </Routes>
     </>
   );

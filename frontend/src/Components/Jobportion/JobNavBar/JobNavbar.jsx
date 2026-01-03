@@ -23,7 +23,7 @@ const JobNavbar = () => {
           </div>
           <div className="signup">
             <i className="fa-regular fa-user"></i>
-            <Link to="">signup</Link>
+            <Link to="/signup">signup</Link>
           </div>
           <div className="login">
             <i className="fa-solid fa-lock"></i>

@@ -24,7 +24,6 @@ const Footer = () => {
           <Link to="">Contact Us</Link>
         </div>
         <div className="services">
-          <Link to="">Home </Link>
           <Link to="">Maid</Link>
           <Link to="">Cook</Link>
           <Link to="">Babysitter</Link>
