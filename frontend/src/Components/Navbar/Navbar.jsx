@@ -25,7 +25,7 @@ const Navbar = () => {
                       <Link to="/Jobhome">Job Finder</Link>
                     </li>
                     <li>
-                      <Link to="">market</Link>
+                      <Link to="">marketplace</Link>
                     </li>
                   </ul>
                 </div>

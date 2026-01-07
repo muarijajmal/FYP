@@ -1,8 +1,10 @@
 import React from "react";
 import "./Login.css";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 const Login = () => {
+  const [data, setData] = useState(false);
   return (
     <>
       <div className="login-container">
@@ -34,7 +36,7 @@ const Login = () => {
               </p>
             </div>
             <div className="email">
-              <input type="email" placeholder="Email" />
+              <input type="email" placeholder="Email"/>
             </div>
             <div className="password">
               <input type="password" placeholder="Password" />

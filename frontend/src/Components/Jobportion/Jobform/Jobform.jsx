@@ -9,9 +9,9 @@ const Jobform = () => {
         <div className="job-header">
           <h1>create a job </h1>
           <div className="pages">
-            <Link href="#">Home</Link>
-            <Link href="#">job</Link>
-            <Link href="#">create</Link>
+            <Link to="/jobhome">Home</Link>
+            <Link to="#">job</Link>
+            <Link to="#">create</Link>
           </div>
         </div>
         <div className="jobform">

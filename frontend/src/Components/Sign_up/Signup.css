@@ -107,6 +107,7 @@
           input {
             width: 50%;
             padding: 8px 13px;
+            outline: none;
 
             &::placeholder {
               text-transform: capitalize;
@@ -119,6 +120,7 @@
           input {
             width: 100%;
             padding: 8px 13px;
+            outline: none;
           }
         }
       }

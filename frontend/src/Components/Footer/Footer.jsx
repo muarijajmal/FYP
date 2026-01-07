@@ -20,7 +20,7 @@ const Footer = () => {
           <Link to="">About Us</Link>
           <Link to="">Services</Link>
           <Link to="">Hire a Maid</Link>
-          <Link to="">Apply for Job</Link>
+          <Link to="/Jobhome">Apply for Job</Link>
           <Link to="">Contact Us</Link>
         </div>
         <div className="services">
@@ -60,6 +60,11 @@ const Footer = () => {
         </div>
         <div className="copyright">
           <p>© 2026 Helping devs. All Rights Reserved.</p>
+        </div>
+        <div className="gototop">
+          <Link to="/jobnavbar#jobtop">
+            <i className="fa-solid fa-jet-fighter-up"></i>
+          </Link>
         </div>
       </div>
     </>

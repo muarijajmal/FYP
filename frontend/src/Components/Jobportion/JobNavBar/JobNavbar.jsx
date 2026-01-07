@@ -6,7 +6,7 @@ const JobNavbar = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <>
-      <div className="job-navbar-container">
+      <div className="job-navbar-container" id="jobtop">
         <div className="logo">
           <h1>
             <Link to="/">helping devs</Link>
@@ -14,7 +14,7 @@ const JobNavbar = () => {
         </div>
         <div className="pages">
           <Link to="/Jobhome">Home</Link>
-          <Link to="">Candidate</Link>
+          <Link to="/jobform">Candidate</Link>
           <Link to="">Employee</Link>
         </div>
         <div className="signup-section">
@@ -27,7 +27,7 @@ const JobNavbar = () => {
           </div>
           <div className="login">
             <i className="fa-solid fa-lock"></i>
-            <Link to="">login</Link>
+            <Link to="/login">login</Link>
           </div>
         </div>
         <div className="menu" onClick={() => setSidebarOpen(true)}>

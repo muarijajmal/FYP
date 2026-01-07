@@ -128,4 +128,21 @@
       padding: 10px 0;
     }
   }
+  .gototop {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    bottom: 60px;
+    right: 40px;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: green;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    a {
+      font-size: 30px;
+      color: white;
+    }
+  }
 }

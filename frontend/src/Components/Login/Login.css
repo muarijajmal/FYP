@@ -103,6 +103,7 @@
         input {
           width: 100%;
           padding: 8px 13px;
+          outline: none;
         }
       }
       .terms{
