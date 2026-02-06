@@ -16,7 +16,7 @@ const Signup = () => {
             </div>
             <div className="homebtn">
               <button>
-               <Link to="/"> back to website</Link>
+                <Link to="/"> back to website</Link>
                 <i className="fa-solid fa-arrow-right"></i>
               </button>
             </div>
@@ -55,13 +55,17 @@ const Signup = () => {
               <button>create account</button>
             </div>
             <div className="para1">
-              <p>or register with</p>
+              <div className="one"></div>
+              <div className="two">
+                <p>or register with</p>
+              </div>
+              <div className="three"></div>
             </div>
             <div className="buttons">
-              <button>
-                <i className="fa-brands fa-google"></i>google
+              <button className="google">
+                <i className="fa-brands fa-google gradient-icon"></i>google
               </button>
-              <button>
+              <button className="apple">
                 <i className="fa-brands fa-apple"></i>apple
               </button>
             </div>

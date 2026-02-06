@@ -5,93 +5,52 @@
   justify-content: space-between;
   align-items: center;
   background-color: rgb(192, 189, 189);
+  a{
+    text-decoration: none;
+  }
 
   .logo {
     h1 {
-      padding: 0 20px;
+      font-size: 24px;
       text-transform: capitalize;
-      font-size: 25px;
+      padding: 0 0 0 20px;
     }
   }
-
-  .right-container {
+  .category{
     display: flex;
-    gap: 20px;
     align-items: center;
-
-    .pages {
-      display: flex;
-      gap: 20px;
-
-      a {
-        text-transform: capitalize;
-        text-decoration: none;
-        color: black;
-
-        &:hover {
-          color: aqua;
-        }
-      }
-
-      .drop-links {
-        position: relative;
-
-        span {
-          &:hover{
-            color: aqua;
-          }
-          .links {
-            width: 150px;
-            position: absolute;
-            display: none;
-            border: 1px solid black;
-            padding: 5px;
-            border-radius: 10px;
-            background-color: antiquewhite;
-            ul {
-              list-style: none;
-              text-align: center;
-
-              a {
-                display: block;
-                text-decoration: none;
-                text-transform: capitalize;
-                font-size: 16px;
-               padding-top: 10px ;
-              }
-            }
-          }
-          &:hover .links {
-            display: block;
-            color: aqua;
-          }
-        }
-      }
-    }
-
-    .search,
-    .cart {
-      i {
-        padding: 0 20px;
-        font-size: 25px;
-
-        &:hover {
-          color: aqua;
-        }
-      }
-    }
-
-    .slider-contact {
-      span {
-        padding: 10px 20px;
-        background-color: antiquewhite;
-        border-radius: 10px;
-
-
-        &:hover {
-          cursor: pointer;
-        }
-      }
+    i,h2{
+      padding: 15px;
+      font-size: 20px;
+      text-transform: capitalize;
     }
   }
+  .pages{
+    display: flex;
+    align-items: center;
+    a{
+      padding: 15px;
+      text-transform: capitalize;
+    }
+  }
+  .search{
+    i{
+      font-size: 20px;
+      color: white;
+    }
+  }
+  .seller{
+    a{
+      font-size: 16px;
+    }
+  }
+  .access{
+    display: flex;
+    align-items: center;
+    a{
+      padding: 15px;
+      text-transform: capitalize;
+    }
+  }
+
 }

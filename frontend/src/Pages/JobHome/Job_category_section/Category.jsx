@@ -14,9 +14,7 @@ const Category = () => {
           step to becoming everything you want to be.
         </p>
 
-        <div
-          className="category-content"
-        >
+        <div className="category-content">
           <div className="job1  same">
             <img src="/serviesphoto/cleaning.avif" alt="" />
             <div className="overlay"></div>
