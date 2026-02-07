@@ -1,0 +1,122 @@
+.front-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .left-frontpage{
+    width: 60%;
+    height: 80vh;
+    border: 2px solid black;
+    /* display: flex;
+    flex-direction: column;
+    justify-content: center; */
+    
+
+    .text{
+        width: 90%;
+        text-align: start;
+        font-size: 16px;
+    }
+    .input-section{
+        width: 100%;
+        height: 20vh;
+        display: flex;
+        align-items: center;
+        border: 2px solid  red;
+    }
+
+    
+    .reviews-section{
+        display: flex;
+        align-items: center;
+    }
+
+  }
+
+  .right-frontpage {
+    width: 40%;
+    height: 80vh;
+    position: relative;
+    .image-section {
+      width: 100%;
+      height: inherit;
+      display: grid;
+      grid-template-columns: repeat(2, 2fr);
+      align-items: center;
+
+      .img-two {
+        width: 100%;
+        height: 45vh;
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+      .img-three {
+        width: 100%;
+        height: 75vh;
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+    .cover-section {
+      width: 100%;
+      height: 70vh;
+      position: absolute;
+      top: 0;
+
+      &:hover{
+        transform: scale(1.02);
+        transition: 0.1s ease;
+      }
+
+      .cover-one {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        border: 1px solid black;
+        border-radius: 5px;
+        background-color: rgb(255, 255, 255);
+        position: absolute;
+        top: 50px;
+
+        i {
+          font-size: 25px;
+        }
+      }
+      .cover-two {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        border: 1px solid black;
+        border-radius: 5px;
+        background-color: rgb(255, 255, 255);
+        position: absolute;
+        right: 0;
+        bottom: 80px;
+
+        i {
+          font-size: 25px;
+        }
+      }
+      .cover-three {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border: 1px solid black;
+        border-radius: 5px;
+        background-color: white;
+        position: absolute;
+        bottom: 0;
+        left: 50px;
+      }
+    }
+  }
+}

@@ -6,56 +6,101 @@ const Navbar = () => {
   return (
     <>
       <div className="navbar-container">
-        <div className="logo">
-          <h1>services</h1>
-        </div>
-        <div className="category">
-          <i className="fa-solid fa-table-cells-large"></i>
-          <h2>category</h2>
-        </div>
-        <div className="pages">
-          <Link to="">home</Link>
-          <div className="home-drop-down"></div>
-          <Link to="">browse job</Link>
-          <div className="job_dropdown">
-            <ul>
-              <li>
-                <a href="">services</a>
-              </li>
-              <li>
-                <a href="">jobs</a>
-              </li>
-              <li>
-                <a href="">projects</a>
-              </li>
-            </ul>
+        <div className="left-navbar">
+          <div className="logo">
+            <img src="/serviesphoto/logo.jpg" alt="" />
+            <p>services</p>
           </div>
-          <Link to="">users</Link>
-          <div className="user_drop-down">
-            <ul>
-              <li>
-                <a href="">freelancers</a>
-              </li>
-              <li>
-                <a href="">employers</a>
-              </li>
-              <li>
-                <a href="">service seeker</a>
-              </li>
-            </ul>
+          <div className="category">
+            <i className="fa-solid fa-table-cells-large"></i>
+            <h3>category</h3>
           </div>
-          <Link to="">blogs</Link>
-          <Link to="">pages</Link>
+          <div className="pages">
+            <Link to="">home</Link>
+            <div className="job-section">
+              <Link to="">
+                browse job<i class="fa-solid fa-caret-down"></i>
+              </Link>
+              <div className="job_dropdown">
+                <ul>
+                  <li>
+                    <Link to="">services</Link>
+                  </li>
+                  <li>
+                    <Link to="">jobs</Link>
+                  </li>
+                  <li>
+                    <Link to="">projects</Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="user-section">
+              <Link to="">
+                users<i class="fa-solid fa-caret-down"></i>
+              </Link>
+              <div className="user_dropdown">
+                <ul>
+                  <li>
+                    <Link to="">freelancers</Link>
+                  </li>
+                  <li>
+                    <Link to="">employers</Link>
+                  </li>
+                  <li>
+                    <Link to="">service seeker</Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <Link to="">blogs</Link>
+            <div className="pages-section">
+              <Link to="">
+                pages<i class="fa-solid fa-caret-down"></i>
+              </Link>
+              <div className="page_dropdown">
+                <ul>
+                  <li>
+                    <Link to="">shop</Link>
+                  </li>
+                  <li>
+                    <Link to="">about</Link>
+                  </li>
+                  <li>
+                    <Link to="">pricing</Link>
+                  </li>
+                  <li>
+                    <Link to="">help</Link>
+                  </li>
+                  <li>
+                    <Link to="">FQA</Link>
+                  </li>
+                  <li>
+                    <Link to="">terms</Link>
+                  </li>
+                  <li>
+                    <Link to="">404</Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="search">
-          <i className="fa-solid fa-magnifying-glass"></i>
-        </div>
-        <div className="seller">
-          <Link to="">Become a Seller</Link>
-        </div>
-        <div className="access">
-          <Link to="">login</Link>
-          <Link to="">sign up</Link>
+        <div className="right-navbar">
+          <div className="search">
+            <i className="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <div className="seller">
+            <Link to="">Become a Seller</Link>
+          </div>
+          <div className="access">
+            <div className="login">
+              <Link to="">login</Link>
+            </div>
+            <div className="signup">
+              <Link to="">sign up</Link>
+            </div>
+          </div>
         </div>
       </div>
     </>

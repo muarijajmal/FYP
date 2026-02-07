@@ -5,52 +5,138 @@
   justify-content: space-between;
   align-items: center;
   background-color: rgb(192, 189, 189);
-  a{
+  a {
     text-decoration: none;
   }
+  .left-navbar {
+    width: 70%;
+    height: inherit;
+    display: flex;
+    align-items: center;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+      img {
+        width: 100px;
+        height: 40px;
+        border-radius: 20px;
+      }
+      p {
+        font-size: 20px;
+        text-transform: capitalize;
+      }
+    }
+    .category {
+      display: flex;
+      align-items: center;
+      i,
+      h2 {
+        padding: 15px;
+        text-transform: capitalize;
+      }
+    }
+    .pages {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      gap: 15px;
+      margin: 0 25px;
+      
+      a {
+        text-transform: capitalize;
+      }
+      .job-section,
+      .user-section,
+      .pages-section {
+        width: 120px;
+        position: relative;
 
-  .logo {
-    h1 {
-      font-size: 24px;
-      text-transform: capitalize;
-      padding: 0 0 0 20px;
-    }
-  }
-  .category{
-    display: flex;
-    align-items: center;
-    i,h2{
-      padding: 15px;
-      font-size: 20px;
-      text-transform: capitalize;
-    }
-  }
-  .pages{
-    display: flex;
-    align-items: center;
-    a{
-      padding: 15px;
-      text-transform: capitalize;
-    }
-  }
-  .search{
-    i{
-      font-size: 20px;
-      color: white;
-    }
-  }
-  .seller{
-    a{
-      font-size: 16px;
-    }
-  }
-  .access{
-    display: flex;
-    align-items: center;
-    a{
-      padding: 15px;
-      text-transform: capitalize;
-    }
-  }
+        a,
+        i {
+          padding: 0px;
+        }
 
+        .job_dropdown,
+        .user_dropdown,
+        .page_dropdown {
+          display: none;
+          position: absolute;
+          left: 0;
+          top: 20px;
+          background-color: aqua;
+          border: 2px solid black;
+          padding: 0 25px;
+          ul {
+            list-style: none;
+            margin: 8px 0;
+            li {
+              width: 150px;
+              padding: 5px 0;
+            }
+          }
+        }
+
+        &:hover .job_dropdown {
+          display: block;
+        }
+        &:hover .user_dropdown {
+          display: block;
+        }
+        &:hover .page_dropdown {
+          display: block;
+        }
+      }
+      .user-section {
+        width: 80px;
+      }
+      .pages-section {
+        width: 100px;
+      }
+    }
+  }
+  .right-navbar {
+    width: 30%;
+    height: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    .search {
+      i {
+        font-size: 20px;
+        color: white;
+      }
+    }
+    .seller {
+      a {
+        font-size: 15px;
+      }
+    }
+    .access {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      align-items: center;
+      text-transform: capitalize;
+
+      .login {
+        a {
+          font-size: 15px;
+
+          &:hover {
+            color: white;
+          }
+        }
+      }
+      .signup {
+        border: 2px solid black;
+        padding: 5px 20px;
+        border-radius: 20px;
+        background-color: wheat;
+      }
+    }
+  }
 }
