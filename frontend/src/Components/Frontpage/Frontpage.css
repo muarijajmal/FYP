@@ -5,34 +5,76 @@
   align-items: center;
   justify-content: space-between;
 
-  .left-frontpage{
+  .left-frontpage {
     width: 60%;
     height: 80vh;
     border: 2px solid black;
-    /* display: flex;
-    flex-direction: column;
-    justify-content: center; */
-    
+    position: relative;
 
-    .text{
-        width: 90%;
-        text-align: start;
-        font-size: 16px;
+    .text {
+      width: 90%;
+      text-align: start;
+      font-size: 16px;
     }
-    .input-section{
-        width: 100%;
-        height: 20vh;
+    .input-section {
+      width: 100%;
+      height: 10vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid red;
+
+      .input {
         display: flex;
         align-items: center;
-        border: 2px solid  red;
-    }
+        i {
+          font-size: 20px;
+          color: gray;
+        }
+        input {
+          padding: 10px 20px;
+          text-transform: capitalize;
 
-    
-    .reviews-section{
+          &::placeholder {
+            font-size: 12px;
+          }
+        }
+      }
+
+      .category-section {
         display: flex;
         align-items: center;
+        position: relative;
+
+        .category {
+          display: flex;
+          gap: 20px;
+        }
+
+        .category-dropdown {
+          display: none;
+          position: absolute;
+          top: 50%;
+          left: 40%;
+          background-color: aqua;
+          ul {
+            list-style: none;
+
+            li {
+              padding: 7px 0 0 0;
+            }
+          }
+        }
+        &:hover .category-dropdown{
+          display: block;
+        }
+      }
     }
 
+    .reviews-section {
+      display: flex;
+      align-items: center;
+    }
   }
 
   .right-frontpage {
@@ -69,7 +111,7 @@
       position: absolute;
       top: 0;
 
-      &:hover{
+      &:hover {
         transform: scale(1.02);
         transition: 0.1s ease;
       }

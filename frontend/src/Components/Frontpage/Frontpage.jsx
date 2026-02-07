@@ -14,11 +14,15 @@ const Frontpage = () => {
             </p>
           </div>
           <div className="input-section">
-            <i className="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="what are you looking for?" />
+            <div className="input">
+              <i className="fa-solid fa-magnifying-glass"></i>
+              <input type="text" placeholder="what are you looking for?" />
+            </div>
             <div className="category-section">
-              <a href="">choose a category</a>
-              <i class="fa-solid fa-caret-down"></i>
+              <div className="category">
+                <a href="">choose a category</a>
+                <i class="fa-solid fa-caret-down"></i>
+              </div>
               <div className="category-dropdown">
                 <ul>
                   <li>rooms cleanig</li>
@@ -32,9 +36,9 @@ const Frontpage = () => {
                   <li>post a job</li>
                 </ul>
               </div>
-              <div className="serach-btn">
-                <button>search</button>
-              </div>
+            </div>
+            <div className="serach-btn">
+              <button>search</button>
             </div>
           </div>
           <div className="reviews-section">
