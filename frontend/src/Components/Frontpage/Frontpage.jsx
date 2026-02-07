@@ -42,19 +42,19 @@ const Frontpage = () => {
             </div>
           </div>
           <div className="reviews-section">
-            <div className="div-one">
+            <div className="div-one same">
               <h1>990M</h1>
               <p>freelancers</p>
             </div>
-            <div className="div-two">
+            <div className="div-two same">
               <h1>990M</h1>
               <p>positive reviews</p>
             </div>
-            <div className="div-three">
+            <div className="div-three same">
               <h1>990M</h1>
               <p>order placed</p>
             </div>
-            <div className="div-four">
+            <div className="div-four same">
               <h1>990M</h1>
               <p>project completed</p>
             </div>
