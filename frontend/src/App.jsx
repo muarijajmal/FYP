@@ -14,12 +14,27 @@ import { Signup } from "./Components/Sign_up/Signup";
 import { Login } from "./Components/Login/Login";
 import { Frontpage } from "./Components/Frontpage/Frontpage";
 import { Needportion } from "./Components/Needpage/Needportion";
+import { Cleaning } from "./Components/Servicesportion/Cleaning/Cleaning";
+import { Serviceportion } from "./Components/Servicesportion/Serviceportion/Serviceportion";
+import { Fumigation } from "./Components/Servicesportion/Fumigation/Fumigation";
+import { Jobportion } from "./Components/Servicesportion/Jobs/Jobportion";
+import { Product } from "./Components/Servicesportion/Products/Product";
+import { Homepage } from "./Pages/Home/Homepage";
+import { Contact } from "./Components/Contactportion/Contact";
 
 const App = () => {
   return (
     <>
       <Routes>
         {/* <Route path="/" element={<Navbar />} /> */}
+        <Route path="/" element={<Homepage />} />
+        <Route path="/contact" element={<Contact />} />
+
+        <Route path="/product" element={<Product />} />
+        <Route path="/jobportion" element={<Jobportion />} />
+        <Route path="/fumigation-section" element={<Fumigation/>} />
+        <Route path="/cleaning" element={<Cleaning/>} />
+        <Route path="/servicesportion" element={<Serviceportion/>} />
         <Route path="/needportion" element={<Needportion />} />
         <Route path="/frontpage" element={<Frontpage />} />
         <Route path="/jobnavbar" element={<JobNavbar />} />

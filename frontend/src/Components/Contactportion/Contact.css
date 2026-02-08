@@ -1,0 +1,70 @@
+.contact-container {
+  width: 100%;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background-color: antiquewhite;
+  padding: 20px  0;
+
+  .left-side-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    width: 50%;
+    height: inherit;
+    gap: 15px;
+    padding: 0 60px;
+    text-transform: capitalize;
+
+    p {
+      width: 80%;
+    }
+    h3 {
+      font-size: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: 1px solid black;
+      text-transform: capitalize;
+
+      i {
+        font-size: 18px;
+      }
+    }
+  }
+  .right-side-contact {
+    width: 50%;
+    height: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding: 0 20px;
+    position: relative;
+
+    .image {
+      img {
+        width: 100%;
+        height: 75vh;
+      }
+    }
+    .contact-content {
+      position: absolute;
+      left: 0;
+      top: 20%;
+      border-radius: 10px;
+      background-color: black;
+
+      .c-one {
+        display: flex;
+        gap: 10px;
+        padding: 10px 20px;
+        color: white;
+        text-transform: capitalize;
+      }
+    }
+  }
+}
