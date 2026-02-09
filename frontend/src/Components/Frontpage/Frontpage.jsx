@@ -21,7 +21,7 @@ const Frontpage = () => {
             <div className="category-section">
               <div className="category">
                 <a href="">choose a category</a>
-                <i class="fa-solid fa-caret-down"></i>
+                <i className="fa-solid fa-caret-down"></i>
               </div>
               <div className="category-dropdown">
                 <ul>
@@ -72,7 +72,7 @@ const Frontpage = () => {
           <div className="cover-section">
             <div className="cover-one">
               <div className="logo">
-                <i class="fa-solid fa-medal"></i>
+                <i className="fa-solid fa-medal"></i>
               </div>
               <div className="text-section">
                 <h4>proof of quality</h4>
@@ -81,7 +81,7 @@ const Frontpage = () => {
             </div>
             <div className="cover-two">
               <div className="logo">
-                <i class="fa-solid fa-medal"></i>
+                <i className="fa-solid fa-medal"></i>
               </div>
               <div className="text-section">
                 <h4>safe and secure</h4>
@@ -91,7 +91,7 @@ const Frontpage = () => {
             <div className="cover-three">
               <div className="text-section">
                 <h4>50M+ professionals</h4>
-                <img src="" alt="there is a image" />
+                <img src="#" alt="there is a image" />
               </div>
             </div>
           </div>

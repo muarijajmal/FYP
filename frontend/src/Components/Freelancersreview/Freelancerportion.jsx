@@ -18,7 +18,7 @@ const Freelancerportion = () => {
           </div>
           <div className="right-side">
             <button>
-              all freelancers<i class="fa-solid fa-square-arrow-up-right"></i>
+              all freelancers<i className="fa-solid fa-square-arrow-up-right"></i>
             </button>
           </div>
         </div>
@@ -35,7 +35,7 @@ const Freelancerportion = () => {
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -60,14 +60,14 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -92,14 +92,14 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -124,14 +124,14 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -156,14 +156,14 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -188,14 +188,14 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -220,14 +220,14 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -252,14 +252,14 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -284,14 +284,14 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>
           <SwiperSlide className="slider">
             <div className="like-icon" onClick={() => setLike((prev) => !prev)}>
               <i
-                class="fa-solid fa-heart"
+                className="fa-solid fa-heart"
                 style={{
                   color: like ? "gray" : "red",
                 }}
@@ -316,7 +316,7 @@ const Freelancerportion = () => {
             </div>
             <div className="profile-btn">
               <button>
-                view profile <i class="fa-solid fa-square-arrow-up-right"></i>
+                view profile <i className="fa-solid fa-square-arrow-up-right"></i>
               </button>
             </div>
           </SwiperSlide>

@@ -4,12 +4,8 @@ import { Route, Routes } from "react-router-dom";
 import { Jobform } from "./Components/Jobportion/Jobform/Jobform";
 import { Navbar } from "./Components/Navbar/Navbar";
 import { JobHome } from "./Pages/JobHome/JobHome";
-import { JobHomeSlider } from "./Pages/JobHome/JobHomeSlider/JobHomeSlider";
 import { JobNavbar } from "./Components/Jobportion/JobNavBar/JobNavbar";
-import { Offers } from "./Pages/JobHome/Job_offers_section/Offers";
-import { Hero } from "./Pages/JobHome/Job-Hero_section/Hero";
-import { Blog } from "./Pages/JobHome/Job_blog_section/Blog";
-import { Footer } from "./Components/Footer/Footer";
+
 import { Signup } from "./Components/Sign_up/Signup";
 import { Login } from "./Components/Login/Login";
 import { Frontpage } from "./Components/Frontpage/Frontpage";
@@ -29,13 +25,13 @@ import { Contactpage } from "./Pages/Contactpage/Contactpage";
 const App = () => {
   return (
     <>
-      <Routes>
         {/* <Navbar /> */}
+      <Routes>
 
-        {/* <Route path="/" element={<Freelancerportion />} /> */}
+        <Route path="/freelancer" element={<Freelancerportion />} />
         <Route path="/trustby" element={<Trustby />} />
 
-        {/* <Route path="/" element={<Homepage />} /> */}
+        <Route path="/" element={<Homepage />} />
         <Route path="/contact" element={<Contactpage />} />
         <Route path="/contactform" element={<ContactForm />} />
 

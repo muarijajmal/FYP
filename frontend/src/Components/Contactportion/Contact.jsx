@@ -13,7 +13,7 @@ const Contact = () => {
             things done—from quick turnarounds to big transformations.
           </p>
           <button>
-            contact us <i class="fa-solid fa-square-arrow-up-right"></i>
+            contact us <i className="fa-solid fa-square-arrow-up-right"></i>
           </button>
         </div>
         <div className="right-side-contact">
@@ -22,19 +22,19 @@ const Contact = () => {
           </div>
           <div className="contact-content">
             <div className="c-one">
-              <i class="fa-regular fa-circle-check"></i>
+              <i className="fa-regular fa-circle-check"></i>
               <p>The best for every budget</p>
             </div>
             <div className="c-one">
-              <i class="fa-regular fa-circle-check"></i>
+              <i className="fa-regular fa-circle-check"></i>
               <p>Quality work done quickly</p>
             </div>
             <div className="c-one">
-              <i class="fa-regular fa-circle-check"></i>
+              <i className="fa-regular fa-circle-check"></i>
               <p>Protected payments, every time</p>
             </div>
             <div className="c-one">
-              <i class="fa-regular fa-circle-check"></i>
+              <i className="fa-regular fa-circle-check"></i>
               <p>24/7 support</p>
             </div>
           </div>

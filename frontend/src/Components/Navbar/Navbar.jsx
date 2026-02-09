@@ -19,7 +19,7 @@ const Navbar = () => {
             <Link to="">home</Link>
             <div className="job-section">
               <Link to="">
-                browse job<i class="fa-solid fa-caret-down"></i>
+                browse job<i className="fa-solid fa-caret-down"></i>
               </Link>
               <div className="job_dropdown">
                 <ul>
@@ -37,7 +37,7 @@ const Navbar = () => {
             </div>
             <div className="user-section">
               <Link to="">
-                users<i class="fa-solid fa-caret-down"></i>
+                users<i className="fa-solid fa-caret-down"></i>
               </Link>
               <div className="user_dropdown">
                 <ul>
@@ -56,7 +56,7 @@ const Navbar = () => {
             <Link to="">blogs</Link>
             <div className="pages-section">
               <Link to="">
-                pages<i class="fa-solid fa-caret-down"></i>
+                pages<i className="fa-solid fa-caret-down"></i>
               </Link>
               <div className="page_dropdown">
                 <ul>

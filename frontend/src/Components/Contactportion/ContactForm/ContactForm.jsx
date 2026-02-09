@@ -9,7 +9,8 @@ const ContactForm = () => {
           <h1>tell me about yourself</h1>
         </div>
         <div className="para">
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Molestias,
+          We would love to hear from you—share your questions, feedback, or
+          concerns, and our support team will respond as soon as possible.
         </div>
         <div className="form-section">
           <div className="form-inputs">
@@ -28,7 +29,7 @@ const ContactForm = () => {
           </div>
           <div className="message-btn">
             <button>
-              send message <i class="fa-solid fa-square-arrow-up-right"></i>
+              send message <i className="fa-solid fa-square-arrow-up-right"></i>
             </button>
           </div>
         </div>

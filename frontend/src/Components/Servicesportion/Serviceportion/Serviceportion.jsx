@@ -48,7 +48,7 @@ const Serviceportion = () => {
         )}
         <div className="service-btn">
           <button>
-            all services<i class="fa-solid fa-square-arrow-up-right"></i>
+            all services<i className="fa-solid fa-square-arrow-up-right"></i>
           </button>
         </div>
       </div>

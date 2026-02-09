@@ -11,7 +11,7 @@ const Needportion = () => {
         </div>
         <div className="portions">
           <div className="portion-one">
-            <i class="fa-solid fa-computer"></i>
+            <i className="fa-solid fa-computer"></i>
             <h1>Post a job</h1>
             <p>
               It’s free and easy to post a job. Simply fill in a title,
@@ -19,7 +19,7 @@ const Needportion = () => {
             </p>
           </div>
           <div className="portion-one">
-            <i class="fa-solid fa-computer"></i>
+            <i className="fa-solid fa-computer"></i>
             <h1>Post a job</h1>
             <p>
               It’s free and easy to post a job. Simply fill in a title,
@@ -27,7 +27,7 @@ const Needportion = () => {
             </p>
           </div>
           <div className="portion-one">
-            <i class="fa-solid fa-computer"></i>
+            <i className="fa-solid fa-computer"></i>
             <h1>Post a job</h1>
             <p>
               It’s free and easy to post a job. Simply fill in a title,
@@ -35,7 +35,7 @@ const Needportion = () => {
             </p>
           </div>
           <div className="portion-one">
-            <i class="fa-solid fa-computer"></i>
+            <i className="fa-solid fa-computer"></i>
             <h1>Post a job</h1>
             <p>
               It’s free and easy to post a job. Simply fill in a title,
