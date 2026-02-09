@@ -5,6 +5,8 @@ import { Frontpage } from "../../Components/Frontpage/Frontpage";
 import { Needportion } from "../../Components/Needpage/Needportion";
 import { Serviceportion } from "../../Components/Servicesportion/Serviceportion/Serviceportion";
 import { Contact } from "../../Components/Contactportion/Contact";
+import { Freelancerportion } from "../../Components/Freelancersreview/Freelancerportion";
+import { Footer } from "../../Components/Footer/Footer";
 
 const Homepage = () => {
   return (
@@ -15,6 +17,8 @@ const Homepage = () => {
         <Needportion />
         <Serviceportion />
         <Contact />
+        <Freelancerportion/>
+        <Footer/>
       </div>
     </>
   );

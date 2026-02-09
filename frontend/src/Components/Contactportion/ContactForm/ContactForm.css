@@ -1,0 +1,90 @@
+.contactform-container {
+  width: 40%;
+  height: 70vh;
+  border: 2px solid black;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 20px;
+
+  .heading {
+    h1 {
+      font-size: 25px;
+      text-transform: capitalize;
+    }
+  }
+  .para {
+    p {
+      font-size: 14px;
+    }
+  }
+  .form-section {
+    width: 100%;
+    height: 40vh;
+
+    .form-inputs {
+      display: flex;
+      gap: 20px;
+
+      .name-input,
+      .email-input {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        label {
+          font-size: 18px;
+          text-transform: capitalize;
+        }
+
+        input {
+          padding: 10px 20px;
+          border: 1px solid gray;
+          border-radius: 5px;
+          outline: none;
+
+          &::placeholder {
+            text-transform: capitalize;
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    .messages-input {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 0;
+
+      label {
+        font-size: 18px;
+        text-transform: capitalize;
+      }
+
+      textarea {
+        width: 85%;
+        height: 30vh;
+        border: 1px solid gray;
+        outline: none;
+
+        &::placeholder {
+          text-transform: capitalize;
+          padding: 10px;
+          font-size: 14px;
+        }
+      }
+    }
+
+    .message-btn {
+      button {
+        padding: 10px 20px;
+        border: 1px solid gray;
+        border-radius: 10px;
+        font-size: 16px;
+        text-transform: capitalize;
+        cursor: pointer;
+      }
+    }
+  }
+}

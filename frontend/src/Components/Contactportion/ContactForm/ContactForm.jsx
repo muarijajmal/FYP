@@ -1,0 +1,40 @@
+import React from "react";
+import "./ContactForm.css";
+
+const ContactForm = () => {
+  return (
+    <>
+      <div className="contactform-container">
+        <div className="heading">
+          <h1>tell me about yourself</h1>
+        </div>
+        <div className="para">
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Molestias,
+        </div>
+        <div className="form-section">
+          <div className="form-inputs">
+            <div className="name-input">
+              <label>name</label>
+              <input type="text" placeholder="enter your name" />
+            </div>
+            <div className="email-input">
+              <label>email</label>
+              <input type="text" placeholder="mano@gmail.com" />
+            </div>
+          </div>
+          <div className="messages-input">
+            <label>messages</label>
+            <textarea placeholder="enter your message"></textarea>
+          </div>
+          <div className="message-btn">
+            <button>
+              send message <i class="fa-solid fa-square-arrow-up-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export { ContactForm };

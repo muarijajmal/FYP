@@ -1,0 +1,128 @@
+.freelancer-container {
+  width: 100%;
+  height: 80vh;
+
+  .freelancer-head {
+    width: 100%;
+    height: 20vh;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 25px;
+
+    .left-side {
+      text-transform: capitalize;
+      h1 {
+        font-size: 32px;
+      }
+      p {
+        padding: 15px 0 0 0;
+        font-size: 14px;
+      }
+    }
+    .right-side {
+      button {
+        padding: 15px 30px;
+        border: 1px solid black;
+        border-radius: 25px;
+        font-size: 18px;
+        text-transform: capitalize;
+
+        i {
+          padding: 0 10px;
+        }
+      }
+    }
+  }
+  .slider {
+    width: 100%;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    border: 2px solid black;
+    position: relative;
+    margin: 0 25px;
+    padding: 20px 0;
+    border-radius: 10px;
+
+    .like-icon {
+      width: 10%;
+      height: 8%;
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      padding: 0 10px;
+      background-color: antiquewhite;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      i {
+        font-size: 16px;
+        
+      }
+    }
+
+    .profie-image {
+      width: 30%;
+      height: 28%;
+      border: 2px solid black;
+      border-radius: 50%;
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+    }
+
+    .profile-data {
+      text-align: center;
+      h1 {
+        font-size: 20px;
+        text-transform: capitalize;
+      }
+      p {
+        font-size: 16px;
+        text-transform: capitalize;
+      }
+    }
+
+    .review {
+      display: flex;
+      gap: 10px;
+      i {
+        color: goldenrod;
+      }
+      p {
+        text-transform: capitalize;
+      }
+    }
+
+    .location,
+    .price {
+      p {
+        text-transform: capitalize;
+        line-height: 1;
+      }
+    }
+
+    .profile-btn {
+        width: 80%;
+        height: 20%;
+
+      button {
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        border: 1px solid black;
+        font-size: 20px;
+        text-transform: capitalize;
+        cursor: pointer;
+
+      }
+    }
+  }
+}
