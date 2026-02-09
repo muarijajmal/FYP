@@ -20,7 +20,7 @@ const ContactForm = () => {
             </div>
             <div className="email-input">
               <label>email</label>
-              <input type="text" placeholder="mano@gmail.com" />
+              <input type="email" placeholder="mano@gmail.com" />
             </div>
           </div>
           <div className="messages-input">

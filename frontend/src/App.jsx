@@ -21,6 +21,8 @@ import { Trustby } from "./Components/Trustbyportion/Trustby";
 import { Freelancerportion } from "./Components/Freelancersreview/Freelancerportion";
 import { ContactForm } from "./Components/Contactportion/ContactForm/ContactForm";
 import { Contactpage } from "./Pages/Contactpage/Contactpage";
+import { TermsCondition } from "./Pages/TermsAndConditions/TermsCondition";
+import { Error404 } from "./Components/Error404/Error404";
 
 const App = () => {
   return (
@@ -48,8 +50,10 @@ const App = () => {
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/jobform" element={<Jobform />} />
-        {/* <Footer /> */}
+        <Route path="/terms" element={<TermsCondition/>}/>
+        <Route path="/error404" element={<Error404/>}/>
       </Routes>
+        {/* <Footer /> */}
     </>
   );
 };

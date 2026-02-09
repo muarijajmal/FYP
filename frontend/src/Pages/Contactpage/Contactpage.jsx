@@ -43,8 +43,10 @@ const Contactpage = () => {
               </div>
               <div className="content">
                 <h3>phone</h3>
-                <p>+92 3XX XXX XXXX</p>
-                <p>(Customer Support: 9:00 AM – 6:00 PM)</p>
+                <div className="para">
+                  <p>+92 3XX XXX XXXX</p>
+                  <p>(Customer Support: 9:00 AM – 6:00 PM)</p>
+                </div>
               </div>
             </div>
             <div className="email-content">
@@ -53,8 +55,10 @@ const Contactpage = () => {
               </div>
               <div className="content">
                 <h3>email</h3>
-                <p>support@householdservices.com </p>
-                <p>info@householdservices.com</p>
+                <div className="para">
+                  <p>support@householdservices.com </p>
+                  <p>info@householdservices.com</p>
+                </div>
               </div>
             </div>
           </div>
