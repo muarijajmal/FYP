@@ -101,30 +101,103 @@ const TermsCondition = () => {
           </div>
           <div className="content-details">
             <h2>5. Safety and Verification</h2>
-            <h4>User Verification</h4>
+            <div className="bullet-content">
+              <h4>User Verification</h4>
+              <p>
+                To maintain a secure environment, users may need to provide
+                accurate information during registration, including:
+                <ul>
+                  <li>Valid email address</li>
+                  <li>Phone number verification</li>
+                  <li>Identity verification for certain services</li>
+                </ul>
+                Providing false information may result in account suspension or
+                termination.
+              </p>
+            </div>
+            <div className="bullet-content">
+              <h4>Account Security</h4>
+
+              <p>
+                <ul>
+                  <li>Keep your login credentials confidential.</li>
+                  <li>
+                    Enable security measures like two-factor authentication
+                    (2FA) if available.
+                  </li>
+                  <li>Report any unauthorized access immediately.</li>
+                </ul>
+              </p>
+            </div>
+            <div className="bullet-content">
+              <h4>Platform Safety</h4>
+              <p>
+                <ul>
+                  <li>
+                    We monitor activity to prevent fraud, scams, and malicious
+                    behavior.
+                  </li>
+                  <li>Harmful or illegal content is prohibited.</li>
+                  <li>
+                    We may review, restrict, or remove content/accounts that
+                    compromise safety.
+                  </li>
+                </ul>
+              </p>
+            </div>
+            <div className="bullet-content">
+              <h4>Reporting and Support</h4>
+              <p>
+                <ul>
+                  <li>Report suspicious activity via our support channels.</li>
+                  <li>
+                    We investigate reports to ensure safety for all users.
+                  </li>
+                </ul>
+              </p>
+            </div>
+            <div className="bullet-content">
+              <h4>Compliance Verification</h4>
+              <p>
+                <ul>
+                  <li>
+                    Some services require additional verification to comply with
+                    laws or regulations.
+                  </li>
+                  <li>
+                    Failure to verify may restrict access to certain features.
+                  </li>
+                </ul>
+              </p>
+            </div>
+          </div>
+          <div className="content-details">
+            <h2>6. Governing Law</h2>
             <p>
-              To maintain a secure environment, users may need to provide
-              accurate information during registration, including:
-              <ul>
-                <li>Valid email address</li>
-                <li>Phone number verification</li>
-                <li>Identity verification for certain services</li>
-              </ul>
-              Providing false information may result in account suspension or
-              termination.
+              These Terms & Conditions shall be governed by and interpreted in
+              accordance with the laws of Pakistan.
             </p>
-            <h4>Account Security</h4>
             <p>
-              <ul>
-                <li>Keep your login credentials confidential.</li>
-                <li>
-                  Enable security measures like two-factor authentication (2FA)
-                  if available.
-                </li>
-                <li>Report any unauthorized access immediately.</li>
-              </ul>
+              Any dispute, claim, or legal proceeding arising out of or relating
+              to the use of our platform, services, or these Terms shall be
+              subject to the exclusive jurisdiction of the courts located in
+              Faisalabad,Pakistan.
+            </p>
+            <p>
+              By using our platform, you agree to submit to the jurisdiction of
+              these courts and waive any objection based on venue or
+              inconvenient forum.
+            </p>
+            <p>
+              If any provision of these Terms is found to be unlawful, invalid,
+              or unenforceable, the remaining provisions shall remain in full
+              force and effect.
             </p>
           </div>
+
+        </div>
+        <div className="terms-acceptance">
+          
         </div>
       </div>
     </>
