@@ -61,25 +61,17 @@ const Navbar = () => {
               <div className="page_dropdown">
                 <ul>
                   <li>
-                    <Link to="">shop</Link>
+                    <Link to="/contact">contact us</Link>
                   </li>
                   <li>
                     <Link to="">about</Link>
                   </li>
+
                   <li>
-                    <Link to="">pricing</Link>
+                    <Link to="/terms">terms</Link>
                   </li>
                   <li>
-                    <Link to="">help</Link>
-                  </li>
-                  <li>
-                    <Link to="">FQA</Link>
-                  </li>
-                  <li>
-                    <Link to="">terms</Link>
-                  </li>
-                  <li>
-                    <Link to="">404</Link>
+                    <Link to="/error404">404</Link>
                   </li>
                 </ul>
               </div>

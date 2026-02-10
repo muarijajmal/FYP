@@ -1,8 +1,9 @@
 import React from "react";
 import "./Footer.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Footer = () => {
+  const navigate = useNavigate("");
   return (
     <>
       <div className="footer-container">
@@ -21,7 +22,7 @@ const Footer = () => {
           <Link to="">Services</Link>
           <Link to="">Hire a Maid</Link>
           <Link to="/Jobhome">Apply for Job</Link>
-          <Link to="">Contact Us</Link>
+          <Link to="/contact">Contact Us</Link>
         </div>
         <div className="services">
           <Link to="">Maid</Link>
@@ -56,7 +57,7 @@ const Footer = () => {
             <i className="fa-brands fa-facebook-f"></i>
             <i className="fa-brands fa-instagram"></i>
           </div>
-          <button>Contact us</button>
+          <button onClick={() => navigate("/contact")}>Contact us</button>
         </div>
         <div className="copyright">
           <p>© 2026 Helping devs. All Rights Reserved.</p>

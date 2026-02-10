@@ -53,6 +53,7 @@
       .pages-section {
         width: 120px;
         position: relative;
+        z-index: 1;
 
         a,
         i {

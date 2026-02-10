@@ -1,9 +1,12 @@
 import React from "react";
 import "./TermsCondition.css";
+import { Navbar } from "../../Components/Navbar/Navbar";
+import { Footer } from "../../Components/Footer/Footer";
 
 const TermsCondition = () => {
   return (
     <>
+      <Navbar />
       <div className="terms-container">
         <div className="term-heading">
           <h1>Terms and Conditions</h1>
@@ -194,12 +197,9 @@ const TermsCondition = () => {
               force and effect.
             </p>
           </div>
-
-        </div>
-        <div className="terms-acceptance">
-          
         </div>
       </div>
+      <Footer />
     </>
   );
 };
