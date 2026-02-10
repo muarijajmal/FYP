@@ -1,0 +1,50 @@
+.terms-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  .term-heading {
+    width: 100%;
+    height: 20vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    h1{
+        font-size: 32px;
+    }
+    p{
+        font-size: 15px;
+    }
+  }
+
+  .term-content {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    .content-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      h2 {
+        font-size: 20px;
+      }
+      p{
+        font-size: 15px;
+
+        ul{
+            padding: 10px 20px;
+        }
+      }
+    }
+  }
+}
