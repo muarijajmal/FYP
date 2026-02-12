@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 const Error404 = () => {
   const navigate = useNavigate();
+
   return (
     <>
       <div className="error-container">

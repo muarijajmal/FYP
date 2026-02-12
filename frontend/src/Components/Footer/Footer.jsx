@@ -6,7 +6,7 @@ const Footer = () => {
   const navigate = useNavigate("");
   return (
     <>
-      <div className="footer-container">
+      <footer className="footer-container">
         <div className="company">
           <h1>
             <Link to="/">helping devs</Link>
@@ -67,7 +67,7 @@ const Footer = () => {
             <i className="fa-solid fa-jet-fighter-up"></i>
           </Link>
         </div>
-      </div>
+      </footer>
     </>
   );
 };

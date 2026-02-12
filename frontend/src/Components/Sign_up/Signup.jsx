@@ -48,7 +48,7 @@ const Signup = () => {
             <div className="terms">
               <input type="checkbox" />
               <p>
-                i agree to the <Link to="">terms and conditions</Link>
+                i agree to the <Link to="/terms">terms and conditions</Link>
               </p>
             </div>
             <div className="btn">

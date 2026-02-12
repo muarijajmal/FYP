@@ -6,7 +6,6 @@ import { Footer } from "../../Components/Footer/Footer";
 const TermsCondition = () => {
   return (
     <>
-      <Navbar />
       <div className="terms-container">
         <div className="term-heading">
           <h1>Terms and Conditions</h1>
@@ -199,7 +198,6 @@ const TermsCondition = () => {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 };

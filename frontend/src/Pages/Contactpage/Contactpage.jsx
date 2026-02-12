@@ -1,14 +1,11 @@
 import React, { useState } from "react";
 import "./Contactpage.css";
 import { ContactForm } from "../../Components/Contactportion/ContactForm/ContactForm";
-import { Navbar } from "../../Components/Navbar/Navbar";
-import { Footer } from "../../Components/Footer/Footer";
 
 const Contactpage = () => {
   const [show, setShow] = useState("");
   return (
     <>
-    <Navbar/>
       <div className="contactpage-container">
         <div className="contact-section">
           <div className="contact-header">
@@ -35,7 +32,7 @@ const Contactpage = () => {
               <div className="content">
                 <h3>adress</h3>
                 <p>
-                  Office No. 12, Main Service Plaza, Samanabad, Faisalabad,
+                 Four Season Colony, Samanabad, Faisalabad,
                   Pakistan
                 </p>
               </div>
@@ -69,7 +66,9 @@ const Contactpage = () => {
             <ContactForm />
           </div>
         </div>
-        <div className="contact-map"></div>
+        <div className="contact-map">
+
+        </div>
 
         <div className="question-section">
           <div className="heading">
@@ -205,7 +204,6 @@ const Contactpage = () => {
         </div>
         
       </div>
-      <Footer/>
     </>
   );
 };

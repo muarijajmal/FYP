@@ -12,13 +12,12 @@ const Homepage = () => {
   return (
     <>
       <div className="home-container">
-        <Navbar />
         <Frontpage />
         <Needportion />
         <Serviceportion />
         <Contact />
         <Freelancerportion/>
-        <Footer/>
+        
       </div>
     </>
   );

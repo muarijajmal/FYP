@@ -1,5 +1,6 @@
 import React from "react";
 import "./Frontpage.css";
+import { Link } from "react-router-dom";
 
 const Frontpage = () => {
   return (
@@ -20,7 +21,7 @@ const Frontpage = () => {
             </div>
             <div className="category-section">
               <div className="category">
-                <a href="">choose a category</a>
+                <Link to="">choose a category</Link>
                 <i className="fa-solid fa-caret-down"></i>
               </div>
               <div className="category-dropdown">
