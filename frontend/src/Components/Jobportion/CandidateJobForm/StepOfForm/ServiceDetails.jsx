@@ -7,22 +7,29 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
         <fieldset>
           <legend>Service Details & Skills</legend>
 
-          <label>
-            Service Type
-            <select
-              name="serviceType"
-              value={formData.serviceType}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select Service</option>
-              <option value="Cleaning">House Cleaning</option>
-              <option value="Cooking">Cooking</option>
-              <option value="Babysitting">Babysitting</option>
-              <option value="Elderly Care">Elderly Care</option>
-              <option value="Driver">Driver</option>
-            </select>
-          </label>
+          <div className="checkbox-group">
+            <p>Select Services You Provide:</p>
+
+            {[
+              "House Cleaning",
+              "Cooking",
+              "Baby Sitting",
+              "Elderly Care",
+              "Laundry",
+              "Driver",
+            ].map((service) => (
+              <label key={service}>
+                <input
+                  type="checkbox"
+                  name="services"
+                  value={service}
+                  checked={formData.services.includes(service)}
+                  onChange={handleChange}
+                />
+                {service}
+              </label>
+            ))}
+          </div>
 
           <label>
             Skills
@@ -36,6 +43,17 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
           </label>
 
           <label>
+            Certifications (if any)
+            <input
+              type="text"
+              name="certification"
+              value={formData.certification}
+              onChange={handleChange}
+              placeholder="First Aid, Nursing Course, Driving License etc."
+            />
+          </label>
+
+          <label>
             Years of Experience
             <input
               type="number"
@@ -44,6 +62,37 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
               onChange={handleChange}
               min="0"
               required
+            />
+          </label>
+          <label>
+            Languages Spoken
+            <input
+              type="text"
+              name="languages"
+              value={formData.languages}
+              onChange={handleChange}
+              placeholder="e.g., English, Urdu"
+              required
+            />
+          </label>
+          <label>
+            Preferred Work Area
+            <input
+              type="text"
+              name="preferredArea"
+              value={formData.preferredArea}
+              onChange={handleChange}
+              placeholder="City or specific area"
+              required
+            />
+          </label>
+          <label>
+            Additional Information
+            <textarea
+              name="additionalInfo"
+              value={formData.additionalInfo}
+              onChange={handleChange}
+              placeholder="Any additional skills or notes..."
             />
           </label>
 
@@ -61,4 +110,4 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
   );
 };
 
-export  {ServiceDetails};
+export { ServiceDetails };
