@@ -9,7 +9,7 @@ const JobNavbar = () => {
       <div className="job-navbar-container" id="jobtop">
         <div className="logo">
           <h1>
-            <Link to="/">helping devs</Link>
+            <Link to="/home">helping devs</Link>
           </h1>
         </div>
         <div className="pages">

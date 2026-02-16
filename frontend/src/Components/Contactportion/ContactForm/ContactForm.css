@@ -26,7 +26,7 @@
 
     .form-inputs {
       display: flex;
-      gap: 20px;
+      gap: 10px;
 
       .name-input,
       .email-input {
@@ -66,13 +66,13 @@
 
       textarea {
         width: 85%;
-        height: 30vh;
+        height: 25vh;
         border: 1px solid gray;
         outline: none;
+        padding: 10px 15px;
 
         &::placeholder {
           text-transform: capitalize;
-          padding: 10px;
           font-size: 14px;
         }
       }

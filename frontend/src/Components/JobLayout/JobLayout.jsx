@@ -1,7 +1,7 @@
 import React from "react";
 import { Route, Routes } from "react-router-dom";
 import { JobHome } from "../../Pages/JobPage/JobHome";
-import { Jobform } from "../Jobportion/Jobform/Jobform";
+import { CandidateForm } from "../Jobportion/CandidateJobForm/CandidateForm";
 
 const JobLayout = () => {
   return (
@@ -9,7 +9,7 @@ const JobLayout = () => {
       <Routes>
         <Route element={<JobLayout />}>
           <Route index element={<JobHome />} />
-          <Route path="/jobform" element={<Jobform/>} />
+          <Route path="/jobform" element={<CandidateForm/>} />
 
         </Route>
       </Routes>

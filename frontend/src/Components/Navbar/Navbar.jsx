@@ -20,7 +20,7 @@ const Navbar = () => {
               <Link to="">home</Link>
               <div className="job-section">
                 <Link to="">
-                  browse job<i className="fa-solid fa-caret-down"></i>
+                  browse<i className="fa-solid fa-caret-down"></i>
                 </Link>
                 <div className="job_dropdown">
                   <ul>
@@ -28,7 +28,7 @@ const Navbar = () => {
                       <Link to="">services</Link>
                     </li>
                     <li>
-                      <Link to="">jobs</Link>
+                      <Link to="/jobhome">jobs</Link>
                     </li>
                     <li>
                       <Link to="">projects</Link>

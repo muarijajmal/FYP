@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./Contactpage.css";
+import "./ContactUs.css";
 import { ContactForm } from "../../Components/Contactportion/ContactForm/ContactForm";
 
 const Contactpage = () => {
