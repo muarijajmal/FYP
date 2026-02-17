@@ -94,6 +94,7 @@ const CandidateForm = () => {
   return (
     <>
       <main className="form-wrapper">
+        
         <section className="form-card">
           <header>
             <h1>Job Application Form</h1>

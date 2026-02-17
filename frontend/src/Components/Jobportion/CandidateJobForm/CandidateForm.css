@@ -102,7 +102,7 @@ body {
     align-items: center;
     font-size: 14px;
     text-align: center;
-    margin: 15px 0;
+    /* margin: 15px 0; */
   }
 
   label {
@@ -110,4 +110,14 @@ body {
     text-align: center;
 
   }
+  .checkbox-label{
+    width: 400px;
+    border: 2px solid red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+      
+  }
 }
+
