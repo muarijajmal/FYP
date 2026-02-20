@@ -1,0 +1,134 @@
+.profile-page {
+  background: #f4f6f9;
+  padding-bottom: 40px;
+
+  .profile-cover {
+    height: 200px;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    position: relative;
+  }
+
+  .profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -75px;
+    text-align: center;
+
+    .profile-image-wrapper {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid white;
+      overflow: hidden;
+      background: white;
+      z-index: 1;
+
+      .profile-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .profile-basic-info {
+      margin-top: 15px;
+
+      h2 {
+        margin-bottom: 5px;
+        font-size: 24px;
+      }
+
+      p {
+        color: #555;
+        margin-bottom: 8px;
+      }
+
+      .status {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+
+        &.available {
+          background: #d1fae5;
+          color: #065f46;
+        }
+
+        &.busy {
+          background: #fee2e2;
+          color: #7f1d1d;
+        }
+      }
+    }
+  }
+
+  .profile-details {
+    width: 85%;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+
+    .profile-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+      h3 {
+        margin-bottom: 15px;
+        font-size: 18px;
+        border-bottom: 2px solid #f1f1f1;
+        padding-bottom: 8px;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+
+        li {
+          margin-bottom: 8px;
+          font-size: 14px;
+
+          strong {
+            color: #1e293b;
+          }
+        }
+      }
+
+      .skills-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        .skill-badge {
+          background: #e2e8f0;
+          padding: 6px 12px;
+          border-radius: 20px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+
+  .profile-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+
+    .update-profile-btn {
+      padding: 10px 25px;
+      background: #1e293b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s ease;
+
+      &:hover {
+        background: #0f172a;
+      }
+    }
+  }
+}

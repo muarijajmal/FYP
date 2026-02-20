@@ -1,0 +1,137 @@
+.rating-page {
+  padding: 30px;
+  background: #f4f6f9;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .rating-header {
+    text-align: center;
+
+    h2 {
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #555;
+    }
+  }
+
+  .overall-rating {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    .rating-score {
+      text-align: center;
+
+      h1 {
+        font-size: 50px;
+        margin-bottom: 5px;
+      }
+
+      .stars {
+        font-size: 20px;
+        color: gold;
+        margin-bottom: 5px;
+      }
+
+      p {
+        font-size: 14px;
+        color: #555;
+      }
+    }
+
+    .rating-breakdown {
+      flex: 1;
+
+      .rating-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+
+        .bar {
+          flex: 1;
+          height: 8px;
+          background: #e5e7eb;
+          border-radius: 10px;
+
+          .fill {
+            height: 100%;
+            border-radius: 10px;
+
+            &.five {
+              width: 70%;
+              background: gold;
+            }
+            &.four {
+              width: 50%;
+              background: #facc15;
+            }
+            &.three {
+              width: 20%;
+              background: #fde68a;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .target-section {
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: 6px;
+
+        strong {
+          color: #1e293b;
+        }
+      }
+    }
+  }
+
+  .performance-highlights {
+    ul {
+      padding-left: 18px;
+
+      li {
+        margin-bottom: 6px;
+      }
+    }
+  }
+
+  .feedback-section {
+    .feedback-card {
+      border: 1px solid #eee;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+
+      h4 {
+        margin-bottom: 5px;
+      }
+
+      .stars {
+        color: gold;
+        margin-bottom: 5px;
+      }
+
+      p {
+        font-size: 14px;
+        color: #555;
+      }
+    }
+  }
+}

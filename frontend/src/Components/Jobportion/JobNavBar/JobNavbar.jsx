@@ -15,7 +15,7 @@ const JobNavbar = () => {
         <div className="pages">
           <Link to="/Jobhome">Home</Link>
           <Link to="/candidateform">Candidate</Link>
-          <Link to="">Employee</Link>
+          <Link to="/employeedasboard">Employee</Link>
         </div>
         <div className="signup-section">
           <div className="btn">

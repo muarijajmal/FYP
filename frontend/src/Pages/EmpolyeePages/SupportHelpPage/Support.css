@@ -1,0 +1,91 @@
+.support-page {
+  padding: 30px;
+  background: #f4f6f9;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .support-header {
+    text-align: center;
+
+    h2 {
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #555;
+    }
+  }
+
+  .emergency-section {
+    border-left: 6px solid red;
+
+    h3 {
+      color: red;
+      margin-bottom: 10px;
+    }
+
+    .emergency-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: red;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s ease;
+
+      &:hover {
+        background: darkred;
+      }
+    }
+  }
+
+  .contact-support {
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: 8px;
+
+        strong {
+          color: #1e293b;
+        }
+      }
+    }
+  }
+
+  .faq-section {
+    .faq-item {
+      margin-bottom: 15px;
+
+      h4 {
+        margin-bottom: 5px;
+      }
+
+      p {
+        color: #555;
+        font-size: 14px;
+      }
+    }
+  }
+
+  .guidelines-section {
+    ul {
+      padding-left: 18px;
+
+      li {
+        margin-bottom: 6px;
+      }
+    }
+  }
+}

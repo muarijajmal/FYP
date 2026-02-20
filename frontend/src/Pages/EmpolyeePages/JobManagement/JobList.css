@@ -1,0 +1,126 @@
+.job-page {
+  padding: 30px;
+  background: #f4f6f9;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  .job-header {
+    text-align: center;
+
+    h2 {
+      margin-bottom: 5px;
+    }
+
+    p {
+      color: #555;
+    }
+  }
+
+  .job-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+
+    .job-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .job-title {
+        cursor: pointer;
+        color: #1e293b;
+      }
+
+      .job-info {
+        font-size: 14px;
+
+        .status {
+          padding: 3px 8px;
+          border-radius: 5px;
+          font-size: 12px;
+
+          &.available {
+            background: #d1fae5;
+            color: #065f46;
+          }
+
+          &.booked {
+            background: #fee2e2;
+            color: #991b1b;
+          }
+        }
+      }
+
+      .job-actions {
+        margin-top: 10px;
+
+        .view-btn {
+          width: 100%;
+          padding: 8px;
+          border: none;
+          background: #1e293b;
+          color: white;
+          border-radius: 5px;
+          cursor: pointer;
+
+          &:hover {
+            background: #0f172a;
+          }
+        }
+      }
+    }
+  }
+
+  .job-detail-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    h3 {
+      margin-bottom: 20px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .detail-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      button {
+        flex: 1;
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .start-btn {
+        background: #16a34a;
+        color: white;
+      }
+
+      .cancel-btn {
+        background: #dc2626;
+        color: white;
+      }
+
+      .reschedule-btn {
+        background: #2563eb;
+        color: white;
+      }
+    }
+  }
+}
