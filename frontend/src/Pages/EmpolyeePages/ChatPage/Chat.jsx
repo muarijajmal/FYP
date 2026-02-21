@@ -10,7 +10,7 @@ const Chat = () => {
           <header className="chat-header">
             <div className="admin-profile">
               <img
-                src="https://via.placeholder.com/50"
+                src="#"
                 alt="Admin"
                 className="admin-img"
               />

@@ -3,6 +3,11 @@
   background-color: #0f172a;
   min-height: 100vh;
   padding-top: 20px;
+  border: 2px solid red;
+  background: peru;
+  position: fixed;
+  top: 10px;
+  left: 0;
 
   ul {
     list-style: none;
@@ -11,7 +16,6 @@
     li {
       margin: 10px 0;
       a {
-        color: white;
         text-decoration: none;
         padding: 10px 20px;
         display: block;

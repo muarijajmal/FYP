@@ -1,0 +1,21 @@
+.emplayout-container {
+    width: 100%;
+    
+  display: flex;
+  
+
+  .sidebar{
+    width: 20%;
+    height: 100vh;
+    border: 2px solid red;
+
+    
+  }
+
+  .emp-content {
+    width: 80%;
+    padding: 20px;
+    background-color: #f4f6f9;
+    min-height: 90vh;
+  }
+}
