@@ -12,7 +12,7 @@ const ProfileEmp = () => {
         <section className="profile-header">
           <div className="profile-image-wrapper">
             <img
-              src="/serviesphoto/b1.png"
+              src="/serviesphoto/male1.jpg"
               alt="Employee"
               className="profile-image"
             />

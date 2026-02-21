@@ -1,6 +1,7 @@
 .profile-page {
+  width: 100%;
   background: #f4f6f9;
-  padding-bottom: 40px;
+  /* padding-bottom: 40px; */
 
   .profile-cover {
     height: 200px;
@@ -66,7 +67,7 @@
     width: 85%;
     margin: 30px auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-rows: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
 
     .profile-card {

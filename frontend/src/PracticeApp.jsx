@@ -13,34 +13,31 @@ import { Support } from "./Pages/EmpolyeePages/SupportHelpPage/Support";
 import { Rating } from "./Pages/EmpolyeePages/Rating/Rating";
 import { JobList } from "./Pages/EmpolyeePages/JobManagement/JobList";
 import { EmpLayout } from "./Components/Jobportion/EmpolyeeDashboard/EmployeeLayout/EmpLayout";
-import { EmpolyeeSideBar } from "./Components/Jobportion/EmpolyeeDashboard/EmployeeSideBar/EmpolyeeSideBar";
+import { EmpSideBar } from "./Components/Jobportion/EmpolyeeDashboard/SideBarEmployee/EmpSideBar";
+import { DashboardEmp } from "./Pages/EmpolyeePages/DashBoardPage/DashboardEmp";
+import { Payment } from "./Pages/EmpolyeePages/Payment/Payment";
 
 const PracticeApp = () => {
   return (
     <>
-
-      <EmpolyeeSideBar/>
-
-
-
-
       {/* <Navbar/> */}
       {/* <Contactpage/> */}
       {/* <Homepag/> */}
-      {/* <EmpLayout /> */}
 
-      {/* <Routes>
+      <Routes>
+        <Route path="/dashboard" element={<DashboardEmp />} />
+        {/* <Route path="/" element={<EmpSideBar />} /> */}
+        <Route path="/payment" element={<Payment />} />
+        <Route path="/emplayout" element={<EmpLayout />} />
         <Route path="/" element={<JobHome />} />
-        <Route path="/employeedashboard" element={<EmpolyeeSideBar />} />
         <Route path="/candidateform" element={<CandidateForm />} />
-        <Route path="/changepassword" element={<ChangePassword/>} />
-        <Route path="/profile" element={<ProfileEmp/>} />
-        <Route path="/chat" element={<Chat/>} />
-        <Route path="/support" element={<Support/>} />
-        <Route path="/rating" element={<Rating/>} />
-        <Route path="/joblist" element={<JobList/>} />
-
-      </Routes> */}
+        <Route path="/changepassword" element={<ChangePassword />} />
+        <Route path="/profile" element={<ProfileEmp />} />
+        <Route path="/chat" element={<Chat />} />
+        <Route path="/support" element={<Support />} />
+        <Route path="/rating" element={<Rating />} />
+        <Route path="/joblist" element={<JobList />} />
+      </Routes>
 
       {/* <Footer/> */}
     </>
