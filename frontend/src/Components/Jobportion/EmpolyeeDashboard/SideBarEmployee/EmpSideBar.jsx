@@ -8,14 +8,14 @@ const EmpSideBar = ({setActivePage}) => {
   const handleLagout = () => {
     console.log("you are logout");
     
-    navigate("/jobhome");
+    navigate("/");
   };
   return (
     <>
       <aside className="employee-sidebar">
         <div className="sidebar-header">
           <h2>Employee Panel</h2>
-          <p>Household Helping Services</p>
+          <p onClick={()=>navigate("/")}>Household Helping Services</p>
         </div>
 
         <nav className="sidebar-menu">

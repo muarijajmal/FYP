@@ -16,6 +16,9 @@ import { EmpLayout } from "./Components/Jobportion/EmpolyeeDashboard/EmployeeLay
 import { EmpSideBar } from "./Components/Jobportion/EmpolyeeDashboard/SideBarEmployee/EmpSideBar";
 import { DashboardEmp } from "./Pages/EmpolyeePages/DashBoardPage/DashboardEmp";
 import { Payment } from "./Pages/EmpolyeePages/Payment/Payment";
+import { Login } from "./Components/Login/Login";
+import { Signup } from "./Components/Sign_up/Signup";
+import { ClientJobPosting } from "./Components/ClientJobPosting/ClientJobPosting";
 
 const PracticeApp = () => {
   return (
@@ -26,6 +29,7 @@ const PracticeApp = () => {
 
       <Routes>
         <Route path="/dashboard" element={<DashboardEmp />} />
+        <Route path="/jobposting" element={<ClientJobPosting />} />
         {/* <Route path="/" element={<EmpSideBar />} /> */}
         <Route path="/payment" element={<Payment />} />
         <Route path="/emplayout" element={<EmpLayout />} />
@@ -37,6 +41,8 @@ const PracticeApp = () => {
         <Route path="/support" element={<Support />} />
         <Route path="/rating" element={<Rating />} />
         <Route path="/joblist" element={<JobList />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
       </Routes>
 
       {/* <Footer/> */}

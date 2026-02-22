@@ -6,6 +6,7 @@ import { AvailabilitySalary } from "./StepOfForm/AvailabilitySalary";
 import { BankTrust } from "./StepOfForm/BankTrust";
 import { ReviewSubmit } from "./StepOfForm/ReviewSubmit";
 import { ProgressBar } from "./ProgressBar";
+import { useNavigate } from "react-router-dom";
 
 const CandidateForm = () => {
   const [step, setStep] = useState(1);
@@ -91,10 +92,17 @@ const CandidateForm = () => {
     console.log(formData);
   };
 
+  const navigate = useNavigate();
+
   return (
     <>
       <main className="form-wrapper">
-        
+        <div className="home-button">
+          <button onClick={()=>navigate("/")}>
+            <i className="fa-solid fa-arrow-right"></i>back to home
+          </button>
+        </div>
+
         <section className="form-card">
           <header>
             <h1>Job Application Form</h1>

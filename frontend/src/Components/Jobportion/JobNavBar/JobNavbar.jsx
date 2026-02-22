@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import "./JobNavbar.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const JobNavbar = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
   return (
     <>
       <div className="job-navbar-container" id="jobtop">
@@ -19,7 +20,7 @@ const JobNavbar = () => {
         </div>
         <div className="signup-section">
           <div className="btn">
-            <button>post a job</button>
+            <button onClick={()=>navigate("/jobposting")}>post a job</button>
           </div>
           <div className="signup">
             <i className="fa-regular fa-user"></i>
