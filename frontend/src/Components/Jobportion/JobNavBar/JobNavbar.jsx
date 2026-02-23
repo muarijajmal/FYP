@@ -10,13 +10,13 @@ const JobNavbar = () => {
       <div className="job-navbar-container" id="jobtop">
         <div className="logo">
           <h1>
-            <Link to="/home">helping devs</Link>
+            <Link to="/">helping devs</Link>
           </h1>
         </div>
         <div className="pages">
           <Link to="/Jobhome">Home</Link>
           <Link to="/candidateform">Candidate</Link>
-          <Link to="/emplayout">Employee</Link>
+          <Link to="/emplayout">Dashboard</Link>
         </div>
         <div className="signup-section">
           <div className="btn">

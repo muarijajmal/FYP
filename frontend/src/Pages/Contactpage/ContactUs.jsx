@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./ContactUs.css";
-import { ContactForm } from "../../Components/Contactportion/ContactForm/ContactForm";
+import { ContactForm } from "../../Components/Sub_Components/ContactForm/ContactForm";
 
 const Contactpage = () => {
   const [show, setShow] = useState("");

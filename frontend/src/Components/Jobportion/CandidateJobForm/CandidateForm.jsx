@@ -98,7 +98,7 @@ const CandidateForm = () => {
     <>
       <main className="form-wrapper">
         <div className="home-button">
-          <button onClick={()=>navigate("/")}>
+          <button onClick={()=>navigate("/jobhome")}>
             <i className="fa-solid fa-arrow-right"></i>back to home
           </button>
         </div>

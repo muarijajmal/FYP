@@ -15,7 +15,7 @@ const EmpSideBar = ({setActivePage}) => {
       <aside className="employee-sidebar">
         <div className="sidebar-header">
           <h2>Employee Panel</h2>
-          <p onClick={()=>navigate("/")}>Household Helping Services</p>
+          <p onClick={()=>navigate("/jobhome")}>Household Helping Services</p>
         </div>
 
         <nav className="sidebar-menu">

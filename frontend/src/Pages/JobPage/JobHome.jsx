@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./JobHome.css";
 import { JobNavbar } from "../../Components/Jobportion/JobNavBar/JobNavbar";
-import { Footer } from "../../Components/Footer/Footer";
+import { Footer } from "../../Components/Home_Components/Footer/Footer";
 import { Hero } from "../../Components/Jobportion/Job-Hero_section/Hero";
 import { Category } from "../../Components/Jobportion/Job_category_section/Category";
 import { Empolyee } from "../../Components/Jobportion/Job_empolyee_section/Empolyee";
