@@ -71,6 +71,9 @@ const Navbar = () => {
                     <li>
                       <Link to="/terms">terms</Link>
                     </li>
+                    <li>
+                      <Link to="/cvbuilder">CV Builder</Link>
+                    </li>
                   </ul>
                 </div>
               </div>

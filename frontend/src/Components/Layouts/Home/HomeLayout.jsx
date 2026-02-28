@@ -12,9 +12,6 @@ import { Jobportion } from "../../Servicesportion/Jobs/Jobportion";
 import { Product } from "../../Servicesportion/Products/Product";
 import { Freelancerportion } from "../../Home_Components/Freelancersreview/Freelancerportion";
 import { Homepage } from "../../../Pages/Home/Homepage";
-import { Contactpage } from "../../../Pages/Contactpage/ContactUs";
-import { TermsCondition } from "../../../Pages/TermsAndConditions/TermsCondition";
-import { About } from "../../../Pages/AboutPage/About";
 import { Error404 } from "../../Error404/Error404";
 
 const HomeLayout = () => {
@@ -24,7 +21,6 @@ const HomeLayout = () => {
         <Route element={<MainLayout />}>
           <Route path="/freelancer" element={<Freelancerportion />} />
           <Route path="/" element={<Homepage />} />
-          <Route path="/contact" element={<Contactpage />} />
           <Route path="/product" element={<Product />} />
           <Route path="/jobportion" element={<Jobportion />} />
           <Route path="/fumigation-section" element={<Fumigation />} />
@@ -34,8 +30,6 @@ const HomeLayout = () => {
           <Route path="/frontpage" element={<Frontpage />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/terms" element={<TermsCondition />} />
-          <Route path="/about" element={<About />} />
         </Route>
 
         {/* <Route path="/*" element={<Error404 />} /> */}
