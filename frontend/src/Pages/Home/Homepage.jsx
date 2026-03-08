@@ -1,6 +1,6 @@
 import React from "react";
 import "./Homepage.css";
-import { Frontpage } from "../../Components/Home_Components/Frontpage/Frontpage";
+import { HeroSection } from "../../Components/Home_Components/Frontpage/HeroSection";
 import { Needportion } from "../../Components/Home_Components/Needpage/Needportion";
 import { Serviceportion } from "../../Components/Servicesportion/Serviceportion/Serviceportion";
 import { Contact } from "../../Components/Home_Components/Contactportion/Contact";
@@ -10,7 +10,7 @@ const Homepage = () => {
   return (
     <>
       <div className="home-container">
-        <Frontpage />
+        <HeroSection />
         <Needportion />
         <Serviceportion />
         <Contact />

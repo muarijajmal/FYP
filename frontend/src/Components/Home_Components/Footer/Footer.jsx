@@ -1,74 +1,90 @@
 import React from "react";
 import "./Footer.css";
 import { Link, useNavigate } from "react-router-dom";
+import { Sparkles } from "lucide-react";
 
 const Footer = () => {
   const navigate = useNavigate("");
   return (
-    <>
-      <footer className="footer-container">
-        <div className="company">
-          <h1>
-            <Link to="/">helping devs</Link>
-          </h1>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio fugiat
-            quisquam sit. Saepe asperiores exercitationem voluptates, ratione
-          </p>
-        </div>
-        <div className="pages">
-          <Link to="/">Home</Link>
-          <Link to="">About Us</Link>
-          <Link to="">Services</Link>
-          <Link to="">Hire a Maid</Link>
-          <Link to="/Jobhome">Apply for Job</Link>
-          <Link to="/contact">Contact Us</Link>
-        </div>
-        <div className="services">
-          <Link to="">Maid</Link>
-          <Link to="">Cook</Link>
-          <Link to="">Babysitter</Link>
-          <Link to="">Cleaner</Link>
-          <Link to="">Elder Care</Link>
-          <Link to="">Fumigation</Link>
-        </div>
-        <div className="about">
-          <div className="location">
-            <i className="fa-solid fa-map-pin"></i>
-            <p>lahore, pakistan</p>
+    <footer className="footer">
+      <div className="footer-container">
+        <div className="footer-grid">
+          {/* Branding */}
+          <div className="footer-branding">
+            <div className="footer-logo">
+              <Sparkles size={24} />
+              <span>CleanHub</span>
+            </div>
+            <p className="footer-text">
+              Your all-in-one platform for cleaning services, job opportunities,
+              and entrepreneurship.
+            </p>
           </div>
-          <div className="phone">
-            <i className="fa-solid fa-phone"></i>
-            <p>0321-0000000</p>
+
+          {/* Services */}
+          <div className="footer-section">
+            <h3>Services</h3>
+            <ul>
+              <li>
+                <Link to="/cleaning">Cleaning Services</Link>
+              </li>
+              <li>
+                <Link to="/fumigation">Fumigation Services</Link>
+              </li>
+              <li>
+                <Link to="/jobs">Job Board</Link>
+              </li>
+              <li>
+                <Link to="/marketplace">Marketplace</Link>
+              </li>
+            </ul>
           </div>
-          <div className="email">
-            <i className="fa-solid fa-message"></i>
-            <p>mano@gmail.com</p>
+
+          {/* Career Tools */}
+          <div className="footer-section">
+            <h3>Career Tools</h3>
+            <ul>
+              <li>
+                <Link to="/cv-builder">CV Builder</Link>
+              </li>
+              <li>
+                <Link to="/training">Training</Link>
+              </li>
+              <li>
+                <Link to="/interview-prep">Interview Prep</Link>
+              </li>
+            </ul>
           </div>
-          <div className="timing">
-            <i className="fa-solid fa-clock"></i>
-            <p>Mon–Sat(9am–7pm)</p>
+
+          {/* Company */}
+          <div className="footer-section">
+            <h3>Company</h3>
+            <ul>
+              <li>
+                <Link to="/about">About Us</Link>
+              </li>
+              <li>
+                <Link to="/blogs">Blog</Link>
+              </li>
+              <li>
+                <Link to="/contact">Contact</Link>
+              </li>
+              <li>
+                <Link to="/terms">Terms & Conditions</Link>
+              </li>
+              <li>
+                <Link to="/privacy">Privacy Policy</Link>
+              </li>
+            </ul>
           </div>
         </div>
-        <div className="contact">
-          <div className="icon">
-            <i className="fa-brands fa-whatsapp"></i>
-            <i className="fa-brands fa-twitter"></i>
-            <i className="fa-brands fa-facebook-f"></i>
-            <i className="fa-brands fa-instagram"></i>
-          </div>
-          <button onClick={() => navigate("/contact")}>Contact us</button>
+
+        {/* Bottom */}
+        <div className="footer-bottom">
+          <p>© 2026 CleanHub. All rights reserved.</p>
         </div>
-        <div className="copyright">
-          <p>© 2026 Helping devs. All Rights Reserved.</p>
-        </div>
-        <div className="gototop">
-          <Link to="/jobnavbar#jobtop">
-            <i className="fa-solid fa-jet-fighter-up"></i>
-          </Link>
-        </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 };
 

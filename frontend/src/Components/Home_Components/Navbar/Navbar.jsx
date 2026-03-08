@@ -1,103 +1,185 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Navbar.css";
-import { Link, useNavigate } from "react-router-dom";
+import {
+  Sparkles,
+  Briefcase,
+  ShoppingBag,
+  GraduationCap,
+  FileText,
+  MessageSquare,
+  ChevronDown,
+  Menu,
+  X,
+} from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 const Navbar = () => {
-  return (
-    <>
-      <header>
-        <nav className="navbar-container">
-          <div className="left-navbar">
-            <div className="logo">
-              <img src="/serviesphoto/logo.jpg" alt="" />
-              <p>services</p>
-            </div>
-            <div className="category">
-              <i className="fa-solid fa-table-cells-large"></i>
-              <h3>category</h3>
-            </div>
-            <div className="pages">
-              <Link to="">home</Link>
-              <div className="job-section">
-                <Link to="">
-                  browse<i className="fa-solid fa-caret-down"></i>
-                </Link>
-                <div className="job_dropdown">
-                  <ul>
-                    <li>
-                      <Link to="">services</Link>
-                    </li>
-                    <li>
-                      <Link to="/jobhome">jobs</Link>
-                    </li>
-                    <li>
-                      <Link to="">projects</Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className="user-section">
-                <Link to="">
-                  users<i className="fa-solid fa-caret-down"></i>
-                </Link>
-                <div className="user_dropdown">
-                  <ul>
-                    <li>
-                      <Link to="">freelancers</Link>
-                    </li>
-                    <li>
-                      <Link to="">employers</Link>
-                    </li>
-                    <li>
-                      <Link to="">service seeker</Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <Link to="">blogs</Link>
-              <div className="pages-section">
-                <Link to="">
-                  pages<i className="fa-solid fa-caret-down"></i>
-                </Link>
-                <div className="page_dropdown">
-                  <ul>
-                    <li>
-                      <Link to="/contact">contact us</Link>
-                    </li>
-                    <li>
-                      <Link to="/about">about</Link>
-                    </li>
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [careerOpen, setCareerOpen] = useState(false);
 
-                    <li>
-                      <Link to="/terms">terms</Link>
-                    </li>
-                    <li>
-                      <Link to="/cvbuilder">CV Builder</Link>
-                    </li>
-                  </ul>
-                </div>
+  const location = useLocation();
+
+  const isActive = (path) => location.pathname === path;
+  return (
+    <header className="navbar">
+      <div className="navbar-container">
+        {/* Logo */}
+        <Link to="/" className="navbar-logo">
+          <Sparkles size={32} />
+          <span>CleanHub</span> 
+        </Link>
+
+        {/* Desktop Menu */}
+        <div className="desktop-menu">
+          <Link className={`nav-link ${isActive("/") ? "active" : ""}`} to="/">
+            Home
+          </Link>
+          <Link
+            className={`nav-link ${isActive("/jobs") ? "active" : ""}`}
+            to="/jobs"
+          >
+            Jobs
+          </Link>
+          <Link
+            className={`nav-link ${isActive("/marketplace") ? "active" : ""}`}
+            to="/marketplace"
+          >
+            Marketplace
+          </Link>
+
+          {/* Services Dropdown */}
+          <div className="dropdown">
+            <button
+              onClick={() => setServicesOpen(!servicesOpen)}
+              className="nav-link"
+            >
+              Services <ChevronDown className={servicesOpen ? "rotate" : ""} />
+            </button>
+            {servicesOpen && (
+              <div className="dropdown-menu">
+                <Link to="/cleaning" className="dropdown-item">
+                  Cleaning Services
+                </Link>
+                <Link to="/fumigation" className="dropdown-item">
+                  Fumigation Services
+                </Link>
               </div>
-            </div>
+            )}
           </div>
-          <div className="right-navbar">
-            <div className="search">
-              <i className="fa-solid fa-magnifying-glass"></i>
-            </div>
-            <div className="seller">
-              <Link to="">Become a Seller</Link>
-            </div>
-            <div className="access">
-              <div className="login">
-                <Link to="/login">login</Link>
+
+          {/* Career Dropdown */}
+          <div className="dropdown">
+            <button
+              onClick={() => setCareerOpen(!careerOpen)}
+              className="nav-link"
+            >
+              Career <ChevronDown className={careerOpen ? "rotate" : ""} />
+            </button>
+            {careerOpen && (
+              <div className="dropdown-menu">
+                <Link to="/cv-builder" className="dropdown-item">
+                  CV Builder
+                </Link>
+                <Link to="/training" className="dropdown-item">
+                  Training
+                </Link>
+                <Link to="/interview-prep" className="dropdown-item">
+                  Interview Prep
+                </Link>
               </div>
-              <div className="signup">
-                <Link to="/signup">sign up</Link>
-              </div>
-            </div>
+            )}
           </div>
-        </nav>
-      </header>
-    </>
+
+          {/* Auth Buttons */}
+          <Link className="nav-auth" to="/login">
+            Log In
+          </Link>
+          <Link className="nav-signup" to="/signup">
+            Sign Up
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="mobile-btn"
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div className="mobile-menu">
+          <Link
+            className={`mobile-link ${isActive("/") ? "active" : ""}`}
+            to="/"
+          >
+            Home
+          </Link>
+          <Link
+            className={`mobile-link ${isActive("/jobs") ? "active" : ""}`}
+            to="/jobs"
+          >
+            Jobs
+          </Link>
+          <Link
+            className={`mobile-link ${isActive("/marketplace") ? "active" : ""}`}
+            to="/marketplace"
+          >
+            Marketplace
+          </Link>
+
+          {/* Services */}
+          <button
+            className="mobile-link"
+            onClick={() => setServicesOpen(!servicesOpen)}
+          >
+            Services <ChevronDown className={servicesOpen ? "rotate" : ""} />
+          </button>
+          {servicesOpen && (
+            <div className="mobile-dropdown">
+              <Link className="mobile-dropdown-item" to="/cleaning">
+                Cleaning Services
+              </Link>
+              <Link className="mobile-dropdown-item" to="/fumigation">
+                Fumigation Services
+              </Link>
+            </div>
+          )}
+
+          {/* Career */}
+          <button
+            className="mobile-link"
+            onClick={() => setCareerOpen(!careerOpen)}
+          >
+            Career <ChevronDown className={careerOpen ? "rotate" : ""} />
+          </button>
+          {careerOpen && (
+            <div className="mobile-dropdown">
+              <Link className="mobile-dropdown-item" to="/cv-builder">
+                CV Builder
+              </Link>
+              <Link className="mobile-dropdown-item" to="/training">
+                Training
+              </Link>
+              <Link className="mobile-dropdown-item" to="/interview-prep">
+                Interview Prep
+              </Link>
+            </div>
+          )}
+
+          {/* Auth Buttons */}
+          <Link className="mobile-link" to="/login">
+            Log In
+          </Link>
+          <Link className="mobile-link nav-signup" to="/signup">
+            Sign Up
+          </Link>
+        </div>
+      )}
+    </header>
   );
 };
 

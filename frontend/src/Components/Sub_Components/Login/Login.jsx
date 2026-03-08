@@ -36,10 +36,10 @@ const Login = () => {
               </p>
             </div>
             <div className="email">
-              <input type="email" placeholder="Email"/>
+              <input type="email" placeholder="Email" name="email"/>
             </div>
             <div className="password">
-              <input type="password" placeholder="Password" />
+              <input type="password" placeholder="Password" name="password" />
             </div>
             <div className="terms">
               <div className="term1">
