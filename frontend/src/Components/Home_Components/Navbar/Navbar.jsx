@@ -27,41 +27,47 @@ const Navbar = () => {
         {/* Logo */}
         <Link to="/" className="navbar-logo">
           <Sparkles size={32} />
-          <span>CleanHub</span> 
+          <span>CleanHub</span>
         </Link>
 
         {/* Desktop Menu */}
         <div className="desktop-menu">
           <Link className={`nav-link ${isActive("/") ? "active" : ""}`} to="/">
+            <Sparkles size={16} />
             Home
           </Link>
           <Link
             className={`nav-link ${isActive("/jobs") ? "active" : ""}`}
-            to="/jobs"
+            to="/jobhome"
           >
+            <Briefcase size={16} />
             Jobs
           </Link>
           <Link
             className={`nav-link ${isActive("/marketplace") ? "active" : ""}`}
             to="/marketplace"
           >
+            <ShoppingBag size={16} />
             Marketplace
           </Link>
 
           {/* Services Dropdown */}
-          <div className="dropdown">
-            <button
-              onClick={() => setServicesOpen(!servicesOpen)}
-              className="nav-link"
-            >
+          <div
+            className="dropdown"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <button className="nav-link">
+              <Sparkles size={16} />
               Services <ChevronDown className={servicesOpen ? "rotate" : ""} />
             </button>
             {servicesOpen && (
               <div className="dropdown-menu">
                 <Link to="/cleaning" className="dropdown-item">
-                  Cleaning Services
+                  <Sparkles size={16} /> Cleaning Services
                 </Link>
                 <Link to="/fumigation" className="dropdown-item">
+                  <Sparkles size={16} />
                   Fumigation Services
                 </Link>
               </div>
@@ -69,22 +75,27 @@ const Navbar = () => {
           </div>
 
           {/* Career Dropdown */}
-          <div className="dropdown">
-            <button
-              onClick={() => setCareerOpen(!careerOpen)}
-              className="nav-link"
-            >
+          <div
+            className="dropdown"
+            onMouseEnter={() => setCareerOpen(true)}
+            onMouseLeave={() => setCareerOpen(false)}
+          >
+            <button className="nav-link">
+              <GraduationCap size={16} />
               Career <ChevronDown className={careerOpen ? "rotate" : ""} />
             </button>
             {careerOpen && (
               <div className="dropdown-menu">
-                <Link to="/cv-builder" className="dropdown-item">
+                <Link to="/cvbuilder" className="dropdown-item">
+                  <GraduationCap size={16} />
                   CV Builder
                 </Link>
                 <Link to="/training" className="dropdown-item">
+                  <GraduationCap size={16} />
                   Training
                 </Link>
                 <Link to="/interview-prep" className="dropdown-item">
+                  <FileText size={16} />
                   Interview Prep
                 </Link>
               </div>

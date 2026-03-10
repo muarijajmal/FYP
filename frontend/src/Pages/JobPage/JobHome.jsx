@@ -8,6 +8,7 @@ import { Empolyee } from "../../Components/Jobportion/Job_empolyee_section/Empol
 import { Offers } from "../../Components/Jobportion/Job_offers_section/Offers";
 import { Working } from "../../Components/Jobportion/Job_Working_section/Working";
 import { Blog } from "../../Components/Jobportion/Job_blog_section/Blog";
+import { Testimonials } from "../../Components/Home_Components/Testimonials/Testimonials";
 
 const JobHome = () => {
   return (
@@ -19,6 +20,7 @@ const JobHome = () => {
         <Empolyee />
         <Offers />
         <Working />
+        <Testimonials/>
         <Blog />
         <Footer />
       </div>

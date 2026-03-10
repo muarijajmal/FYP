@@ -3,6 +3,7 @@ import React from "react";
 import { JobLayout } from "./Components/Layouts/JobLayout";
 import { HomeLayout } from "./Components/Layouts/Home/HomeLayout";
 import { PagesLayout } from "./Components/Layouts/PagesLayout";
+import { BlogLayout } from "./Components/Layouts/BlogLayout";
 
 const App = () => {
   return (
@@ -10,6 +11,7 @@ const App = () => {
       <PagesLayout/>
       <HomeLayout />
       <JobLayout />
+      <BlogLayout/>
     </>
   );
 };
