@@ -12,6 +12,7 @@ import { Freelancerportion } from "../../Home_Components/Freelancersreview/Freel
 import { Homepage } from "../../../Pages/Home/Homepage";
 import { Error404 } from "../../Error404/Error404";
 
+
 const HomeLayout = () => {
   return (
     <>

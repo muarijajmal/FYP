@@ -1,4 +1,5 @@
 import React from "react";
+import "./BlogHero.css"
 
 const BlogHero = () => {
   return (

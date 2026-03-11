@@ -8,7 +8,7 @@ import { BlogLayout } from "./Components/Layouts/BlogLayout";
 const App = () => {
   return (
     <>
-      <PagesLayout/>
+      <PagesLayout />
       <HomeLayout />
       <JobLayout />
       <BlogLayout/>

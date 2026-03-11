@@ -1,8 +1,9 @@
 import React from "react";
 import { Calendar, User, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import "./BlogCard.css";
 
-const BlogCard = ({blog, categories}) => {
+const BlogCard = ({ blog, categories }) => {
   const categoryName = categories.find((c) => c.id === blog.category)?.name;
 
   return (

@@ -1,0 +1,7 @@
+.blog-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1200px;
+  margin: auto;
+}

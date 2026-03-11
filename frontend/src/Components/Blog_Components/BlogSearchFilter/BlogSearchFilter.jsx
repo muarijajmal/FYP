@@ -1,5 +1,6 @@
 import React from "react";
 import { Search } from "lucide-react";
+import "./BlogSearchFilter.css"
 
 const BlogSearchFilter = ({
   searchQuery,

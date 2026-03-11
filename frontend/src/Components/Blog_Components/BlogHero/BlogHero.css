@@ -1,0 +1,16 @@
+.blog-hero {
+  background: linear-gradient(to right, #4f46e5, #3730a3);
+  padding: 80px 20px;
+  text-align: center;
+  color: white;
+}
+
+.blog-hero-container h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.blog-hero-container p {
+  font-size: 20px;
+  opacity: 0.9;
+}

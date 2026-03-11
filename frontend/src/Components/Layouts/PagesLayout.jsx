@@ -5,6 +5,7 @@ import { TermsCondition } from "../../Pages/TermsAndConditions/TermsCondition";
 import { About } from "../../Pages/AboutPage/About";
 import { Contactpage } from "../../Pages/Contactpage/ContactUs";
 import { MainLayout } from "./Home/MainLayout";
+import { ContactForm } from "../Sub_Components/ContactForm/ContactForm";
 
 const PagesLayout = () => {
   return (
@@ -14,6 +15,8 @@ const PagesLayout = () => {
           <Route path="/terms" element={<TermsCondition />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contactpage />} />
+          <Route path="/form" element={<ContactForm />} />
+
           <Route path="/cvbuilder" element={<CVBuilder />} />
         </Route>
       </Routes>

@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import "./Blog.css";
-import { BlogHero } from "../../Components/Blog_Components/BlogHero";
-import { BlogSearchFilter } from "../../Components/Blog_Components/BlogSearchFilter";
-import { BlogGrid } from "../../Components/Blog_Components/BlogGrid";
+import { BlogHero } from "../../Components/Blog_Components/BlogHero/BlogHero";
+import { BlogSearchFilter } from "../../Components/Blog_Components/BlogSearchFilter/BlogSearchFilter";
+import { BlogGrid } from "../../Components/Blog_Components/BlogGrid/BlogGrid";
 
 const Blog = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -40,6 +39,54 @@ const Blog = () => {
       image:
         "https://images.unsplash.com/photo-1581578949510-fa7315c4c350?w=600",
       readTime: "8 min read",
+    },
+    {
+      id: 3,
+      title: "Eco-Friendly Cleaning: Better for You and the Planet",
+      excerpt:
+        "Learn how to clean effectively using environmentally friendly products and methods.",
+      category: "cleaning-tips",
+      author: "Emma Wilson",
+      date: "Feb 25, 2026",
+      image:
+        "https://images.unsplash.com/photo-1581578949510-fa7315c4c350?w=600",
+      readTime: "6 min read",
+    },
+    {
+      id: 4,
+      title: "Career Growth Opportunities in the Cleaning Industry",
+      excerpt:
+        "Explore the various career paths and advancement opportunities available in professional cleaning.",
+      category: "career",
+      author: "David Brown",
+      date: "Feb 22, 2026",
+      image:
+        "https://images.unsplash.com/photo-1581578949510-fa7315c4c350?w=600",
+      readTime: "7 min read",
+    },
+    {
+      id: 5,
+      title: "The Latest Cleaning Technology Trends for 2026",
+      excerpt:
+        "Stay ahead of the curve with the newest innovations in cleaning equipment and techniques.",
+      category: "industry-news",
+      author: "Lisa Anderson",
+      date: "Feb 20, 2026",
+      image:
+        "https://images.unsplash.com/photo-1581578949510-fa7315c4c350?w=600",
+      readTime: "5 min read",
+    },
+    {
+      id: 6,
+      title: "How to Choose the Right Cleaning Service for Your Needs",
+      excerpt:
+        "A comprehensive guide to selecting the perfect cleaning service for your home or office.",
+      category: "cleaning-tips",
+      author: "John Smith",
+      date: "Feb 18, 2026",
+      image:
+        "https://images.unsplash.com/photo-1581578949510-fa7315c4c350?w=600",
+      readTime: "6 min read",
     },
   ];
 
