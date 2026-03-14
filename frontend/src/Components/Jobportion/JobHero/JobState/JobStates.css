@@ -1,0 +1,51 @@
+.hero-stats {
+  width: 100%;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 500px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.1);
+  /* -webkit-backdrop-filter: blur(6px); */
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.stat-icon {
+  width: 20px;
+  height: 20px;
+  color: #93c5fd;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #bfdbfe;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+}

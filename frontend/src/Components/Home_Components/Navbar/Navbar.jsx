@@ -50,7 +50,7 @@ const Navbar = () => {
             <ShoppingBag size={16} />
             Marketplace
           </Link>
-          
+
           {/* Services Dropdown */}
           <div
             className="dropdown"
@@ -98,9 +98,21 @@ const Navbar = () => {
                   <FileText size={16} />
                   Interview Prep
                 </Link>
-                 <Link to="/blog" className="dropdown-item">
+                <Link to="/blog" className="dropdown-item">
                   <FileText size={16} />
-                Blog
+                  Blog
+                </Link>
+                <Link to="/terms" className="dropdown-item">
+                  <FileText size={16} />
+                  Terms & Conditions
+                </Link>
+                <Link to="/about" className="dropdown-item">
+                  <FileText size={16} />
+                  About Us
+                </Link>
+                <Link to="/contact" className="dropdown-item">
+                  <FileText size={16} />
+                  Contact Us
                 </Link>
               </div>
             )}

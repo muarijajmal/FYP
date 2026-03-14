@@ -1,202 +1,207 @@
 import React from "react";
 import "./TermsCondition.css";
 
-
 const TermsCondition = () => {
   return (
     <>
-      <div className="terms-container">
-        <div className="term-heading">
-          <h1>Terms and Conditions</h1>
-          <p>
-            Give your visitor a smooth online experience with a solid UX design
-          </p>
-        </div>
-        <div className="term-content">
-          <div className="content-details">
-            <h2>1. Introduction</h2>
-            <p>
-              Welcome to the Household Helping Services Platform. This platform
-              is designed to connect customers with trusted and verified service
-              providers for household services such as maid services, home
-              cleaning, fumigation, and other related support. Our goal is to
-              offer a safe, reliable, and convenient digital environment where
-              users can easily book services and manage their needs with
-              confidence.
-            </p>
-            <p>
-              By accessing or using this platform, you agree to comply with
-              these Terms and Conditions and all applicable policies. These
-              terms define the rights, responsibilities, and obligations of both
-              users and service providers. Please read them carefully to
-              understand how our platform operates and how we ensure quality,
-              safety, and transparency in all services offered.
-            </p>
+      <main className="terms-page">
+        {/* Hero Section */}
+        <header className="terms-hero">
+          <div className="terms-container">
+            <h1>Terms & Conditions</h1>
+            <p className="last-update">Last updated: March 1, 2026</p>
           </div>
-          <div className="content-details">
-            <h2>2. User Accounts and Registration</h2>
-            <p>
-              To use our services, users must create an account by providing
-              accurate and complete information. Each user is responsible for
-              maintaining the security of their login credentials. Creating
-              fake, misleading, or duplicate accounts is strictly prohibited and
-              may result in account suspension.
-            </p>
-          </div>
-          <div className="content-details">
-            <h2>3. Service Booking and Usage</h2>
-            <p>
-              All service requests must be made through the Household Helping
-              Services Platform. Users are responsible for selecting the correct
-              service, date, time, and location before confirming a booking.
-              Once a booking is confirmed, users should ensure availability at
-              the scheduled time.
-            </p>
-            <p>
-              Cancellations should be made in advance whenever possible.
-              Repeated late cancellations or failure to attend scheduled
-              services may result in restrictions on future bookings.
-            </p>
-            <p>
-              Users are expected to use platform services responsibly and for
-              lawful purposes only. Any misuse of services, inappropriate
-              behavior toward service providers, or involvement in illegal
-              activities is strictly prohibited.
-            </p>
-            <p>
-              The platform reserves the right to modify, reschedule, or cancel
-              bookings in case of technical issues, safety concerns, or
-              operational limitations.
-            </p>
-          </div>
-          <div className="content-details">
-            <h2>4. Payments and Fees</h2>
-            <p>
-              All payments for services must be made through the Household
-              Helping Services Platform using the available secure payment
-              methods. Users are required to complete full payment before a
-              service is confirmed, unless otherwise specified.
-            </p>
-            <p>
-              Service prices, taxes (if applicable), and platform charges are
-              clearly displayed before booking confirmation. By confirming a
-              booking, users agree to pay the stated amount.
-            </p>
-            <p>
-              Refunds may be issued in case of service cancellation,
-              unavailability of service providers, or verified service-related
-              issues. Refund requests will be reviewed and processed according
-              to the platform’s refund policy and applicable conditions.
-            </p>
-            <p>
-              The platform may charge a service or commission fee for
-              facilitating bookings and managing services. These fees help
-              maintain platform operations, customer support, and service
-              quality.
-            </p>
-            <p>
-              Any attempt to bypass the platform’s payment system or engage in
-              unauthorized transactions is strictly prohibited and may result in
-              account suspension.
-            </p>
-          </div>
-          <div className="content-details">
-            <h2>5. Safety and Verification</h2>
-            <div className="bullet-content">
-              <h4>User Verification</h4>
-              <p>
-                To maintain a secure environment, users may need to provide
-                accurate information during registration, including:
-                <ul>
-                  <li>Valid email address</li>
-                  <li>Phone number verification</li>
-                  <li>Identity verification for certain services</li>
-                </ul>
-                Providing false information may result in account suspension or
-                termination.
-              </p>
-            </div>
-            <div className="bullet-content">
-              <h4>Account Security</h4>
+        </header>
 
-              <p>
+        {/* Terms Content */}
+        <section className="terms-content-section">
+          <div className="terms-container">
+            <article className="terms-card">
+              <section>
+                <h2>1. Acceptance of Terms</h2>
+                <p>
+                  By accessing and using CleanHub's platform, you accept and
+                  agree to be bound by the terms and provision of this
+                  agreement. If you do not agree to abide by the above, please
+                  do not use this service.
+                </p>
+              </section>
+
+              <section>
+                <h2>2. Use License</h2>
+                <p>
+                  Permission is granted to temporarily download one copy of the
+                  materials (information or software) on CleanHub's platform for
+                  personal, non-commercial transitory viewing only. This is the
+                  grant of a license, not a transfer of title, and under this
+                  license you may not
+                </p>
+
                 <ul>
-                  <li>Keep your login credentials confidential.</li>
+                  <li>Modify or copy the materials</li>
                   <li>
-                    Enable security measures like two-factor authentication
-                    (2FA) if available.
-                  </li>
-                  <li>Report any unauthorized access immediately.</li>
-                </ul>
-              </p>
-            </div>
-            <div className="bullet-content">
-              <h4>Platform Safety</h4>
-              <p>
-                <ul>
-                  <li>
-                    We monitor activity to prevent fraud, scams, and malicious
-                    behavior.
-                  </li>
-                  <li>Harmful or illegal content is prohibited.</li>
-                  <li>
-                    We may review, restrict, or remove content/accounts that
-                    compromise safety.
-                  </li>
-                </ul>
-              </p>
-            </div>
-            <div className="bullet-content">
-              <h4>Reporting and Support</h4>
-              <p>
-                <ul>
-                  <li>Report suspicious activity via our support channels.</li>
-                  <li>
-                    We investigate reports to ensure safety for all users.
-                  </li>
-                </ul>
-              </p>
-            </div>
-            <div className="bullet-content">
-              <h4>Compliance Verification</h4>
-              <p>
-                <ul>
-                  <li>
-                    Some services require additional verification to comply with
-                    laws or regulations.
+                    Use the materials for any commercial purpose or public
+                    display
                   </li>
                   <li>
-                    Failure to verify may restrict access to certain features.
+                    Attempt to decompile or reverse engineer any software
+                    contained on the platform
+                  </li>
+                  <li>
+                    Remove any copyright or proprietary notations from materials
                   </li>
                 </ul>
-              </p>
-            </div>
+              </section>
+
+              <section>
+                <h2>3. Service Provider Terms</h2>
+                <p>Service providers registered on CleanHub agree to:</p>
+
+                <ul>
+                  <li>Provide accurate and truthful information</li>
+                  <li>Maintain professional standards</li>
+                  <li>Complete bookings as agreed</li>
+                  <li>Comply with local laws and regulations</li>
+                  <li>Maintain appropriate insurance coverage</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2>4. Client Responsibilities</h2>
+                <p>Clients using CleanHub services agree to:</p>
+
+                <ul>
+                  <li>Provide accurate booking information</li>
+                  <li>Be present or arrange access</li>
+                  <li>Provide a safe working environment</li>
+                  <li>Make timely payments</li>
+                  <li>Respect service providers</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2>5. Marketplace Terms</h2>
+                <p>Sellers on the CleanHub marketplace agree to:</p>
+
+                <ul>
+                  <li>Sell only handmade or artisan products</li>
+                  <li>Provide accurate descriptions and images</li>
+                  <li>Ship products within stated timeframes</li>
+                  <li>Handle returns according to policies</li>
+                  <li>Pay applicable platform fees</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2>6. Payment Terms</h2>
+                <p>
+                  All payments made through CleanHub are subject to payment
+                  processing terms. Prices for services and products are set by
+                  individual providers and sellers. All payments made through
+                  CleanHub are subject to our payment processing terms. CleanHub
+                  may charge service fees for the use of the platform. Prices
+                  for services and products are set by individual providers and
+                  sellers.
+                </p>
+              </section>
+
+              <section>
+                <h2>7. Cancellation Policy</h2>
+                <p>
+                  Cancellations must be made according to the provider's
+                  cancellation policy. Last-minute cancellations may be subject
+                  to fees. CleanHub reserves the right to cancel services for
+                  non-compliance with terms.
+                </p>
+              </section>
+
+              <section>
+                <h2>8. Intellectual Property</h2>
+                <p>
+                  The content, graphics, and design related to CleanHub are
+                  protected under copyright laws. Copying or redistribution is
+                  prohibited. The content, organization, graphics, design, and
+                  other matters related to CleanHub are protected under
+                  applicable copyrights and other proprietary laws. Copying,
+                  redistribution, use or publication of any such matters or any
+                  part of the site is prohibited
+                </p>
+              </section>
+
+              <section>
+                <h2>9. Limitation of Liability</h2>
+                <p>
+                  CleanHub acts only as a platform connecting providers and
+                  clients. We are not responsible for service quality or
+                  damages. CleanHub acts as a platform connecting service
+                  providers with clients. We are not liable for the quality of
+                  services provided, damages to property, or injuries sustained
+                  during service provision. Service providers maintain
+                  independent contractor status.
+                </p>
+              </section>
+
+              <section>
+                <h2>10. Dispute Resolution</h2>
+                <p>
+                  Any disputes arising from the use of CleanHub services should
+                  first be addressed through our customer support. If resolution
+                  cannot be reached, parties agree to binding arbitration in
+                  accordance with the rules of the American Arbitration
+                  Association.
+                </p>
+              </section>
+
+              <section>
+                <h2>11. Privacy</h2>
+                <p>
+                  Your use of CleanHub is also governed by our Privacy Policy.
+                </p>
+              </section>
+
+              <section>
+                <h2>12. Modifications to Terms</h2>
+                <p>
+                  CleanHub reserves the right to modify these terms at any time.
+                  We will notify users of significant changes via email or
+                  platform notifications. Continued use of the platform after
+                  changes constitutes acceptance of modified terms.
+                </p>
+              </section>
+
+              <section>
+                <h2>13. Termination</h2>
+                <p>
+                  CleanHub may terminate or suspend access to our service
+                  immediately, without prior notice or liability, for any
+                  reason, including breach of these Terms. Upon termination,
+                  your right to use the service will immediately cease.
+                </p>
+              </section>
+
+              <section>
+                <h2>14. Governing Law</h2>
+                <p>
+                  These terms shall be governed by and construed in accordance
+                  with the laws of the State of New York, without regard to its
+                  conflict of law provisions
+                </p>
+              </section>
+
+              <section>
+                <h2>15. Contact Information</h2>
+                <p>If you have questions about these Terms:</p>
+
+                <address>
+                  Email: legal@cleanhub.com <br />
+                  Phone: +1 (555) 123-4567 <br />
+                  Address: 123 Business Street, New York, NY 10001
+                </address>
+              </section>
+            </article>
           </div>
-          <div className="content-details">
-            <h2>6. Governing Law</h2>
-            <p>
-              These Terms & Conditions shall be governed by and interpreted in
-              accordance with the laws of Pakistan.
-            </p>
-            <p>
-              Any dispute, claim, or legal proceeding arising out of or relating
-              to the use of our platform, services, or these Terms shall be
-              subject to the exclusive jurisdiction of the courts located in
-              Faisalabad,Pakistan.
-            </p>
-            <p>
-              By using our platform, you agree to submit to the jurisdiction of
-              these courts and waive any objection based on venue or
-              inconvenient forum.
-            </p>
-            <p>
-              If any provision of these Terms is found to be unlawful, invalid,
-              or unenforceable, the remaining provisions shall remain in full
-              force and effect.
-            </p>
-          </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </>
   );
 };

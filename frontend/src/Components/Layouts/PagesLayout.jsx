@@ -16,7 +16,6 @@ const PagesLayout = () => {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contactpage />} />
           <Route path="/form" element={<ContactForm />} />
-
           <Route path="/cvbuilder" element={<CVBuilder />} />
         </Route>
       </Routes>

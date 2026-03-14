@@ -1,0 +1,41 @@
+.about-hero {
+  background: linear-gradient(to right, #2563eb, #1e40af);
+  color: white;
+
+  max-width: 100%;
+  margin: auto;
+  padding: 20px;
+
+  .about-content {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 20px;
+      color: #dbeafe;
+      line-height: 1.6;
+    }
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .about-hero {
+    .about-content {
+      h1 {
+        font-size: 36px;
+      }
+
+      p {
+        font-size: 18px;
+      }
+    }
+  }
+}
