@@ -1,0 +1,87 @@
+.top-agencies-section {
+  width: 100%;
+  padding: 40px 20px;
+}
+
+.top-agencies-section h2 {
+  font-size: 2rem;
+  color: #1e3a8a;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.agencies-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(1, 1fr);
+}
+
+.agency-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  transition: 0.3s all;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.agency-card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border-color: #2563eb;
+}
+
+.agency-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.agency-name {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.agency-info {
+  display: flex;
+  gap: 16px;
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 12px;
+
+
+}
+
+.view-jobs-btn {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-jobs-btn:hover {
+  background-color: #dbeafe;
+}
+
+@media (min-width: 768px) {
+  .agencies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .agencies-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

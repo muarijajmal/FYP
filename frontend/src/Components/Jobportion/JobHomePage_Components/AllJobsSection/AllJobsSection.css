@@ -1,0 +1,47 @@
+.alljobs-section {
+  padding: 60px 20px;
+}
+
+.alljobs-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.alljobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.alljobs-header h2 {
+  font-size: 28px;
+}
+
+.job-sort {
+  padding: 8px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+.alljobs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* responsive */
+
+@media (max-width: 768px) {
+  .alljobs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alljobs-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+}

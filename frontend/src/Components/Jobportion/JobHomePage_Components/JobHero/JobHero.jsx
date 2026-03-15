@@ -38,10 +38,10 @@ const JobHero = () => {
 
             <button className="btn-secondary">Post a Job</button>
           </div>
+          <div className="jobstate">
+            <JobStates />
+          </div>
         </div>
-
-
-        <JobStates/>
       </header>
     </>
   );

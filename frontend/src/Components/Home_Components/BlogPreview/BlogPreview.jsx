@@ -64,7 +64,7 @@ const BlogPreview = () => {
 
           {/* Button */}
           <div className="blog-button">
-            <Link to="/blogs" className="view-blogs">
+            <Link to="/blog" className="view-blogs">
               View All Blogs
               <ArrowRight size={18} />
             </Link>

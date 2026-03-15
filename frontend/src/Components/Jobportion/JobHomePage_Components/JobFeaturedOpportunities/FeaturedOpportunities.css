@@ -1,0 +1,56 @@
+.featured-jobs {
+  padding: 60px 20px;
+}
+
+.featured-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.featured-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.featured-header h2 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.featured-header p {
+  color: #6b7280;
+}
+
+.view-all {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.view-all:hover {
+  color: #1d4ed8;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* responsive */
+
+@media (max-width: 1024px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+}

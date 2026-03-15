@@ -107,6 +107,11 @@
   background: #eff6ff;
 }
 
+.jobstate{
+
+  margin-top: 20px;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 900px) {

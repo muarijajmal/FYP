@@ -266,12 +266,12 @@
   /* MAP */
 
   .contact-map {
-    width: 92%;
-    height: 60vh;
+    width: 90%;
+    height: 70vh;
     border-radius: 10px;
     margin: 60px auto;
     overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border: none;
   }
 
   /* FAQ */

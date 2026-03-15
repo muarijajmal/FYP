@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./JobNavbar.css";
 import { Link, useNavigate } from "react-router-dom";
-
+import { Sparkles } from "lucide-react";
 const JobNavbar = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
@@ -10,7 +10,10 @@ const JobNavbar = () => {
       <div className="job-navbar-container" id="jobtop">
         <div className="logo">
           <h1>
-            <Link to="/">helping devs</Link>
+            <Link to="/">
+              <Sparkles size={32} />
+              CleanHub
+            </Link>
           </h1>
         </div>
         <div className="pages">
@@ -20,7 +23,7 @@ const JobNavbar = () => {
         </div>
         <div className="signup-section">
           <div className="btn">
-            <button onClick={()=>navigate("/jobposting")}>post a job</button>
+            <button onClick={() => navigate("/jobposting")}>post a job</button>
           </div>
           <div className="signup">
             <i className="fa-regular fa-user"></i>
@@ -41,13 +44,13 @@ const JobNavbar = () => {
         </div>
 
         <div className="sidebar-pages">
-          <Link to="">Home</Link>
-          <Link to="">Candidate</Link>
-          <Link to="">Employee</Link>
+          <Link to="/">Home</Link>
+          <Link to="/candidateform">Candidate</Link>
+          <Link to="emplayout">Employee</Link>
         </div>
         <div className="sidebar-signup-section">
           <div className="btn">
-            <button>post a job</button>
+            <button onClick={() => navigate("/jobposting")}>post a job</button>
           </div>
           <div className="signup">
             <i className="fa-regular fa-user"></i>

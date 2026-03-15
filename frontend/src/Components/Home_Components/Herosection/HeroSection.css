@@ -1,16 +1,14 @@
 .hero-section {
   width: 100%;
+  padding: 60px 20px;
   background: linear-gradient(to bottom right, #2563eb, #1e40af);
   color: white;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: repeat(2 , 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
-
-  
-  
 }
 
 /* LEFT CONTENT */
@@ -36,37 +34,42 @@
 }
 
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-flex; /* flex container */
+  align-items: center; /* vertically center text + icon */
+  gap: 10px; /* space between text & icon */
   background: white;
   color: #2563eb;
   padding: 12px 22px;
   border-radius: 8px;
   text-decoration: none;
+  font-weight: 500;
   transition: 0.3s;
+
+  &:hover {
+    background: #eff6ff;
+  }
+
+  
 }
 
-.btn-primary:hover {
-  background: #eff6ff;
-}
 
+/* secondary buttons */
 .btn-secondary {
   background: #1d4ed8;
+  text-decoration: none;
   color: white;
   padding: 12px 22px;
   border-radius: 8px;
   text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   transition: 0.3s;
 }
 
 .btn-secondary:hover {
   background: #1e3a8a;
-}
-
-.icon {
-  width: 20px;
-  height: 20px;
 }
 
 /* IMAGE */

@@ -1,0 +1,149 @@
+.job-card {
+  display: block;
+  background: white;
+  border: 2px solid #dbeafe;
+  border-radius: 12px;
+  transition: 0.3s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.job-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.job-card-body {
+  padding: 24px;
+}
+
+.job-header {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.company-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.job-company {
+  flex: 1;
+}
+
+.company-name {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.job-tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+
+.tag.verified {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.tag.urgent {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.job-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  background: #f3f4f6;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.job-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.job-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.star {
+  color: #d1d5db;
+}
+
+.star.filled {
+  color: #facc15;
+}
+
+.job-details p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.job-skills {
+  margin-top: 10px;
+}
+
+.job-skills span {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+.job-footer {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  border-top: 1px solid #f3f4f6;
+  background: #f9fafb;
+}
+
+.apply-btn {
+  flex: 1;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.apply-btn:hover {
+  background: #1d4ed8;
+}
+
+.details-btn {
+  border: 1px solid #d1d5db;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}

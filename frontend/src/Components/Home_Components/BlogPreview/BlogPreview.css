@@ -1,5 +1,6 @@
 .blog-section {
   background: white;
+  padding: 60px 20px;
 }
 
 .blog-container {
@@ -29,9 +30,11 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
+ 
 }
 
 /* CARD */
+
 
 .blog-card a {
   text-decoration: none;
@@ -60,14 +63,17 @@
 .blog-card h3 {
   font-size: 20px;
   margin-bottom: 8px;
+  padding: 10px 30px;
 }
 
 .blog-card p {
+  padding: 10px 30px;
   color: #6b7280;
   margin-bottom: 12px;
 }
 
 .blog-read {
+  padding: 15px 20px;
   display: flex;
   align-items: center;
   gap: 6px;
