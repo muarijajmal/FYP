@@ -1,0 +1,68 @@
+.job-alert-section {
+  width: 100%;
+  padding: 60px 20px;
+}
+
+.job-alert-container {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+  padding: 50px 30px;
+
+  color: white;
+  border-radius: 16px;
+
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+}
+
+.alert-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 15px;
+}
+
+.job-alert-container h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.job-alert-container p {
+  color: #dbeafe;
+  margin-bottom: 25px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* form */
+
+.alert-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.alert-form input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: none;
+  color: #111;
+}
+
+.alert-form button {
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  background: white;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.alert-form button:hover {
+  background: #eff6ff;
+}

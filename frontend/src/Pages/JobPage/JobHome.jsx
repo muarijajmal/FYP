@@ -13,6 +13,10 @@ import { FeaturedOpportunities } from "../../Components/Jobportion/JobHomePage_C
 import { AllJobsSection } from "../../Components/Jobportion/JobHomePage_Components/AllJobsSection/AllJobsSection";
 import { TopCompanies } from "../../Components/Jobportion/JobHomePage_Components/TopCompanies/TopCompanies";
 import { SalaryInsights } from "../../Components/Jobportion/JobHomePage_Components/SalaryInsights/SalaryInsights";
+import { PopularLocations } from "../../Components/Jobportion/JobHomePage_Components/PopularLocations/PopularLocations";
+import { JobAlertSubscription } from "../../Components/Jobportion/JobHomePage_Components/JobAlertSubscription/JobAlertSubscription";
+import { WhyWorkWithUs } from "../../Components/Jobportion/JobHomePage_Components/WhyWorkWithUs/WhyWorkWithUs";
+import { SafetyVerification } from "../../Components/Jobportion/JobHomePage_Components/SafetyVerification/SafetyVerification";
 
 const JobHome = () => {
   return (
@@ -28,8 +32,12 @@ const JobHome = () => {
         <TopCompanies />
         <SalaryInsights />
         <JobWorking />
+        <PopularLocations/>
+        <JobAlertSubscription/>
+        <WhyWorkWithUs/>
         <Testimonials />
         <BlogPreview />
+        <SafetyVerification/>
         <Footer />
       </div>
     </>
