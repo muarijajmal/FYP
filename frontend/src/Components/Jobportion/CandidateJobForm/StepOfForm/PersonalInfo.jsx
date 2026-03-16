@@ -1,6 +1,24 @@
-import React from "react";
+import React, { useState } from "react";
 
-const PersonalInfo = ({ formData, handleChange, nextStep }) => {
+const PersonalInfo = ({ nextStep }) => {
+  const [data, setData] = useState({
+    // Personal Info
+    fullName: "",
+    fatherName: "",
+    cnic: "",
+    cnicphoto: null,
+    currentaddress: "",
+    parmenentaddress: "",
+    email: "",
+    phone: "",
+    emphone: "",
+    photo: null,
+  });
+
+  const handleChange = (e) => {
+    setData({ ...data, [e.target.name]: e.target.value });
+  };
+
   return (
     <>
       <form>
@@ -12,7 +30,7 @@ const PersonalInfo = ({ formData, handleChange, nextStep }) => {
             <input
               type="text"
               name="fullName"
-              value={formData.fullName}
+              value={data.fullName}
               onChange={handleChange}
               required
             />
@@ -23,7 +41,7 @@ const PersonalInfo = ({ formData, handleChange, nextStep }) => {
             <input
               type="text"
               name="fatherName"
-              value={formData.fatherName}
+              value={data.fatherName}
               onChange={handleChange}
               required
             />
@@ -34,7 +52,7 @@ const PersonalInfo = ({ formData, handleChange, nextStep }) => {
             <input
               type="email"
               name="email"
-              value={formData.email}
+              value={data.email}
               onChange={handleChange}
               required
             />
@@ -45,7 +63,7 @@ const PersonalInfo = ({ formData, handleChange, nextStep }) => {
             <input
               type="text"
               name="cnic"
-              value={formData.cnic}
+              value={data.cnic}
               onChange={handleChange}
               required
             />
@@ -67,7 +85,7 @@ const PersonalInfo = ({ formData, handleChange, nextStep }) => {
             <input
               type="tel"
               name="phone"
-              value={formData.phone}
+              value={data.phone}
               onChange={handleChange}
               required
             />
@@ -78,7 +96,7 @@ const PersonalInfo = ({ formData, handleChange, nextStep }) => {
             <input
               type="tel"
               name="emphone"
-              value={formData.emphone}
+              value={data.emphone}
               onChange={handleChange}
               required
             />
@@ -88,8 +106,8 @@ const PersonalInfo = ({ formData, handleChange, nextStep }) => {
             Current Address
             <input
               type="text"
-              name="currentAddress"
-              value={formData.currentAddress}
+              name="currentaddress"
+              value={data.currentaddress}
               onChange={handleChange}
               required
             />
@@ -99,8 +117,8 @@ const PersonalInfo = ({ formData, handleChange, nextStep }) => {
             Parmenent address
             <input
               type="text"
-              name="permanentAddress"
-              value={formData.permanentAddress}
+              name="permanentaddress"
+              value={data.parmenentaddress}
               onChange={handleChange}
               required
             />

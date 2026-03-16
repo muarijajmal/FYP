@@ -1,6 +1,31 @@
-import React from "react";
+import React, { useState } from "react";
 
-const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
+const ServiceDetails = ({  nextStep, prevStep }) => {
+  const [data, setData] = useState({
+    // Service Details
+    services: [],
+    experience: "",
+    languages: "",
+    preferredArea: "",
+    certification: "",
+    additionalInfo: "",
+  });
+  const handleChange = (e) => {
+    const { type, name, value, checked } = e.target;
+    if (type === "checkbox" && name === "services") {
+      setData({
+        ...data,
+        services: checked
+          ? [...data.services, value]
+          : data.services.filter((service) => service !== value),
+      });
+    } else if (type === "checkbox") {
+      setData({ ...data, [name]: checked });
+    } else {
+      setData({ ...data, [name]: value });
+    }
+  };
+
   return (
     <>
       <form>
@@ -23,7 +48,7 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
                   type="checkbox"
                   name="services"
                   value={service}
-                  checked={formData.services.includes(service)}
+                  checked={data.services.includes(service)}
                   onChange={handleChange}
                 />
                 {service}
@@ -35,7 +60,7 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
             Skills
             <textarea
               name="skills"
-              value={formData.skills}
+              value={data.skills}
               onChange={handleChange}
               placeholder="Describe your skills..."
               required
@@ -47,7 +72,7 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="text"
               name="certification"
-              value={formData.certification}
+              value={data.certification}
               onChange={handleChange}
               placeholder="First Aid, Nursing Course, Driving License etc."
             />
@@ -58,7 +83,7 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="number"
               name="experience"
-              value={formData.experience}
+              value={data.experience}
               onChange={handleChange}
               min="0"
               required
@@ -69,7 +94,7 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="text"
               name="languages"
-              value={formData.languages}
+              value={data.languages}
               onChange={handleChange}
               placeholder="e.g., English, Urdu"
               required
@@ -80,7 +105,7 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="text"
               name="preferredArea"
-              value={formData.preferredArea}
+              value={data.preferredArea}
               onChange={handleChange}
               placeholder="City or specific area"
               required
@@ -90,7 +115,7 @@ const ServiceDetails = ({ formData, handleChange, nextStep, prevStep }) => {
             Additional Information
             <textarea
               name="additionalInfo"
-              value={formData.additionalInfo}
+              value={data.additionalInfo}
               onChange={handleChange}
               placeholder="Any additional skills or notes..."
             />

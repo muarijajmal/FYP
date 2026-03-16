@@ -1,6 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 
-const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
+const BankTrust = ({ nextStep, prevStep }) => {
+  const [data, setData] = useState({
+    // Bank Details
+    bankName: "",
+    accountHolder: "",
+    accountNumber: "",
+    iban: "",
+    branchCode: "",
+    paymentMethod: "",
+  });
+
+  const handleChange = (e) => {
+    setData({ ...data, [e.target.name]: e.target.value });
+  };
+
   return (
     <>
       <form>
@@ -11,7 +25,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             Preferred Payment Method
             <select
               name="paymentMethod"
-              value={formData.paymentMethod}
+              value={data.paymentMethod}
               onChange={handleChange}
               required
             >
@@ -27,7 +41,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="text"
               name="bankName"
-              value={formData.bankName}
+              value={data.bankName}
               onChange={handleChange}
               required
             />
@@ -38,7 +52,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="text"
               name="accountHolder"
-              value={formData.accountHolder}
+              value={data.accountHolder}
               onChange={handleChange}
               required
             />
@@ -49,7 +63,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="text"
               name="accountNumber"
-              value={formData.accountNumber}
+              value={data.accountNumber}
               onChange={handleChange}
               required
             />
@@ -60,7 +74,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="text"
               name="iban"
-              value={formData.iban}
+              value={data.iban}
               onChange={handleChange}
             />
           </label>
@@ -70,7 +84,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="text"
               name="branchCode"
-              value={formData.branchCode}
+              value={data.branchCode}
               onChange={handleChange}
             />
           </label>
@@ -83,7 +97,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             Do you have any criminal record?
             <select
               name="criminalRecord"
-              value={formData.criminalRecord}
+              value={data.criminalRecord}
               onChange={handleChange}
               required
             >
@@ -93,12 +107,12 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             </select>
           </label>
 
-          {formData.criminalRecord === "Yes" && (
+          {data.criminalRecord === "Yes" && (
             <label>
               Please Explain
               <textarea
                 name="criminalExplanation"
-                value={formData.criminalExplanation}
+                value={data.criminalExplanation}
                 onChange={handleChange}
                 placeholder="Provide details..."
               />
@@ -109,7 +123,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             Health Condition Declaration
             <textarea
               name="healthCondition"
-              value={formData.healthCondition}
+              value={data.healthCondition}
               onChange={handleChange}
               placeholder="Mention any health condition if applicable"
             />
@@ -129,7 +143,7 @@ const BankTrust = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="checkbox"
               name="agreePlatformRules"
-              checked={formData.agreePlatformRules}
+              checked={data.agreePlatformRules}
               onChange={handleChange}
               required
             />

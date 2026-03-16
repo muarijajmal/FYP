@@ -1,6 +1,22 @@
 import React from "react";
 
-const ReviewSubmit = ({ formData, prevStep, handleSubmit }) => {
+const ReviewSubmit = ({
+  personal,
+  ServiceDetail,
+  Availability,
+  Bank,
+  prevStep,
+}) => {
+  const handleSubmit = () => {
+    alert("Successfully Applied for a Job ✅");
+    const formData = {
+      personal,
+      ServiceDetail,
+      Availability,
+      Bank,
+    };
+    console.log(formData);
+  };
   return (
     <>
       <section>
@@ -13,36 +29,36 @@ const ReviewSubmit = ({ formData, prevStep, handleSubmit }) => {
         <article className="review-section">
           <h3>Personal Information</h3>
           <p>
-            <strong>Full Name:</strong> {formData.fullName}
+            <strong>Full Name:</strong> {personal.fullName}
           </p>
           <p>
-            <strong>Father Name:</strong> {formData.fathername}
+            <strong>Father Name:</strong> {personal.fathername}
           </p>
           <p>
-            <strong>CNIC:</strong> {formData.cnic}
+            <strong>CNIC:</strong> {personal.cnic}
           </p>
           <p>
-            <strong>Current Address:</strong> {formData.currentaddress}
+            <strong>Current Address:</strong> {personal.currentaddress}
           </p>
           <p>
-            <strong>Permanent Address:</strong> {formData.parmenentaddress}
+            <strong>Permanent Address:</strong> {personal.parmenentaddress}
           </p>
           <p>
-            <strong>Email:</strong> {formData.email}
+            <strong>Email:</strong> {personal.email}
           </p>
           <p>
-            <strong>Phone:</strong> {formData.phone}
+            <strong>Phone:</strong> {personal.phone}
           </p>
 
-          {formData.photo && (
+          {personal.photo && (
             <p>
-              <strong>Profile Photo:</strong> {formData.photo.name}
+              <strong>Profile Photo:</strong> {personal.photo.name}
             </p>
           )}
 
-          {formData.cnicphoto && (
+          {personal.cnicphoto && (
             <p>
-              <strong>CNIC Photo:</strong> {formData.cnicphoto.name}
+              <strong>CNIC Photo:</strong> {personal.cnicphoto.name}
             </p>
           )}
         </article>
@@ -52,25 +68,27 @@ const ReviewSubmit = ({ formData, prevStep, handleSubmit }) => {
           <h3>Service Details</h3>
           <p>
             <strong>Selected Services:</strong>
-            {formData.services.length > 0
-              ? formData.services.join(", ")
+            {ServiceDetail?.services?.length > 0
+              ? ServiceDetail.services.join(", ")
               : "None"}
           </p>
 
           <p>
-            <strong>Experience:</strong> {formData.experience} Years
+            <strong>Experience:</strong> {ServiceDetail.experience} Years
           </p>
           <p>
-            <strong>Languages:</strong> {formData.languages}
+            <strong>Languages:</strong> {ServiceDetail.languages}
           </p>
           <p>
-            <strong>Preferred Work Area:</strong> {formData.preferredArea}
+            <strong>Preferred Work Area:</strong> {ServiceDetail.preferredArea}
           </p>
           <p>
-            <strong>Certification:</strong> {formData.certification || "N/A"}
+            <strong>Certification:</strong>
+            {ServiceDetail.certification || "N/A"}
           </p>
           <p>
-            <strong>Additional Info:</strong> {formData.additionalInfo || "N/A"}
+            <strong>Additional Info:</strong>
+            {ServiceDetail.additionalInfo || "N/A"}
           </p>
         </article>
 
@@ -78,34 +96,35 @@ const ReviewSubmit = ({ formData, prevStep, handleSubmit }) => {
         <article className="review-section">
           <h3>Availability & Salary</h3>
           <p>
-            <strong>Work Type:</strong> {formData.workType}
+            <strong>Work Type:</strong> {Availability.workType}
           </p>
           <p>
-            <strong>Live Preference:</strong> {formData.livePreference}
+            <strong>Live Preference:</strong>
+            {Availability.livePreference}
           </p>
 
           <p>
-            <strong>Available Days:</strong>{" "}
-            {formData.availableDays.length > 0
-              ? formData.availableDays.join(", ")
+            <strong>Available Days:</strong>
+            {Availability?.availableDays?.length > 0
+              ? Availability.availableDays.join(", ")
               : "Not Selected"}
           </p>
 
           <p>
-            <strong>Time Slot:</strong>{" "}
-            {formData.timeSlot === "Custom"
-              ? formData.customTime
-              : formData.timeSlot}
+            <strong>Time Slot:</strong>
+            {Availability.timeSlot === "Custom"
+              ? Availability.customTime
+              : Availability.timeSlot}
           </p>
 
           <p>
-            <strong>Expected Salary:</strong> {formData.expectedSalary} (
-            {formData.salaryType})
+            <strong>Expected Salary:</strong>
+            {Availability.expectedSalary} ({Availability.salaryType})
           </p>
 
           <p>
-            <strong>Willing To Travel:</strong>{" "}
-            {formData.willingToTravel ? "Yes" : "No"}
+            <strong>Willing To Travel:</strong>
+            {Availability.willingToTravel ? "Yes" : "No"}
           </p>
         </article>
 
@@ -113,22 +132,22 @@ const ReviewSubmit = ({ formData, prevStep, handleSubmit }) => {
         <article className="review-section">
           <h3>Bank Details</h3>
           <p>
-            <strong>Payment Method:</strong> {formData.paymentMethod}
+            <strong>Payment Method:</strong> {Bank.paymentMethod}
           </p>
           <p>
-            <strong>Bank Name:</strong> {formData.bankName}
+            <strong>Bank Name:</strong> {Bank.bankName}
           </p>
           <p>
-            <strong>Account Holder:</strong> {formData.accountHolder}
+            <strong>Account Holder:</strong> {Bank.accountHolder}
           </p>
           <p>
-            <strong>Account Number:</strong> {formData.accountNumber}
+            <strong>Account Number:</strong> {Bank.accountNumber}
           </p>
           <p>
-            <strong>IBAN:</strong> {formData.iban || "N/A"}
+            <strong>IBAN:</strong> {Bank.iban || "N/A"}
           </p>
           <p>
-            <strong>Branch Code:</strong> {formData.branchCode || "N/A"}
+            <strong>Branch Code:</strong> {Bank.branchCode || "N/A"}
           </p>
         </article>
 
@@ -137,30 +156,30 @@ const ReviewSubmit = ({ formData, prevStep, handleSubmit }) => {
           <h3>Trust & Safety</h3>
 
           <p>
-            <strong>Criminal Record:</strong> {formData.criminalRecord}
+            <strong>Criminal Record:</strong> {Bank.criminalRecord}
           </p>
 
-          {formData.criminalRecord === "Yes" && (
+          {Bank.criminalRecord === "Yes" && (
             <p>
-              <strong>Explanation:</strong> {formData.criminalExplanation}
+              <strong>Explanation:</strong> {Bank.criminalExplanation}
             </p>
           )}
 
           <p>
-            <strong>Health Condition:</strong>{" "}
-            {formData.healthCondition || "None"}
+            <strong>Health Condition:</strong>
+            {Bank.healthCondition || "None"}
           </p>
 
-          {formData.policeVerification && (
+          {Bank.policeVerification && (
             <p>
-              <strong>Police Verification File:</strong>{" "}
-              {formData.policeVerification.name}
+              <strong>Police Verification File:</strong>
+              {Bank.policeVerification.name}
             </p>
           )}
 
           <p>
-            <strong>Agreed to Platform Rules:</strong>{" "}
-            {formData.agreePlatformRules ? "Yes" : "No"}
+            <strong>Agreed to Platform Rules:</strong>
+            {Bank.agreePlatformRules ? "Yes" : "No"}
           </p>
         </article>
 

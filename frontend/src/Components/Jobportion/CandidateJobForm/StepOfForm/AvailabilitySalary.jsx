@@ -1,6 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
 
-const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
+const AvailabilitySalary = ({   nextStep, prevStep }) => {
+  const [data, setData] = useState({
+    // Availability
+    workType: "", // Full-Time / Part-Time
+    livePreference: "", // Live-In / Live-Out
+    availableDays: [], // Checkbox array
+    timeSlot: "", // Morning / Evening / Custom
+    customTime: "", // If custom selected
+    expectedSalary: "",
+    salaryType: "", // Monthly / Daily / Hourly
+    willingToTravel: false,
+  });
+
+  const handleChange = (e) => {
+    const { value ,name, type, checked } = e.target;
+
+    if (name === "availableDays" && type === "checkbox") {
+      setData({
+        ...data,
+        availableDays: checked
+          ? [...data.availableDays, value]
+          : data.availableDays.filter((day) => day !== value),
+      });
+    } else if (type === "checkbox") {
+      setData({ ...data, [name]: value });
+    } else {
+      setData({ ...data, [name]: value });
+    }
+  };
+
   return (
     <>
       <form>
@@ -12,7 +41,7 @@ const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
             Work Type
             <select
               name="workType"
-              value={formData.workType}
+              value={data.workType}
               onChange={handleChange}
               required
             >
@@ -27,7 +56,7 @@ const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
             Live Preference
             <select
               name="livePreference"
-              value={formData.livePreference}
+              value={data.livePreference}
               onChange={handleChange}
               required
             >
@@ -55,7 +84,7 @@ const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
                   type="checkbox"
                   name="availableDays"
                   value={day}
-                  checked={formData.availableDays.includes(day)}
+                  checked={data.availableDays.includes(day)}
                   onChange={handleChange}
                 />
                 {day}
@@ -68,7 +97,7 @@ const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
             Preferred Time Slot
             <select
               name="timeSlot"
-              value={formData.timeSlot}
+              value={data.timeSlot}
               onChange={handleChange}
               required
             >
@@ -82,13 +111,13 @@ const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
           </label>
 
           {/* Custom Time Field */}
-          {formData.timeSlot === "Custom" && (
+          {data.timeSlot === "Custom" && (
             <label>
               Enter Custom Time
               <input
                 type="text"
                 name="customTime"
-                value={formData.customTime}
+                value={data.customTime}
                 onChange={handleChange}
                 placeholder="e.g., 8AM - 2PM"
               />
@@ -101,7 +130,7 @@ const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="number"
               name="expectedSalary"
-              value={formData.expectedSalary}
+              value={data.expectedSalary}
               onChange={handleChange}
               required
             />
@@ -112,7 +141,7 @@ const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
             Salary Type
             <select
               name="salaryType"
-              value={formData.salaryType}
+              value={data.salaryType}
               onChange={handleChange}
               required
             >
@@ -128,7 +157,7 @@ const AvailabilitySalary = ({ formData, handleChange, nextStep, prevStep }) => {
             <input
               type="checkbox"
               name="willingToTravel"
-              checked={formData.willingToTravel}
+              checked={data.willingToTravel}
               onChange={handleChange}
             />
             I am willing to travel to nearby areas

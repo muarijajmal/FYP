@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./ClientJobPosting.css";
 import { useNavigate } from "react-router-dom";
+import { BackNavigation } from "../JobComponents/JobBackNavigation/BackNavigation";
 
 const ClientJobPosting = () => {
   const [jobData, setJobData] = useState({
@@ -57,12 +58,8 @@ const ClientJobPosting = () => {
 
   return (
     <>
+      <BackNavigation />
       <main className="jobpost-wrapper">
-        <div className="home-btn">
-          <button onClick={() => navigate("/")}>
-            <i className="fa-solid fa-arrow-right"></i>back to home
-          </button>
-        </div>
         <section className="jobpost-card">
           <header>
             <h1>Post a New Job</h1>

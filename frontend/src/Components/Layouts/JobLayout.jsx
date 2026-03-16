@@ -16,6 +16,7 @@ import { Login } from "../Sub_Components/Login/Login";
 import { Signup } from "../Sub_Components/Sign_up/Signup";
 import { Error404 } from "../Error404/Error404";
 import { EmpSideBar } from "../Jobportion/EmpolyeeDashboard/SideBarEmployee/EmpSideBar";
+import { JobDetail } from "../../Pages/JobPage/JobDetails/JobDetail";
 
 const JobLayout = () => {
   return (
@@ -36,6 +37,7 @@ const JobLayout = () => {
         <Route path="/joblist" element={<JobList />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/detailpage" element={<JobDetail/>} />
         {/* <Route path="*" element={<Error404 />} /> */}
       </Routes>
     </>
