@@ -1,0 +1,157 @@
+.job-sidebar {
+  grid-column: span 1;
+}
+
+/* sticky */
+
+.sidebar-sticky {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* apply card */
+
+.apply-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  border: 2px solid #dbeafe;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* salary */
+
+.salary-box {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.salary {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+.salary-label {
+  font-size: 14px;
+  color: #666;
+}
+
+/* apply button */
+
+.apply-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: 0.3s;
+}
+
+.apply-btn:hover {
+  background: #1d4ed8;
+}
+
+/* buttons */
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.save-btn,
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.share-btn:hover {
+  background: #f3f4f6;
+}
+
+.save-btn.saved {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #2563eb;
+}
+
+.filled {
+  fill: #2563eb;
+}
+
+/* meta */
+
+.job-meta {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.meta-row span {
+  color: #666;
+}
+
+.highlight {
+  color: #ea580c;
+}
+
+/* tips */
+
+.tips-card {
+  background: #eff6ff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.tips-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.tips-list {
+  font-size: 14px;
+  color: #444;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 16px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.blue {
+  color: #2563eb;
+}

@@ -133,31 +133,36 @@ const JobBanner = () => {
 
                   <div className="job-header__info">
                     <div className="job-header__info-item">
-                      <MapPin className="icon" /> {job.location}
+                      {/* <MapPin className="icon" />  */}
+                      {job.location}
                     </div>
                     <div className="job-header__info-item">
-                      <DollarSign className="icon" /> {job.salary}
+                      {/* <DollarSign className="icon" /> */}
+                      {job.salary}
                     </div>
                     <div className="job-header__info-item">
-                      <Briefcase className="icon" /> {job.experience}
+                      {/* <Briefcase className="icon" /> */}
+                      {job.experience}
                     </div>
                     <div className="job-header__info-item">
-                      <Clock className="icon" /> Posted {job.posted}
+                      {/* <Clock className="icon" /> */}
+                      Posted {job.posted}
                     </div>
                   </div>
 
                   <div className="job-header__stats">
                     <div className="job-header__stat">
-                      <Star className="icon star" />
+                      {/* <Star className="icon star" /> */}
                       <span className="font-semibold">{job.rating}</span>
                       <span>({job.reviews} reviews)</span>
                     </div>
                     <div className="job-header__stat">
-                      <Users className="icon" /> {job.applicants} applicants
+                      {/* <Users className="icon" />  */}
+                      {job.applicants} applicants
                     </div>
                     <div className="job-header__stat job-header__stat--highlight">
-                      <TrendingUp className="icon" /> {job.positions} positions
-                      available
+                      {/* <TrendingUp className="icon" /> */}
+                      {job.positions} positions available
                     </div>
                   </div>
                 </div>

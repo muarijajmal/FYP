@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   MapPin,
   DollarSign,
@@ -8,9 +8,10 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import "./JobCard.css"
+import "./JobCard.css";
 
 const JobCard = ({ job }) => {
+  const navigate = useNavigate();
   return (
     <>
       <Link to={`/jobs/${job.id}`} className="jobcard">
@@ -53,10 +54,7 @@ const JobCard = ({ job }) => {
 
         <button
           className="apply-btn"
-          onClick={(e) => {
-            e.preventDefault();
-            window.location.href = `/jobs/apply/${job.id}`;
-          }}
+          onClick={() => navigate("/candidateform")}
         >
           Apply Now
         </button>

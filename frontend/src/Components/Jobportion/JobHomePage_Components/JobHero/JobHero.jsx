@@ -1,10 +1,11 @@
 import React from "react";
 import "./JobHero.css";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { JobStates } from "./JobState/JobStates";
 
 const JobHero = () => {
+  const navigate = useNavigate();
   return (
     <>
       <header className="job-hero">
@@ -36,7 +37,12 @@ const JobHero = () => {
               Find Work
             </Link>
 
-            <button className="btn-secondary">Post a Job</button>
+            <button
+              className="btn-secondary"
+              onClick={() => navigate("/jobposting")}
+            >
+              Post a Job
+            </button>
           </div>
           <div className="jobstate">
             <JobStates />

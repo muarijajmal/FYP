@@ -35,7 +35,7 @@ const FeaturedJobCard = ({ job }) => {
 
   return (
     <>
-      <Link to={`/jobs/${job.id}`} className="job-card">
+      <Link to={`/jobdetail`} className="job-card">
         <div className="job-card-body">
           <div className="job-header">
             <img src={job.logo} alt={job.company} className="company-logo" />

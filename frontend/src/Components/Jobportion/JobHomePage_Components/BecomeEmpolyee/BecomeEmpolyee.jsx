@@ -1,7 +1,9 @@
 import React from "react";
 import "./BecomeEmpolyee.css";
+import { useNavigate } from "react-router-dom";
 
 const BecomeEmpolyee = () => {
+  const navigate = useNavigate();
   return (
     <>
       <section className="employee-section">
@@ -13,7 +15,9 @@ const BecomeEmpolyee = () => {
               verified employers. Flexible schedules, competitive pay, and
               growth opportunities await you.
             </p>
-            <button>Sign Up as an Employee</button>
+            <button onClick={() => navigate("/signup")}>
+              Sign Up as an Employee
+            </button>
           </div>
 
           <div className="right-side">

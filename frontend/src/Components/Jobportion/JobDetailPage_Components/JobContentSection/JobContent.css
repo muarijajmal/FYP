@@ -1,6 +1,6 @@
 .job-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns:  1fr ;
   gap: 32px;
   padding-bottom: 48px;
 }
