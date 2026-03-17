@@ -5,6 +5,7 @@ import { ServicesPage } from '../../Pages/Services_Pages/ServicesPage/ServicesPa
 import { Fumigation } from '../Servicesportion/Fumigation/Fumigation'
 import { Cleaning } from '../Servicesportion/Cleaning/Cleaning'
 import { CleaningPage } from '../../Pages/Services_Pages/CleaningPage/CleaningPage'
+import { CleaningBookingFlow } from '../../Pages/Services_Pages/CleaningBookingFlow/CleaningBookingFlow'
 
 const Services = () => {
   return (
@@ -15,6 +16,7 @@ const Services = () => {
         <Route  path='/fumigation' element={<Fumigation/>} />
         <Route  path='/cleaning' element={<Cleaning/>} />
         <Route  path='/cleaningPage' element={<CleaningPage/>} />
+        <Route  path='/bookingcleaning' element={<CleaningBookingFlow/>} />
         
 
         </Route>

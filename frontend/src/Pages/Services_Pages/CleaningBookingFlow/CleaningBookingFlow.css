@@ -1,0 +1,126 @@
+/* MAIN */
+.booking-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #eff6ff, white);
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.booking-header {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.back-link {
+  text-decoration: none;
+  color: #2563eb;
+}
+
+/* WRAPPER */
+.booking-wrapper {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* TITLE */
+.booking-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* PROGRESS */
+.progress {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.progress-step {
+  text-align: center;
+  flex: 1;
+}
+
+.circle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #ddd;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* OPTIONS */
+.card-option {
+  border: 1px solid #ddd;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+/* INPUT */
+input {
+  display: block;
+  margin-bottom: 10px;
+  padding: 8px;
+  width: 100%;
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.actions button:first-child {
+  background: #ddd;
+  color: black;
+}
+
+/* CONFIRMATION */
+.confirmation {
+  text-align: center;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
