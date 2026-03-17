@@ -11,12 +11,14 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [careerOpen, setCareerOpen] = useState(false);
+
+  const navigate = useNavigate()
 
   const location = useLocation();
 
@@ -57,7 +59,7 @@ const Navbar = () => {
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
           >
-            <button className="nav-link">
+            <button className="nav-link" onClick={()=> navigate("/services")}>
               <Sparkles size={16} />
               Services <ChevronDown className={servicesOpen ? "rotate" : ""} />
             </button>

@@ -1,0 +1,104 @@
+/* Section */
+.why {
+  padding: 60px 20px;
+  background: #eff6ff;
+}
+
+.why-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Header */
+.why-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.why-header h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.why-header p {
+  color: #6b7280;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Grid */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* Card */
+.why-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Icon */
+.why-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.why-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Icon Colors */
+.why-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.why-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.why-icon.purple {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+/* Text */
+.why-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ================= MEDIA QUERIES ================= */
+
+@media (max-width: 992px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-header h2 {
+    font-size: 24px;
+  }
+}
