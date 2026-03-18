@@ -18,7 +18,7 @@ const Navbar = () => {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [careerOpen, setCareerOpen] = useState(false);
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const location = useLocation();
 
@@ -59,13 +59,13 @@ const Navbar = () => {
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
           >
-            <button className="nav-link" onClick={()=> navigate("/services")}>
+            <button className="nav-link" onClick={() => navigate("/services")}>
               <Sparkles size={16} />
               Services <ChevronDown className={servicesOpen ? "rotate" : ""} />
             </button>
             {servicesOpen && (
               <div className="dropdown-menu">
-                <Link to="/cleaning" className="dropdown-item">
+                <Link to="/cleaningPage" className="dropdown-item">
                   <Sparkles size={16} /> Cleaning Services
                 </Link>
                 <Link to="/fumigation" className="dropdown-item">

@@ -1,0 +1,210 @@
+/* MAIN */
+.provider-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #eff6ff, white);
+  font-family: Arial;
+}
+
+/* HEADER */
+.provider-header {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* LAYOUT */
+.provider-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* PROFILE CARD */
+.profile-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  position: sticky;
+  top: 20px;
+}
+
+.image-box {
+  position: relative;
+}
+
+.image-box img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: blue;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* BUTTONS */
+.primary-btn {
+  width: 100%;
+  padding: 10px;
+  background: blue;
+  color: white;
+  border: none;
+  margin-top: 10px;
+}
+
+.secondary-btn {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+/* DETAILS */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  gap: 10px;
+}
+
+.stats div {
+  flex: 1;
+  background: #f1f5f9;
+  padding: 15px;
+  text-align: center;
+}
+
+/* TAGS */
+.tags span {
+  background: #dbeafe;
+  padding: 5px 10px;
+  margin: 5px;
+  display: inline-block;
+}
+
+/* ICON BASE */
+.icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+.icon.small {
+  width: 16px;
+  height: 16px;
+}
+
+.icon.star {
+  color: gold;
+  fill: gold;
+}
+
+.icon.green {
+  color: green;
+}
+
+/* BACK LINK */
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #2563eb;
+}
+
+/* RATING */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.muted {
+  color: #777;
+}
+
+/* INFO */
+.info p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0;
+}
+
+.available {
+  color: green;
+}
+
+/* CERT */
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+/* CALENDAR */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.day {
+  padding: 10px;
+  text-align: center;
+  background: #eee;
+}
+
+.day.active {
+  background: #bbf7d0;
+}
+
+/* REVIEW */
+.review {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+/* MEDIA QUERY */
+@media (max-width: 768px) {
+  .provider-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
