@@ -7,6 +7,7 @@ import { Cleaning } from "../Servicesportion/Cleaning/Cleaning";
 import { CleaningPage } from "../../Pages/Services_Pages/CleaningPage/CleaningPage";
 import { CleaningBookingFlow } from "../../Pages/Services_Pages/CleaningBookingFlow/CleaningBookingFlow";
 import { ProviderProfile } from "../../Pages/Services_Pages/ProviderProfilePage/ProviderProfile";
+import { ServiceDetail } from "../../Pages/Services_Pages/CleaningServicesDetail/ServiceDetail";
 
 const Services = () => {
   return (
@@ -19,6 +20,7 @@ const Services = () => {
           <Route path="/cleaningPage" element={<CleaningPage />} />
           <Route path="/bookingcleaning" element={<CleaningBookingFlow />} />
           <Route path="/providerProfile" element={<ProviderProfile />} />
+          <Route path="/detailpage" element={<ServiceDetail />} />
         </Route>
       </Routes>
     </>
