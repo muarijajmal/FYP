@@ -1,0 +1,121 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import "./FumigationServicesPortion.css";
+import { Bug } from "lucide-react";
+
+const FumigationServicesPortion = () => {
+  const services = [
+    {
+      id: 1,
+      name: "Cockroach Control",
+      description: "Professional cockroach elimination and prevention services",
+      price: "PKR 2,500",
+      image: "cockroach",
+      detailPath: "/fumigation/cockroach-control",
+    },
+    {
+      id: 2,
+      name: "Ant Control",
+      description: "Effective ant colony elimination and barrier treatments",
+      price: "PKR 2,000",
+      image: "ants",
+      detailPath: "/fumigation",
+    },
+    {
+      id: 3,
+      name: "Mosquito Control",
+      description: "Complete mosquito control for indoor and outdoor areas",
+      price: "PKR 3,000",
+      image: "mosquito",
+      detailPath: "/fumigation/mosquito-control",
+    },
+    {
+      id: 4,
+      name: "Rodent Control",
+      description: "Safe and humane rodent removal and prevention",
+      price: "PKR 4,000",
+      image: "rodent",
+      detailPath: "/fumigation/rodent-control",
+    },
+    {
+      id: 5,
+      name: "Termite Treatment",
+      description: "Advanced termite detection and elimination services",
+      price: "PKR 5,500",
+      image: "termites",
+      detailPath: "/fumigation/termite-treatment",
+    },
+    {
+      id: 6,
+      name: "Bed Bug Treatment",
+      description: "Comprehensive bed bug extermination and prevention",
+      price: "PKR 4,500",
+      image: "bed-bugs",
+      detailPath: "/fumigation/bed-bug-treatment",
+    },
+    {
+      id: 7,
+      name: "Bee / Wasp Removal",
+      description: "Safe bee and wasp nest removal by certified experts",
+      price: "PKR 3,500",
+      image: "bees",
+      detailPath: "/fumigation",
+    },
+    {
+      id: 8,
+      name: "Commercial Fumigation",
+      description: "Large-scale fumigation for commercial properties",
+      price: "PKR 15,000",
+      image: "commercial",
+      detailPath: "/fumigation/commercial-fumigation",
+    },
+  ];
+  return (
+    <>
+      <section className="services-section">
+        <div className="container">
+          {/* Section Header */}
+          <header className="section-header">
+            <h2 className="section-title">Our Fumigation Services</h2>
+            <p className="section-subtitle">
+              Comprehensive pest control solutions for every need
+            </p>
+          </header>
+
+          {/* Services Grid */}
+          <div className="services-grid">
+            {services.map((service) => (
+              <article key={service.id} className="service-card">
+                {/* Icon Area */}
+                <div className="card-icon">
+                  <Bug className="icon" />
+                </div>
+
+                {/* Content */}
+                <div className="card-content">
+                  <h3 className="card-title">{service.name}</h3>
+                  <p className="card-description">{service.description}</p>
+
+                  <div className="card-price">Starting at {service.price}</div>
+
+                  {/* Buttons */}
+                  <div className="card-actions">
+                    <Link to={service.detailPath} className="btn btn-secondary">
+                      View Details
+                    </Link>
+
+                    <Link to="/fumigation/booking" className="btn btn-primary">
+                      Book Now
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export { FumigationServicesPortion };

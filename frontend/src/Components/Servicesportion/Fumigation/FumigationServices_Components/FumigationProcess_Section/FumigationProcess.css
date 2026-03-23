@@ -1,0 +1,114 @@
+/* Section */
+.process-section {
+  padding: 64px 0;
+  background-color: #ffffff;
+}
+
+/* Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.process-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.process-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.process-subtitle {
+  font-size: 1.125rem;
+  color: #4b5563;
+}
+
+/* Grid */
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .process-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Card */
+.process-card {
+  text-align: center;
+}
+
+/* Icon Wrapper */
+.process-icon-wrapper {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+/* Main Icon Circle */
+.process-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #dbeafe;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Icon */
+.icon {
+  width: 40px;
+  height: 40px;
+  color: #2563eb;
+}
+
+/* Step Number Circle */
+.process-step-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 32px;
+  height: 32px;
+  background-color: #2563eb;
+  color: #ffffff;
+
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Title */
+.process-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+/* Description */
+.process-card-description {
+  color: #4b5563;
+}

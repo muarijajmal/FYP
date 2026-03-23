@@ -103,7 +103,7 @@ const TopProviders = () => {
             {/* Sidebar */}
             <aside className="providers-sidebar">
               <div className="filter-box">
-              <FilterSidebar/>
+                <FilterSidebar />
               </div>
             </aside>
 
@@ -174,11 +174,11 @@ const TopProviders = () => {
 
                       {/* Buttons */}
                       <div className="provider-actions">
-                        <Link to={`/cleaning/provider/${provider.id}`}>
+                        <Link to={`/providerProfile`}>
                           <button className="btn-outline">View Profile</button>
                         </Link>
 
-                        <Link to={`/cleaning/booking?provider=${provider.id}`}>
+                        <Link to={`/bookcleaning`}>
                           <button className="btn-primary">Book Now</button>
                         </Link>
                       </div>

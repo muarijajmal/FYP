@@ -1,0 +1,105 @@
+/* Section */
+.cta-section {
+  padding: 80px 0;
+  background: linear-gradient(to right, #2563eb, #1e40af);
+  color: #ffffff;
+}
+
+/* Container (max-w-4xl) */
+.cta-container {
+  max-width: 896px;
+  margin: 0 auto;
+  padding: 0 16px;
+  text-align: center;
+}
+
+/* Content */
+.cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Title */
+.cta-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* Description */
+.cta-description {
+  font-size: 1.25rem;
+  margin-bottom: 32px;
+  color: #dbeafe;
+}
+
+/* Button Wrapper */
+.cta-action {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* Button */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #2563eb;
+  padding: 16px 32px;
+  border-radius: 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #eff6ff;
+}
+
+/* Features */
+.cta-features {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  color: #dbeafe;
+}
+
+/* Feature Item */
+.cta-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Icon */
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ================= MEDIA QUERIES (LAST) ================= */
+
+@media (min-width: 640px) {
+  .cta-action {
+    flex-direction: row;
+  }
+
+  .cta-features {
+    flex-direction: row;
+    gap: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .cta-title {
+    font-size: 2.5rem;
+  }
+}

@@ -1,8 +1,7 @@
 import React from "react";
 import { ArrowLeft, CheckCircle, Star, Calendar } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import "./ServiceDetailHeader.css"
-
+import "./ServiceDetailHeader.css";
 
 const ServiceDetailHeader = () => {
   const { categoryId } = useParams();
@@ -150,7 +149,7 @@ const ServiceDetailHeader = () => {
         {/* Back Navigation */}
         <nav className="service-nav">
           <div className="container">
-            <Link to="/cleaning" className="back-link">
+            <Link to="/cleaningPage" className="back-link">
               <ArrowLeft className="icon" />
               Back to Services
             </Link>

@@ -1,0 +1,175 @@
+/* Section */
+.pricing-section {
+  padding: 64px 0;
+}
+
+/* Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.pricing-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.pricing-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.pricing-subtitle {
+  font-size: 1.125rem;
+  color: #4b5563;
+}
+
+/* Grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+/* Card */
+.pricing-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover */
+.pricing-card:hover {
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Active (selected) */
+.pricing-card.active {
+  transform: scale(1.05);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+  outline: 2px solid #2563eb;
+}
+
+/* Popular (not selected) */
+.pricing-card.popular {
+  outline: 2px solid #60a5fa;
+}
+
+/* Badge */
+.popular-badge {
+  background: #2563eb;
+  color: #ffffff;
+  text-align: center;
+  padding: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Content */
+.pricing-content {
+  padding: 32px;
+}
+
+/* Name */
+.package-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+/* Description */
+.package-description {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 16px;
+}
+
+/* Price */
+.package-price {
+  margin-bottom: 24px;
+}
+
+.price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.per {
+  color: #4b5563;
+  margin-left: 8px;
+}
+
+/* Features */
+.features-list {
+  list-style: none;
+  margin-bottom: 32px;
+  padding: 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+/* Icon */
+.icon {
+  width: 20px;
+  height: 20px;
+  color: #22c55e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Button */
+.choose-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+/* Button Variants */
+.choose-btn.primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.choose-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.choose-btn.secondary {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.choose-btn.secondary:hover {
+  background: #e5e7eb;
+}
+
+/* ================= MEDIA QUERIES ================= */
+
+@media (min-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
