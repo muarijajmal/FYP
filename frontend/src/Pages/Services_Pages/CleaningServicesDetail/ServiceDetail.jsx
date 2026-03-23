@@ -5,6 +5,7 @@ const ServiceDetail = () => {
   return (
     <>
       <ServiceDetailHeader/>
+      
     </>
   )
 }
