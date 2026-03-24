@@ -7,6 +7,7 @@ import { CleaningBookingFlow } from "../../Pages/Services_Pages/CleaningBookingF
 import { ProviderProfile } from "../../Pages/Services_Pages/ProviderProfilePage/ProviderProfile";
 import { ServiceDetail } from "../../Pages/Services_Pages/CleaningServicesDetail/ServiceDetail";
 import { FumigationServices } from "../../Pages/Services_Pages/Fumigation_Pages/FumigationHomePage/FumigationServices";
+import { FumigationBooking } from "../../Pages/Services_Pages/Fumigation_Pages/FumigationBookingPage/FumigationBooking";
 
 const Services = () => {
   return (
@@ -15,6 +16,7 @@ const Services = () => {
         <Route element={<MainLayout />}>
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/fumigationPage" element={<FumigationServices />} />
+          <Route path="/fumigationBooking" element={<FumigationBooking />} />
           {/* <Route path="/cleaning" element={<Cleaning />} /> */}
           <Route path="/cleaningPage" element={<CleaningPage />} />
           <Route path="/bookcleaning" element={<CleaningBookingFlow />} />
