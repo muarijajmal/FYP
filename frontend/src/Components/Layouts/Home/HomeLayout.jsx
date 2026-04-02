@@ -4,7 +4,6 @@ import { MainLayout } from "./MainLayout";
 import { Signup } from "../../Sub_Components/Sign_up/Signup";
 import { Login } from "../../Sub_Components/Login/Login";
 import { HeroSection } from "../../Home_Components/Herosection/HeroSection";
-import { Cleaning } from "../../Servicesportion/Cleaning/Cleaning";
 import { Jobportion } from "../../Servicesportion/Jobs/Jobportion";
 import { Product } from "../../Servicesportion/Products/Product";
 import { Freelancerportion } from "../../Home_Components/Freelancersreview/Freelancerportion";
@@ -21,7 +20,6 @@ const HomeLayout = () => {
           <Route path="/" element={<Homepage />} />
           <Route path="/product" element={<Product />} />
           <Route path="/jobportion" element={<Jobportion />} />
-          <Route path="/cleaning" element={<Cleaning />} />
           <Route path="/herosection" element={<HeroSection />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />

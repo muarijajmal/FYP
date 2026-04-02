@@ -68,7 +68,7 @@ const Navbar = () => {
                 <Link to="/cleaningPage" className="dropdown-item">
                   <Sparkles size={16} /> Cleaning Services
                 </Link>
-                <Link to="/fumigation" className="dropdown-item">
+                <Link to="/fumigationPage" className="dropdown-item">
                   <Sparkles size={16} />
                   Fumigation Services
                 </Link>

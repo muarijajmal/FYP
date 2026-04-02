@@ -104,7 +104,7 @@ const FumigationServicesPortion = () => {
                       View Details
                     </Link>
 
-                    <Link to="/fumigation/booking" className="btn btn-primary">
+                    <Link to="/fumigationBooking" className="btn btn-primary">
                       Book Now
                     </Link>
                   </div>

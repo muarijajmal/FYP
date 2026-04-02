@@ -99,7 +99,7 @@ const FumigationPricing = () => {
 
                     {/* Button */}
                     <Link
-                      to="/fumigation/booking"
+                      to="/fumigationBooking"
                       className={`choose-btn ${
                         isSelected ? "primary" : "secondary"
                       }`}

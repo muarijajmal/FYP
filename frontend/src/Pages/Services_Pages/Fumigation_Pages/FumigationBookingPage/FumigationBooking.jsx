@@ -14,7 +14,19 @@ import {
   Phone,
   Mail,
 } from "lucide-react";
+
 const FumigationBooking = () => {
+  const SERVICE_TYPES = [
+    "Cockroach Control",
+    "Termite Treatment",
+    "Rodent Control",
+    "Bed Bug Treatment",
+    "Mosquito Control",
+    "Commercial Fumigation",
+  ];
+
+  const PROPERTY_TYPES = ["Home", "Apartment", "Office", "Commercial"];
+
   const [currentStep, setCurrentStep] = useState(1);
   const [bookingData, setBookingData] = useState({
     serviceType: "",
@@ -30,42 +42,15 @@ const FumigationBooking = () => {
     email: "",
   });
 
-  const serviceTypes = [
-    "Cockroach Control",
-    "Termite Treatment",
-    "Rodent Control",
-    "Bed Bug Treatment",
-    "Mosquito Control",
-    "Commercial Fumigation",
-  ];
+   const timeSlots = ["8:00 AM - 10:00 AM", "10:00 AM - 12:00 PM", "12:00 PM - 2:00 PM", "2:00 PM - 4:00 PM", "4:00 PM - 6:00 PM"];
 
-  const propertyTypes = ["Home", "Apartment", "Office", "Commercial"];
-  const timeSlots = [
-    "8:00 AM - 10:00 AM",
-    "10:00 AM - 12:00 PM",
-    "12:00 PM - 2:00 PM",
-    "2:00 PM - 4:00 PM",
-    "4:00 PM - 6:00 PM",
-  ];
+  const update = (field, value) =>
+    setBookingData((prev) => ({ ...prev, [field]: value }));
 
-  const handleInputChange = () => {
-    setBookingData({ ...bookingData, [field]: value });
-  };
-
-  const nextStep = () => {
-    if (currentStep < 5) {
-      setCurrentStep(currentStep + 1);
-    }
-  };
-
-  const prevStep = () => {
-    if (currentStep > 1) {
-      setCurrentStep(currentStep - 1);
-    }
-  };
+  const nextStep = () => currentStep < 5 && setCurrentStep((s) => s + 1);
+  const prevStep = () => currentStep > 1 && setCurrentStep((s) => s - 1);
 
   const handleSubmit = () => {
-    // Handle booking submission
     console.log("Booking submitted:", bookingData);
     alert("Booking request submitted successfully!");
   };
@@ -92,34 +77,30 @@ const FumigationBooking = () => {
     }
   };
 
+  const todayStr = new Date().toISOString().split("T")[0];
+
   return (
     <>
-      <header className="booking-header">
+      <main className="booking-page">
         <div className="booking-container">
-          <div className="header-content">
-            <h1 className="header-title">Book Fumigation Service</h1>
+          {/* ── Page Header ── */}
+          <header className="booking-header">
+            <h1>Book Fumigation Service</h1>
+            <p>Complete the steps below to schedule your fumigation service</p>
+          </header>
 
-            <p className="header-subtitle">
-              Complete the steps below to schedule your fumigation service
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <main className="booking-section">
-        {/* Progress */}
-        <section className="progress-wrapper">
-          <div className="progress">
+          {/* ── Progress Stepper ── */}
+          <nav className="stepper" aria-label="Booking progress">
             {[1, 2, 3, 4, 5].map((step) => (
-              <div key={step} className="progress-step">
-                <div className="progress-circle-wrapper">
+              <div key={step} className="stepper__item">
+                <div className="stepper__node-wrapper">
                   <div
-                    className={`progress-circle ${currentStep >= step ? "active" : ""}`}
+                    className={`stepper__circle ${currentStep >= step ? "stepper__circle--active" : ""}`}
+                    aria-current={currentStep === step ? "step" : undefined}
                   >
-                    {currentStep > step ? <CheckCircle /> : step}
+                    {currentStep > step ? <CheckCircle size={20} /> : step}
                   </div>
-
-                  <span className="progress-label">
+                  <span className="stepper__label">
                     {step === 1 && "Service"}
                     {step === 2 && "Property"}
                     {step === 3 && "Schedule"}
@@ -127,208 +108,333 @@ const FumigationBooking = () => {
                     {step === 5 && "Confirm"}
                   </span>
                 </div>
-
                 {step < 5 && (
                   <div
-                    className={`progress-line ${currentStep > step ? "active" : ""}`}
+                    className={`stepper__connector ${currentStep > step ? "stepper__connector--active" : ""}`}
                   />
                 )}
               </div>
             ))}
-          </div>
-        </section>
+          </nav>
 
-        {/* Content */}
-        <section className="form-card">
-          {/* Step 1 */}
-          {currentStep === 1 && (
-            <section>
-              <h2>Select Fumigation Service</h2>
-              <div className="grid-2">
-                {serviceTypes.map((service) => (
-                  <button
-                    key={service}
-                    onClick={() => handleInputChange("serviceType", service)}
-                    className={`select-card ${
-                      bookingData.serviceType === service ? "selected" : ""
-                    }`}
-                  >
-                    <Bug className="icon" />
-                    <span>{service}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Step 2 */}
-          {currentStep === 2 && (
-            <section>
-              <h2>Property Information</h2>
-
-              <div className="form-group">
-                <label>Property Type</label>
-                <div className="grid-4">
-                  {propertyTypes.map((type) => (
-                    <button
-                      key={type}
-                      onClick={() => handleInputChange("propertyType", type)}
-                      className={`select-card small ${
-                        bookingData.propertyType === type ? "selected" : ""
-                      }`}
-                    >
-                      <Home className="icon" />
-                      <span>{type}</span>
-                    </button>
+          {/* ── Step Card ── */}
+          <section className="step-card" aria-live="polite">
+            {/* Step 1 — Service */}
+            {currentStep === 1 && (
+              <article className="step-section">
+                <h2>Select Fumigation Service</h2>
+                <ul className="service-grid" role="list">
+                  {SERVICE_TYPES.map((service) => (
+                    <li key={service}>
+                      <button
+                        type="button"
+                        onClick={() => update("serviceType", service)}
+                        className={`option-card ${bookingData.serviceType === service ? "option-card--selected" : ""}`}
+                        aria-pressed={bookingData.serviceType === service}
+                      >
+                        <Bug
+                          size={22}
+                          className={
+                            bookingData.serviceType === service
+                              ? "icon--active"
+                              : "icon--muted"
+                          }
+                        />
+                        <span>{service}</span>
+                      </button>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </article>
+            )}
 
-              <div className="form-group">
-                <label>Property Size</label>
-                <input
-                  type="text"
-                  value={bookingData.propertySize}
-                  onChange={(e) =>
-                    handleInputChange("propertySize", e.target.value)
-                  }
-                />
-              </div>
+            {/* Step 2 — Property */}
+            {currentStep === 2 && (
+              <article className="step-section">
+                <h2>Property Information</h2>
 
-              <div className="form-group">
-                <label>Rooms</label>
-                <input
-                  type="number"
-                  value={bookingData.numberOfRooms}
-                  onChange={(e) =>
-                    handleInputChange("numberOfRooms", e.target.value)
-                  }
-                />
-              </div>
+                <fieldset className="field-group">
+                  <legend>Property Type</legend>
+                  <ul className="property-type-grid" role="list">
+                    {PROPERTY_TYPES.map((type) => (
+                      <li key={type}>
+                        <button
+                          type="button"
+                          onClick={() => update("propertyType", type)}
+                          className={`option-card option-card--compact ${bookingData.propertyType === type ? "option-card--selected" : ""}`}
+                          aria-pressed={bookingData.propertyType === type}
+                        >
+                          <Home
+                            size={18}
+                            className={
+                              bookingData.propertyType === type
+                                ? "icon--active"
+                                : "icon--muted"
+                            }
+                          />
+                          <span>{type}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </fieldset>
 
-              <div className="form-group">
-                <label>
-                  <MapPin /> Address
-                </label>
-                <textarea
-                  value={bookingData.address}
-                  onChange={(e) => handleInputChange("address", e.target.value)}
-                />
-              </div>
-            </section>
-          )}
+                <fieldset className="field-group">
+                  <legend>Property Size (sq ft)</legend>
+                  <input
+                    type="text"
+                    value={bookingData.propertySize}
+                    onChange={(e) => update("propertySize", e.target.value)}
+                    placeholder="e.g., 1500"
+                    className="text-input"
+                  />
+                </fieldset>
 
-          {/* Step 3 */}
-          {currentStep === 3 && (
-            <section>
-              <h2>Schedule Service</h2>
+                <fieldset className="field-group">
+                  <legend>Number of Rooms</legend>
+                  <input
+                    type="number"
+                    value={bookingData.numberOfRooms}
+                    onChange={(e) => update("numberOfRooms", e.target.value)}
+                    placeholder="e.g., 4"
+                    className="text-input"
+                  />
+                </fieldset>
 
-              <div className="form-group">
-                <label>
-                  <Calendar /> Date
-                </label>
-                <input
-                  type="date"
-                  value={bookingData.preferredDate}
-                  onChange={(e) =>
-                    handleInputChange("preferredDate", e.target.value)
-                  }
-                />
-              </div>
+                <fieldset className="field-group">
+                  <legend>
+                    <MapPin size={14} aria-hidden="true" /> Address / Location
+                  </legend>
+                  <textarea
+                    value={bookingData.address}
+                    onChange={(e) => update("address", e.target.value)}
+                    placeholder="Enter your complete address"
+                    rows={3}
+                    className="textarea-input"
+                  />
+                </fieldset>
+              </article>
+            )}
 
-              <div className="form-group">
-                <label>
-                  <Clock /> Time
-                </label>
-                <div className="grid-2">
-                  {timeSlots.map((slot) => (
-                    <button
-                      key={slot}
-                      onClick={() => handleInputChange("preferredTime", slot)}
-                      className={`select-card small ${
-                        bookingData.preferredTime === slot ? "selected" : ""
-                      }`}
-                    >
-                      {slot}
-                    </button>
-                  ))}
-                </div>
-              </div>
+            {/* Step 3 — Schedule */}
+            {currentStep === 3 && (
+              <article className="step-section">
+                <h2>Schedule Service</h2>
 
-              <textarea
-                value={bookingData.specialInstructions}
-                onChange={(e) =>
-                  handleInputChange("specialInstructions", e.target.value)
-                }
-              />
-            </section>
-          )}
+                <fieldset className="field-group">
+                  <legend>
+                    <Calendar size={14} aria-hidden="true" /> Preferred Date
+                  </legend>
+                  <input
+                    type="date"
+                    value={bookingData.preferredDate}
+                    onChange={(e) => update("preferredDate", e.target.value)}
+                    min={todayStr}
+                    className="text-input"
+                  />
+                </fieldset>
 
-          {/* Step 4 */}
-          {currentStep === 4 && (
-            <section>
-              <h2>Contact Details</h2>
+                <fieldset className="field-group">
+                  <legend>
+                    <Clock size={14} aria-hidden="true" /> Preferred Time
+                  </legend>
+                  <ul className="time-grid" role="list">
+                    {timeSlots.map((slot) => (
+                      <li key={slot}>
+                        <button
+                          type="button"
+                          onClick={() => update("preferredTime", slot)}
+                          className={`option-card option-card--time ${bookingData.preferredTime === slot ? "option-card--selected" : ""}`}
+                          aria-pressed={bookingData.preferredTime === slot}
+                        >
+                          {slot}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </fieldset>
 
-              <input
-                type="text"
-                placeholder="Name"
-                value={bookingData.fullName}
-                onChange={(e) => handleInputChange("fullName", e.target.value)}
-              />
+                <fieldset className="field-group">
+                  <legend>Special Instructions (Optional)</legend>
+                  <textarea
+                    value={bookingData.specialInstructions}
+                    onChange={(e) =>
+                      update("specialInstructions", e.target.value)
+                    }
+                    placeholder="Any special instructions or requirements"
+                    rows={4}
+                    className="textarea-input"
+                  />
+                </fieldset>
+              </article>
+            )}
 
-              <input
-                type="tel"
-                placeholder="Phone"
-                value={bookingData.phoneNumber}
-                onChange={(e) =>
-                  handleInputChange("phoneNumber", e.target.value)
-                }
-              />
+            {/* Step 4 — Contact */}
+            {currentStep === 4 && (
+              <article className="step-section">
+                <h2>Contact Details</h2>
 
-              <input
-                type="email"
-                placeholder="Email"
-                value={bookingData.email}
-                onChange={(e) => handleInputChange("email", e.target.value)}
-              />
-            </section>
-          )}
+                <fieldset className="field-group">
+                  <legend>
+                    <User size={14} aria-hidden="true" /> Full Name
+                  </legend>
+                  <input
+                    type="text"
+                    value={bookingData.fullName}
+                    onChange={(e) => update("fullName", e.target.value)}
+                    placeholder="Enter your full name"
+                    className="text-input"
+                    autoComplete="name"
+                  />
+                </fieldset>
 
-          {/* Step 5 */}
-          {currentStep === 5 && (
-            <section>
-              <h2>Booking Summary</h2>
-              <pre>{JSON.stringify(bookingData, null, 2)}</pre>
-            </section>
-          )}
-        </section>
+                <fieldset className="field-group">
+                  <legend>
+                    <Phone size={14} aria-hidden="true" /> Phone Number
+                  </legend>
+                  <input
+                    type="tel"
+                    value={bookingData.phoneNumber}
+                    onChange={(e) => update("phoneNumber", e.target.value)}
+                    placeholder="Enter your phone number"
+                    className="text-input"
+                    autoComplete="tel"
+                  />
+                </fieldset>
 
-        {/* Navigation */}
-        <footer className="nav-buttons">
-          {currentStep > 1 && (
-            <button onClick={prevStep} className="btn secondary">
-              <ChevronLeft /> Previous
-            </button>
-          )}
+                <fieldset className="field-group">
+                  <legend>
+                    <Mail size={14} aria-hidden="true" /> Email Address
+                  </legend>
+                  <input
+                    type="email"
+                    value={bookingData.email}
+                    onChange={(e) => update("email", e.target.value)}
+                    placeholder="Enter your email address"
+                    className="text-input"
+                    autoComplete="email"
+                  />
+                </fieldset>
+              </article>
+            )}
 
-          <Link to="/fumigation" className="cancel-link">
-            Cancel
-          </Link>
+            {/* Step 5 — Confirmation */}
+            {currentStep === 5 && (
+              <article className="step-section">
+                <h2>Booking Summary</h2>
 
-          {currentStep < 5 ? (
-            <button
-              onClick={nextStep}
-              disabled={!isStepValid()}
-              className="btn primary"
-            >
-              Next <ChevronRight />
-            </button>
-          ) : (
-            <button onClick={handleSubmit} className="btn success">
-              <CheckCircle /> Confirm
-            </button>
-          )}
-        </footer>
+                <section className="summary-block summary-block--accent">
+                  <h3>Service Details</h3>
+                  <dl>
+                    <div className="summary-row">
+                      <dt>Service Type</dt>
+                      <dd>{bookingData.serviceType}</dd>
+                    </div>
+                    <div className="summary-row">
+                      <dt>Property Type</dt>
+                      <dd>{bookingData.propertyType}</dd>
+                    </div>
+                    <div className="summary-row">
+                      <dt>Property Size</dt>
+                      <dd>{bookingData.propertySize} sq ft</dd>
+                    </div>
+                    <div className="summary-row">
+                      <dt>Number of Rooms</dt>
+                      <dd>{bookingData.numberOfRooms}</dd>
+                    </div>
+                  </dl>
+                </section>
+
+                <section className="summary-block">
+                  <h3>Schedule</h3>
+                  <dl>
+                    <div className="summary-row">
+                      <dt>Date</dt>
+                      <dd>{bookingData.preferredDate}</dd>
+                    </div>
+                    <div className="summary-row">
+                      <dt>Time</dt>
+                      <dd>{bookingData.preferredTime}</dd>
+                    </div>
+                  </dl>
+                </section>
+
+                <section className="summary-block">
+                  <h3>Contact Information</h3>
+                  <dl>
+                    <div className="summary-row">
+                      <dt>Name</dt>
+                      <dd>{bookingData.fullName}</dd>
+                    </div>
+                    <div className="summary-row">
+                      <dt>Phone</dt>
+                      <dd>{bookingData.phoneNumber}</dd>
+                    </div>
+                    <div className="summary-row">
+                      <dt>Email</dt>
+                      <dd>{bookingData.email}</dd>
+                    </div>
+                  </dl>
+                </section>
+
+                <section className="summary-block">
+                  <h3>Address</h3>
+                  <address>{bookingData.address}</address>
+                </section>
+
+                {bookingData.specialInstructions && (
+                  <section className="summary-block">
+                    <h3>Special Instructions</h3>
+                    <p>{bookingData.specialInstructions}</p>
+                  </section>
+                )}
+              </article>
+            )}
+          </section>
+
+          {/* ── Navigation Buttons ── */}
+          <footer className="booking-footer">
+            <div className="booking-footer__prev">
+              {currentStep > 1 && (
+                <button
+                  type="button"
+                  onClick={prevStep}
+                  className="btn btn--outline"
+                >
+                  <ChevronLeft size={18} aria-hidden="true" />
+                  Previous
+                </button>
+              )}
+            </div>
+
+            <Link to="/fumigationPage" className="booking-footer__cancel">
+              Cancel
+            </Link>
+
+            <div className="booking-footer__next">
+              {currentStep < 5 ? (
+                <button
+                  type="button"
+                  onClick={nextStep}
+                  disabled={!isStepValid()}
+                  className="btn btn--primary"
+                >
+                  Next
+                  <ChevronRight size={18} aria-hidden="true" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleSubmit}
+                  className="btn btn--success"
+                >
+                  <CheckCircle size={18} aria-hidden="true" />
+                  Confirm Booking
+                </button>
+              )}
+            </div>
+          </footer>
+        </div>
       </main>
     </>
   );

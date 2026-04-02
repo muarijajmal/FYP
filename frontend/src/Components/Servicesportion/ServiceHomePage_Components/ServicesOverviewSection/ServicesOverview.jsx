@@ -36,7 +36,7 @@ const ServicesOverview = () => {
                   <li>Specialized Cleaning</li>
                 </ul>
 
-                <Link to="/cleaning" className="service-btn">
+                <Link to="/cleaningPage" className="service-btn">
                   Explore Cleaning Services
                   <ArrowRight size={18} />
                 </Link>
@@ -64,7 +64,7 @@ const ServicesOverview = () => {
                   <li>Specialized Pest Solutions</li>
                 </ul>
 
-                <Link to="/fumigation" className="service-btn green">
+                <Link to="/fumigationPage" className="service-btn green">
                   Explore Fumigation Services
                   <ArrowRight size={18} />
                 </Link>
