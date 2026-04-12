@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Sparkles, Search, MapPin, Calendar } from "lucide-react";
-import "./CleaningHero.css"
-
+import './CleaningHero.css'
 const CleaningHero = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [location, setLocation] = useState("");
@@ -18,18 +17,18 @@ const CleaningHero = () => {
   return (
     <>
       <main className="hero">
-        <section className="hero_container">
+        <section className="hero-container">
           {/* Heading */}
-          <header className="hero__header">
-            <div className="hero_title">
-              <Sparkles className="hero__icon" />
+          <header className="hero-header">
+            <div className="hero-title">
+              <Sparkles className="hero-icon" />
               <h1>Professional & Verified Cleaning Services</h1>
             </div>
-            <p className="hero__subtitle">at Your Doorstep</p>
+            <p className="hero-subtitle">at Your Doorstep</p>
           </header>
 
           {/* Search Form */}
-          <section className="hero__search">
+          <section className="hero-search">
             <form className="search-form" onSubmit={(e) => e.preventDefault()}>
               {/* Service */}
               <div className="form-group">

@@ -2,7 +2,6 @@ import React from "react";
 import "./ServiceCallToAction.css";
 import { Link } from "react-router-dom";
 
-
 const ServiceCallToAction = () => {
   return (
     <>
@@ -13,13 +12,11 @@ const ServiceCallToAction = () => {
 
         <div className="cta-buttons">
           <div className="cta-btn">
-            <Link to="/cleaning">Book Cleaning</Link>
+            <Link to="/cleaningPage">Book Cleaning</Link>
           </div>
           <div className="cta-btn">
-            <Link to="/fumigation"> Book Fumigation</Link>
+            <Link to="/fumigationPage"> Book Fumigation</Link>
           </div>
-
-          
         </div>
       </section>
     </>

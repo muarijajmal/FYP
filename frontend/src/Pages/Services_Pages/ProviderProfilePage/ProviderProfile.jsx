@@ -12,7 +12,7 @@ import {
   Shield,
   MessageCircle,
 } from "lucide-react";
-import "./ProviderProfile.css"
+import "./ProviderProfile.css";
 
 const ProviderProfile = () => {
   const { providerId } = useParams();
@@ -94,13 +94,16 @@ const ProviderProfile = () => {
   // Simple calendar days
   const daysInMonth = 30;
   const availableDays = [5, 6, 7, 12, 13, 14, 19, 20, 21, 26, 27, 28];
+
   return (
     <>
       <main className="provider-container">
         {/* HEADER */}
         <header className="provider-header">
-          <ArrowLeft className="icon" />
-          <Link to="/cleaning">← Back</Link>
+          <Link to="/cleaningPage" className="back-link">
+            <ArrowLeft size={16} />
+            Back
+          </Link>
         </header>
 
         <section className="provider-layout">
@@ -108,20 +111,30 @@ const ProviderProfile = () => {
           <aside className="profile-card">
             <div className="image-box">
               <img src={provider.image} alt={provider.name} />
-              <CheckCircle className="icon small" />
               {provider.verified && <span className="badge">Verified</span>}
             </div>
 
             <h1>{provider.name}</h1>
 
             <p className="rating">
-              <Star className="icon star" />
-              {provider.rating} ({provider.reviews})
+              <Star className=" star" />
+              {provider.rating} ({provider.reviews} reviews)
             </p>
-            <MapPin className="icon small" />
-            <p>{provider.location}</p>
-            <Briefcase className="icon small" />
-            <p>{provider.experience}</p>
+
+            <div className="info">
+              <p>
+                <MapPin className=" small" />
+                {provider.location}
+              </p>
+              <p>
+                <Briefcase className=" small" />
+                {provider.experience} experience
+              </p>
+              <p className="available">
+                <Clock className=" small" />
+                {provider.availability}
+              </p>
+            </div>
 
             <h2 className="price">${provider.pricePerHour}/hr</h2>
 
@@ -130,7 +143,7 @@ const ProviderProfile = () => {
             </Link>
 
             <button className="secondary-btn">
-              <MessageCircle className="icon small" />
+              <MessageCircle className=" small" />
               Message
             </button>
           </aside>
@@ -145,14 +158,23 @@ const ProviderProfile = () => {
 
             {/* STATS */}
             <section className="stats">
-              <div>{provider.completedJobs} Jobs</div>
-              <div>{provider.rating} Rating</div>
-              <div>{provider.experience}</div>
+              <div>
+                <strong>{provider.completedJobs}</strong>
+                <p>Jobs Completed</p>
+              </div>
+              <div>
+                <strong>{provider.rating}</strong>
+                <p>Rating</p>
+              </div>
+              <div>
+                <strong>{provider.experience}</strong>
+                <p>Experience</p>
+              </div>
             </section>
 
             {/* SKILLS */}
             <article className="card">
-              <h2>Skills</h2>
+              <h2>Skills & Services</h2>
               <div className="tags">
                 {provider.skills.map((s, i) => (
                   <span key={i}>{s}</span>
@@ -160,9 +182,22 @@ const ProviderProfile = () => {
               </div>
             </article>
 
+            {/* CERTIFICATIONS */}
+            <article className="card">
+              <h2>Certifications</h2>
+              <div className="cert-list">
+                {provider.certifications.map((cert, i) => (
+                  <div key={i} className="cert">
+                    <Shield className=" small green" />
+                    <span>{cert}</span>
+                  </div>
+                ))}
+              </div>
+            </article>
+
             {/* GALLERY */}
             <article className="card">
-              <h2>Gallery</h2>
+              <h2>Work Gallery</h2>
               <div className="gallery">
                 {gallery.map((img, i) => (
                   <img key={i} src={img} alt="work" />
@@ -172,15 +207,16 @@ const ProviderProfile = () => {
 
             {/* CALENDAR */}
             <article className="card">
-              <h2>Availability</h2>
+              <h2>Availability Calendar</h2>
 
               <select
+                className="month-select"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(Number(e.target.value))}
               >
-                <option value={0}>Jan</option>
-                <option value={1}>Feb</option>
-                <option value={2}>Mar</option>
+                <option value={0}>January</option>
+                <option value={1}>February</option>
+                <option value={2}>March</option>
               </select>
 
               <div className="calendar">
@@ -188,7 +224,10 @@ const ProviderProfile = () => {
                   const day = i + 1;
                   const available = availableDays.includes(day);
                   return (
-                    <div key={day} className={available ? "day active" : "day"}>
+                    <div
+                      key={day}
+                      className={available ? "day available" : "day"}
+                    >
                       {day}
                     </div>
                   );
@@ -198,13 +237,18 @@ const ProviderProfile = () => {
 
             {/* REVIEWS */}
             <article className="card">
-              <h2>Reviews</h2>
+              <h2>Customer Reviews</h2>
               {reviews.map((r) => (
                 <div key={r.id} className="review">
-                  <strong>{r.author}</strong>
-                  <p>⭐ {r.rating}</p>
-                  <small>{r.date}</small>
-                  <p>{r.comment}</p>
+                  <div className="review-header">
+                    <strong>{r.author}</strong>
+                    <div className="review-rating">
+                      <Star className=" star small" />
+                      <span>{r.rating}</span>
+                    </div>
+                  </div>
+                  <small className="review-date">{r.date}</small>
+                  <p className="review-comment">{r.comment}</p>
                 </div>
               ))}
             </article>

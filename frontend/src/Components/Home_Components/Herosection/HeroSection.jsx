@@ -21,12 +21,12 @@ const HeroSection = () => {
             </p>
 
             <div className="hero-buttons">
-              <Link to="/cleaning" className="btn-primary">
-                Book Cleaning Service
+              <Link to="/services" className="btn-primary">
+                Book Service
                 <ArrowRight size={20} />
               </Link>
 
-              <Link to="/jobs" className="btn-secondary">
+              <Link to="/jobhome" className="btn-secondary">
                 Find Jobs
               </Link>
 

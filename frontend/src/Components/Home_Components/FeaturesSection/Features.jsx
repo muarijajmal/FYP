@@ -7,21 +7,21 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import "./Features.css"
+import "./Features.css";
 
 const Features = () => {
   const features = [
     {
-      title: "Cleaning Services",
-      description: "Book professional home cleaning services easily.",
+      title: "Services",
+      description: "Book professional home services easily.",
       icon: Sparkles,
-      link: "/services/cleaning",
+      link: "/services",
     },
     {
       title: "Find Jobs",
       description: "Explore cleaning and household job opportunities.",
       icon: Briefcase,
-      link: "/jobs",
+      link: "/jobhome",
     },
     {
       title: "Marketplace",

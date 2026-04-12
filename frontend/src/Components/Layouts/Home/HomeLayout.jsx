@@ -3,24 +3,21 @@ import { Routes, Route } from "react-router-dom";
 import { MainLayout } from "./MainLayout";
 import { Signup } from "../../Sub_Components/Sign_up/Signup";
 import { Login } from "../../Sub_Components/Login/Login";
-import { HeroSection } from "../../Home_Components/Herosection/HeroSection";
 import { Jobportion } from "../../Servicesportion/Jobs/Jobportion";
-import { Product } from "../../Servicesportion/Products/Product";
+// import { Product } from "../../Servicesportion/Products/Product";
 import { Freelancerportion } from "../../Home_Components/Freelancersreview/Freelancerportion";
 import { Homepage } from "../../../Pages/Home/Homepage";
 import { Error404 } from "../../Error404/Error404";
-
 
 const HomeLayout = () => {
   return (
     <>
       <Routes>
         <Route element={<MainLayout />}>
-          <Route path="/freelancer" element={<Freelancerportion />} />
           <Route path="/" element={<Homepage />} />
-          <Route path="/product" element={<Product />} />
+          <Route path="/freelancer" element={<Freelancerportion />} />
+          {/* <Route path="/product" element={<Product />} /> */}
           <Route path="/jobportion" element={<Jobportion />} />
-          <Route path="/herosection" element={<HeroSection />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
         </Route>
