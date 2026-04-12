@@ -46,7 +46,7 @@ const FumigationProcess = () => {
                 {/* Icon + Number */}
                 <div className="process-icon-wrapper">
                   <div className="process-icon">
-                    <step.icon className="icon" />
+                    <step.icon size={30}  />
                   </div>
 
                   <div className="process-step-number">{index + 1}</div>

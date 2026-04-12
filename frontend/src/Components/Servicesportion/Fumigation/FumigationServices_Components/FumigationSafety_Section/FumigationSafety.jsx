@@ -1,6 +1,6 @@
 import React from "react";
 import { Shield, CheckCircle, Leaf, Award } from "lucide-react";
-import "./FumigationSafety.css"
+import "./FumigationSafety.css";
 
 const FumigationSafety = () => {
   const safetyFeatures = [
@@ -41,7 +41,7 @@ const FumigationSafety = () => {
               <article key={index} className="safety-card">
                 {/* Icon */}
                 <div className="safety-icon">
-                  <feature.icon className="icon" />
+                  <feature.icon size={35} />
                 </div>
 
                 {/* Content */}

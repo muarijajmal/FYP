@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import "./FumigationBooking.css";
-import { Link } from "react-router";
+import "./FumigationBooking.css"; 
+import { Link } from "react-router-dom";
 import {
   Bug,
   CheckCircle,
@@ -42,7 +42,13 @@ const FumigationBooking = () => {
     email: "",
   });
 
-   const timeSlots = ["8:00 AM - 10:00 AM", "10:00 AM - 12:00 PM", "12:00 PM - 2:00 PM", "2:00 PM - 4:00 PM", "4:00 PM - 6:00 PM"];
+  const timeSlots = [
+    "8:00 AM - 10:00 AM",
+    "10:00 AM - 12:00 PM",
+    "12:00 PM - 2:00 PM",
+    "2:00 PM - 4:00 PM",
+    "4:00 PM - 6:00 PM",
+  ];
 
   const update = (field, value) =>
     setBookingData((prev) => ({ ...prev, [field]: value }));
@@ -83,24 +89,24 @@ const FumigationBooking = () => {
     <>
       <main className="booking-page">
         <div className="booking-container">
-          {/* ── Page Header ── */}
+          {/* Page Header */}
           <header className="booking-header">
             <h1>Book Fumigation Service</h1>
             <p>Complete the steps below to schedule your fumigation service</p>
           </header>
 
-          {/* ── Progress Stepper ── */}
+          {/* Progress Stepper */}
           <nav className="stepper" aria-label="Booking progress">
             {[1, 2, 3, 4, 5].map((step) => (
-              <div key={step} className="stepper__item">
-                <div className="stepper__node-wrapper">
+              <div key={step} className="stepper-item">
+                <div className="stepper-node-wrapper">
                   <div
-                    className={`stepper__circle ${currentStep >= step ? "stepper__circle--active" : ""}`}
+                    className={`stepper-circle ${currentStep >= step ? "stepper-circle-active" : ""}`}
                     aria-current={currentStep === step ? "step" : undefined}
                   >
                     {currentStep > step ? <CheckCircle size={20} /> : step}
                   </div>
-                  <span className="stepper__label">
+                  <span className="stepper-label">
                     {step === 1 && "Service"}
                     {step === 2 && "Property"}
                     {step === 3 && "Schedule"}
@@ -110,14 +116,14 @@ const FumigationBooking = () => {
                 </div>
                 {step < 5 && (
                   <div
-                    className={`stepper__connector ${currentStep > step ? "stepper__connector--active" : ""}`}
+                    className={`stepper-connector ${currentStep > step ? "stepper-connector-active" : ""}`}
                   />
                 )}
               </div>
             ))}
           </nav>
 
-          {/* ── Step Card ── */}
+          {/* Step Card */}
           <section className="step-card" aria-live="polite">
             {/* Step 1 — Service */}
             {currentStep === 1 && (
@@ -129,15 +135,15 @@ const FumigationBooking = () => {
                       <button
                         type="button"
                         onClick={() => update("serviceType", service)}
-                        className={`option-card ${bookingData.serviceType === service ? "option-card--selected" : ""}`}
+                        className={`option-card ${bookingData.serviceType === service ? "option-card-selected" : ""}`}
                         aria-pressed={bookingData.serviceType === service}
                       >
                         <Bug
                           size={22}
                           className={
                             bookingData.serviceType === service
-                              ? "icon--active"
-                              : "icon--muted"
+                              ? "icon-active"
+                              : "icon-muted"
                           }
                         />
                         <span>{service}</span>
@@ -161,15 +167,15 @@ const FumigationBooking = () => {
                         <button
                           type="button"
                           onClick={() => update("propertyType", type)}
-                          className={`option-card option-card--compact ${bookingData.propertyType === type ? "option-card--selected" : ""}`}
+                          className={`option-card option-card-compact ${bookingData.propertyType === type ? "option-card-selected" : ""}`}
                           aria-pressed={bookingData.propertyType === type}
                         >
                           <Home
                             size={18}
                             className={
                               bookingData.propertyType === type
-                                ? "icon--active"
-                                : "icon--muted"
+                                ? "icon-active"
+                                : "icon-muted"
                             }
                           />
                           <span>{type}</span>
@@ -244,7 +250,7 @@ const FumigationBooking = () => {
                         <button
                           type="button"
                           onClick={() => update("preferredTime", slot)}
-                          className={`option-card option-card--time ${bookingData.preferredTime === slot ? "option-card--selected" : ""}`}
+                          className={`option-card option-card-time ${bookingData.preferredTime === slot ? "option-card-selected" : ""}`}
                           aria-pressed={bookingData.preferredTime === slot}
                         >
                           {slot}
@@ -323,7 +329,7 @@ const FumigationBooking = () => {
               <article className="step-section">
                 <h2>Booking Summary</h2>
 
-                <section className="summary-block summary-block--accent">
+                <section className="summary-block summary-block-accent">
                   <h3>Service Details</h3>
                   <dl>
                     <div className="summary-row">
@@ -392,14 +398,14 @@ const FumigationBooking = () => {
             )}
           </section>
 
-          {/* ── Navigation Buttons ── */}
+          {/* Navigation Buttons */}
           <footer className="booking-footer">
-            <div className="booking-footer__prev">
+            <div className="booking-footer-prev">
               {currentStep > 1 && (
                 <button
                   type="button"
                   onClick={prevStep}
-                  className="btn btn--outline"
+                  className="btn btn-outline"
                 >
                   <ChevronLeft size={18} aria-hidden="true" />
                   Previous
@@ -407,17 +413,17 @@ const FumigationBooking = () => {
               )}
             </div>
 
-            <Link to="/fumigationPage" className="booking-footer__cancel">
+            <Link to="/fumigationPage" className="booking-footer-cancel">
               Cancel
             </Link>
 
-            <div className="booking-footer__next">
+            <div className="booking-footer-next">
               {currentStep < 5 ? (
                 <button
                   type="button"
                   onClick={nextStep}
                   disabled={!isStepValid()}
-                  className="btn btn--primary"
+                  className="btn btn-primary"
                 >
                   Next
                   <ChevronRight size={18} aria-hidden="true" />
@@ -426,7 +432,7 @@ const FumigationBooking = () => {
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="btn btn--success"
+                  className="btn btn-success"
                 >
                   <CheckCircle size={18} aria-hidden="true" />
                   Confirm Booking

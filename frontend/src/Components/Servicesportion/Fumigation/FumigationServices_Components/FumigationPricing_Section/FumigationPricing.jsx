@@ -91,7 +91,9 @@ const FumigationPricing = () => {
                     <ul className="features-list">
                       {pkg.features.map((feature, fIndex) => (
                         <li key={fIndex} className="feature-item">
-                          <CheckCircle className="icon" />
+                          <div className="check-icon">
+                            <CheckCircle />
+                          </div>
                           <span>{feature}</span>
                         </li>
                       ))}
@@ -99,7 +101,7 @@ const FumigationPricing = () => {
 
                     {/* Button */}
                     <Link
-                      to="/fumigationBooking"
+                      to="/fumigation/booking"
                       className={`choose-btn ${
                         isSelected ? "primary" : "secondary"
                       }`}

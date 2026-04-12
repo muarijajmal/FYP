@@ -1,97 +1,224 @@
-/* Section */
+/* Section Styles */
 .safety-section {
-  padding: 64px 0;
-  background-color: #eff6ff; /* blue-50 */
-}
+  padding: 80px 0;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
 
-/* Container */
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
 
-/* Header */
-.safety-header {
-  text-align: center;
-  margin-bottom: 48px;
-}
+    /* Header Styles */
+    .safety-header {
+      text-align: center;
+      margin-bottom: 56px;
 
-.safety-title {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 16px;
-}
+      .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #dbeafe;
+        color: #2563eb;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 16px;
 
-.safety-subtitle {
-  font-size: 1.125rem;
-  color: #4b5563;
-}
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
 
-/* Grid */
-.safety-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
+      .safety-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 12px;
 
-/* Responsive */
-@media (min-width: 768px) {
-  .safety-grid {
-    grid-template-columns: repeat(2, 1fr);
+        /* Responsive title */
+        @media (min-width: 768px) {
+          font-size: 2.5rem;
+        }
+      }
+
+      .safety-subtitle {
+        font-size: 1.125rem;
+        color: #6b7280;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+
+    /* Grid Layout */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+
+      /* Tablet breakpoint */
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* Desktop breakpoint */
+      @media (min-width: 1024px) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      /* Card Styles */
+      .safety-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 28px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f3f4f6;
+
+        /* Hover effect */
+        &:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+          border-color: transparent;
+        }
+
+        /* Icon Container */
+        .safety-icon {
+          width: 70px;
+          height: 70px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 20px;
+          transition: all 0.3s ease;
+
+          .icon {
+            width: 32px;
+            height: 32px;
+            transition: transform 0.3s ease;
+          }
+        }
+
+        /* Hover icon animation */
+        &:hover .safety-icon .icon {
+          transform: scale(1.15);
+        }
+
+        /* Card Title */
+        .safety-card-title {
+          font-size: 1.125rem;
+          font-weight: 700;
+          color: #111827;
+          margin-bottom: 10px;
+        }
+
+        /* Card Description */
+        .safety-card-description {
+          font-size: 0.875rem;
+          color: #6b7280;
+          line-height: 1.5;
+        }
+      }
+    }
+
+    /* Trust Statement */
+    .trust-statement {
+      text-align: center;
+      padding: 32px;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      border-radius: 20px;
+      margin-top: 20px;
+
+      .trust-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+
+        /* Responsive trust text */
+        @media (min-width: 768px) {
+          font-size: 1.125rem;
+        }
+      }
+    }
   }
 }
 
-@media (min-width: 1024px) {
-  .safety-grid {
-    grid-template-columns: repeat(4, 1fr);
+/* Tablet Styles */
+@media (max-width: 768px) {
+  .safety-section {
+    padding: 50px 0;
+
+    .container {
+      .safety-header {
+        margin-bottom: 32px;
+
+        .safety-title {
+          font-size: 1.75rem;
+        }
+
+        .safety-subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      .safety-grid {
+        gap: 16px;
+
+        .safety-card {
+          padding: 20px 16px;
+
+          .safety-icon {
+            width: 56px;
+            height: 56px;
+
+            .icon {
+              width: 26px;
+              height: 26px;
+            }
+          }
+
+          .safety-card-title {
+            font-size: 1rem;
+          }
+        }
+      }
+
+      .trust-statement {
+        padding: 20px;
+
+        .trust-content {
+          font-size: 0.875rem;
+          flex-wrap: wrap;
+          text-align: center;
+        }
+      }
+    }
   }
 }
 
-/* Card */
-.safety-card {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
-  transition: box-shadow 0.3s ease;
-}
-
-/* Hover */
-.safety-card:hover {
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-}
-
-/* Icon Box */
-.safety-icon {
-  width: 56px;
-  height: 56px;
-  background-color: #dbeafe;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
-}
-
-/* Icon */
-.icon {
-  width: 28px;
-  height: 28px;
-  color: #2563eb;
-}
-
-/* Title */
-.safety-card-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #111827;
-  margin-bottom: 8px;
-}
-
-/* Description */
-.safety-card-description {
-  font-size: 0.875rem;
-  color: #4b5563;
+/* Mobile Styles */
+@media (max-width: 480px) {
+  .safety-section {
+    .container {
+      .trust-statement {
+        .trust-content {
+          font-size: 0.75rem;
+          gap: 8px;
+        }
+      }
+    }
+  }
 }

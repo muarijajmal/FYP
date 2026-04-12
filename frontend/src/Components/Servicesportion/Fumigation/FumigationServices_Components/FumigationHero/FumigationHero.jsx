@@ -20,7 +20,7 @@ const FumigationHero = () => {
             </p>
 
             <Link to="/fumigation/booking" className="hero-btn">
-              <Phone className="icon" />
+              <Phone />
               Book Service Now
             </Link>
           </div>

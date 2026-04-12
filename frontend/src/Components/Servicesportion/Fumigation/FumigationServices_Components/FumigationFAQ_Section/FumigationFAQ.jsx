@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
-import "./FumigationFAQ.css"
+import { ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
+import "./FumigationFAQ.css";
 
 const FumigationFAQ = () => {
   const [openFaq, setOpenFaq] = useState(null);
@@ -30,13 +30,28 @@ const FumigationFAQ = () => {
       answer:
         "Preventive fumigation is recommended every 3-6 months. However, frequency depends on your location, property type, and pest history. Our experts will create a custom schedule for you.",
     },
+    {
+      question: "What chemicals do you use?",
+      answer:
+        "We use EPA-approved, eco-friendly chemicals that are safe for humans and pets. All our products are biodegradable and have minimal environmental impact.",
+    },
+    {
+      question: "Do you offer emergency services?",
+      answer:
+        "Yes, we provide 24/7 emergency fumigation services for severe infestations. Call our helpline for immediate assistance.",
+    },
   ];
+
   return (
     <>
       <section className="faq-section">
         <div className="faq-container">
           {/* Header */}
           <header className="faq-header">
+            <div className="header-badge">
+              <HelpCircle size={18} />
+              <span>FAQ</span>
+            </div>
             <h2 className="faq-title">Frequently Asked Questions</h2>
             <p className="faq-subtitle">Got questions? We've got answers</p>
           </header>
@@ -47,28 +62,54 @@ const FumigationFAQ = () => {
               const isOpen = openFaq === index;
 
               return (
-                <article key={index} className="faq-item">
+                <article
+                  key={index}
+                  className={`faq-item ${isOpen ? "open" : ""}`}
+                >
                   {/* Question */}
                   <button
                     className="faq-question"
                     onClick={() => toggleFaq(index)}
+                    aria-expanded={isOpen}
+                    aria-label={`Toggle answer for ${faq.question}`}
                   >
                     <span className="faq-text">{faq.question}</span>
-
                     <ChevronDown
                       className={`faq-icon ${isOpen ? "rotate" : ""}`}
+                      size={20}
                     />
                   </button>
 
                   {/* Answer */}
-                  {isOpen && (
-                    <div className="faq-answer">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
+                  <div
+                    className={`faq-answer-wrapper ${isOpen ? "expanded" : ""}`}
+                  >
+                    {isOpen && (
+                      <div className="faq-answer">
+                        <p>{faq.answer}</p>
+                      </div>
+                    )}
+                  </div>
                 </article>
               );
             })}
+          </div>
+
+          {/* Still have questions */}
+          <div className="still-questions">
+            <div className="questions-content">
+              <MessageCircle size={24} />
+              <div className="questions-text">
+                <h3>Still have questions?</h3>
+                <p>
+                  Can't find the answer you're looking for? Please contact our
+                  support team.
+                </p>
+              </div>
+              <a href="/contact" className="contact-btn">
+                Contact Support
+              </a>
+            </div>
           </div>
         </div>
       </section>

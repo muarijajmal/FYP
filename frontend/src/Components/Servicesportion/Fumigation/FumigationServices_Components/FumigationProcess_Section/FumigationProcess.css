@@ -1,114 +1,302 @@
-/* Section */
+/* // Section */
 .process-section {
-  padding: 64px 0;
-  background-color: #ffffff;
-}
+  padding: 80px 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
 
-/* Container */
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
 
-/* Header */
-.process-header {
-  text-align: center;
-  margin-bottom: 48px;
-}
+    /* // Header */
+    .process-header {
+      text-align: center;
+      margin-bottom: 56px;
 
-.process-title {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 16px;
-}
+      .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #dbeafe;
+        color: #2563eb;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 16px;
 
-.process-subtitle {
-  font-size: 1.125rem;
-  color: #4b5563;
-}
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
 
-/* Grid */
-.process-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-}
+      .process-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 12px;
 
-/* Responsive */
-@media (min-width: 768px) {
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
+        @media (min-width: 768px) {
+          font-size: 2.5rem;
+        }
+      }
+
+      .process-subtitle {
+        font-size: 1.125rem;
+        color: #6b7280;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+
+    /* // Grid */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      position: relative;
+      margin-bottom: 60px;
+
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 48px;
+      }
+
+      @media (min-width: 1024px) {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+      }
+
+      /* // Card */
+      .process-card {
+        text-align: center;
+        position: relative;
+        padding: 20px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        background: white;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+        &:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 20px 25px -12px rgba(37, 99, 235, 0.15);
+
+          .process-icon {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+
+            .icon {
+              color: white;
+              transform: scale(1.1);
+            }
+          }
+
+          .process-step-number {
+            background: #1e40af;
+            transform: scale(1.05);
+          }
+        }
+
+        /* // Icon Wrapper */
+        .process-icon-wrapper {
+          position: relative;
+          margin-bottom: 28px;
+          display: inline-block;
+          width: 100%;
+
+          /* // Main Icon Circle */
+          .process-icon {
+            width: 100px;
+            height: 100px;
+
+            color: #2563eb;
+
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+          }
+
+          /* // Step Number Circle */
+          .process-step-number {
+            position: absolute;
+            bottom: -8px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 32px;
+            height: 32px;
+            background: #2563eb;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+          }
+        }
+
+        /* // Title */
+        .process-card-title {
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: #111827;
+          margin-bottom: 12px;
+        }
+
+        /* // Description */
+        .process-card-description {
+          color: #6b7280;
+          line-height: 1.6;
+          margin-bottom: 16px;
+          font-size: 0.875rem;
+        }
+
+        /* // Footer */
+        .process-card-footer {
+          .process-detail {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: #2563eb;
+            font-weight: 500;
+            background: #eff6ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+          }
+        }
+
+        /* // Connector line (desktop only) */
+        .process-connector {
+          display: none;
+
+          @media (min-width: 1024px) {
+            display: block;
+            position: absolute;
+            top: 50px;
+            right: -30px;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #2563eb, #dbeafe);
+
+            &::after {
+              content: "→";
+              position: absolute;
+              right: -10px;
+              top: -8px;
+              color: #2563eb;
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+
+    /* // Trust Badges */
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding-top: 40px;
+      border-top: 1px solid #e5e7eb;
+      margin-top: 20px;
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #4b5563;
+        padding: 8px 16px;
+        background: #f9fafb;
+        border-radius: 50px;
+
+        svg {
+          color: #2563eb;
+          width: 18px;
+          height: 18px;
+        }
+
+        &:hover {
+          background: #eff6ff;
+          transform: translateY(-2px);
+          transition: all 0.3s;
+        }
+      }
+    }
   }
 }
 
-@media (min-width: 1024px) {
-  .process-grid {
-    grid-template-columns: repeat(4, 1fr);
+/* // Tablet */
+@media (max-width: 768px) {
+  .process-section {
+    padding: 50px 0;
+
+    .container {
+      .process-header {
+        margin-bottom: 32px;
+
+        .process-title {
+          font-size: 1.75rem;
+        }
+
+        .process-subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      .process-grid {
+        gap: 24px;
+
+        .process-card {
+          padding: 16px;
+
+          .process-icon-wrapper {
+            .process-icon {
+              width: 80px;
+              height: 80px;
+
+              .icon {
+                width: 38px;
+                height: 38px;
+              }
+            }
+          }
+
+          .process-card-title {
+            font-size: 1.125rem;
+          }
+        }
+      }
+
+      .trust-badges {
+        gap: 16px;
+
+        .trust-item {
+          font-size: 12px;
+          padding: 6px 12px;
+        }
+      }
+    }
   }
 }
 
-/* Card */
-.process-card {
-  text-align: center;
-}
-
-/* Icon Wrapper */
-.process-icon-wrapper {
-  position: relative;
-  margin-bottom: 24px;
-}
-
-/* Main Icon Circle */
-.process-icon {
-  width: 80px;
-  height: 80px;
-  background-color: #dbeafe;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;
-}
-
-/* Icon */
-.icon {
-  width: 40px;
-  height: 40px;
-  color: #2563eb;
-}
-
-/* Step Number Circle */
-.process-step-number {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  width: 32px;
-  height: 32px;
-  background-color: #2563eb;
-  color: #ffffff;
-
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-/* Title */
-.process-card-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #111827;
-  margin-bottom: 8px;
-}
-
-/* Description */
-.process-card-description {
-  color: #4b5563;
+/* // Mobile */
+@media (max-width: 480px) {
+  .process-section {
+    .container {
+      .trust-badges {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+    }
+  }
 }

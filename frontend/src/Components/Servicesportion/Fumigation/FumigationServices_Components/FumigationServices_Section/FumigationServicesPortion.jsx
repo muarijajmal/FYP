@@ -88,7 +88,7 @@ const FumigationServicesPortion = () => {
               <article key={service.id} className="service-card">
                 {/* Icon Area */}
                 <div className="card-icon">
-                  <Bug className="icon" />
+                  <Bug />
                 </div>
 
                 {/* Content */}
@@ -104,7 +104,7 @@ const FumigationServicesPortion = () => {
                       View Details
                     </Link>
 
-                    <Link to="/fumigationBooking" className="btn btn-primary">
+                    <Link to="/fumigation/booking" className="btn btn-primary">
                       Book Now
                     </Link>
                   </div>
