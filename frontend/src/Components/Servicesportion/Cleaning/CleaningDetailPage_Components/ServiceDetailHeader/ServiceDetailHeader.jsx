@@ -5,6 +5,7 @@ import "./ServiceDetailHeader.css";
 
 const ServiceDetailHeader = () => {
   const { categoryId } = useParams();
+  console.log("Category ID from URL:", categoryId);
 
   const serviceData = {
     "home-deep-cleaning": {
@@ -150,7 +151,7 @@ const ServiceDetailHeader = () => {
         <nav className="service-nav">
           <div className="container">
             <Link to="/cleaningPage" className="back-link">
-              <ArrowLeft className="icon" />
+              <ArrowLeft />
               Back to Services
             </Link>
           </div>
@@ -167,7 +168,7 @@ const ServiceDetailHeader = () => {
               <div className="features">
                 {service.features.map((feature, index) => (
                   <div key={index} className="feature-item">
-                    <CheckCircle className="icon green" />
+                    <CheckCircle className=" green" />
                     <span>{feature}</span>
                   </div>
                 ))}
@@ -175,12 +176,12 @@ const ServiceDetailHeader = () => {
 
               <div className="meta">
                 <div className="meta-item">
-                  <Star className="icon yellow" />
+                  <Star className="yellow" />
                   <span>4.8+ Average Rating</span>
                 </div>
 
                 <div className="meta-item">
-                  <Calendar className="icon blue" />
+                  <Calendar className="blue" />
                   <span>Flexible Scheduling</span>
                 </div>
               </div>

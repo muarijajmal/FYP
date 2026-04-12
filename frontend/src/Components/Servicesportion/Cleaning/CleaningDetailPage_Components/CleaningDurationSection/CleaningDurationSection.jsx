@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { CheckCircle, Clock } from "lucide-react";
-import "./CleaningDurationSection.css"
+import "./CleaningDurationSection.css";
 
 const CleaningDurationSection = () => {
   const [selectedDuration, setSelectedDuration] = useState(null);
@@ -57,12 +57,12 @@ const CleaningDurationSection = () => {
                 <div className="card-header">
                   <h3>{duration.title}</h3>
                   {selectedDuration === duration.id && (
-                    <CheckCircle className="icon blue" />
+                    <CheckCircle className="blue" />
                   )}
                 </div>
 
                 <div className="time">
-                  <Clock className="icon" />
+                  <Clock />
                   <span>{duration.duration}</span>
                 </div>
 

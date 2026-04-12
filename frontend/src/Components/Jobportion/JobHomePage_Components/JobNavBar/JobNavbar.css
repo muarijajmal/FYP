@@ -19,9 +19,13 @@
         text-transform: capitalize;
         text-decoration: none;
         color: black;
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
     }
   }
+
   .pages {
     display: flex;
     gap: 20px;
@@ -31,8 +35,14 @@
       text-transform: capitalize;
       color: black;
       font-size: 16px;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #2c5f2d;
+      }
     }
   }
+
   .signup-section {
     display: flex;
     gap: 10px;
@@ -47,95 +57,193 @@
         background-color: green;
         color: white;
         cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          background-color: darkgreen;
+        }
       }
     }
+
     .signup,
     .login {
       padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
       a {
         text-decoration: none;
         font-size: 16px;
         color: black;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: #2c5f2d;
+        }
       }
     }
   }
+
   .menu {
     display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
   }
 }
 
 .sidebar {
   display: none;
+  background: rgba(0, 0, 0, 0.6);
+  height: 100vh;
+  width: 300px;
+  position: fixed;
+  top: 0;
+  right: -300px;
+  padding: 20px;
+  /* backdrop-filter: blur(10px); */
+  transition: right 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+
+  .close-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  .sidebar-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    margin-top: 100px;
+    padding: 20px 0;
+
+    a {
+      text-decoration: none;
+      font-size: 18px;
+      color: white;
+      text-transform: capitalize;
+      transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+      padding: 8px 0;
+
+      &:hover {
+        color: #90ee90;
+        padding-left: 10px;
+      }
+    }
+  }
+
+  .sidebar-signup-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+
+    .btn {
+      button {
+        width: 100%;
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: none;
+        text-transform: capitalize;
+        background-color: green;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          background-color: darkgreen;
+        }
+      }
+    }
+
+    .signup,
+    .login {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      a {
+        text-decoration: none;
+        font-size: 16px;
+        color: white;
+        text-transform: capitalize;
+      }
+    }
+  }
+}
+
+.sidebar-open {
+  right: 0;
 }
 
 @media (max-width: 768px) {
   .job-navbar-container {
     height: 7vh;
+    gap: 20px;
+
     .logo {
       h1 {
         font-size: 20px;
-        padding: 0 10px;
+
+        a {
+          font-size: 24px;
+          padding: 0;
+        }
       }
     }
+
     .pages {
       display: none;
     }
+
     .signup-section {
       display: none;
     }
+
     .menu {
-      margin-right: 15px;
-      i {
-        display: block;
-        font-size: 25px;
-        cursor: pointer;
-      }
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 
   .sidebar {
     display: block;
-    background: rgba(0, 0, 0, 0.5);
-    height: 100vh;
-    width: 300px;
-    position: fixed;
-    top: 0;
-    right: -300px;
-    padding: 20px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    transition: 0.3s ease;
-    z-index: 100;
-
-    .close-btn {
-      position: absolute;
-      top: 15px;
-      left: 15px;
-
-      i {
-        font-size: 25px;
-        color: white;
-      }
-    }
-
-    .sidebar-pages {
-      display: block;
-      display: flex;
-      flex-direction: column;
-      justify-content: start;
-      gap: 20px;
-      border: 2px solid white;
-      margin-top: 100px;
-
-      a {
-        text-decoration: none;
-        font-size: 14px;
-        color: black;
-        text-transform: capitalize;
-      }
-    }
-  }
-  .sidebar-open {
-    right: 0;
   }
 }

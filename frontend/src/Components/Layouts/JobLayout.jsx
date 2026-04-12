@@ -20,12 +20,12 @@ const JobLayout = () => {
   return (
     <>
       <Routes>
+        <Route path="/jobhome" element={<JobHome />} />
         <Route path="/dashboard" element={<DashboardEmp />} />
         <Route path="/jobposting" element={<ClientJobPosting />} />
         <Route path="/sidebar" element={<EmpSideBar />} />
         <Route path="/payment" element={<Payment />} />
         <Route path="/emplayout" element={<EmpLayout />} />
-        <Route path="/jobhome" element={<JobHome />} />
         <Route path="/candidateform" element={<CandidateForm />} />
         <Route path="/changepassword" element={<ChangePassword />} />
         <Route path="/profile" element={<ProfileEmp />} />
