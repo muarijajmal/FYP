@@ -1,130 +1,161 @@
-.job-hero {
-  position: relative;
-  width: 100%;
-  height: 500px;
-  overflow: hidden;
-}
+/* variables.module.scss */
+:root {
+  /* Colors */
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #93c5fd;
+  --color-text-white: white;
+  --color-text-light: #dbeafe;
+  --color-bg-white: white;
+  --color-bg-hover: #eff6ff;
 
-/* BACKGROUND IMAGE */
-
-.hero-image-wrapper {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-image-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.5;
-}
-
-/* GRADIENT OVERLAY */
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
+  /* Gradients */
+  --gradient-hero: linear-gradient(
     to right,
     rgba(30, 58, 138, 0.85),
     rgba(30, 64, 175, 0.65)
   );
+
+  /* Spacing */
+  --spacing-xs: 15px;
+  --spacing-sm: 20px;
+  --spacing-md: 32px;
+  --spacing-lg: 40px;
+  --spacing-xl: 80px;
+
+  /* Border Radius */
+  --radius-md: 8px;
+
+  /* Transitions */
+  --transition-default: 0.3s;
+
+  /* Layout */
+  --hero-height-desktop: 500px;
+  --hero-height-mobile: auto;
+  --container-max-width: 1280px;
 }
 
-/* CONTENT */
+/* JobHero.css */
+/* @import "./variables.module"; */
 
-.hero-content {
+.job-hero {
   position: relative;
-  max-width: 1280px;
-  height: 100%;
-  margin: auto;
-  padding: 0 20px;
+  width: 100%;
+  height: var(--hero-height-desktop);
+  overflow: hidden;
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  /* BACKGROUND IMAGE */
+  .hero-image-wrapper {
+    position: absolute;
+    inset: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+    }
+  }
+
+  /* GRADIENT OVERLAY */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-hero);
+  }
+
+  /* CONTENT */
+  .hero-content {
+    position: relative;
+    max-width: var(--container-max-width);
+    height: 100%;
+    margin: auto;
+    padding: 0 var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* HEADING */
+    h1 {
+      font-size: 56px;
+      color: var(--color-text-white);
+      margin-bottom: var(--spacing-sm);
+      max-width: 700px;
+      line-height: 1.2;
+
+      span {
+        color: var(--color-primary-light);
+      }
+    }
+
+    /* TEXT */
+    p {
+      font-size: 20px;
+      color: var(--color-text-white);
+      margin-bottom: var(--spacing-lg);
+      max-width: 600px;
+    }
+
+    /* BUTTONS */
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-xs);
+
+      .btn-primary {
+        padding: 10px var(--spacing-md);
+        margin: 5px 20px 5px 0;
+        background: var(--color-primary);
+        color: var(--color-text-white);
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 500;
+        transition: var(--transition-default);
+
+        &:hover {
+          background: var(--color-primary-dark);
+        }
+      }
+
+      .btn-secondary {
+        padding: 10px var(--spacing-md);
+        margin: 5px 20px;
+        background: var(--color-bg-white);
+        color: var(--color-primary);
+        border-radius: var(--radius-md);
+        border: none;
+        font-size: 18px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition-default);
+
+        &:hover {
+          background: var(--color-bg-hover);
+        }
+      }
+    }
+
+    .jobstate {
+      margin-top: var(--spacing-sm);
+    }
+  }
 }
 
-/* HEADING */
-
-.hero-content h1 {
-  font-size: 56px;
-  color: white;
-  margin-bottom: 20px;
-  max-width: 700px;
-  line-height: 1.2;
-}
-
-.hero-content span {
-  color: #93c5fd;
-}
-
-/* TEXT */
-
-.hero-content p {
-  font-size: 20px;
-  color: #dbeafe;
-  margin-bottom: 40px;
-  max-width: 600px;
-}
-
-/* BUTTONS */
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.btn-primary {
-  padding: 16px 32px;
-  background: #2563eb;
-  color: white;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: 500;
-  transition: 0.3s;
-}
-
-.btn-primary:hover {
-  background: #1d4ed8;
-}
-
-.btn-secondary {
-  padding: 16px 32px;
-  background: white;
-  color: #2563eb;
-  border-radius: 8px;
-  border: none;
-  font-size: 18px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.btn-secondary:hover {
-  background: #eff6ff;
-}
-
-.jobstate{
-
-  margin-top: 20px;
-}
-
-/* RESPONSIVE */
-
+/* RESPONSIVE - MUST be at the end */
 @media (max-width: 900px) {
   .job-hero {
-    height: auto;
-    padding: 80px 0;
-  }
+    height: var(--hero-height-mobile);
+    padding: var(--spacing-xl) 0;
 
-  .hero-content h1 {
-    font-size: 38px;
-  }
+    .hero-content {
+      h1 {
+        font-size: 38px;
+      }
 
-  .hero-content p {
-    font-size: 18px;
+      p {
+        font-size: 18px;
+      }
+    }
   }
 }

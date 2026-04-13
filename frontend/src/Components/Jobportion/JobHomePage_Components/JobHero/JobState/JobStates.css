@@ -13,7 +13,7 @@
 .stat-card {
   background: rgba(255, 255, 255, 0.3);
   border-radius: 10px;
-  padding: 16px;
+  padding: 16px 10px;
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -27,15 +27,16 @@
 .stat-icon {
   width: 20px;
   height: 20px;
-  color: #93c5fd;
+  color: white;
 }
 
-.stat-label {
+.stat-card .stat-label {
   font-size: 14px;
   color: white;
 }
 
 .stat-value {
+  color: white;
   text-align: center;
   font-size: 24px;
   font-weight: 600;
