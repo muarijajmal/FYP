@@ -1,0 +1,249 @@
+/* Order Timeline Styles */
+.order-timeline {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.order-timeline .order-timeline-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 1.5rem;
+}
+
+/* Timeline Container */
+.order-timeline .timeline-container {
+  position: relative;
+}
+
+.order-timeline .timeline-item {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+
+.order-timeline .timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Vertical Line */
+.order-timeline .timeline-line {
+  position: absolute;
+  left: 1.25rem;
+  top: 3rem;
+  width: 0.125rem;
+  height: calc(100% - 2rem);
+  margin-left: -0.0625rem;
+}
+
+.order-timeline .timeline-line-completed {
+  background: #2563eb;
+}
+
+.order-timeline .timeline-line-inactive {
+  background: #e5e7eb;
+}
+
+/* Timeline Icon */
+.order-timeline .timeline-icon {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border-width: 2px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.order-timeline .timeline-icon-completed {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: scale(1.1);
+}
+
+.order-timeline .timeline-icon-inactive {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #9ca3af;
+}
+
+.order-timeline .timeline-icon-svg {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+/* Timeline Content */
+.order-timeline .timeline-content {
+  flex: 1;
+  padding-top: 0.25rem;
+}
+
+.order-timeline .timeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.order-timeline .timeline-status {
+  font-weight: 600;
+}
+
+.order-timeline .timeline-status-completed {
+  color: #111827;
+}
+
+.order-timeline .timeline-status-inactive {
+  color: #6b7280;
+}
+
+.order-timeline .timeline-date {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.order-timeline .timeline-description {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.order-timeline .timeline-description-completed {
+  color: #4b5563;
+}
+
+.order-timeline .timeline-description-inactive {
+  color: #9ca3af;
+}
+
+/* Current Status Badge */
+.order-timeline .current-status-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+}
+
+/* Estimated Delivery */
+.order-timeline .estimated-delivery {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #eff6ff;
+  border-radius: 0.5rem;
+  border: 1px solid #bfdbfe;
+}
+
+.order-timeline .estimated-delivery-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1e3a8a;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.order-timeline .estimated-delivery-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+  color: #2563eb;
+}
+
+.order-timeline .estimated-delivery-text {
+  color: #1d4ed8;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 640px) {
+  .order-timeline {
+    padding: 1rem;
+  }
+
+  .order-timeline .order-timeline-title {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .order-timeline .timeline-item {
+    gap: 0.75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .order-timeline .timeline-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .order-timeline .timeline-line {
+    left: 1rem;
+    top: 2.5rem;
+  }
+
+  .order-timeline .timeline-status {
+    font-size: 0.875rem;
+  }
+
+  .order-timeline .timeline-date {
+    font-size: 0.75rem;
+  }
+
+  .order-timeline .timeline-description {
+    font-size: 0.75rem;
+  }
+
+  .order-timeline .current-status-badge {
+    font-size: 0.6875rem;
+    padding: 0.1875rem 0.625rem;
+  }
+
+  .order-timeline .estimated-delivery {
+    padding: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .order-timeline .estimated-delivery-header {
+    font-size: 0.875rem;
+  }
+
+  .order-timeline .estimated-delivery-text {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-timeline .timeline-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .order-timeline .timeline-status {
+    font-size: 0.813rem;
+  }
+
+  .order-timeline .timeline-date {
+    font-size: 0.688rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .order-timeline {
+    padding: 1.25rem;
+  }
+
+  .order-timeline .timeline-status {
+    font-size: 0.938rem;
+  }
+}

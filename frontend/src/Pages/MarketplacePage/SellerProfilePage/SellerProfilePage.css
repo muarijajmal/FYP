@@ -1,0 +1,608 @@
+/* Seller Profile Page Styles */
+.seller-profile-page {
+  min-height: 100vh;
+  background: #f9fafb;
+}
+
+/* Profile Header */
+.seller-profile-page .profile-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 10px;
+  z-index: 30;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.seller-profile-page .profile-header .profile-header-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .seller-profile-page .profile-header .profile-header-container {
+    padding: 1rem 2rem;
+  }
+}
+
+.seller-profile-page .profile-header .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.seller-profile-page .profile-header .back-link:hover {
+  color: #1d4ed8;
+}
+
+.seller-profile-page .profile-header .back-link .back-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+/* Profile Container */
+.seller-profile-page .profile-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .seller-profile-page .profile-container {
+    padding: 0 2rem;
+  }
+}
+
+/* Banner Section */
+.seller-profile-page .profile-banner-section {
+  background: #ffffff;
+}
+
+.seller-profile-page .banner-wrapper {
+  position: relative;
+  height: 12rem;
+  margin: 0 -1.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .seller-profile-page .banner-wrapper {
+    margin: 0 -2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .seller-profile-page .banner-wrapper {
+    height: 16rem;
+  }
+}
+
+.seller-profile-page .banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seller-profile-page .banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+}
+
+/* Profile Info */
+.seller-profile-page .profile-info-wrapper {
+  position: relative;
+  margin-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.seller-profile-page .profile-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .seller-profile-page .profile-info-content {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+/* Avatar */
+.seller-profile-page .avatar-wrapper {
+  position: relative;
+}
+
+.seller-profile-page .avatar-image {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 1rem;
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+
+.seller-profile-page .avatar-badge {
+  position: absolute;
+  bottom: -0.5rem;
+  right: -0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #10b981;
+  border: 4px solid #ffffff;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seller-profile-page .badge-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+  color: #ffffff;
+}
+
+/* Seller Info */
+.seller-profile-page .seller-info {
+  flex: 1;
+}
+
+.seller-profile-page .seller-name {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .seller-profile-page .seller-name {
+    font-size: 2.25rem;
+  }
+}
+
+.seller-profile-page .seller-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.seller-profile-page .rating-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.seller-profile-page .stars-container {
+  display: flex;
+  align-items: center;
+  margin: 0 10px;
+}
+
+.seller-profile-page .star-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.seller-profile-page .star-filled {
+  fill: #fbbf24;
+  color: #fbbf24;
+}
+
+.seller-profile-page .star-empty {
+  color: #d1d5db;
+  fill: none;
+}
+
+.seller-profile-page .rating-value {
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+.seller-profile-page .reviews-count {
+  color: #6b7280;
+}
+
+.seller-profile-page .location-wrapper,
+.seller-profile-page .date-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6b7280;
+}
+
+.seller-profile-page .location-icon,
+.seller-profile-page .date-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+/* Seller Stats */
+.seller-profile-page .seller-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.seller-profile-page .stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.seller-profile-page .stat-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* Contact Button */
+.seller-profile-page .contact-wrapper {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.seller-profile-page .contact-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.seller-profile-page .contact-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.seller-profile-page .contact-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+/* Tabs Section */
+.seller-profile-page .profile-tabs-section {
+  padding: 2rem 0;
+}
+
+.seller-profile-page .tabs-wrapper {
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 2rem;
+}
+
+.seller-profile-page .tabs-header {
+  display: flex;
+  gap: 2rem;
+}
+
+.seller-profile-page .tab-button {
+  padding: 1rem 0.5rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: all 0.25s ease;
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.seller-profile-page .tab-button:hover {
+  color: #111827;
+}
+
+.seller-profile-page .tab-button-active {
+  color: #2563eb;
+}
+
+.seller-profile-page .tab-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.seller-profile-page .tab-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.seller-profile-page .tab-active-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0.25rem;
+  background: #2563eb;
+  border-radius: 9999px 9999px 0 0;
+}
+
+/* Products Tab */
+.seller-profile-page .products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .seller-profile-page .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .seller-profile-page .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Reviews Tab */
+.seller-profile-page .reviews-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.seller-profile-page .review-card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.seller-profile-page .review-content {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+@media (max-width: 640px) {
+  .seller-profile-page .review-content {
+    flex-direction: column;
+  }
+}
+
+.seller-profile-page .review-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.seller-profile-page .review-details {
+  flex: 1;
+}
+
+.seller-profile-page .review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.seller-profile-page .review-user-name {
+  font-weight: 600;
+  color: #111827;
+}
+
+.seller-profile-page .review-product {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.seller-profile-page .review-date {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.seller-profile-page .review-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.seller-profile-page .review-star {
+  height: 1rem;
+  width: 1rem;
+}
+
+.seller-profile-page .review-star-filled {
+  fill: #fbbf24;
+  color: #fbbf24;
+}
+
+.seller-profile-page .review-star-empty {
+  color: #d1d5db;
+}
+
+.seller-profile-page .review-comment {
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* About Tab */
+.seller-profile-page .about-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.seller-profile-page .about-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.seller-profile-page .about-description {
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.seller-profile-page .about-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .seller-profile-page .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.seller-profile-page .about-commitment,
+.seller-profile-page .about-policies {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+}
+
+.seller-profile-page .about-commitment {
+  background: #eff6ff;
+}
+
+.seller-profile-page .about-policies {
+  background: #f0fdf4;
+}
+
+.seller-profile-page .commitment-title,
+.seller-profile-page .policies-title {
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 0.75rem;
+}
+
+.seller-profile-page .commitment-list,
+.seller-profile-page .policies-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.seller-profile-page .commitment-item,
+.seller-profile-page .policies-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #374151;
+}
+
+.seller-profile-page .commitment-check {
+  color: #2563eb;
+  margin-top: 0.125rem;
+}
+
+.seller-profile-page .policies-check {
+  color: #10b981;
+  margin-top: 0.125rem;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+  .seller-profile-page .seller-name {
+    font-size: 1.5rem;
+  }
+
+  .seller-profile-page .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .seller-profile-page .tabs-header {
+    gap: 1rem;
+  }
+
+  .seller-profile-page .tab-button {
+    font-size: 0.875rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .seller-profile-page .about-card {
+    padding: 1.5rem;
+  }
+
+  .seller-profile-page .about-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .seller-profile-page .seller-details {
+    gap: 0.75rem;
+  }
+
+  .seller-profile-page .star-icon {
+    height: 1rem;
+    width: 1rem;
+  }
+
+  .seller-profile-page .rating-value {
+    font-size: 1rem;
+  }
+
+  .seller-profile-page .location-wrapper,
+  .seller-profile-page .date-wrapper {
+    font-size: 0.875rem;
+  }
+
+  .seller-profile-page .seller-stats {
+    gap: 1rem;
+  }
+
+  .seller-profile-page .stat-value {
+    font-size: 1.125rem;
+  }
+
+  .seller-profile-page .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .seller-profile-page .contact-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .seller-profile-page .products-grid {
+    gap: 1rem;
+  }
+
+  .seller-profile-page .review-card {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .seller-profile-page .profile-container {
+    padding: 0 1rem;
+  }
+
+  .seller-profile-page .products-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .seller-profile-page .about-grid {
+    gap: 1rem;
+  }
+
+  .seller-profile-page .about-commitment,
+  .seller-profile-page .about-policies {
+    padding: 1rem;
+  }
+}

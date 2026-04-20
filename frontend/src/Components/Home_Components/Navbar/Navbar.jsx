@@ -46,8 +46,8 @@ const Navbar = () => {
             Jobs
           </Link>
           <Link
-            className={`nav-link ${isActive("/marketplace") ? "active" : ""}`}
-            to="/marketplace"
+            className={`nav-link ${isActive("/markethomepage") ? "active" : ""}`}
+            to="/markethomepage"
           >
             <ShoppingBag size={16} />
             Marketplace

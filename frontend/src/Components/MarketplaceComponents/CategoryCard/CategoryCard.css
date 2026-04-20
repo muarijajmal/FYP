@@ -1,0 +1,102 @@
+/* CategoryCard Styles */
+.category-card-link {
+  text-decoration: none;
+  display: block;
+}
+
+.category-card {
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+  min-height: 180px;
+}
+
+.category-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Gradient Backgrounds - Fixed */
+.category-card-from-blue-400-to-blue-500 {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+}
+
+.category-card-from-orange-400-to-orange-500 {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+}
+
+.category-card-from-purple-400-to-purple-500 {
+  background: linear-gradient(135deg, #c084fc, #a855f7);
+}
+
+.category-card-from-pink-400-to-pink-500 {
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+}
+
+.category-card-from-green-400-to-green-500 {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+}
+
+.category-card-from-red-400-to-red-500 {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+}
+
+.category-card-from-teal-400-to-teal-500 {
+  background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+}
+
+.category-card-from-indigo-400-to-indigo-500 {
+  background: linear-gradient(135deg, #818cf8, #6366f1);
+}
+
+.category-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+}
+
+.icon-wrapper {
+  width: 4rem;
+  height: 4rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3rem;
+  transition: transform 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  .category-icon {
+    margin-top: 15px;
+    height: 2rem;
+    width: 2rem;
+    color: #2563eb;
+  }
+}
+
+.category-text {
+  margin-top: 0.3rem;
+}
+
+.category-name {
+  width: 14rem;
+  color: black;
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+  background: none;
+  /* text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); */
+}
+
+.category-count {
+  font-size: 0.875rem;
+  color:gray;
+  font-weight: 500;
+}
