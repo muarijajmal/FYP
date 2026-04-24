@@ -16,7 +16,7 @@ const States = () => {
             <article key={stat.label} className="stat-card">
               <h3 className="stat-value">{stat.value}</h3>
 
-              <p className="stat-label">{stat.label}</p>
+              <h4 className="stat-label">{stat.label}</h4>
             </article>
           ))}
         </div>

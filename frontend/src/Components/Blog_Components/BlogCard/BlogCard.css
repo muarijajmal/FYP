@@ -5,6 +5,11 @@
   transition: 0.3s;
 }
 
+.blog-link {
+  text-decoration: none;
+  color: #4f46e5;
+}
+
 .blog-card:hover {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
@@ -17,7 +22,6 @@
 
 .blog-content {
   padding: 0 30px;
-  line-height: 1.2;
 }
 
 .blog-meta-top {
@@ -33,6 +37,12 @@
   color: #4f46e5;
   padding: 3px 8px;
   border-radius: 12px;
+}
+
+.blog-time span{
+  padding: 0 20px;
+  color: blue;
+  font-weight: 400;
 }
 
 .blog-content p {

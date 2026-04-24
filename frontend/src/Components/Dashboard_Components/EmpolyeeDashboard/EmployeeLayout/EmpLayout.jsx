@@ -2,13 +2,13 @@ import React, { useState } from "react";
 import "./EmpLayout.css";
 import { ProfileEmp } from "../../../../Pages/EmpolyeePages/Profile/ProfileEmp";
 import { Chat } from "../../../../Pages/EmpolyeePages/ChatPage/Chat";
-import { Rating } from "../../../../Pages/EmpolyeePages/Rating/Rating";
+import { EmployeeRating } from "../../../../Pages/EmpolyeePages/Rating/EmployeeRating";
 import { JobList } from "../../../../Pages/EmpolyeePages/JobManagement/JobList";
-import { Support } from "../../../../Pages/EmpolyeePages/SupportHelpPage/Support";
+import { EmployeeSupport } from "../../../../Pages/EmpolyeePages/SupportHelpPage/EmployeeSupport";
 import { ChangePassword } from "../../../../Pages/EmpolyeePages/ChangePassword/ChangePassword";
 import { DashboardEmp } from "../../../../Pages/EmpolyeePages/DashBoardPage/DashboardEmp";
 import { EmpSideBar } from "../SideBarEmployee/EmpSideBar";
-import { Payment } from "../../../../Pages/EmpolyeePages/Payment/Payment";
+import { EmployeePayment } from "../../../../Pages/EmpolyeePages/Payment/EmployeePayment";
 
 const EmpLayout = () => {
   const [activePage, setActivePage] = useState("dashboard");
@@ -20,13 +20,13 @@ const EmpLayout = () => {
       case "chat":
         return <Chat />;
       case "rating":
-        return <Rating />;
-      case "job":
+        return <EmployeeRating />;
+      case "joblist":
         return <JobList />;
       case "payment":
-        return <Payment />;
+        return <EmployeePayment />;
       case "support":
-        return <Support />;
+        return <EmployeeSupport />;
       case "changePassword":
         return <ChangePassword />;
       default:

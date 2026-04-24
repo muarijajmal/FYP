@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useState } from "react";
 import {
   Search,
@@ -22,7 +22,6 @@ import { FeaturedProductCard } from "../../../Components/MarketplaceComponents/F
 import { FilterBar } from "../../../Components/MarketplaceComponents/FilterBar/FilterBar";
 import "./MarketHomePage.css";
 
-
 const MarketHomePage = () => {
   const [searchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(
@@ -39,6 +38,23 @@ const MarketHomePage = () => {
     deliveryOption: "all",
     sortBy: "popular",
   });
+
+  useEffect(() => {
+    const categoryParam = searchParams.get("category");
+    const filterParam = searchParams.get("filter");
+
+    if (categoryParam) {
+      setSelectedCategory(categoryParam);
+      setFilters((prev) => ({ ...prev, category: categoryParam }));
+      setActiveFilter("");
+    }
+
+    if (filterParam) {
+      setActiveFilter(filterParam);
+      setSelectedCategory("all");
+      setFilters((prev) => ({ ...prev, category: "all" }));
+    }
+  }, [searchParams]);
 
   const categories = [
     {
@@ -360,35 +376,6 @@ const MarketHomePage = () => {
           </div>
         </section>
 
-        {/* Category Filter Tabs */}
-        <section className="filter-tabs-section">
-          <div className="filter-tabs-container">
-            <div className="filter-tabs-wrapper">
-              <button
-                onClick={() => {
-                  setSelectedCategory("all");
-                  setFilters((prev) => ({ ...prev, category: "all" }));
-                }}
-                className={`filter-tab ${selectedCategory === "all" ? "filter-tab-active" : ""}`}
-              >
-                All Products
-              </button>
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => {
-                    setSelectedCategory(category.id);
-                    setFilters((prev) => ({ ...prev, category: category.id }));
-                  }}
-                  className={`filter-tab ${selectedCategory === category.id ? "filter-tab-active" : ""}`}
-                >
-                  {category.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Filter Bar */}
         <FilterBar
           onFilterChange={setFilters}
@@ -537,6 +524,35 @@ const MarketHomePage = () => {
             </div>
           </section>
         )}
+
+        {/* Category Filter Tabs */}
+        <section className="filter-tabs-section">
+          <div className="filter-tabs-container">
+            <div className="filter-tabs-wrapper">
+              <button
+                onClick={() => {
+                  setSelectedCategory("all");
+                  setFilters((prev) => ({ ...prev, category: "all" }));
+                }}
+                className={`filter-tab ${selectedCategory === "all" ? "filter-tab-active" : ""}`}
+              >
+                All Products
+              </button>
+              {categories.map((category) => (
+                <button
+                  key={category.id}
+                  onClick={() => {
+                    setSelectedCategory(category.id);
+                    setFilters((prev) => ({ ...prev, category: category.id }));
+                  }}
+                  className={`filter-tab ${selectedCategory === category.id ? "filter-tab-active" : ""}`}
+                >
+                  {category.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* All Products Grid */}
         <section className="all-products-section">

@@ -1,61 +1,25 @@
-/* variables.module.scss */
-:root {
-  /* Colors */
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-light: #dbeafe;
-  --color-text-muted: #6b7280;
-  --color-text-light: #9ca3af;
-  --color-border: #d1d5db;
-  --color-border-light: #e5e7eb;
-  --color-bg-white: white;
-  --color-bg-gray: #f9fafb;
-  --color-bg-hover: #f9fafb;
-  --color-bg-tag: #dbeafe;
-  --color-slider-track: rgb(205, 197, 197);
-
-  /* Spacing */
-  --spacing-xs: 4px;
-  --spacing-sm: 6px;
-  --spacing-md: 8px;
-  --spacing-lg: 10px;
-  --spacing-xl: 12px;
-  --spacing-2xl: 16px;
-  --spacing-3xl: 18px;
-  --spacing-4xl: 20px;
-
-  /* Border Radius */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 20px;
-  --radius-full: 50%;
-
-  /* Layout */
-  --container-max-width: 1280px;
-  --border-width: 4px;
-}
-
-/* JobFilterBar.module.scss */
-/* @import "./variables.module"; */
-
 .filterbar {
-  position: sticky;
+  /* position: sticky; */
   top: 0;
-  background: var(--color-bg-white);
-  border-bottom: var(--border-width) solid var(--color-border-light);
+  background: white;
+  border-bottom: 4px solid #e5e7eb;
   z-index: 30;
 
   .filter-container {
-    max-width: var(--container-max-width);
+    max-width: 1280px;
     margin: auto;
-    padding: var(--spacing-3xl) var(--spacing-4xl);
+    padding: 18px 20px;
 
     /* SEARCH ROW */
     .search-row {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--spacing-xl);
-      margin-bottom: var(--spacing-xl);
+      gap: 12px;
+      margin-bottom: 12px;
+
+      .search-input {
+        border: 1px solid #d1d5db;
+      }
 
       .search-input,
       .location-select,
@@ -63,20 +27,32 @@
         position: relative;
         flex: 1;
 
-        input,
+        input {
+          width: 80%;
+          position: absolute;
+          top: 0;
+          border: none;
+        }
+
         select {
           width: 100%;
-          padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-xl) 40px;
-          border: 1px solid var(--color-border);
-          border-radius: var(--radius-md);
+          padding: 12px 12px 12px 40px;
+          border: 1px solid #d1d5db;
+          border-radius: 8px;
+          outline: none;
+
+          &:focus {
+            border-color: #2563eb;
+          }
         }
 
         .icon {
           position: absolute;
-          left: var(--spacing-xl);
-          top: 50%;
+          left: 12px;
+          top: 20px;
           transform: translateY(-50%);
-          color: var(--color-text-light);
+          color: #9ca3af;
+          pointer-events: none;
         }
       }
     }
@@ -85,31 +61,31 @@
     .filter-btn {
       display: flex;
       align-items: center;
-      gap: var(--spacing-sm);
-      padding: var(--spacing-xl) var(--spacing-3xl);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      background: var(--color-bg-white);
+      gap: 6px;
+      padding: 12px 18px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: white;
       cursor: pointer;
       position: relative;
 
       &:hover {
-        background: var(--color-bg-hover);
+        background: #f9fafb;
       }
 
       .filter-count {
         position: absolute;
         top: -6px;
         right: -6px;
-        background: var(--color-primary);
-        color: var(--color-bg-white);
+        background: #2563eb;
+        color: white;
         width: 20px;
         height: 20px;
-        border-radius: var(--radius-full);
+        border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: var(--spacing-xl);
+        font-size: 12px;
       }
     }
 
@@ -117,17 +93,17 @@
     .active-filters {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--spacing-md);
-      margin-bottom: var(--spacing-xl);
+      gap: 8px;
+      margin-bottom: 12px;
 
       .filter-tag {
         display: flex;
         align-items: center;
-        gap: var(--spacing-sm);
-        background: var(--color-bg-tag);
-        color: var(--color-primary-dark);
-        padding: var(--spacing-xs) var(--spacing-lg);
-        border-radius: var(--radius-lg);
+        gap: 6px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        padding: 4px 10px;
+        border-radius: 20px;
         font-size: 13px;
 
         button {
@@ -136,56 +112,55 @@
           cursor: pointer;
           display: flex;
           align-items: center;
-          padding: 0;
         }
       }
 
       .reset-link {
         background: none;
         border: none;
-        color: var(--color-primary);
+        color: #2563eb;
         cursor: pointer;
       }
     }
 
     /* ADVANCED FILTERS */
     .advanced-filters {
-      background: var(--color-bg-gray);
-      border: 1px solid var(--color-border-light);
-      border-radius: var(--radius-md);
-      padding: var(--spacing-4xl);
-      margin-top: var(--spacing-xl);
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 12px;
 
       .filters-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: var(--spacing-4xl);
+        gap: 20px;
 
         .filter-group {
           label {
             display: flex;
             align-items: center;
-            gap: var(--spacing-sm);
+            gap: 6px;
             font-weight: 500;
-            margin-bottom: var(--spacing-md);
+            margin-bottom: 8px;
           }
 
           select {
             width: 100%;
-            padding: var(--spacing-md);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
           }
 
           .checkboxes {
             label {
               display: block;
               font-size: 14px;
-              margin-bottom: var(--spacing-xs);
+              margin-bottom: 4px;
               font-weight: normal;
 
               input {
-                margin-right: var(--spacing-sm);
+                margin-right: 6px;
               }
             }
           }
@@ -199,27 +174,26 @@
             height: 20px;
 
             .slider-track {
-              background: var(--color-slider-track);
+              background: rgb(205, 197, 197);
               position: relative;
               flex-grow: 1;
               height: 6px;
-              border-radius: var(--radius-sm);
+              border-radius: 6px;
 
               .slider-range {
                 position: absolute;
-                background: var(--color-primary);
+                background: #2563eb;
                 height: 100%;
-                border-radius: var(--radius-sm);
+                border-radius: 6px;
               }
             }
 
             .slider-thumb {
-              display: block;
               width: 14px;
               height: 14px;
-              background: var(--color-bg-white);
-              border: 2px solid var(--color-primary);
-              border-radius: var(--radius-full);
+              background: white;
+              border: 2px solid #2563eb;
+              border-radius: 50%;
               cursor: pointer;
             }
           }
@@ -227,8 +201,8 @@
           .salary-values {
             display: flex;
             justify-content: space-between;
-            margin-top: var(--spacing-md);
-            font-size: var(--spacing-xl);
+            margin-top: 8px;
+            font-size: 12px;
           }
         }
       }
@@ -237,27 +211,27 @@
       .filter-actions {
         display: flex;
         justify-content: flex-end;
-        gap: var(--spacing-lg);
-        margin-top: var(--spacing-4xl);
+        gap: 10px;
+        margin-top: 20px;
 
         .reset-btn {
-          padding: var(--spacing-md) var(--spacing-2xl);
-          border: 1px solid var(--color-border);
-          background: var(--color-bg-white);
-          border-radius: var(--radius-sm);
+          padding: 8px 16px;
+          border: 1px solid #d1d5db;
+          background: white;
+          border-radius: 6px;
           cursor: pointer;
         }
 
         .apply-btn {
-          padding: var(--spacing-md) var(--spacing-2xl);
-          background: var(--color-primary);
-          color: var(--color-bg-white);
+          padding: 8px 16px;
+          background: #2563eb;
+          color: white;
           border: none;
-          border-radius: var(--radius-sm);
+          border-radius: 6px;
           cursor: pointer;
 
           &:hover {
-            background: var(--color-primary-dark);
+            background: #1d4ed8;
           }
         }
       }
@@ -265,30 +239,30 @@
 
     /* RESULTS */
     .results {
-      margin-top: var(--spacing-lg);
+      margin-top: 10px;
       font-size: 14px;
-      color: var(--color-text-muted);
+      color: #6b7280;
     }
   }
 }
 
-/* Media Queries - MUST be at the end */
+/* MEDIA QUERIES */
 @media (max-width: 768px) {
   .filterbar {
     .filter-container {
-      padding: var(--spacing-2xl);
+      padding: 16px;
 
       .search-row {
         flex-direction: column;
-        gap: var(--spacing-md);
+        gap: 8px;
       }
 
       .advanced-filters {
-        padding: var(--spacing-2xl);
+        padding: 16px;
 
         .filters-grid {
           grid-template-columns: 1fr;
-          gap: var(--spacing-2xl);
+          gap: 16px;
         }
 
         .filter-actions {
@@ -299,10 +273,6 @@
             width: 100%;
           }
         }
-      }
-
-      .active-filters {
-        gap: var(--spacing-sm);
       }
     }
   }
@@ -315,12 +285,6 @@
         .filter-btn {
           width: 100%;
           justify-content: center;
-        }
-      }
-
-      .filter-group {
-        .salary-values {
-          font-size: var(--spacing-xl);
         }
       }
     }

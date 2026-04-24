@@ -20,7 +20,7 @@ import { ProductCard } from "../../../Components/MarketplaceComponents/ProductCa
 import { ProductImageGallery } from "../../../Components/MarketplaceComponents/ProductImageGallery/ProductImageGallery";
 import { SellerMiniProfile } from "../../../Components/MarketplaceComponents/SellerMiniProfile/SellerMiniProfile";
 import { ReviewsSection } from "../../../Components/MarketplaceComponents/ReviewsSection/ReviewsSection";
-import "./ProductDetailPage.css"
+import "./ProductDetailPage.css";
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -188,7 +188,7 @@ const ProductDetailPage = () => {
         <section className="product-detail-header">
           <div className="product-detail-header-container">
             <div className="product-detail-header-content">
-              <Link to="/marketplace" className="back-link">
+              <Link to="/markethomepage" className="back-link">
                 <ArrowLeft className="back-icon" />
                 Back to Marketplace
               </Link>

@@ -26,16 +26,16 @@ const Footer = () => {
             <h3>Services</h3>
             <ul>
               <li>
-                <Link to="/cleaning">Cleaning Services</Link>
+                <Link to="/cleaningPage">Cleaning Services</Link>
               </li>
               <li>
-                <Link to="/fumigation">Fumigation Services</Link>
+                <Link to="/fumigationPage">Fumigation Services</Link>
               </li>
               <li>
-                <Link to="/jobs">Job Board</Link>
+                <Link to="/jobhome">Job Board</Link>
               </li>
               <li>
-                <Link to="/marketplace">Marketplace</Link>
+                <Link to="/markethomepage">Marketplace</Link>
               </li>
             </ul>
           </div>
@@ -45,7 +45,7 @@ const Footer = () => {
             <h3>Career Tools</h3>
             <ul>
               <li>
-                <Link to="/cv-builder">CV Builder</Link>
+                <Link to="/cvbuilder">CV Builder</Link>
               </li>
               <li>
                 <Link to="/training">Training</Link>
@@ -64,7 +64,7 @@ const Footer = () => {
                 <Link to="/about">About Us</Link>
               </li>
               <li>
-                <Link to="/blogs">Blog</Link>
+                <Link to="/blog">Blog</Link>
               </li>
               <li>
                 <Link to="/contact">Contact</Link>

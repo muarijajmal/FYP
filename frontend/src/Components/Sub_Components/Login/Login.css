@@ -80,7 +80,7 @@
 .login-header {
   margin-bottom: 25px;
   text-align: center;
-  h2{
+  h2 {
     margin: 10px 0;
   }
 }
@@ -166,10 +166,27 @@
   a {
     color: #2563eb;
     text-decoration: none;
-    }
-    p{
-      margin: 10px 0;
-    }
+  }
+  p {
+    margin: 10px 0;
+  }
+}
+
+/* ERROR MESSAGES */
+.error-message {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.login-form input.error,
+.login-form select.error {
+  border-color: #dc2626;
+}
+
+.password-field.error {
+  border-color: #dc2626;
 }
 
 /* RESPONSIVE */

@@ -1,17 +1,39 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
 import { LogIn, Eye, EyeOff, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+// Zod validation schema
+const loginSchema = z.object({
+  role: z.enum(["client", "seller", "employee", "candidate", "admin"]),
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(1, "Password is required"),
+  rememberMe: z.boolean().optional(),
+});
 
 const Login = () => {
   const navigate = useNavigate();
-
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [role, setRole] = useState("client");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      role: "client",
+      email: "",
+      password: "",
+      rememberMe: false,
+    },
+  });
+
+  const selectedRole = watch("role");
 
   const roles = [
     { value: "client", label: "Client" },
@@ -21,70 +43,66 @@ const Login = () => {
     { value: "admin", label: "Admin" },
   ];
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const onSubmit = (data) => {
+    console.log("Login Data:", data);
 
-    if (email && password) {
-      switch (role) {
+    if (data.email && data.password) {
+      switch (data.role) {
         case "seller":
           navigate("/seller/dashboard");
           break;
-
         case "client":
           navigate("/client/dashboard");
           break;
-
         case "employee":
           navigate("/employee/dashboard");
           break;
-
         case "admin":
           navigate("/admin/dashboard");
           break;
-
         case "candidate":
           navigate("/jobs");
           break;
-
         default:
           navigate("/");
       }
     }
   };
+
   return (
     <main className="login-page">
       {/* LEFT SIDE BRANDING */}
       <aside className="login-branding">
         <div className="overlay"></div>
         <div className="branding-content">
-        <header className="brand-logo">
-          <Sparkles size={40} />
-          <h1>CleanHub</h1>
-        </header>
+          <header className="brand-logo">
+            <Sparkles size={40} />
+            <h1>CleanHub</h1>
+          </header>
 
-        <h2>Welcome Back</h2>
+          <h2>Welcome Back</h2>
 
-        <p>
-          Sign in to access your dashboard and manage your services, bookings
-          and opportunities.
-        </p>
+          <p>
+            Sign in to access your dashboard and manage your services, bookings
+            and opportunities.
+          </p>
 
-        <ul className="brand-features">
-          <li>
-            <span className="tick">✓</span>
-            Manage your account and services
-          </li>
+          <ul className="brand-features">
+            <li>
+              <span className="tick">✓</span>
+              Manage your account and services
+            </li>
 
-          <li>
-            <span className="tick">✓</span>
-            Track orders and bookings
-          </li>
+            <li>
+              <span className="tick">✓</span>
+              Track orders and bookings
+            </li>
 
-          <li>
-            <span className="tick">✓</span>
-            Connect with opportunities
-          </li>
-        </ul>
+            <li>
+              <span className="tick">✓</span>
+              Connect with opportunities
+            </li>
+          </ul>
         </div>
       </aside>
 
@@ -95,21 +113,20 @@ const Login = () => {
           <p>Enter your credentials to continue</p>
         </header>
 
-        <form className="login-form" onSubmit={handleSubmit}>
+        <form className="login-form" onSubmit={handleSubmit(onSubmit)}>
           {/* ROLE */}
           <label htmlFor="role">I am a</label>
 
-          <select
-            id="role"
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-          >
+          <select id="role" {...register("role")}>
             {roles.map((r) => (
               <option key={r.value} value={r.value}>
                 {r.label}
               </option>
             ))}
           </select>
+          {errors.role && (
+            <span className="error-message">{errors.role.message}</span>
+          )}
 
           {/* EMAIL */}
           <label htmlFor="email">Email Address</label>
@@ -118,10 +135,11 @@ const Login = () => {
             id="email"
             type="email"
             placeholder="you@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
+            {...register("email")}
           />
+          {errors.email && (
+            <span className="error-message">{errors.email.message}</span>
+          )}
 
           {/* PASSWORD */}
           <label htmlFor="password">Password</label>
@@ -131,9 +149,7 @@ const Login = () => {
               id="password"
               type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
+              {...register("password")}
             />
 
             <button
@@ -143,19 +159,18 @@ const Login = () => {
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
+          {errors.password && (
+            <span className="error-message">{errors.password.message}</span>
+          )}
 
           {/* OPTIONS */}
           <div className="login-options">
             <label className="remember">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-              />
+              <input type="checkbox" {...register("rememberMe")} />
               Remember me
             </label>
 
-            <Link to="/forgot-password">Forgot password?</Link>
+            <Link to="/forgetpassword">Forgot password?</Link>
           </div>
 
           {/* SUBMIT */}

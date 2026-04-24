@@ -1,334 +1,250 @@
-:root {
-  /* ===== Backgrounds ===== */
-  --bg-main: #0f172a; /* page background */
-  --bg-card: #1e293b; /* signup box */
-  --bg-input: #f8fafc; /* input background */
-  --bg-button: #4f46e5; /* primary button */
-  --bg-button-hover: #4338ca;
-  --input-border: #cbd5f5;
-  --box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
-
-  /* ===== Text Colors ===== */
-  --text-heading: #f8fafc; /* main headings */
-  --text-primary: #e5e7eb; /* normal text */
-  --text-muted: #9ca3af; /* paragraphs */
-  --text-link: #6366f1; /* links */
-  --text-link-hover: #818cf8;
-  --text-placeholder: #94a3b8; /* soft gray-blue */
-
-  /* ===== Terms Section ===== */
-  --terms-text: #9ca3af; /* muted gray */
-  --terms-link: #6366f1; /* accent */
-  --terms-link-hover: #818cf8;
-  --checkbox-border: #64748b;
-  --checkbox-checked: #6366f1;
-
-  /* ===== Divider Section ===== */
-  --divider-line: #94a3b8; /* subtle gray for lines */
-  --divider-text: #e5e7eb; /* soft white for text */
-
-  /* ===== Buttons ===== */
-  --btn-primary-bg: #6366f1;
-  --btn-primary-hover: #4f46e5;
-  --btn-primary-text: #ffffff;
-
-  --btn-secondary-bg: #0f172a;
-  --btn-secondary-hover: #1e293b;
-  --btn-secondary-text: #ffffff;
-
-  --btn-border: #334155;
-
-  /* ===== Borders & Lines ===== */
-  --border-light: #334155;
-  --border-input: #cbd5f5;
-
-  /* ===== Google Button ===== */
-  --btn-google-bg: linear-gradient(
-    90deg,
-    #4285f4,
-    #34a853,
-    #fbbc05,
-    #ea4335
-  ); /* Google colors gradient */
-  --btn-google-text: #ffffff;
-  --btn-google-hover: #3367d6; /* slightly darker / solid blue on hover */
-
-  /* ===== Apple Button ===== */
-  --btn-apple-bg: #000000; /* Apple black */
-  --btn-apple-text: #ffffff;
-  --btn-apple-hover: #333333; /* slightly lighter black on hover */
-
-  /* ===== Extras ===== */
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+.signup-page {
+  display: flex;
+  min-height: 80vh;
 }
 
-.signup-container {
-  width: 100%;
-  height: 100vh;
-  background-color: var(--bg-main);
+/* LEFT SIDE */
+
+.signup-branding {
+  width: 50%;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  position: relative;
+  display: flex;
+
+  padding: 60px;
+  color: white;
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+.branding-content {
+  position: relative;
+  max-width: 450px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.branding-content h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.branding-content p {
+  color: #e9d5ff;
+  margin-bottom: 30px;
+}
+
+.brand-features {
+  list-style: none;
+  padding: 0;
+}
+
+.brand-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: #e9d5ff;
+}
+
+.tick {
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
 
-  .content {
-    width: 80%;
-    height: 80vh;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    justify-content: center;
-    padding: 15px;
-    border-radius: 15px;
-    box-shadow: 2px 2px 4px gray;
-    /* background: rgba(128, 128, 128, 0.578); */
-    background: var(--bg-card);
+/* RIGHT SIDE */
 
-    .left-content {
-      position: relative;
-      .image {
-        width: 100%;
-        height: 100%;
-        border-radius: 20px 15px;
-        img {
-          border-radius: 20px;
-          width: 100%;
-          height: 100%;
-        }
-      }
-      .txt {
-        position: absolute;
-        bottom: 10px;
-        left: 20px;
-        p {
-          font-size: 16px;
-          /* color: white; */
-          color: var(--text-primary);
-          text-transform: capitalize;
-        }
-      }
-      .homebtn {
-        position: absolute;
-        top: 10px;
-        right: 20px;
+.signup-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 40px;
+  overflow-y: auto;
+}
 
-        button {
-          padding: 5px 10px;
-          border-radius: 15px;
-          border: none;
-          text-transform: capitalize;
-          i {
-            font-size: 10px;
-          }
-          a {
-            text-decoration: none;
-            /* color: black; */
-            color: var(--text-link);
-          }
-        }
-      }
-      .logo {
-        position: absolute;
-        top: 10px;
-        left: 20px;
+.form-container {
+  width: 100%;
+  max-width: 450px;
+}
 
-        h1 {
-          font-size: 18px;
-          color: var(--text-heading);
-          /* color: white; */
-          text-transform: capitalize;
-        }
-      }
+.mobile-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #2563eb;
+
+  span {
+    color: black;
+  }
+}
+
+.signup-form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form-group textarea {
+  resize: none;
+}
+
+/* ROLE CARDS */
+
+.role-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .role-card {
+    display: flex;
+    /* gap: 10px; */
+    padding: 12px;
+    border: 2px solid #e5e5e5;
+    border-radius: 10px;
+    cursor: pointer;
+
+    input {
+      width: 20px;
+      margin-right: 4px;
     }
-    .right-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
 
-      .heading {
-        h1 {
-          color: var(--text-heading);
-          text-transform: capitalize;
-          font-size: 30px;
-        }
-      }
-      .para {
-        p {
-          color: var(--text-muted);
-          /* color: gray; */
+    .role-title {
+      font-weight: 600;
+      display: block;
+    }
 
-          a {
-            color: var(--text-link);
-            /* color: white; */
-            &:hover {
-              color: var(--text-link-hover);
-            }
-          }
-        }
-      }
-      .inputs {
-        width: 80%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-
-        .name {
-          width: 100%;
-          display: flex;
-          gap: 10px;
-          input {
-            width: 50%;
-            padding: 8px 13px;
-            outline: none;
-            /* border: none; */
-            /* background: rgba(255, 255, 255, 0.8); */
-            background: var(--bg-input);
-            color: var(--input-text);
-            border: 1px solid var(--input-border);
-            border-radius: 5px;
-
-            &::placeholder {
-              text-transform: capitalize;
-              color: var(--text-placeholder);
-              /* color: rgba(0, 0, 0, 0.388); */
-            }
-            &:focus {
-              outline: none;
-              border-color: var(--input-focus);
-              box-shadow: var(--box-shadow);
-            }
-          }
-        }
-        .email,
-        .password {
-          width: 100%;
-          input {
-            width: 100%;
-            padding: 8px 13px;
-            outline: none;
-            /* border: none; */
-            background: var(--bg-input);
-            color: var(--input-text);
-            border: 1px solid var(--input-border);
-            border-radius: 5px;
-            /* background: rgba(255, 255, 255, 0.8); */
-            &::placeholder {
-              color: var(--text-placeholder);
-              /* color: rgba(0, 0, 0, 0.388); */
-            }
-            &:focus {
-              outline: none;
-              border-color: var(--input-focus);
-              box-shadow: var(--box-shadow);
-            }
-          }
-        }
-      }
-      .terms {
-        width: 100%;
-        display: flex;
-        gap: 10px;
-        padding: 0 0 0 50px;
-        p {
-          color: var(--terms-text);
-          a {
-            /* color: white; */
-            color: var(--terms-link);
-
-            &:hover {
-              color: var(--terms-link-hover);
-            }
-          }
-        }
-      }
-      .btn {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        button {
-          width: 80%;
-          padding: 10px 20px;
-          text-transform: capitalize;
-          /* color: white;
-          background: black; */
-          background-color: var(--btn-primary-bg);
-          color: var(--btn-primary-text);
-          border: none;
-          border-radius: 5px;
-
-          &:hover {
-            background-color: var(--btn-primary-hover);
-          }
-        }
-      }
-      .para1 {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        .one,
-        .three {
-          width: 130px;
-          height: 2px;
-          background: var(--divider-line);
-        }
-        .two {
-          p {
-            /* color: white; */
-            color: var(--divider-text);
-          }
-        }
-      }
-      .buttons {
-        width: 80%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        button {
-          width: 50%;
-          padding: 10px 20px;
-          text-transform: capitalize;
-          background-color: var(--btn-secondary-bg);
-          color: var(--btn-secondary-text);
-          border: 1px solid var(--btn-border);
-          transition: 0.3s ease;
-          border-radius: 5px;
-
-          .gradient-icon {
-            background: var(--btn-google-bg);
-            -webkit-background-clip: text; /* Chrome/Safari */
-            -webkit-text-fill-color: transparent; /* Gradient fills icon */
-            background-clip: text; /* Firefox */
-            color: transparent; /* fallback */
-          }
-        }
-        .google {
-          background: var(--btn-apple-bg);
-          color: var(--btn-google-text);
-          border: none;
-          &:hover {
-            background: var(--btn-apple-hover);
-          }
-        }
-
-        /* ===== Apple Button ===== */
-        .apple {
-          background: var(--btn-apple-bg);
-          color: var(--btn-apple-text);
-          border: none;
-
-          &:hover {
-            background: var(--btn-apple-hover);
-          }
-        }
-      }
+    .role-desc {
+      font-size: 12px;
+      color: #666;
     }
   }
+
+  .role-card.active {
+    border-color: #7c3aed;
+    background: #f3e8ff;
+  }
+}
+
+/* PASSWORD */
+
+.password-field {
+  position: relative;
+
+  button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #777;
+  }
+}
+
+/* FILE UPLOAD */
+
+.file-upload input {
+  display: none;
+}
+
+.upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #666;
+}
+
+/* BUTTON */
+
+.signup-btn {
+  margin-top: 10px;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* LINKS */
+
+.login-link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+
+  a {
+    color: #7c3aed;
+    font-weight: 500;
+  }
+}
+
+.back-home {
+  margin-top: 10px;
+  text-align: center;
+  a {
+    color: #666;
+    font-size: 14px;
+    text-decoration: none;
+  }
+}
+
+/* ERROR MESSAGES */
+.error-message {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.form-group input.error,
+.form-group textarea.error {
+  border-color: #dc2626;
 }

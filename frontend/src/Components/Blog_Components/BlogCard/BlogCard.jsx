@@ -9,7 +9,7 @@ const BlogCard = ({ blog, categories }) => {
   return (
     <>
       <article className="blog-card">
-        <Link to={`/blog/${blog.id}`}>
+        <Link to={`/blog/${blog.id}`} className="blog-link">
           <figure className="blog-image">
             <img src={blog.image} alt={blog.title} />
           </figure>
@@ -17,8 +17,8 @@ const BlogCard = ({ blog, categories }) => {
           <div className="blog-content">
             <div className="blog-meta-top">
               <span className="blog-category">{categoryName}</span>
-              <span className="dot">•</span>
-              <span>{blog.readTime}</span>
+
+              <span className="blog-time">•{blog.readTime}</span>
             </div>
 
             <h3>{blog.title}</h3>

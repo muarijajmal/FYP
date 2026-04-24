@@ -17,15 +17,15 @@
   padding: 10px;
 }
 
-.stat-value {
+.stats-container .stat-value {
   font-size: 32px;
   font-weight: 600;
   color: #2563eb;
   margin-bottom: 8px;
 }
 
-.stat-label {
-  color: #6b7280;
+.stats-container .stat-label {
+  color: #2563eb;
   font-size: 16px;
 }
 

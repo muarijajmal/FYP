@@ -56,8 +56,10 @@ const TopCategory = () => {
         <div className="category-grid">
           {categories.map((cat) => (
             <Link to="#" key={cat.id} className="category-card">
-              <img src={cat.img} alt={cat.name} />
-              <div className="category-overlay"></div>
+              <div className="category-overlay">
+                <img src={cat.img} alt={cat.name} />
+              </div>
+
               <div className="category-icon">{cat.icon}</div>
               <span className="category-name">{cat.name}</span>
             </Link>
@@ -68,8 +70,6 @@ const TopCategory = () => {
           <button>Browse All Categories</button>
         </div>
       </section>
-
-    
     </>
   );
 };

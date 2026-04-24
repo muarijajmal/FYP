@@ -1,0 +1,689 @@
+/* EmployeePayment.css */
+/* Nested CSS with complete styling including Bank Form */
+
+.employee-payment {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #f4f6f9;
+  min-height: 100vh;
+
+  /* Header Styles */
+  .employee_payment_header {
+    margin-bottom: 2rem;
+
+    .employee_payment_title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+
+    .employee_payment_subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* Stats Cards Section */
+  .employee_payment_stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    .employee_stats_card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .employee_stats_card_content {
+        .employee_stats_header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 0.75rem;
+
+          .employee_stats_label {
+            font-size: 0.875rem;
+            color: #64748b;
+            font-weight: 500;
+          }
+
+          .employee_stats_icon {
+            width: 1.25rem;
+            height: 1.25rem;
+
+            &.employee_stats_icon_green {
+              color: #059669;
+            }
+
+            &.employee_stats_icon_blue {
+              color: #3b82f6;
+            }
+
+            &.employee_stats_icon_orange {
+              color: #ea580c;
+            }
+
+            &.employee_stats_icon_purple {
+              color: #8b5cf6;
+            }
+          }
+        }
+
+        .employee_stats_value {
+          font-size: 2rem;
+          font-weight: 700;
+
+          &.employee_stats_value_green {
+            color: #059669;
+          }
+
+          &.employee_stats_value_blue {
+            color: #3b82f6;
+          }
+
+          &.employee_stats_value_orange {
+            color: #ea580c;
+          }
+
+          &.employee_stats_value_purple {
+            color: #8b5cf6;
+          }
+        }
+      }
+    }
+  }
+
+  /* Withdraw Section */
+  .employee_payment_withdraw {
+    margin-bottom: 2rem;
+
+    .employee_card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+
+      .employee_card_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+
+        .employee_card_header_left {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .employee_card_icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #059669;
+          }
+
+          .employee_card_title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+          }
+        }
+
+        .employee_btn_outline_small {
+          padding: 0.375rem 0.75rem;
+          background: transparent;
+          border: 1px solid #cbd5e1;
+          border-radius: 0.5rem;
+          font-size: 0.75rem;
+          color: #475569;
+          cursor: pointer;
+          transition: all 0.3s;
+
+          &:hover {
+            border-color: #059669;
+            color: #059669;
+          }
+        }
+      }
+
+      .employee_card_body {
+        padding: 1.5rem;
+
+        .employee_withdraw_form {
+          display: flex;
+          gap: 1rem;
+          align-items: flex-end;
+
+          .employee_input_group {
+            flex: 1;
+
+            .employee_input_label {
+              display: block;
+              font-size: 0.875rem;
+              font-weight: 500;
+              color: #374151;
+              margin-bottom: 0.5rem;
+            }
+
+            .employee_input_wrapper {
+              position: relative;
+
+              .employee_input_currency {
+                position: absolute;
+                left: 0.75rem;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #6b7280;
+                font-weight: 500;
+              }
+
+              .employee_input {
+                width: 100%;
+                padding: 0.75rem 0.75rem 0.75rem 1.75rem;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+                font-size: 1rem;
+                transition: all 0.3s;
+
+                &:focus {
+                  outline: none;
+                  border-color: #059669;
+                  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+                }
+              }
+            }
+
+            .employee_input_hint {
+              font-size: 0.75rem;
+              color: #6b7280;
+              margin-top: 0.5rem;
+
+              strong {
+                color: #059669;
+              }
+            }
+          }
+
+          .employee_btn_primary_large {
+            padding: 0.75rem 1.5rem;
+            background: #059669;
+            border: none;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+
+            &:hover {
+              background: #047857;
+              transform: translateY(-1px);
+            }
+          }
+        }
+
+        .employee_withdraw_info {
+          margin-top: 1rem;
+          padding-top: 1rem;
+          border-top: 1px solid #f3f4f6;
+
+          .employee_info_badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: #fef3c7;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            color: #92400e;
+
+            svg {
+              color: #d97706;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* Transaction History Section */
+  .employee_payment_history {
+    margin-bottom: 2rem;
+
+    .employee_card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+
+      .employee_card_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+
+        .employee_card_header_left {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .employee_card_icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #059669;
+          }
+
+          .employee_card_title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+          }
+
+          .employee_transaction_count {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            background: #f3f4f6;
+            border-radius: 9999px;
+            color: #6b7280;
+          }
+        }
+
+        .employee_btn_outline {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.5rem 1rem;
+          background: transparent;
+          border: 1px solid #cbd5e1;
+          border-radius: 0.5rem;
+          font-size: 0.875rem;
+          color: #475569;
+          cursor: pointer;
+          transition: all 0.3s;
+
+          &:hover {
+            border-color: #059669;
+            color: #059669;
+          }
+        }
+      }
+
+      .employee_table_wrapper {
+        overflow-x: auto;
+        max-height: 400px;
+        overflow-y: auto;
+
+        .employee_table {
+          width: 100%;
+          border-collapse: collapse;
+
+          thead {
+            background: #f9fafb;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+
+            tr {
+              th {
+                padding: 0.875rem 1.5rem;
+                text-align: left;
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: #6b7280;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                border-bottom: 1px solid #e5e7eb;
+              }
+            }
+          }
+
+          tbody {
+            tr {
+              border-bottom: 1px solid #f3f4f6;
+              transition: background 0.3s;
+
+              &:hover {
+                background: #fafafa;
+              }
+
+              td {
+                padding: 1rem 1.5rem;
+                font-size: 0.875rem;
+                color: #374151;
+
+                &.employee_table_date {
+                  color: #6b7280;
+                  white-space: nowrap;
+                }
+
+                &.employee_table_description {
+                  font-weight: 500;
+                }
+
+                &.employee_table_amount {
+                  font-weight: 600;
+                  color: #059669;
+                  white-space: nowrap;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .employee_empty_state {
+        text-align: center;
+        padding: 3rem;
+        color: #9ca3af;
+      }
+    }
+  }
+
+  /* Footer Stats Section */
+  .employee_payment_footer_stats {
+    margin-bottom: 2rem;
+
+    .employee_footer_card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+      .employee_footer_stat {
+        text-align: center;
+
+        .employee_footer_label {
+          display: block;
+          font-size: 0.75rem;
+          color: rgba(255, 255, 255, 0.8);
+          margin-bottom: 0.5rem;
+        }
+
+        .employee_footer_value {
+          display: block;
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: white;
+        }
+      }
+    }
+  }
+
+  /* Bank Update Form Section */
+  .bank-form-section {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1rem;
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid #e5e7eb;
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 60px;
+        height: 2px;
+        background: #059669;
+      }
+    }
+
+    form {
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+
+        input {
+          width: 100%;
+          padding: 0.75rem 1rem;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.5rem;
+          font-size: 0.875rem;
+          color: #1e293b;
+          transition: all 0.3s;
+          background: #f9fafb;
+
+          &:focus {
+            outline: none;
+            border-color: #059669;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+          }
+
+          &::placeholder {
+            color: #9ca3af;
+          }
+
+          &[type="date"] {
+            color: #1e293b;
+          }
+        }
+      }
+
+      .update-btn {
+        width: 100%;
+        padding: 0.875rem;
+        background: #059669;
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &:hover {
+          background: #047857;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+      }
+    }
+  }
+}
+
+/* Status Badge Styles */
+.employee_status_badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &.employee_status_completed {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  &.employee_status_pending {
+    background: #fed7aa;
+    color: #9a3412;
+  }
+}
+
+/* ============================================ */
+/* MEDIA QUERIES */
+/* ============================================ */
+
+/* Tablet Devices (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .employee-payment {
+    padding: 1.5rem;
+
+    .employee_payment_stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .employee_payment_withdraw {
+      .employee_card {
+        .employee_card_body {
+          .employee_withdraw_form {
+            flex-direction: column;
+            align-items: stretch;
+
+            .employee_btn_primary_large {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+
+    .employee_payment_footer_stats {
+      .employee_footer_card {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .bank-form-section {
+      .bank-form-section form .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}
+
+/* Mobile Devices (up to 767px) */
+@media (max-width: 767px) {
+  .employee-payment {
+    padding: 1rem;
+
+    .employee_payment_header {
+      margin-bottom: 1rem;
+
+      .employee_payment_title {
+        font-size: 1.5rem;
+      }
+
+      .employee_payment_subtitle {
+        font-size: 0.875rem;
+      }
+    }
+
+    .employee_payment_stats {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .employee_payment_withdraw {
+      .employee_card {
+        .employee_card_header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        .employee_card_body {
+          padding: 1rem;
+
+          .employee_withdraw_form {
+            flex-direction: column;
+            align-items: stretch;
+
+            .employee_btn_primary_large {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+
+    .employee_payment_history {
+      .employee_card {
+        .employee_card_header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+
+          .employee_btn_outline {
+            width: 100%;
+            justify-content: center;
+          }
+        }
+      }
+    }
+
+    .employee_payment_footer_stats {
+      .employee_footer_card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1rem;
+      }
+    }
+
+    .bank-form-section {
+      padding: 1rem;
+
+      h3 {
+        font-size: 1.125rem;
+        margin-bottom: 1rem;
+      }
+
+      .bank-form-section form .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .update-btn {
+        padding: 0.75rem;
+      }
+    }
+  }
+
+  /* Table responsive */
+  .employee_table_wrapper {
+    .employee_table {
+      thead tr th {
+        padding: 0.75rem 1rem !important;
+        font-size: 0.7rem;
+      }
+
+      tbody tr td {
+        padding: 0.75rem 1rem !important;
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+/* Desktop Large (1024px and above) */
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .employee-payment {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+/* Extra Large Desktop (1280px and above) */
+@media (min-width: 1280px) {
+  .employee-payment {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}

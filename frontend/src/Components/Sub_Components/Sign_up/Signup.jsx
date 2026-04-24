@@ -1,37 +1,71 @@
 import React, { useState } from "react";
-import "./Signupp.css";
+import "./Signup.css";
 import { Link, useNavigate } from "react-router-dom";
 import { UserPlus, Eye, EyeOff, Sparkles, Upload } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { required } from "zod/v4-mini";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import axios from "axios";
 
-// const fromSchema = z.object({
-//   name: z
-//     .string()
-//     .min(3, "minimum length should be 3")
-//     .max(20, "maximim length should be 3"),
-//   email: z.email("email is invalid"),
-// });
+// Zod validation schema
+const signupSchema = z
+  .object({
+    role: z.enum(["client", "seller", "employee", "candidate", "admin"]),
+    fullName: z
+      .string()
+      .min(2, "Full name must be at least 2 characters")
+      .max(50, "Full name is too long"),
+    email: z.string().email("Please enter a valid email address"),
+    password: z.string().min(4, "Password must be at least 4 characters"),
+    confirmPassword: z.string(),
+    storeName: z.string().optional(),
+    skills: z.string().optional(),
+    secureCode: z.string().optional(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  })
+  .refine(
+    (data) => {
+      if (data.role === "admin") {
+        return data.secureCode === "ADMIN2026";
+      }
+      return true;
+    },
+    {
+      message: "Invalid admin secure code!",
+      path: ["secureCode"],
+    },
+  );
 
 const Signup = () => {
   const navigate = useNavigate();
-
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    role: "client",
-    storeName: "",
-    skills: "",
-    secureCode: "",
-  });
-
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [resumeFile, setResumeFile] = useState(null);
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+    setValue,
+  } = useForm({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      role: "client",
+      fullName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      storeName: "",
+      skills: "",
+      secureCode: "",
+    },
+  });
+
+  const selectedRole = watch("role");
 
   const roles = [
     {
@@ -57,59 +91,100 @@ const Signup = () => {
     { value: "admin", label: "Admin", description: "Platform management" },
   ];
 
-  const handleInputChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
       setResumeFile(e.target.files[0]);
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const onSubmit = async (data) => {
+    try {
+      const payload = {
+        role: data.role,
+        fullName: data.fullName,
+        email: data.email,
+        password: data.password,
+        confirmPassword: data.confirmPassword,
+        ...(data.role === "seller" && { storeName: data.storeName }),
+        ...(data.role === "employee" && { skills: data.skills }),
+        ...(data.role === "admin" && { secureCode: data.secureCode }),
+      };
 
-    if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
-      return;
-    }
+      const res = await axios.post(
+        "http://localhost:5000/api/signup/",
+        payload,
+      );
 
-    if (formData.role === "admin" && formData.secureCode !== "ADMIN2026") {
-      alert("Invalid admin secure code!");
-      return;
-    }
+      console.log("Signup Success:", res.data);
 
-    if (formData.fullName && formData.email && formData.password) {
-      switch (formData.role) {
-        case "seller":
-          navigate("/seller/dashboard");
-          break;
-
-        case "client":
-          navigate("/client/dashboard");
-          break;
-
-        case "employee":
-          navigate("/employee/dashboard");
-          break;
-
-        case "admin":
-          navigate("/admin/dashboard");
-          break;
-
-        case "candidate":
-          navigate("/jobs");
-          break;
-
-        default:
-          navigate("/");
+      if (res.data.success) {
+        switch (data.role) {
+          case "seller":
+            navigate("/seller/dashboard");
+            break;
+          case "client":
+            navigate("/client/dashboard");
+            break;
+          case "employee":
+            navigate("/employee/dashboard");
+            break;
+          case "admin":
+            navigate("/admin/dashboard");
+            break;
+          case "candidate":
+            navigate("/jobs");
+            break;
+          default:
+            navigate("/");
+        }
       }
+    } catch (error) {
+      console.error("Signup Error:", error.response?.data || error.message);
     }
   };
+
+  // const onSubmit = async (data) => {
+  //   try {
+  //     const res = await axios.post("http://localhost:5000/api/signup/", {
+  //       fullName: data.fullName,
+  //       email: data.email,
+  //       password: data.password,
+  //       storeName: data.storeName,
+  //       skills: data.skills,
+  //       secureCode: data.secureCode,
+  //       confirmPassword: data.confirmPassword,
+  //     });
+
+  //     console.log("signup Success:", res?.data);
+  //   } catch (error) {
+  //     console.error("signup Error:", error);
+  //   }
+
+  //   console.log("Form Data:", data);
+  //   console.log("Resume File:", resumeFile);
+
+  //   if (data.fullName && data.email && data.password) {
+  //     switch (data.role) {
+  //       case "seller":
+  //         navigate("/seller/dashboard");
+  //         break;
+  //       case "client":
+  //         navigate("/client/dashboard");
+  //         break;
+  //       case "employee":
+  //         navigate("/employee/dashboard");
+  //         break;
+  //       case "admin":
+  //         navigate("/admin/dashboard");
+  //         break;
+  //       case "candidate":
+  //         navigate("/jobs");
+  //         break;
+  //       default:
+  //         navigate("/");
+  //     }
+  //   }
+  // };
 
   return (
     <>
@@ -163,7 +238,7 @@ const Signup = () => {
               <p>Fill in your details to get started</p>
             </header>
 
-            <form onSubmit={handleSubmit} className="signup-form">
+            <form onSubmit={handleSubmit(onSubmit)} className="signup-form">
               {/* ROLE */}
               <div className="form-group">
                 <label>I want to join as</label>
@@ -173,15 +248,13 @@ const Signup = () => {
                     <label
                       key={r.value}
                       className={`role-card ${
-                        formData.role === r.value ? "active" : ""
+                        selectedRole === r.value ? "active" : ""
                       }`}
                     >
                       <input
                         type="radio"
-                        name="role"
                         value={r.value}
-                        checked={formData.role === r.value}
-                        onChange={handleInputChange}
+                        {...register("role")}
                       />
 
                       <div className="role-info">
@@ -191,70 +264,75 @@ const Signup = () => {
                     </label>
                   ))}
                 </div>
+                {errors.role && (
+                  <span className="error-message">{errors.role.message}</span>
+                )}
               </div>
 
               {/* FULL NAME */}
               <div className="form-group">
                 <label>Full Name</label>
-
                 <input
                   type="text"
-                  name="fullName"
                   placeholder="John Doe"
-                  value={formData.fullName}
-                  onChange={handleInputChange}
-                  required
+                  {...register("fullName")}
                 />
+                {errors.fullName && (
+                  <span className="error-message">
+                    {errors.fullName.message}
+                  </span>
+                )}
               </div>
 
               {/* EMAIL */}
               <div className="form-group">
                 <label>Email Address</label>
-
                 <input
                   type="email"
-                  name="email"
                   placeholder="you@example.com"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  required
+                  {...register("email")}
                 />
+                {errors.email && (
+                  <span className="error-message">{errors.email.message}</span>
+                )}
               </div>
 
               {/* SELLER FIELD */}
-              {formData.role === "seller" && (
+              {selectedRole === "seller" && (
                 <div className="form-group">
                   <label>Store Name</label>
-
                   <input
                     type="text"
-                    name="storeName"
                     placeholder="My Awesome Store"
-                    value={formData.storeName}
-                    onChange={handleInputChange}
-                    required
+                    {...register("storeName")}
                   />
+                  {errors.storeName && (
+                    <span className="error-message">
+                      {errors.storeName.message}
+                    </span>
+                  )}
                 </div>
               )}
 
               {/* EMPLOYEE FIELD */}
-              {formData.role === "employee" && (
+              {selectedRole === "employee" && (
                 <div className="form-group">
                   <label>Skills</label>
-
                   <textarea
-                    name="skills"
                     rows="3"
                     placeholder="Deep cleaning, window cleaning..."
-                    value={formData.skills}
-                    onChange={handleInputChange}
-                    required
+                    {...register("skills")}
                   />
+                  {errors.skills && (
+                    <span className="error-message">
+                      {errors.skills.message}
+                    </span>
+                  )}
                 </div>
               )}
 
               {/* CANDIDATE FIELD */}
-              {formData.role === "candidate" && (
+              {selectedRole === "candidate" && (
                 <div className="form-group">
                   <label>Resume (Optional)</label>
 
@@ -277,35 +355,31 @@ const Signup = () => {
               )}
 
               {/* ADMIN FIELD */}
-              {formData.role === "admin" && (
+              {selectedRole === "admin" && (
                 <div className="form-group">
                   <label>Admin Secure Code</label>
-
                   <input
                     type="password"
-                    name="secureCode"
                     placeholder="Enter admin code"
-                    value={formData.secureCode}
-                    onChange={handleInputChange}
-                    required
+                    {...register("secureCode")}
                   />
+                  {errors.secureCode && (
+                    <span className="error-message">
+                      {errors.secureCode.message}
+                    </span>
+                  )}
                 </div>
               )}
 
               {/* PASSWORD */}
               <div className="form-group">
                 <label>Password</label>
-
                 <div className="password-field">
                   <input
                     type={showPassword ? "text" : "password"}
-                    name="password"
                     placeholder="Create password"
-                    value={formData.password}
-                    onChange={handleInputChange}
-                    required
+                    {...register("password")}
                   />
-
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
@@ -313,22 +387,22 @@ const Signup = () => {
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
                 </div>
+                {errors.password && (
+                  <span className="error-message">
+                    {errors.password.message}
+                  </span>
+                )}
               </div>
 
               {/* CONFIRM PASSWORD */}
               <div className="form-group">
                 <label>Confirm Password</label>
-
                 <div className="password-field">
                   <input
                     type={showConfirmPassword ? "text" : "password"}
-                    name="confirmPassword"
                     placeholder="Confirm password"
-                    value={formData.confirmPassword}
-                    onChange={handleInputChange}
-                    required
+                    {...register("confirmPassword")}
                   />
-
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -340,6 +414,11 @@ const Signup = () => {
                     )}
                   </button>
                 </div>
+                {errors.confirmPassword && (
+                  <span className="error-message">
+                    {errors.confirmPassword.message}
+                  </span>
+                )}
               </div>
 
               {/* SUBMIT */}

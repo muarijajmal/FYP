@@ -1,0 +1,576 @@
+/* EmployeeRating.css */
+/* Nested CSS with parent-child relationship */
+
+.employee_rating {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f9;
+
+  /* Main Content Area */
+  .employee_rating_main {
+    flex: 1;
+    padding: 2rem;
+
+    /* Header Styles */
+    .employee_rating_header {
+      margin-bottom: 2rem;
+
+      .employee_rating_title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+      }
+
+      .employee_rating_subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Overall Rating Section */
+    .employee_rating_overall {
+      margin-bottom: 2rem;
+
+      .employee_card_large {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        padding: 1.5rem;
+      }
+
+      .employee_rating_stats {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+
+        /* Average Rating Box */
+        .employee_rating_average {
+          text-align: center;
+          padding: 1rem;
+
+          .employee_rating_average_number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 0.5rem;
+          }
+
+          .employee_rating_stars {
+            display: flex;
+            justify-content: center;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+
+            .employee_star {
+              width: 1.5rem;
+              height: 1.5rem;
+            }
+
+            .employee_star_filled {
+              fill: #fbbf24;
+              color: #fbbf24;
+            }
+
+            .employee_star_empty {
+              color: #d1d5db;
+            }
+          }
+
+          .employee_rating_total {
+            color: #64748b;
+            font-size: 0.875rem;
+          }
+        }
+
+        /* Rating Breakdown */
+        .employee_rating_breakdown {
+          .employee_rating_breakdown_title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+          }
+
+          .employee_rating_bars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+
+            .employee_rating_bar_item {
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+
+              .employee_rating_bar_label {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+                width: 3rem;
+
+                .employee_rating_bar_stars {
+                  font-size: 0.875rem;
+                  font-weight: 500;
+                }
+
+                .employee_star_small {
+                  width: 0.875rem;
+                  height: 0.875rem;
+                }
+
+                .employee_star_filled {
+                  fill: #fbbf24;
+                  color: #fbbf24;
+                }
+              }
+
+              .employee_rating_bar_track {
+                flex: 1;
+                height: 0.5rem;
+                background: #e5e7eb;
+                border-radius: 9999px;
+                overflow: hidden;
+
+                .employee_rating_bar_fill {
+                  height: 100%;
+                  background: #fbbf24;
+                  border-radius: 9999px;
+                  transition: width 0.3s ease;
+                }
+              }
+
+              .employee_rating_bar_count {
+                font-size: 0.75rem;
+                color: #64748b;
+                width: 5rem;
+                text-align: right;
+              }
+            }
+          }
+        }
+
+        /* Performance Insight */
+        .employee_rating_insight {
+          grid-column: span 2;
+          margin-top: 1.5rem;
+          padding-top: 1.5rem;
+          border-top: 1px solid #e5e7eb;
+
+          .employee_rating_insight_header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+
+            .employee_icon_green {
+              width: 1.25rem;
+              height: 1.25rem;
+              color: #059669;
+            }
+
+            .employee_rating_insight_title {
+              font-weight: 600;
+              color: #059669;
+            }
+          }
+
+          .employee_rating_insight_text {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+          }
+
+          .employee_rating_badges {
+            display: flex;
+            gap: 0.75rem;
+
+            .employee_badge {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              padding: 0.375rem 0.75rem;
+              background: #f3f4f6;
+              border-radius: 9999px;
+              font-size: 0.75rem;
+              font-weight: 500;
+              color: #1e293b;
+
+              .employee_badge_icon {
+                width: 0.875rem;
+                height: 0.875rem;
+                color: #fbbf24;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    /* Customer Reviews Section */
+    .employee_reviews {
+      .employee_card {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+
+        .employee_card_header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1.25rem 1.5rem;
+          border-bottom: 1px solid #e5e7eb;
+
+          .employee_card_header_left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+
+            .employee_card_title {
+              font-size: 1.25rem;
+              font-weight: 600;
+              color: #1e293b;
+            }
+
+            .employee_review_count {
+              font-size: 0.875rem;
+              color: #64748b;
+              background: #f3f4f6;
+              padding: 0.25rem 0.5rem;
+              border-radius: 9999px;
+            }
+          }
+
+          .employee_card_header_actions {
+            display: flex;
+            gap: 0.75rem;
+
+            .employee_btn {
+              padding: 0.5rem 1rem;
+              border-radius: 0.5rem;
+              font-size: 0.875rem;
+              font-weight: 500;
+              cursor: pointer;
+              transition: all 0.3s;
+
+              &.employee_btn_outline {
+                background: transparent;
+                border: 1px solid #cbd5e1;
+                color: #475569;
+
+                &:hover {
+                  border-color: #059669;
+                  color: #059669;
+                }
+              }
+
+              &.employee_btn_primary {
+                background: #059669;
+                border: none;
+                color: white;
+
+                &:hover {
+                  background: #047857;
+                }
+              }
+            }
+          }
+        }
+
+        .employee_reviews_list {
+          .employee_review_item {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.3s;
+
+            &:hover {
+              background: #fafafa;
+            }
+
+            .employee_review_header {
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              margin-bottom: 1rem;
+
+              .employee_review_user {
+                display: flex;
+                gap: 0.75rem;
+
+                .employee_review_avatar {
+                  width: 2.5rem;
+                  height: 2.5rem;
+                  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: white;
+                  font-weight: 600;
+                  font-size: 1rem;
+                }
+
+                .employee_review_customer {
+                  font-weight: 600;
+                  color: #1e293b;
+                  margin-bottom: 0.25rem;
+                }
+
+                .employee_review_meta {
+                  display: flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                  flex-wrap: wrap;
+
+                  .employee_review_stars {
+                    display: flex;
+                    gap: 0.125rem;
+
+                    .employee_star_small {
+                      width: 0.875rem;
+                      height: 0.875rem;
+                    }
+
+                    .employee_star_filled {
+                      fill: #fbbf24;
+                      color: #fbbf24;
+                    }
+
+                    .employee_star_empty {
+                      color: #d1d5db;
+                    }
+                  }
+
+                  .employee_review_service {
+                    font-size: 0.75rem;
+                    color: #64748b;
+                  }
+                }
+              }
+
+              .employee_review_date {
+                font-size: 0.75rem;
+                color: #94a3b8;
+              }
+            }
+
+            .employee_review_content {
+              display: flex;
+              gap: 0.75rem;
+              margin-bottom: 1rem;
+              padding-left: 3.25rem;
+
+              .employee_review_quote_icon {
+                width: 1rem;
+                height: 1rem;
+                color: #cbd5e1;
+                flex-shrink: 0;
+                margin-top: 0.125rem;
+              }
+
+              .employee_review_comment {
+                color: #475569;
+                font-size: 0.875rem;
+                line-height: 1.5;
+                margin: 0;
+              }
+            }
+
+            .employee_review_footer {
+              padding-left: 3.25rem;
+
+              .employee_review_helpful {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.375rem;
+                padding: 0.25rem 0.75rem;
+                background: transparent;
+                border: 1px solid #e5e7eb;
+                border-radius: 9999px;
+                font-size: 0.75rem;
+                color: #64748b;
+                cursor: pointer;
+                transition: all 0.3s;
+
+                &:hover {
+                  background: #f3f4f6;
+                  border-color: #059669;
+                  color: #059669;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Common Star Styles (used at multiple levels) */
+.employee_star_filled {
+  fill: #fbbf24;
+  color: #fbbf24;
+}
+
+.employee_star_empty {
+  color: #d1d5db;
+}
+
+.employee_star_small {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ============================================ */
+/* MEDIA QUERIES */
+/* ============================================ */
+
+/* Tablet Devices (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .employee_rating {
+    .employee_rating_main {
+      padding: 1.5rem;
+
+      .employee_rating_overall {
+        .employee_rating_stats {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+
+          .employee_rating_insight {
+            grid-column: span 1;
+          }
+        }
+      }
+
+      .employee_reviews {
+        .employee_card {
+          .employee_card_header {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Mobile Devices (up to 767px) */
+@media (max-width: 767px) {
+  .employee_rating {
+    flex-direction: column;
+
+    .employee_rating_main {
+      padding: 1rem;
+      margin-left: 0 !important;
+
+      .employee_rating_header {
+        margin-bottom: 1.5rem;
+
+        .employee_rating_title {
+          font-size: 1.5rem;
+        }
+
+        .employee_rating_subtitle {
+          font-size: 0.875rem;
+        }
+      }
+
+      .employee_rating_overall {
+        .employee_card_large {
+          padding: 1rem;
+        }
+
+        .employee_rating_stats {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+
+          .employee_rating_average {
+            .employee_rating_average_number {
+              font-size: 3rem;
+            }
+          }
+
+          .employee_rating_breakdown {
+            .employee_rating_bars {
+              .employee_rating_bar_item {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+
+                .employee_rating_bar_track {
+                  width: 100%;
+                  order: 1;
+                }
+
+                .employee_rating_bar_count {
+                  text-align: left;
+                  width: auto;
+                }
+              }
+            }
+          }
+
+          .employee_rating_insight {
+            grid-column: span 1;
+
+            .employee_rating_badges {
+              flex-direction: column;
+              gap: 0.5rem;
+            }
+          }
+        }
+      }
+
+      .employee_reviews {
+        .employee_card {
+          .employee_card_header {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: stretch;
+
+            .employee_card_header_actions {
+              justify-content: stretch;
+
+              .employee_btn {
+                flex: 1;
+                text-align: center;
+              }
+            }
+          }
+
+          .employee_reviews_list {
+            .employee_review_item {
+              padding: 1rem;
+
+              .employee_review_header {
+                flex-direction: column;
+                gap: 0.75rem;
+
+                .employee_review_date {
+                  align-self: flex-start;
+                }
+              }
+
+              .employee_review_content {
+                padding-left: 0;
+              }
+
+              .employee_review_footer {
+                padding-left: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Desktop Large (1024px and above) */
+@media (min-width: 1024px) {
+  .employee_rating {
+    .employee_rating_main {
+      margin-left: 2rem;
+    }
+  }
+}

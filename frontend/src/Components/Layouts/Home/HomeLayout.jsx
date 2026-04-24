@@ -8,6 +8,8 @@ import { Jobportion } from "../../Servicesportion/Jobs/Jobportion";
 import { Freelancerportion } from "../../Home_Components/Freelancersreview/Freelancerportion";
 import { Homepage } from "../../../Pages/Home/Homepage";
 import { Error404 } from "../../Error404/Error404";
+import { ForgotPassword } from "../../Sub_Components/ForgotPassword/ForgotPassword";
+import { ResetPassword } from "../../Sub_Components/ResetPassword/ResetPassword";
 
 const HomeLayout = () => {
   return (
@@ -20,6 +22,8 @@ const HomeLayout = () => {
           <Route path="/jobportion" element={<Jobportion />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/forgetpassword" element={<ForgotPassword />} />
+          <Route path="/resetpassword" element={<ResetPassword />} />
         </Route>
 
         {/* <Route path="/*" element={<Error404 />} /> */}
