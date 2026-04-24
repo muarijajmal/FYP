@@ -1,0 +1,467 @@
+/* ClientNotifications.css - CORRECTED VERSION */
+
+/* ✅ Main wrapper - Direct selector, no parent wrapper */
+.client_notifications_main {
+  flex: 1;
+  min-height: 100vh;
+  background: #f4f6f9;
+  padding: 2rem;
+  margin-left: 260px;
+
+  .client_notifications_container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Header Styles */
+  .client_notifications_header {
+    margin-bottom: 2rem;
+
+    .client_notifications_title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+
+    .client_notifications_subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* Stats Card */
+  .client_notifications_stats {
+    margin-bottom: 1.5rem;
+
+    .client_stats_card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+
+      .client_stats_content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .client_stats_icon_wrapper {
+          width: 3rem;
+          height: 3rem;
+          background: #eff6ff;
+          border-radius: 0.75rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .client_stats_icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #2563eb;
+          }
+        }
+
+        .client_stats_value {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #1e293b;
+          margin-bottom: 0.25rem;
+        }
+
+        .client_stats_label {
+          font-size: 0.75rem;
+          color: #64748b;
+        }
+      }
+
+      .client_mark_all_btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: transparent;
+        border: 1px solid #2563eb;
+        border-radius: 0.5rem;
+        color: #2563eb;
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &:hover {
+          background: #eff6ff;
+        }
+      }
+    }
+  }
+
+  /* Filters Section */
+  .client_notifications_filters {
+    margin-bottom: 1.5rem;
+
+    .client_filters_wrapper {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .client_filter_icon {
+        color: #64748b;
+      }
+
+      .client_filter_buttons {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+
+        .client_filter_btn {
+          padding: 0.5rem 1rem;
+          background: #f3f4f6;
+          border: none;
+          border-radius: 0.5rem;
+          font-size: 0.75rem;
+          font-weight: 500;
+          color: #475569;
+          cursor: pointer;
+          transition: all 0.3s;
+
+          &:hover {
+            background: #e5e7eb;
+          }
+
+          &.active {
+            background: #059669;
+            color: white;
+          }
+        }
+      }
+    }
+  }
+
+  /* Notifications List */
+  .client_notifications_list {
+    margin-bottom: 1.5rem;
+
+    .client_list_card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .client_notifications_items {
+      .client_notification_item {
+        display: flex;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        transition: all 0.3s;
+
+        &:hover {
+          background: #fafafa;
+        }
+
+        &.unread {
+          background: linear-gradient(90deg, #eff6ff 0%, white 100%);
+        }
+
+        .client_notification_icon {
+          width: 2.5rem;
+          height: 2.5rem;
+          border-radius: 0.75rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+
+          svg {
+            width: 1.25rem;
+            height: 1.25rem;
+          }
+
+          &.client_notification_icon_brand {
+            background: #d1fae5;
+            color: #059669;
+          }
+
+          &.client_notification_icon_success {
+            background: #dbeafe;
+            color: #2563eb;
+          }
+
+          &.client_notification_icon_info {
+            background: #e0e7ff;
+            color: #4f46e5;
+          }
+
+          &.client_notification_icon_warning {
+            background: #fed7aa;
+            color: #ea580c;
+          }
+
+          &.client_notification_icon_purple {
+            background: #f3e8ff;
+            color: #9333ea;
+          }
+
+          &.client_notification_icon_default {
+            background: #f3f4f6;
+            color: #6b7280;
+          }
+        }
+
+        .client_notification_content {
+          flex: 1;
+
+          .client_notification_header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+            flex-wrap: wrap;
+
+            .client_notification_title {
+              font-size: 0.875rem;
+              font-weight: 600;
+              color: #1e293b;
+
+              &.unread {
+                color: #059669;
+              }
+            }
+
+            .client_unread_dot {
+              width: 0.5rem;
+              height: 0.5rem;
+              background: #059669;
+              border-radius: 50%;
+            }
+          }
+
+          .client_notification_message {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+          }
+
+          .client_notification_footer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+
+            .client_notification_time {
+              display: flex;
+              align-items: center;
+              gap: 0.25rem;
+              font-size: 0.7rem;
+              color: #94a3b8;
+
+              svg {
+                width: 0.75rem;
+                height: 0.75rem;
+              }
+            }
+
+            .client_mark_read_btn {
+              background: none;
+              border: none;
+              font-size: 0.7rem;
+              color: #059669;
+              cursor: pointer;
+              transition: all 0.3s;
+
+              &:hover {
+                text-decoration: underline;
+              }
+            }
+          }
+        }
+
+        .client_delete_btn {
+          width: 2rem;
+          height: 2rem;
+          background: transparent;
+          border: none;
+          border-radius: 0.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.3s;
+          color: #94a3b8;
+          flex-shrink: 0;
+
+          &:hover {
+            background: #fef2f2;
+            color: #dc2626;
+          }
+        }
+      }
+    }
+  }
+
+  /* Empty State */
+  .client_empty_state {
+    text-align: center;
+    padding: 3rem;
+
+    .client_empty_icon_wrapper {
+      display: inline-flex;
+      padding: 1.5rem;
+      background: #f3f4f6;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+
+      svg {
+        color: #9ca3af;
+      }
+    }
+
+    .client_empty_title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+
+    .client_empty_text {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  }
+
+  /* Preferences Section */
+  .client_notification_preferences {
+    .client_preferences_card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+      .client_preferences_header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #f1f5f9;
+
+        svg {
+          color: #059669;
+        }
+
+        h3 {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #1e293b;
+        }
+      }
+
+      .client_preferences_list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        .client_preference_item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+
+          .client_preference_label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: #475569;
+
+            svg {
+              color: #64748b;
+            }
+          }
+
+          .client_checkbox {
+            width: 1rem;
+            height: 1rem;
+            accent-color: #059669;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ============================================ */
+/* MEDIA QUERIES - ✅ CORRECTED */
+/* ============================================ */
+
+/* Tablet Devices */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .client_notifications_main {
+    /* ✅ Changed from .client_notifications to .client_notifications_main */
+    padding: 1.5rem;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 767px) {
+  .client_notifications_main {
+    /* ✅ Changed from .client_notifications to .client_notifications_main */
+    padding: 1rem;
+    margin-left: 0 !important;
+
+    .client_notifications_header {
+      margin-bottom: 1rem;
+
+      .client_notifications_title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .client_stats_card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .client_filters_wrapper {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .client_notification_item {
+      flex-direction: column;
+      position: relative;
+      padding: 1rem !important;
+
+      .client_delete_btn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+      }
+
+      .client_notification_icon {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+  }
+}
+
+/* Desktop Devices */
+@media (min-width: 1024px) {
+  .client_notifications_main {
+    margin-left: 24px;
+  }
+}

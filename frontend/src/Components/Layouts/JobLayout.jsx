@@ -2,13 +2,14 @@ import React from "react";
 import { Route, Routes } from "react-router-dom";
 import { JobHome } from "../../Pages/JobPage/JobHome";
 import { CandidateForm } from "../Jobportion/CandidateJobForm/CandidateForm";
-import { DashboardEmp } from "../../Pages/EmpolyeePages/DashBoardPage/DashboardEmp";
+import { DashboardEmp } from "../../Pages/Dashboards/EmployeePages/DashBoardPage/DashboardEmp";
 import { ClientJobPosting } from "../Jobportion/ClientJobPosting/ClientJobPosting";
 import { EmpLayout } from "../Dashboard_Components/EmpolyeeDashboard/EmployeeLayout/EmpLayout";
 import { Error404 } from "../Error404/Error404";
 import { JobDetail } from "../../Pages/JobPage/JobDetails/JobDetail";
 import { Jobs } from "../../Pages/JobPage/JobCheck/JobCheck";
-import { ClientLayout } from "../Dashboard_Components/ClientDashboard/ClientLayout/ClientLayout";
+import { ClientSidebar } from "../Dashboard_Components/ClientDashboard/ClientSidebar";
+import { ClientLayout } from "../Dashboard_Components/ClientDashboard/ClientLayout";
 
 const JobLayout = () => {
   return (
@@ -21,6 +22,7 @@ const JobLayout = () => {
         <Route path="/candidateform" element={<CandidateForm />} />
         <Route path="/emplayout" element={<EmpLayout />} />
         <Route path="/clientlayout" element={<ClientLayout />} />
+
 
         {/* <Route path="*" element={<Error404 />} /> */}
       </Routes>

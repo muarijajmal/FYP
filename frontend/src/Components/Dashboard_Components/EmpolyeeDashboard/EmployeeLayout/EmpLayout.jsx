@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import "./EmpLayout.css";
-import { ProfileEmp } from "../../../../Pages/EmpolyeePages/Profile/ProfileEmp";
-import { Chat } from "../../../../Pages/EmpolyeePages/ChatPage/Chat";
-import { EmployeeRating } from "../../../../Pages/EmpolyeePages/Rating/EmployeeRating";
+import { ProfileEmp } from "../../../../Pages/Dashboards/EmployeePages/Profile/ProfileEmp";
+import { Chat } from "../../../../Pages/Dashboards/EmployeePages/ChatPage/Chat";
+import { EmployeeRating } from "../../../../Pages/Dashboards/EmployeePages/Rating/EmployeeRating";
 import { JobList } from "../../../../Pages/EmpolyeePages/JobManagement/JobList";
-import { EmployeeSupport } from "../../../../Pages/EmpolyeePages/SupportHelpPage/EmployeeSupport";
-import { ChangePassword } from "../../../../Pages/EmpolyeePages/ChangePassword/ChangePassword";
-import { DashboardEmp } from "../../../../Pages/EmpolyeePages/DashBoardPage/DashboardEmp";
+import { EmployeeSupport } from "../../../../Pages/Dashboards/EmployeePages/SupportHelpPage/EmployeeSupport";
+import { ChangePassword } from "../../../../Pages/Dashboards/EmployeePages/ChangePassword/ChangePassword";
+import { DashboardEmp } from "../../../../Pages/Dashboards/EmployeePages/DashBoardPage/DashboardEmp";
 import { EmpSideBar } from "../SideBarEmployee/EmpSideBar";
-import { EmployeePayment } from "../../../../Pages/EmpolyeePages/Payment/EmployeePayment";
+import { EmployeePayment } from "../../../../Pages/Dashboards/EmployeePages/Payment/EmployeePayment";
 
 const EmpLayout = () => {
   const [activePage, setActivePage] = useState("dashboard");

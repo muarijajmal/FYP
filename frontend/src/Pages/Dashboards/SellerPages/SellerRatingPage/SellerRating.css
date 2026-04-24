@@ -1,0 +1,563 @@
+/* SellerRating.css */
+.seller_rating {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f9;
+
+  .seller_rating_main {
+    flex: 1;
+    padding: 2rem;
+    margin-left: 260px;
+
+    /* Header Styles */
+    .seller_rating_header {
+      margin-bottom: 2rem;
+
+      .seller_rating_title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+      }
+
+      .seller_rating_subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Grid Layout */
+    .seller_rating_grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Overall Rating Card */
+    .seller_rating_overall_card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      height: fit-content;
+
+      .seller_rating_overall_content {
+        padding: 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+
+        .seller_rating_average {
+          text-align: center;
+          padding-bottom: 1.5rem;
+          border-bottom: 1px solid #f1f5f9;
+          margin-bottom: 1.5rem;
+
+          .seller_rating_average_number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 0.5rem;
+          }
+
+          .seller_rating_stars {
+            display: flex;
+            justify-content: center;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+
+            .seller_star {
+              width: 1.5rem;
+              height: 1.5rem;
+
+              &.seller_star_filled {
+                fill: #fbbf24;
+                color: #fbbf24;
+              }
+
+              &.seller_star_empty {
+                color: #d1d5db;
+              }
+            }
+          }
+
+          .seller_rating_total {
+            font-size: 0.875rem;
+            color: #64748b;
+          }
+        }
+
+        .seller_rating_breakdown {
+          .seller_breakdown_title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+          }
+
+          .seller_breakdown_item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+
+            .seller_breakdown_label {
+              display: flex;
+              align-items: center;
+              gap: 0.25rem;
+              width: 3rem;
+
+              span {
+                font-size: 0.875rem;
+                font-weight: 500;
+              }
+
+              .seller_star_small {
+                width: 0.875rem;
+                height: 0.875rem;
+              }
+            }
+
+            .seller_breakdown_bar {
+              flex: 1;
+              height: 0.5rem;
+              background: #e5e7eb;
+              border-radius: 9999px;
+              overflow: hidden;
+
+              .seller_breakdown_fill {
+                height: 100%;
+                background: #fbbf24;
+                border-radius: 9999px;
+                transition: width 0.3s ease;
+              }
+            }
+
+            .seller_breakdown_count {
+              font-size: 0.75rem;
+              color: #64748b;
+              width: 2rem;
+              text-align: right;
+            }
+          }
+        }
+      }
+
+      .seller_performance_insight {
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+
+        .seller_insight_header {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: 0.75rem;
+
+          .seller_insight_icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #7c3aed;
+          }
+
+          .seller_insight_title {
+            font-weight: 600;
+            color: #7c3aed;
+          }
+        }
+
+        .seller_insight_text {
+          font-size: 0.875rem;
+          color: #5b21b6;
+          margin-bottom: 1rem;
+        }
+
+        .seller_insight_badges {
+          display: flex;
+          gap: 0.75rem;
+
+          .seller_badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.75rem;
+            background: white;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #1e293b;
+
+            .seller_badge_icon {
+              width: 0.875rem;
+              height: 0.875rem;
+              color: #7c3aed;
+            }
+          }
+        }
+      }
+    }
+
+    /* Customer Reviews Card */
+    .seller_reviews_card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+
+      .seller_reviews_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        flex-wrap: wrap;
+        gap: 1rem;
+
+        .seller_reviews_header_left {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .seller_reviews_title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+          }
+
+          .seller_reviews_count {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            background: #f3f4f6;
+            border-radius: 9999px;
+            color: #64748b;
+          }
+        }
+
+        .seller_reviews_filters {
+          display: flex;
+          gap: 0.5rem;
+
+          .seller_filter_btn {
+            padding: 0.375rem 0.75rem;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.3s;
+
+            &:hover {
+              background: #e5e7eb;
+            }
+
+            &.active {
+              background: #7c3aed;
+              color: white;
+            }
+          }
+        }
+      }
+
+      .seller_reviews_list {
+        max-height: 500px;
+        overflow-y: auto;
+
+        .seller_review_item {
+          padding: 1.25rem 1.5rem;
+          border-bottom: 1px solid #f1f5f9;
+          transition: background 0.3s;
+
+          &:hover {
+            background: #fafafa;
+          }
+
+          .seller_review_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+
+            .seller_review_customer {
+              font-weight: 600;
+              color: #1e293b;
+              margin-bottom: 0.25rem;
+            }
+
+            .seller_review_meta {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              flex-wrap: wrap;
+
+              .seller_review_stars {
+                display: flex;
+                gap: 0.125rem;
+
+                .seller_star_small {
+                  width: 0.875rem;
+                  height: 0.875rem;
+                }
+              }
+
+              .seller_review_product {
+                font-size: 0.7rem;
+                color: #64748b;
+              }
+            }
+
+            .seller_review_date {
+              display: flex;
+              align-items: center;
+              gap: 0.25rem;
+              font-size: 0.7rem;
+              color: #94a3b8;
+
+              svg {
+                width: 0.75rem;
+                height: 0.75rem;
+              }
+            }
+          }
+
+          .seller_review_comment {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+
+            .seller_review_quote {
+              width: 1rem;
+              height: 1rem;
+              color: #cbd5e1;
+              flex-shrink: 0;
+              margin-top: 0.125rem;
+            }
+
+            p {
+              font-size: 0.875rem;
+              color: #475569;
+              line-height: 1.5;
+            }
+          }
+
+          .seller_review_actions {
+            display: flex;
+            gap: 1rem;
+            padding-left: 1.75rem;
+
+            .seller_reply_btn {
+              background: transparent;
+              border: none;
+              font-size: 0.7rem;
+              color: #7c3aed;
+              cursor: pointer;
+              transition: all 0.3s;
+
+              &:hover {
+                text-decoration: underline;
+              }
+            }
+
+            .seller_report_btn {
+              background: transparent;
+              border: none;
+              font-size: 0.7rem;
+              color: #94a3b8;
+              cursor: pointer;
+              transition: all 0.3s;
+
+              &:hover {
+                color: #dc2626;
+              }
+            }
+          }
+        }
+      }
+
+      .seller_reviews_footer {
+        padding: 1rem 1.5rem;
+        border-top: 1px solid #e5e7eb;
+        text-align: center;
+
+        .seller_view_all_btn {
+          padding: 0.5rem 1rem;
+          background: transparent;
+          border: 1px solid #7c3aed;
+          border-radius: 0.5rem;
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: #7c3aed;
+          cursor: pointer;
+          transition: all 0.3s;
+
+          &:hover {
+            background: #7c3aed;
+            color: white;
+          }
+        }
+      }
+    }
+
+    /* Empty State */
+    .seller_empty_state {
+      text-align: center;
+      padding: 3rem;
+
+      .seller_empty_icon {
+        margin-bottom: 1rem;
+        color: #cbd5e1;
+      }
+
+      h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        font-size: 0.875rem;
+        color: #64748b;
+      }
+    }
+
+    /* Footer Stats */
+    .seller_rating_footer {
+      .seller_footer_card {
+        background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+
+        .seller_footer_stat {
+          text-align: center;
+
+          .seller_footer_label {
+            display: block;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+          }
+
+          .seller_footer_value {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Common Star Styles */
+.seller_star_filled {
+  fill: #fbbf24;
+  color: #fbbf24;
+}
+
+.seller_star_empty {
+  color: #d1d5db;
+}
+
+.seller_star_small {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ============================================ */
+/* MEDIA QUERIES */
+/* ============================================ */
+
+/* Tablet Devices */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .seller_rating {
+    .seller_rating_main {
+      padding: 1.5rem;
+
+      .seller_rating_grid {
+        grid-template-columns: 1fr;
+      }
+
+      .seller_rating_overall_card {
+        order: 2;
+      }
+
+      .seller_reviews_card {
+        order: 1;
+      }
+
+      .seller_footer_card {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 767px) {
+  .seller_rating {
+    flex-direction: column;
+
+    .seller_rating_main {
+      padding: 1rem;
+      margin-left: 0 !important;
+
+      .seller_rating_header {
+        margin-bottom: 1rem;
+
+        .seller_rating_title {
+          font-size: 1.5rem;
+        }
+      }
+
+      .seller_rating_grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .seller_reviews_header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .seller_reviews_filters {
+        flex-wrap: wrap;
+      }
+
+      .seller_insight_badges {
+        flex-direction: column;
+      }
+
+      .seller_review_header {
+        flex-direction: column;
+      }
+
+      .seller_review_comment {
+        flex-direction: column;
+      }
+
+      .seller_review_actions {
+        padding-left: 0 !important;
+      }
+
+      .seller_footer_card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+  }
+}
+
+/* Desktop Devices */
+@media (min-width: 1024px) {
+  .seller_rating {
+    .seller_rating_main {
+      margin-left: 260px;
+    }
+  }
+}

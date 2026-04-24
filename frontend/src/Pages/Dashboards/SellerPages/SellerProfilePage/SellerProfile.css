@@ -1,0 +1,505 @@
+/* SellerProfile.css */
+.seller_profile {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f9;
+
+  .seller_profile_main {
+    flex: 1;
+    padding: 2rem;
+    margin-left: 260px;
+
+    .seller_profile_container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header Styles */
+    .seller_profile_header {
+      margin-bottom: 2rem;
+
+      .seller_profile_title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+      }
+
+      .seller_profile_subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Success Message */
+    .seller_success_message {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: #d1fae5;
+      border-left: 3px solid #059669;
+      border-radius: 0.75rem;
+      margin-bottom: 1.5rem;
+      color: #065f46;
+      font-size: 0.875rem;
+      font-weight: 500;
+      animation: slideIn 0.3s ease;
+
+      svg {
+        color: #059669;
+      }
+    }
+
+    /* Profile Card */
+    .seller_profile_card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+
+      .seller_store_header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+        border-bottom: 1px solid #e9d5ff;
+        flex-wrap: wrap;
+
+        .seller_store_avatar_wrapper {
+          position: relative;
+
+          .seller_store_avatar {
+            width: 5rem;
+            height: 5rem;
+            background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+          }
+
+          .seller_avatar_edit_btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 2rem;
+            height: 2rem;
+            background: #7c3aed;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+
+            &:hover {
+              transform: scale(1.1);
+              background: #6d28d9;
+            }
+          }
+        }
+
+        .seller_store_info {
+          flex: 1;
+
+          .seller_store_name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+          }
+
+          .seller_store_category {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+          }
+
+          .seller_verified_badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            background: #d1fae5;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            color: #065f46;
+
+            svg {
+              width: 0.875rem;
+              height: 0.875rem;
+              color: #059669;
+            }
+          }
+        }
+
+        .seller_edit_btn {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.5rem 1rem;
+          background: transparent;
+          border: 1px solid #cbd5e1;
+          border-radius: 0.5rem;
+          font-size: 0.75rem;
+          font-weight: 500;
+          color: #475569;
+          cursor: pointer;
+          transition: all 0.3s;
+
+          &:hover {
+            border-color: #7c3aed;
+            color: #7c3aed;
+          }
+        }
+      }
+    }
+
+    /* Form Styles */
+    .seller_form_grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      padding: 1.5rem;
+
+      .seller_form_group {
+        .seller_form_label {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 0.5rem;
+
+          svg {
+            color: #7c3aed;
+          }
+        }
+
+        .seller_form_input,
+        .seller_form_select {
+          width: 100%;
+          padding: 0.625rem 1rem;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.5rem;
+          font-size: 0.875rem;
+          color: #1e293b;
+          transition: all 0.3s;
+          background: white;
+
+          &:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+          }
+
+          &:disabled {
+            background: #f8fafc;
+            color: #64748b;
+            cursor: not-allowed;
+          }
+        }
+      }
+
+      .seller_form_group_full {
+        grid-column: span 2;
+
+        .seller_form_label {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 0.5rem;
+
+          svg {
+            color: #7c3aed;
+          }
+        }
+
+        .seller_form_textarea {
+          width: 100%;
+          padding: 0.625rem 1rem;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.5rem;
+          font-size: 0.875rem;
+          color: #1e293b;
+          transition: all 0.3s;
+          resize: vertical;
+          font-family: inherit;
+
+          &:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+          }
+
+          &:disabled {
+            background: #f8fafc;
+            color: #64748b;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+
+    /* Form Actions */
+    .seller_form_actions {
+      display: flex;
+      gap: 1rem;
+      padding: 0 1.5rem 1.5rem 1.5rem;
+
+      .seller_save_btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.5rem;
+        background: #7c3aed;
+        border: none;
+        border-radius: 0.5rem;
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &:hover {
+          background: #6d28d9;
+          transform: translateY(-2px);
+        }
+      }
+
+      .seller_cancel_btn {
+        padding: 0.625rem 1.5rem;
+        background: transparent;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+        color: #475569;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &:hover {
+          border-color: #dc2626;
+          color: #dc2626;
+        }
+      }
+    }
+
+    /* Statistics Card */
+    .seller_stats_card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+
+      .seller_stats_header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #f1f5f9;
+
+        svg {
+          color: #7c3aed;
+        }
+
+        .seller_stats_title {
+          font-size: 1rem;
+          font-weight: 600;
+          color: #1e293b;
+        }
+      }
+
+      .seller_stats_grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+
+        .seller_stat_item {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+
+          .seller_stat_icon_wrapper {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: #f3e8ff;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            svg {
+              color: #7c3aed;
+            }
+          }
+
+          .seller_stat_label {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+          }
+
+          .seller_stat_value {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #1e293b;
+          }
+        }
+      }
+    }
+
+    /* Tips Card */
+    .seller_tips_card {
+      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      border: 1px solid #e9d5ff;
+
+      .seller_tips_header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+
+        span {
+          font-size: 1.25rem;
+        }
+
+        h3 {
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: #5b21b6;
+        }
+      }
+
+      .seller_tips_list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        .seller_tip_item {
+          font-size: 0.75rem;
+          color: #4c1d95;
+          padding: 0.25rem 0;
+        }
+      }
+    }
+  }
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ============================================ */
+/* MEDIA QUERIES */
+/* ============================================ */
+
+/* Tablet Devices */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .seller_profile {
+    .seller_profile_main {
+      padding: 1.5rem;
+
+      .seller_form_grid {
+        grid-template-columns: 1fr;
+
+        .seller_form_group_full {
+          grid-column: span 1;
+        }
+      }
+
+      .seller_stats_grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+    }
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 767px) {
+  .seller_profile {
+    flex-direction: column;
+
+    .seller_profile_main {
+      padding: 1rem;
+      margin-left: 0 !important;
+
+      .seller_profile_header {
+        margin-bottom: 1rem;
+
+        .seller_profile_title {
+          font-size: 1.5rem;
+        }
+      }
+
+      .seller_store_header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .seller_form_grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+
+        .seller_form_group_full {
+          grid-column: span 1;
+        }
+      }
+
+      .seller_form_actions {
+        flex-direction: column;
+        padding: 0 1rem 1rem 1rem;
+
+        button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      .seller_stats_grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .seller_stat_item {
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+      }
+    }
+  }
+}
+
+/* Desktop Devices */
+@media (min-width: 1024px) {
+  .seller_profile {
+    .seller_profile_main {
+      margin-left: 260px;
+    }
+  }
+}

@@ -2,7 +2,7 @@
 import React from "react";
 import { Star, TrendingUp, Award, ThumbsUp, MessageCircle } from "lucide-react";
 import "./EmployeeRating.css";
-import { EmpSideBar } from "../../../Components/Dashboard_Components/EmpolyeeDashboard/SideBarEmployee/EmpSideBar";
+import { EmpSideBar } from "../../../../Components/Dashboard_Components/EmpolyeeDashboard/SideBarEmployee/EmpSideBar";
 
 const EmployeeRating = () => {
   const overallRating = {

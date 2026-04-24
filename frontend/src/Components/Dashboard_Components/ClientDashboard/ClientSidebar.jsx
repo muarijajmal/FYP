@@ -13,9 +13,15 @@ import {
   LogOut,
   Home,
   Shield,
+  Calendar,
+  ShoppingBag,
+  Heart,
+  Bell,
+  Menu,
+  X,
 } from "lucide-react";
 
-const ClientSidebar = () => {
+const ClientSidebar = ({ setActivePage, activePage }) => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -25,13 +31,14 @@ const ClientSidebar = () => {
 
   const menuItems = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "profile", label: "Profile", icon: User },
+    { id: "clientprofile", label: "Profile", icon: User },
     { id: "chat", label: "Chat", icon: MessageCircle },
-    { id: "rating", label: "Rating", icon: Star },
-    { id: "joblist", label: "Job Management", icon: Briefcase },
-    { id: "payment", label: "Payment", icon: DollarSign },
+    { id: "clientOrders", label: "Order History", icon: ShoppingBag },
+    { id: "clientbooking", label: "My Booking", icon: Calendar },
+    { id: "savedproviders", label: "Saved Providers", icon: Heart },
+    { id: "notification", label: "Notification", icon: Bell },
     { id: "changePassword", label: "Change Password", icon: Lock },
-    { id: "support", label: "Support & Help", icon: HelpCircle },
+    { id: "clientSupport", label: "Support & Help", icon: HelpCircle },
   ];
   return (
     <>
@@ -41,10 +48,8 @@ const ClientSidebar = () => {
             <Shield size={32} />
           </div>
           <div className="logo-text">
-            <h2>Employee Panel</h2>
-            <p onClick={() => navigate("/jobhome")}>
-              Household Helping Services
-            </p>
+            <h2>Client Panel</h2>
+            <p onClick={() => navigate("/")}>Home Pro</p>
           </div>
         </div>
 
