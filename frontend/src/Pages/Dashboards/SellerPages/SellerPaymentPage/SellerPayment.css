@@ -7,7 +7,7 @@
   .seller_payment_main {
     flex: 1;
     padding: 2rem;
-    margin-left: 260px;
+    margin-left: 150px;
 
     /* Header Styles */
     .seller_payment_header {
@@ -547,7 +547,7 @@
 @media (min-width: 1024px) {
   .seller_payment {
     .seller_payment_main {
-      margin-left: 260px;
+      margin-left: 24px;
     }
   }
 }

@@ -10,6 +10,7 @@ import { JobDetail } from "../../Pages/JobPage/JobDetails/JobDetail";
 import { Jobs } from "../../Pages/JobPage/JobCheck/JobCheck";
 import { ClientSidebar } from "../Dashboard_Components/ClientDashboard/ClientSidebar";
 import { ClientLayout } from "../Dashboard_Components/ClientDashboard/ClientLayout";
+import { SellerLayout } from "../Dashboard_Components/SellerDashboard/SellerLayout";
 
 const JobLayout = () => {
   return (
@@ -22,7 +23,7 @@ const JobLayout = () => {
         <Route path="/candidateform" element={<CandidateForm />} />
         <Route path="/emplayout" element={<EmpLayout />} />
         <Route path="/clientlayout" element={<ClientLayout />} />
-
+        <Route path="/sellerlayout" element={<SellerLayout />} />
 
         {/* <Route path="*" element={<Error404 />} /> */}
       </Routes>

@@ -52,8 +52,6 @@ const SellerProfile = () => {
   return (
     <>
       <div className="seller_profile">
-        <SellerSidebar />
-
         <main className="seller_profile_main">
           <div className="seller_profile_container">
             {/* Header */}
@@ -279,7 +277,9 @@ const SellerProfile = () => {
                   </div>
                   <div>
                     <p className="seller_stat_label">Store Rating</p>
-                    <p className="seller_stat_value">4.8 ⭐</p>
+                    <p className="seller_stat_value">
+                      4.8 <Star size={20} color="yellow" fill="yellow" />
+                    </p>
                   </div>
                 </div>
                 <div className="seller_stat_item">

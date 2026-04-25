@@ -7,7 +7,7 @@
   .seller_support_main {
     flex: 1;
     padding: 2rem;
-    margin-left: 260px;
+    margin-left: 150px;
 
     .seller_support_container {
       max-width: 1200px;
@@ -622,7 +622,7 @@
 @media (min-width: 1024px) {
   .seller_support {
     .seller_support_main {
-      margin-left: 260px;
+      margin-left: 24px;
     }
   }
 }

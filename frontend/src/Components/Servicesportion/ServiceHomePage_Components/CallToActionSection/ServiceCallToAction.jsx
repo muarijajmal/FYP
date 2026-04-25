@@ -11,12 +11,13 @@ const ServiceCallToAction = () => {
         <p>Get professional cleaning or fumigation services today.</p>
 
         <div className="cta-buttons">
-          <div className="cta-btn">
-            <Link to="/cleaningPage">Book Cleaning</Link>
-          </div>
-          <div className="cta-btn">
-            <Link to="/fumigationPage"> Book Fumigation</Link>
-          </div>
+          <Link to="/cleaningpage" className="cta-btn">
+            Book Cleaning
+          </Link>
+
+          <Link to="/fumigationpage" className="cta-btn">
+            Book Fumigation
+          </Link>
         </div>
       </section>
     </>

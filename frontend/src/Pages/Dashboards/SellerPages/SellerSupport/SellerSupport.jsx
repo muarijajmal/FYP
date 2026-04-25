@@ -13,6 +13,7 @@ import {
   Shield,
   CreditCard,
   MessageCircle,
+  Truck,
 } from "lucide-react";
 import "./SellerSupport.css";
 

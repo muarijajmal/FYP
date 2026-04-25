@@ -11,7 +11,6 @@ import {
   AlertCircle,
 } from "lucide-react";
 import "./JobList.css";
-import { EmpSideBar } from "../../../Components/Dashboard_Components/EmpolyeeDashboard/SideBarEmployee/EmpSideBar";
 
 const JobList = () => {
   const [activeTab, setActiveTab] = useState("active");

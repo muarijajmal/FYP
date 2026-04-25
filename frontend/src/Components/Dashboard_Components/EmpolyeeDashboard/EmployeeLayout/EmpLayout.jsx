@@ -3,12 +3,12 @@ import "./EmpLayout.css";
 import { ProfileEmp } from "../../../../Pages/Dashboards/EmployeePages/Profile/ProfileEmp";
 import { Chat } from "../../../../Pages/Dashboards/EmployeePages/ChatPage/Chat";
 import { EmployeeRating } from "../../../../Pages/Dashboards/EmployeePages/Rating/EmployeeRating";
-import { JobList } from "../../../../Pages/EmpolyeePages/JobManagement/JobList";
 import { EmployeeSupport } from "../../../../Pages/Dashboards/EmployeePages/SupportHelpPage/EmployeeSupport";
 import { ChangePassword } from "../../../../Pages/Dashboards/EmployeePages/ChangePassword/ChangePassword";
 import { DashboardEmp } from "../../../../Pages/Dashboards/EmployeePages/DashBoardPage/DashboardEmp";
-import { EmpSideBar } from "../SideBarEmployee/EmpSideBar";
 import { EmployeePayment } from "../../../../Pages/Dashboards/EmployeePages/Payment/EmployeePayment";
+import { JobList } from "../../../../Pages/Dashboards/EmployeePages/JobManagement/JobList";
+import { EmpSideBar } from "../SideBarEmployee/EmpSideBar";
 
 const EmpLayout = () => {
   const [activePage, setActivePage] = useState("dashboard");

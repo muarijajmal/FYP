@@ -3,11 +3,12 @@
   display: flex;
   min-height: 100vh;
   background: #f4f6f9;
-
+  
   .seller_orders_main {
+    max-width: 100%;
     flex: 1;
     padding: 2rem;
-    margin-left: 260px;
+    margin-left: 24px;
 
     /* Header Styles */
     .seller_orders_header {
@@ -151,6 +152,7 @@
 
         .seller_table_scroll {
           overflow-x: auto;
+          color: #059669;
         }
 
         .seller_table {
@@ -535,7 +537,7 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .seller_orders {
     .seller_orders_main {
-      padding: 1.5rem;
+      padding: 1rem;
 
       .seller_stats_grid {
         grid-template-columns: repeat(2, 1fr);
@@ -592,7 +594,7 @@
 @media (min-width: 1024px) {
   .seller_orders {
     .seller_orders_main {
-      margin-left: 260px;
+      margin-left: 24px;
     }
   }
 }

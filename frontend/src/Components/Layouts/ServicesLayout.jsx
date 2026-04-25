@@ -15,14 +15,14 @@ const Services = () => {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/services" element={<ServicesPage />} />
-          <Route path="/cleaningPage" element={<CleaningPage />} />
+          <Route path="/cleaningpage" element={<CleaningPage />} />
           <Route path="/providerProfile" element={<ProviderProfile />} />
           <Route
             path="/cleaning/category/:categoryId"
             element={<ServiceDetail />}
           />
           <Route path="/bookcleaning" element={<CleaningBookingFlow />} />
-          <Route path="/fumigationPage" element={<FumigationServices />} />
+          <Route path="/fumigationpage" element={<FumigationServices />} />
           <Route path="/fumigation/booking" element={<FumigationBooking />} />
         </Route>
       </Routes>

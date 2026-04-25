@@ -111,8 +111,8 @@
 
     /* Two Columns Layout */
     .seller_two_columns {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: 1.5rem;
       margin-bottom: 1.5rem;
     }
@@ -524,7 +524,7 @@
 @media (min-width: 1024px) {
   .seller_dashboard {
     .seller_main {
-      margin-left: 260px;
+      margin-left: 24px;
     }
   }
 }

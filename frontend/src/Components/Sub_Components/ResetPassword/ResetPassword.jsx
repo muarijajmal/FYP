@@ -3,8 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useParams, useNavigate } from "react-router-dom";
-// import axios from 'axios';
-// import toast from 'react-hot-toast';
+// import axios from "axios";
+// import toast from "react-hot-toast";
 import "./ResetPassword.css";
 
 const resetPasswordSchema = z
@@ -39,25 +39,25 @@ const ResetPassword = () => {
 
   const password = watch("password");
 
-  //   const onSubmit = async (data) => {
-  //     setIsLoading(true);
-  //     try {
-  //       const response = await axios.post(
-  //         `${process.env.REACT_APP_API_URL}/api/auth/reset-password/${token}`,
-  //         { password: data.password }
-  //       );
+  // const onSubmit = async (data) => {
+  //   setIsLoading(true);
+  //   try {
+  //     const response = await axios.post("http://localhost:5000/api/signup/", {
+  //       password: data.password,
+  //     });
 
-  //       if (response.data.success) {
-  //         toast.success('Password reset successful! Please login');
-  //         setTimeout(() => navigate('/login'), 2000);
-  //       }
-  //     } catch (error) {
-  //       const message = error.response?.data?.message || 'Failed to reset password';
-  //       toast.error(message);
-  //     } finally {
-  //       setIsLoading(false);
+  //     if (response.data.success) {
+  //       toast.success("Password reset successful! Please login");
+  //       setTimeout(() => navigate("/login"), 2000);
   //     }
-  //   };
+  //   } catch (error) {
+  //     const message =
+  //       error.response?.data?.message || "Failed to reset password";
+  //     toast.error(message);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
   return (
     <div className="reset-password-container">
@@ -158,4 +158,4 @@ const ResetPassword = () => {
   );
 };
 
-export  {ResetPassword};
+export { ResetPassword };

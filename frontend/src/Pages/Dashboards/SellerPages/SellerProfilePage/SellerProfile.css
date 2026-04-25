@@ -7,7 +7,7 @@
   .seller_profile_main {
     flex: 1;
     padding: 2rem;
-    margin-left: 260px;
+    margin-left: 24px;
 
     .seller_profile_container {
       max-width: 900px;
@@ -499,7 +499,7 @@
 @media (min-width: 1024px) {
   .seller_profile {
     .seller_profile_main {
-      margin-left: 260px;
+      margin-left: 24px;
     }
   }
 }

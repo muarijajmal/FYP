@@ -1,60 +1,145 @@
-import React, { useState } from "react";
+import React from "react";
 import "./ClientJobPosting.css";
 import { useNavigate } from "react-router-dom";
 import { BackNavigation } from "../JobComponents/JobBackNavigation/BackNavigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+// Zod validation schema for job posting
+const jobPostingSchema = z.object({
+  // Basic Job Information
+  jobTitle: z
+    .string()
+    .min(5, "Job title must be at least 5 characters")
+    .max(100, "Job title is too long"),
+  serviceType: z.string().min(1, "Please select a service type"),
+  description: z
+    .string()
+    .min(20, "Job description must be at least 20 characters")
+    .max(2000, "Description is too long"),
+
+  // Location Details
+  city: z.string().min(2, "City name is required"),
+  area: z.string().min(2, "Area/Sector is required"),
+  fullAddress: z.string().min(10, "Please enter a complete address"),
+
+  // Work Requirements
+  workType: z.enum(["Full-Time", "Part-Time"], {
+    required_error: "Please select work type",
+  }),
+  livePreference: z.enum(["Live-In", "Live-Out"], {
+    required_error: "Please select live preference",
+  }),
+  workingDays: z
+    .array(z.string())
+    .min(1, "Please select at least one working day"),
+  workingHours: z
+    .string()
+    .min(1, "Working hours are required")
+    .regex(
+      /^\d{1,2}\s?(AM|PM)\s?-\s?\d{1,2}\s?(AM|PM)$|^\d{1,2}:\d{2}\s?-\s?\d{1,2}:\d{2}$/,
+      "Please enter valid working hours (e.g., 9 AM - 5 PM or 09:00 - 17:00)",
+    ),
+  startDate: z
+    .string()
+    .min(1, "Start date is required")
+    .refine((date) => new Date(date) >= new Date(), {
+      message: "Start date cannot be in the past",
+    }),
+  genderPreference: z.string().optional(),
+  experienceRequired: z
+    .number()
+    .min(0, "Experience cannot be negative")
+    .max(50, "Maximum 50 years")
+    .optional(),
+  languageRequirement: z.string().optional(),
+
+  // Salary & Payment Details
+  salaryType: z.enum(["Fixed", "Negotiable"], {
+    required_error: "Please select salary type",
+  }),
+  salaryBasis: z.enum(["Monthly", "Daily"], {
+    required_error: "Please select salary basis",
+  }),
+  overtimePolicy: z.string().optional(),
+
+  // Additional Information
+  specialInstructions: z.string().optional(),
+  urgentHiring: z.boolean().default(false),
+});
 
 const ClientJobPosting = () => {
-  const [jobData, setJobData] = useState({
-    jobTitle: "",
-    serviceType: "",
-    description: "",
+  const navigate = useNavigate();
 
-    city: "",
-    area: "",
-    fullAddress: "",
-
-    workType: "",
-    livePreference: "",
-    workingDays: [],
-    workingHours: "",
-    startDate: "",
-
-    genderPreference: "",
-    experienceRequired: "",
-    languageRequirement: "",
-
-    salaryType: "",
-    salaryBasis: "",
-    overtimePolicy: "",
-
-    specialInstructions: "",
-    urgentHiring: false,
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(jobPostingSchema),
+    defaultValues: {
+      jobTitle: "",
+      serviceType: "",
+      description: "",
+      city: "",
+      area: "",
+      fullAddress: "",
+      workType: "",
+      livePreference: "",
+      workingDays: [],
+      workingHours: "",
+      startDate: "",
+      genderPreference: "",
+      experienceRequired: "",
+      languageRequirement: "",
+      salaryType: "",
+      salaryBasis: "",
+      overtimePolicy: "",
+      specialInstructions: "",
+      urgentHiring: false,
+    },
+    mode: "onChange",
   });
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+  const selectedWorkingDays = watch("workingDays") || [];
+  const serviceOptions = [
+    "House Cleaning",
+    "Cooking",
+    "Babysitting",
+    "Elderly Care",
+    "Driver",
+    "Laundry",
+  ];
+  const daysOfWeek = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+  ];
 
-    if (type === "checkbox" && name === "workingDays") {
-      setJobData({
-        ...jobData,
-        workingDays: checked
-          ? [...jobData.workingDays, value]
-          : jobData.workingDays.filter((day) => day !== value),
-      });
-    } else if (type === "checkbox") {
-      setJobData({ ...jobData, [name]: checked });
+  const handleDayChange = (day, checked) => {
+    const currentDays = [...selectedWorkingDays];
+    if (checked) {
+      currentDays.push(day);
     } else {
-      setJobData({ ...jobData, [name]: value });
+      const index = currentDays.indexOf(day);
+      if (index > -1) currentDays.splice(index, 1);
     }
+    setValue("workingDays", currentDays, { shouldValidate: true });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(jobData);
+  const onSubmit = (data) => {
+    console.log("Job Posting Data:", data);
     alert("Job Posted Successfully ✅");
+    // Navigate to jobs page or dashboard
+    // navigate("/client/dashboard");
   };
-
-  const navigate = useNavigate();
 
   return (
     <>
@@ -65,7 +150,7 @@ const ClientJobPosting = () => {
             <h1>Post a New Job</h1>
           </header>
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit(onSubmit)}>
             {/* BASIC JOB INFORMATION */}
             <fieldset>
               <legend>Basic Job Information</legend>
@@ -74,39 +159,45 @@ const ClientJobPosting = () => {
                 Job Title
                 <input
                   type="text"
-                  name="jobTitle"
-                  value={jobData.jobTitle}
-                  onChange={handleChange}
-                  required
+                  {...register("jobTitle")}
+                  placeholder="e.g., Experienced House Cleaner Needed"
                 />
+                {errors.jobTitle && (
+                  <span className="error-message">
+                    {errors.jobTitle.message}
+                  </span>
+                )}
               </label>
 
               <label>
                 Service Type
-                <select
-                  name="serviceType"
-                  value={jobData.serviceType}
-                  onChange={handleChange}
-                  required
-                >
+                <select {...register("serviceType")}>
                   <option value="">Select Service</option>
-                  <option>House Cleaning</option>
-                  <option>Cooking</option>
-                  <option>Babysitting</option>
-                  <option>Elderly Care</option>
-                  <option>Driver</option>
-                  <option>Laundry</option>
+                  {serviceOptions.map((service) => (
+                    <option key={service} value={service}>
+                      {service}
+                    </option>
+                  ))}
                 </select>
+                {errors.serviceType && (
+                  <span className="error-message">
+                    {errors.serviceType.message}
+                  </span>
+                )}
               </label>
 
               <label>
                 Job Description
                 <textarea
-                  name="description"
-                  value={jobData.description}
-                  onChange={handleChange}
-                  required
+                  {...register("description")}
+                  placeholder="Describe the job responsibilities, requirements, and expectations..."
+                  rows="4"
                 />
+                {errors.description && (
+                  <span className="error-message">
+                    {errors.description.message}
+                  </span>
+                )}
               </label>
             </fieldset>
 
@@ -118,32 +209,38 @@ const ClientJobPosting = () => {
                 City
                 <input
                   type="text"
-                  name="city"
-                  value={jobData.city}
-                  onChange={handleChange}
-                  required
+                  {...register("city")}
+                  placeholder="e.g., Karachi, Lahore, Islamabad"
                 />
+                {errors.city && (
+                  <span className="error-message">{errors.city.message}</span>
+                )}
               </label>
 
               <label>
                 Area / Sector
                 <input
                   type="text"
-                  name="area"
-                  value={jobData.area}
-                  onChange={handleChange}
-                  required
+                  {...register("area")}
+                  placeholder="e.g., DHA, Gulshan, F-10"
                 />
+                {errors.area && (
+                  <span className="error-message">{errors.area.message}</span>
+                )}
               </label>
 
               <label>
                 Full Address
                 <textarea
-                  name="fullAddress"
-                  value={jobData.fullAddress}
-                  onChange={handleChange}
-                  required
+                  {...register("fullAddress")}
+                  placeholder="House #, Street #, Landmark"
+                  rows="2"
                 />
+                {errors.fullAddress && (
+                  <span className="error-message">
+                    {errors.fullAddress.message}
+                  </span>
+                )}
               </label>
             </fieldset>
 
@@ -153,89 +250,81 @@ const ClientJobPosting = () => {
 
               <label>
                 Work Type
-                <select
-                  name="workType"
-                  value={jobData.workType}
-                  onChange={handleChange}
-                  required
-                >
+                <select {...register("workType")}>
                   <option value="">Select</option>
-                  <option>Full-Time</option>
-                  <option>Part-Time</option>
+                  <option value="Full-Time">Full-Time</option>
+                  <option value="Part-Time">Part-Time</option>
                 </select>
+                {errors.workType && (
+                  <span className="error-message">
+                    {errors.workType.message}
+                  </span>
+                )}
               </label>
 
               <label>
                 Live Preference
-                <select
-                  name="livePreference"
-                  value={jobData.livePreference}
-                  onChange={handleChange}
-                  required
-                >
+                <select {...register("livePreference")}>
                   <option value="">Select</option>
-                  <option>Live-In</option>
-                  <option>Live-Out</option>
+                  <option value="Live-In">Live-In</option>
+                  <option value="Live-Out">Live-Out</option>
                 </select>
+                {errors.livePreference && (
+                  <span className="error-message">
+                    {errors.livePreference.message}
+                  </span>
+                )}
               </label>
 
               <div className="checkbox-group">
-                <p>Working Days</p>
-                {[
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                  "Sunday",
-                ].map((day) => (
+                <p>Working Days *</p>
+                {daysOfWeek.map((day) => (
                   <label key={day}>
                     <input
                       type="checkbox"
-                      name="workingDays"
-                      value={day}
-                      checked={jobData.workingDays.includes(day)}
-                      onChange={handleChange}
+                      checked={selectedWorkingDays.includes(day)}
+                      onChange={(e) => handleDayChange(day, e.target.checked)}
                     />
                     {day}
                   </label>
                 ))}
+                {errors.workingDays && (
+                  <span className="error-message">
+                    {errors.workingDays.message}
+                  </span>
+                )}
               </div>
 
               <label>
                 Working Hours
                 <input
                   type="text"
-                  name="workingHours"
-                  value={jobData.workingHours}
-                  onChange={handleChange}
-                  placeholder="e.g., 9 AM - 5 PM"
-                  required
+                  {...register("workingHours")}
+                  placeholder="e.g., 9 AM - 5 PM or 09:00 - 17:00"
                 />
+                {errors.workingHours && (
+                  <span className="error-message">
+                    {errors.workingHours.message}
+                  </span>
+                )}
               </label>
 
               <label>
                 Start Date
-                <input
-                  type="date"
-                  name="startDate"
-                  value={jobData.startDate}
-                  onChange={handleChange}
-                  required
-                />
+                <input type="date" {...register("startDate")} />
+                {errors.startDate && (
+                  <span className="error-message">
+                    {errors.startDate.message}
+                  </span>
+                )}
               </label>
 
               <label>
                 Gender Preference
-                <select
-                  name="genderPreference"
-                  value={jobData.genderPreference}
-                  onChange={handleChange}
-                >
+                <select {...register("genderPreference")}>
                   <option value="">No Preference</option>
-                  <option>Male</option>
-                  <option>Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
                 </select>
               </label>
 
@@ -243,19 +332,24 @@ const ClientJobPosting = () => {
                 Experience Required (Years)
                 <input
                   type="number"
-                  name="experienceRequired"
-                  value={jobData.experienceRequired}
-                  onChange={handleChange}
+                  {...register("experienceRequired", { valueAsNumber: true })}
+                  min="0"
+                  step="0.5"
+                  placeholder="e.g., 2"
                 />
+                {errors.experienceRequired && (
+                  <span className="error-message">
+                    {errors.experienceRequired.message}
+                  </span>
+                )}
               </label>
 
               <label>
                 Language Requirement
                 <input
                   type="text"
-                  name="languageRequirement"
-                  value={jobData.languageRequirement}
-                  onChange={handleChange}
+                  {...register("languageRequirement")}
+                  placeholder="e.g., English, Urdu, Arabic"
                 />
               </label>
             </fieldset>
@@ -266,39 +360,38 @@ const ClientJobPosting = () => {
 
               <label>
                 Salary Offered
-                <select
-                  name="salaryType"
-                  value={jobData.salaryType}
-                  onChange={handleChange}
-                  required
-                >
+                <select {...register("salaryType")}>
                   <option value="">Select</option>
-                  <option>Fixed</option>
-                  <option>Negotiable</option>
+                  <option value="Fixed">Fixed</option>
+                  <option value="Negotiable">Negotiable</option>
                 </select>
+                {errors.salaryType && (
+                  <span className="error-message">
+                    {errors.salaryType.message}
+                  </span>
+                )}
               </label>
 
               <label>
                 Salary Basis
-                <select
-                  name="salaryBasis"
-                  value={jobData.salaryBasis}
-                  onChange={handleChange}
-                  required
-                >
+                <select {...register("salaryBasis")}>
                   <option value="">Select</option>
-                  <option>Monthly</option>
-                  <option>Daily</option>
+                  <option value="Monthly">Monthly</option>
+                  <option value="Daily">Daily</option>
                 </select>
+                {errors.salaryBasis && (
+                  <span className="error-message">
+                    {errors.salaryBasis.message}
+                  </span>
+                )}
               </label>
 
               <label>
                 Overtime Policy
                 <textarea
-                  name="overtimePolicy"
-                  value={jobData.overtimePolicy}
-                  onChange={handleChange}
+                  {...register("overtimePolicy")}
                   placeholder="Mention overtime rules if applicable"
+                  rows="2"
                 />
               </label>
             </fieldset>
@@ -310,19 +403,14 @@ const ClientJobPosting = () => {
               <label>
                 Special Instructions
                 <textarea
-                  name="specialInstructions"
-                  value={jobData.specialInstructions}
-                  onChange={handleChange}
+                  {...register("specialInstructions")}
+                  placeholder="Any specific instructions or requirements for candidates"
+                  rows="3"
                 />
               </label>
 
               <label className="checkbox-label">
-                <input
-                  type="checkbox"
-                  name="urgentHiring"
-                  checked={jobData.urgentHiring}
-                  onChange={handleChange}
-                />
+                <input type="checkbox" {...register("urgentHiring")} />
                 Mark as Urgent Hiring
               </label>
             </fieldset>

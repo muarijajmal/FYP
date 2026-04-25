@@ -1,179 +1,155 @@
-import React, { useState } from "react";
+import React from "react";
+import { useFormContext } from "react-hook-form";
 
-const AvailabilitySalary = ({   nextStep, prevStep }) => {
-  const [data, setData] = useState({
-    // Availability
-    workType: "", // Full-Time / Part-Time
-    livePreference: "", // Live-In / Live-Out
-    availableDays: [], // Checkbox array
-    timeSlot: "", // Morning / Evening / Custom
-    customTime: "", // If custom selected
-    expectedSalary: "",
-    salaryType: "", // Monthly / Daily / Hourly
-    willingToTravel: false,
-  });
+const AvailabilitySalary = ({ nextStep, prevStep }) => {
+  const {
+    register,
+    watch,
+    setValue,
+    formState: { errors },
+  } = useFormContext();
 
-  const handleChange = (e) => {
-    const { value ,name, type, checked } = e.target;
+  const selectedDays = watch("availableDays") || [];
+  const timeSlot = watch("timeSlot");
+  const daysOfWeek = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+  ];
 
-    if (name === "availableDays" && type === "checkbox") {
-      setData({
-        ...data,
-        availableDays: checked
-          ? [...data.availableDays, value]
-          : data.availableDays.filter((day) => day !== value),
-      });
-    } else if (type === "checkbox") {
-      setData({ ...data, [name]: value });
+  const handleDayChange = (day, checked) => {
+    const currentDays = [...selectedDays];
+    if (checked) {
+      currentDays.push(day);
     } else {
-      setData({ ...data, [name]: value });
+      const index = currentDays.indexOf(day);
+      if (index > -1) currentDays.splice(index, 1);
     }
+    setValue("availableDays", currentDays, { shouldValidate: true });
   };
 
   return (
-    <>
-      <form>
-        <fieldset>
-          <legend>Availability & Salary Expectations</legend>
+    <form>
+      <fieldset>
+        <legend>Availability & Salary Expectations</legend>
 
-          {/* Work Type */}
-          <label>
-            Work Type
-            <select
-              name="workType"
-              value={data.workType}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select Work Type</option>
-              <option value="Full-Time">Full-Time</option>
-              <option value="Part-Time">Part-Time</option>
-            </select>
-          </label>
-
-          {/* Live Preference */}
-          <label>
-            Live Preference
-            <select
-              name="livePreference"
-              value={data.livePreference}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select Option</option>
-              <option value="Live-In">Live-In</option>
-              <option value="Live-Out">Live-Out</option>
-            </select>
-          </label>
-
-          {/* Available Days */}
-          <div className="checkbox-group">
-            <p>Available Days:</p>
-
-            {[
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday",
-            ].map((day) => (
-              <label key={day}>
-                <input
-                  type="checkbox"
-                  name="availableDays"
-                  value={day}
-                  checked={data.availableDays.includes(day)}
-                  onChange={handleChange}
-                />
-                {day}
-              </label>
-            ))}
-          </div>
-
-          {/* Time Slot */}
-          <label>
-            Preferred Time Slot
-            <select
-              name="timeSlot"
-              value={data.timeSlot}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select Time Slot</option>
-              <option value="Morning">Morning (6AM - 12PM)</option>
-              <option value="Afternoon">Afternoon (12PM - 5PM)</option>
-              <option value="Evening">Evening (5PM - 10PM)</option>
-              <option value="Full Day">Full Day</option>
-              <option value="Custom">Custom Time</option>
-            </select>
-          </label>
-
-          {/* Custom Time Field */}
-          {data.timeSlot === "Custom" && (
-            <label>
-              Enter Custom Time
-              <input
-                type="text"
-                name="customTime"
-                value={data.customTime}
-                onChange={handleChange}
-                placeholder="e.g., 8AM - 2PM"
-              />
-            </label>
+        <label>
+          Work Type
+          <select {...register("workType")}>
+            <option value="">Select Work Type</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+          </select>
+          {errors.workType && (
+            <span className="error-message">{errors.workType.message}</span>
           )}
+        </label>
 
-          {/* Expected Salary */}
+        <label>
+          Live Preference
+          <select {...register("livePreference")}>
+            <option value="">Select Option</option>
+            <option value="Live-In">Live-In</option>
+            <option value="Live-Out">Live-Out</option>
+          </select>
+          {errors.livePreference && (
+            <span className="error-message">
+              {errors.livePreference.message}
+            </span>
+          )}
+        </label>
+
+        <div className="checkbox-group">
+          <p>Available Days:</p>
+          {daysOfWeek.map((day) => (
+            <label key={day}>
+              <input
+                type="checkbox"
+                checked={selectedDays.includes(day)}
+                onChange={(e) => handleDayChange(day, e.target.checked)}
+              />
+              {day}
+            </label>
+          ))}
+        </div>
+        {errors.availableDays && (
+          <span className="error-message">{errors.availableDays.message}</span>
+        )}
+
+        <label>
+          Preferred Time Slot
+          <select {...register("timeSlot")}>
+            <option value="">Select Time Slot</option>
+            <option value="Morning">Morning (6AM - 12PM)</option>
+            <option value="Afternoon">Afternoon (12PM - 5PM)</option>
+            <option value="Evening">Evening (5PM - 10PM)</option>
+            <option value="Full Day">Full Day</option>
+            <option value="Custom">Custom Time</option>
+          </select>
+          {errors.timeSlot && (
+            <span className="error-message">{errors.timeSlot.message}</span>
+          )}
+        </label>
+
+        {timeSlot === "Custom" && (
           <label>
-            Expected Salary
+            Enter Custom Time
             <input
-              type="number"
-              name="expectedSalary"
-              value={data.expectedSalary}
-              onChange={handleChange}
-              required
+              type="text"
+              {...register("customTime")}
+              placeholder="e.g., 8AM - 2PM"
             />
+            {errors.customTime && (
+              <span className="error-message">{errors.customTime.message}</span>
+            )}
           </label>
+        )}
 
-          {/* Salary Type */}
-          <label>
-            Salary Type
-            <select
-              name="salaryType"
-              value={data.salaryType}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select Salary Type</option>
-              <option value="Monthly">Monthly</option>
-              <option value="Daily">Daily</option>
-              <option value="Hourly">Hourly</option>
-            </select>
-          </label>
+        <label>
+          Expected Salary
+          <input
+            type="number"
+            {...register("expectedSalary", { valueAsNumber: true })}
+          />
+          {errors.expectedSalary && (
+            <span className="error-message">
+              {errors.expectedSalary.message}
+            </span>
+          )}
+        </label>
 
-          {/* Willing to Travel */}
-          <label className="checkbox-label">
-            <input
-              type="checkbox"
-              name="willingToTravel"
-              checked={data.willingToTravel}
-              onChange={handleChange}
-            />
-            I am willing to travel to nearby areas
-          </label>
+        <label>
+          Salary Type
+          <select {...register("salaryType")}>
+            <option value="">Select Salary Type</option>
+            <option value="Monthly">Monthly</option>
+            <option value="Daily">Daily</option>
+            <option value="Hourly">Hourly</option>
+          </select>
+          {errors.salaryType && (
+            <span className="error-message">{errors.salaryType.message}</span>
+          )}
+        </label>
 
-          <div className="button-group">
-            <button type="button" onClick={prevStep}>
-              Back
-            </button>
-            <button type="button" onClick={nextStep}>
-              Next
-            </button>
-          </div>
-        </fieldset>
-      </form>
-    </>
+        <label className="checkbox-label">
+          <input type="checkbox" {...register("willingToTravel")} />I am willing
+          to travel to nearby areas
+        </label>
+
+        <div className="button-group">
+          <button type="button" onClick={prevStep}>
+            Back
+          </button>
+          <button type="button" onClick={nextStep}>
+            Next
+          </button>
+        </div>
+      </fieldset>
+    </form>
   );
 };
 

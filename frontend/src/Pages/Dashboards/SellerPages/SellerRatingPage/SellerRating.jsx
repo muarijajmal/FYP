@@ -83,8 +83,6 @@ const SellerRating = () => {
   return (
     <>
       <div className="seller_rating">
-        <SellerSidebar />
-
         <main className="seller_rating_main">
           {/* Header */}
           <header className="seller_rating_header">

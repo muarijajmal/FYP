@@ -6,7 +6,7 @@
 
   .seller_chat_main {
     flex: 1;
-    margin-left: 260px;
+    margin-left: 24px;
 
     .seller_chat_container {
       height: 100vh;
@@ -542,7 +542,7 @@
 @media (min-width: 1024px) {
   .seller_chat {
     .seller_chat_main {
-      margin-left: 260px;
+      margin-left: 24px;
     }
   }
 }

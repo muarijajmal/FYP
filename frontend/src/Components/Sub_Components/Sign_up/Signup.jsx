@@ -143,49 +143,6 @@ const Signup = () => {
     }
   };
 
-  // const onSubmit = async (data) => {
-  //   try {
-  //     const res = await axios.post("http://localhost:5000/api/signup/", {
-  //       fullName: data.fullName,
-  //       email: data.email,
-  //       password: data.password,
-  //       storeName: data.storeName,
-  //       skills: data.skills,
-  //       secureCode: data.secureCode,
-  //       confirmPassword: data.confirmPassword,
-  //     });
-
-  //     console.log("signup Success:", res?.data);
-  //   } catch (error) {
-  //     console.error("signup Error:", error);
-  //   }
-
-  //   console.log("Form Data:", data);
-  //   console.log("Resume File:", resumeFile);
-
-  //   if (data.fullName && data.email && data.password) {
-  //     switch (data.role) {
-  //       case "seller":
-  //         navigate("/seller/dashboard");
-  //         break;
-  //       case "client":
-  //         navigate("/client/dashboard");
-  //         break;
-  //       case "employee":
-  //         navigate("/employee/dashboard");
-  //         break;
-  //       case "admin":
-  //         navigate("/admin/dashboard");
-  //         break;
-  //       case "candidate":
-  //         navigate("/jobs");
-  //         break;
-  //       default:
-  //         navigate("/");
-  //     }
-  //   }
-  // };
-
   return (
     <>
       <main className="signup-page">
@@ -422,7 +379,11 @@ const Signup = () => {
               </div>
 
               {/* SUBMIT */}
-              <button type="submit" className="signup-btn">
+              <button
+                type="submit"
+                className="signup-btn"
+                onClick={() => onSubmit}
+              >
                 <UserPlus size={20} />
                 Create Account
               </button>
@@ -430,7 +391,7 @@ const Signup = () => {
 
             <p className="login-link">
               Already have an account?
-              <Link to="/login"> Sign in</Link>
+              <Link to="/login"> Login</Link>
             </p>
 
             <div className="back-home">
