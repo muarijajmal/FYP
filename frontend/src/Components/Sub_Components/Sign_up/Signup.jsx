@@ -6,11 +6,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import axios from "axios";
+import { backend_Url } from "../../../../Config";
 
 // Zod validation schema
 const signupSchema = z
   .object({
-    role: z.enum(["client", "seller", "employee", "candidate", "admin"]),
+    role: z.enum(["client", "seller", "employee", "candidate"]),
     fullName: z
       .string()
       .min(2, "Full name must be at least 2 characters")
@@ -20,24 +21,12 @@ const signupSchema = z
     confirmPassword: z.string(),
     storeName: z.string().optional(),
     skills: z.string().optional(),
-    secureCode: z.string().optional(),
+    // secureCode: z.string().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
     path: ["confirmPassword"],
-  })
-  .refine(
-    (data) => {
-      if (data.role === "admin") {
-        return data.secureCode === "ADMIN2026";
-      }
-      return true;
-    },
-    {
-      message: "Invalid admin secure code!",
-      path: ["secureCode"],
-    },
-  );
+  });
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -88,7 +77,7 @@ const Signup = () => {
       label: "Candidate",
       description: "Find job opportunities",
     },
-    { value: "admin", label: "Admin", description: "Platform management" },
+    // { value: "admin", label: "Admin", description: "Platform management" },
   ];
 
   const handleFileChange = (e) => {
@@ -107,13 +96,17 @@ const Signup = () => {
         confirmPassword: data.confirmPassword,
         ...(data.role === "seller" && { storeName: data.storeName }),
         ...(data.role === "employee" && { skills: data.skills }),
-        ...(data.role === "admin" && { secureCode: data.secureCode }),
+        // ...(data.role === "admin" && { secureCode: data.secureCode }),
       };
 
       const res = await axios.post(
-        "http://localhost:5000/api/signup/",
+        `${backend_Url}/api/signup/`,
         payload,
       );
+
+      console.log("data for backend" , payload);
+      
+      
 
       console.log("Signup Success:", res.data);
 
