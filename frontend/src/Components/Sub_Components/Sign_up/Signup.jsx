@@ -100,7 +100,7 @@ const Signup = () => {
       };
 
       const res = await axios.post(
-        `${backend_Url}/api/signup/`,
+        `${backend_Url}/api/signup/user`,
         payload,
       );
 

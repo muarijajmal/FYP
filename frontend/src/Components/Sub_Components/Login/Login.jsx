@@ -5,6 +5,8 @@ import { LogIn, Eye, EyeOff, Sparkles } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import axios from "axios";
+import { backend_Url } from "../../../../Config";
 
 // Zod validation schema
 const loginSchema = z.object({
@@ -40,11 +42,11 @@ const Login = () => {
     { value: "seller", label: "Seller" },
     { value: "employee", label: "Employee" },
     { value: "candidate", label: "Candidate" },
-    { value: "admin", label: "Admin" },
   ];
 
-  const onSubmit = (data) => {
-    console.log("Login Data:", data);
+  const onSubmit = async (data) => {
+    const res = await axios.post(`${backend_Url}/api/login/login`, data);
+    console.log("data for backend", data);
 
     if (data.email && data.password) {
       switch (data.role) {
@@ -57,9 +59,9 @@ const Login = () => {
         case "employee":
           navigate("/employee/dashboard");
           break;
-        case "admin":
-          navigate("/admin/dashboard");
-          break;
+        // case "admin":
+        //   navigate("/admin/dashboard");
+        //   break;
         case "candidate":
           navigate("/jobs");
           break;
@@ -184,7 +186,7 @@ const Login = () => {
         <nav className="login-links">
           <p>
             Don't have an account?
-            <Link to="/signup"> Create one</Link>
+            <Link to="/signup"> Create Account</Link>
           </p>
 
           <Link to="/">← Back to Home</Link>

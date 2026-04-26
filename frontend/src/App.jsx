@@ -6,6 +6,7 @@ import { PagesLayout } from "./Components/Layouts/PagesLayout";
 import { BlogLayout } from "./Components/Layouts/BlogLayout";
 import { Services } from "./Components/Layouts/ServicesLayout";
 import { MarketLayout } from "./Components/Layouts/MarketLayout";
+import { DashboardLayout } from "./Components/Layouts/DashboardLayout";
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
       <BlogLayout/>
       <Services/>
       <MarketLayout/>
+      <DashboardLayout/>
     </>
   );
 };

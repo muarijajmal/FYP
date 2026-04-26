@@ -10,6 +10,9 @@ import {
   ChevronDown,
   Menu,
   X,
+  Home,
+  BrushCleaning,
+  SprayCan,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -28,7 +31,7 @@ const Navbar = () => {
       <div className="navbar-container">
         {/* Logo */}
         <Link to="/" className="navbar-logo">
-          <Sparkles size={32} />
+          <Home size={32} />
           <span>CleanHub</span>
         </Link>
 
@@ -66,10 +69,10 @@ const Navbar = () => {
             {servicesOpen && (
               <div className="dropdown-menu">
                 <Link to="/cleaningPage" className="dropdown-item">
-                  <Sparkles size={16} /> Cleaning Services
+                  <BrushCleaning size={16} /> Cleaning Services
                 </Link>
                 <Link to="/fumigationPage" className="dropdown-item">
-                  <Sparkles size={16} />
+                  <SprayCan size={16} />
                   Fumigation Services
                 </Link>
               </div>
@@ -92,10 +95,7 @@ const Navbar = () => {
                   <GraduationCap size={16} />
                   CV Builder
                 </Link>
-                <Link to="/training" className="dropdown-item">
-                  <GraduationCap size={16} />
-                  Training
-                </Link>
+
                 <Link to="/interview-prep" className="dropdown-item">
                   <FileText size={16} />
                   Interview Prep

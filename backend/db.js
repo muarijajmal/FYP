@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-
 const connectDB = async () => {
   try {
     const MONGODB_URI = process.env.MONGODB_URI;

@@ -10,6 +10,8 @@ import { BankTrust } from "./StepOfForm/BankTrust";
 import { ReviewSubmit } from "./StepOfForm/ReviewSubmit";
 import { ProgressBar } from "./ProgressBar";
 import { BackNavigation } from "../JobComponents/JobBackNavigation/BackNavigation";
+import { backend_Url } from "../../../../Config";
+import axios from "axios";
 
 // Main Zod schema for the entire form
 const candidateFormSchema = z
@@ -219,10 +221,15 @@ const CandidateForm = () => {
     }
   };
 
-  const prevStep = () => setStep(step - 1);
+  // const prevStep = () => setStep(step - 1);
+
+  // const onSubmit =async () => {
+  //   const res = await axios.post(`${backend_Url}/api/candidateform/` , signupData);
+  //    console.log("data for backend" , signupData);
+  // }
 
   return (
-    <FormProvider {...methods}>
+    <FormProvider {...methods }>
       <BackNavigation />
       <main className="form-wrapper">
         <section className="form-card">
