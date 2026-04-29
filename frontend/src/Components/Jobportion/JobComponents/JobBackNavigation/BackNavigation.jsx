@@ -8,7 +8,7 @@ const BackNavigation = () => {
     <>
       <nav className="backnav">
         <div className="backnav-container">
-          <Link to="/jobhome" className="backnav-link">
+          <Link to="/jobs" className="backnav-link">
             <ChevronLeft className="backnav-icon" />
             <span>Back to Jobs</span>
           </Link>

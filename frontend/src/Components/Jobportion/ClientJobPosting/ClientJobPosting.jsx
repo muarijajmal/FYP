@@ -5,6 +5,8 @@ import { BackNavigation } from "../JobComponents/JobBackNavigation/BackNavigatio
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import axios from "axios";
+import { backend_Url } from "../../../../Config";
 
 // Zod validation schema for job posting
 const jobPostingSchema = z.object({
@@ -134,11 +136,12 @@ const ClientJobPosting = () => {
     setValue("workingDays", currentDays, { shouldValidate: true });
   };
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
+    const res = await axios.post(`${backend_Url}/api/jobpost/create`, data);
     console.log("Job Posting Data:", data);
     alert("Job Posted Successfully ✅");
     // Navigate to jobs page or dashboard
-    // navigate("/client/dashboard");
+    navigate("/client/dashboard");
   };
 
   return (

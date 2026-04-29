@@ -23,7 +23,6 @@ const SignupController = async (req, res) => {
       password,
       storeName,
       role,
-
       skills,
     });
 

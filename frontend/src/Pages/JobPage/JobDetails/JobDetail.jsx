@@ -5,19 +5,24 @@ import { JobContent } from "../../../Components/Jobportion/JobDetailPage_Compone
 import { JobSidebar } from "../../../Components/Jobportion/JobDetailPage_Components/JobSidebarSection/JobSidebar";
 import "./JobDetail.css";
 import { Footer } from "../../../Components/Home_Components/Footer/Footer";
+import { useParams } from "react-router-dom";
 
 const JobDetail = () => {
+  const { id } = useParams();
+  console.log(id);
+  
+
   return (
     <>
       <BackNavigation />
-      <JobBanner />
+      <JobBanner jobId={id} />
       <div className="jobcontainer">
         <div className="jobcontent">
           <JobContent />
         </div>
         <JobSidebar />
       </div>
-      <Footer/>
+      <Footer />
     </>
   );
 };

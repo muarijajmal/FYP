@@ -14,10 +14,11 @@ import {
   MapPin,
   DollarSign,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import "./JobContent.css";
 
 const JobContent = () => {
+  const { id } = useParams();
   const job = {
     description: `We are seeking an experienced and dedicated Senior Residential Cleaning Specialist to join our growing team. 
     This role involves providing exceptional cleaning services to high-end residential clients while maintaining the highest 

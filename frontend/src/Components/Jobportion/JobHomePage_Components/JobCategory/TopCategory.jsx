@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./TopCategory.css";
 import { Sparkles, Utensils, Shirt, Baby, UserCheck, Bug } from "lucide-react";
 
 const TopCategory = () => {
+  const navigate = useNavigate();
   const categories = [
     {
       id: 1,
@@ -67,7 +68,9 @@ const TopCategory = () => {
         </div>
 
         <div className="category-btn">
-          <button>Browse All Categories</button>
+          <button onClick={() => navigate("/jobcategories")}>
+            Browse All Categories
+          </button>
         </div>
       </section>
     </>

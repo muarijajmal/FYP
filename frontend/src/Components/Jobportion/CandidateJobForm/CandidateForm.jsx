@@ -12,6 +12,7 @@ import { ProgressBar } from "./ProgressBar";
 import { BackNavigation } from "../JobComponents/JobBackNavigation/BackNavigation";
 import { backend_Url } from "../../../../Config";
 import axios from "axios";
+import { toast , ToastContainer} from "react-toastify";
 
 // Main Zod schema for the entire form
 const candidateFormSchema = z
@@ -89,11 +90,9 @@ const candidateFormSchema = z
     criminalExplanation: z.string().optional(),
     healthCondition: z.string().optional(),
     policeVerification: z.any().optional(),
-    agreePlatformRules: z
-      .boolean()
-      .refine((val) => val === true, {
-        message: "You must agree to the platform rules",
-      }),
+    agreePlatformRules: z.boolean().refine((val) => val === true, {
+      message: "You must agree to the platform rules",
+    }),
   })
   .refine(
     (data) => {
@@ -122,6 +121,7 @@ const candidateFormSchema = z
 
 const CandidateForm = () => {
   const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
 
   const methods = useForm({
     resolver: zodResolver(candidateFormSchema),
@@ -221,15 +221,94 @@ const CandidateForm = () => {
     }
   };
 
-  // const prevStep = () => setStep(step - 1);
+  const prevStep = () => setStep(step - 1);
 
-  // const onSubmit =async () => {
-  //   const res = await axios.post(`${backend_Url}/api/candidateform/` , signupData);
-  //    console.log("data for backend" , signupData);
-  // }
+  const onSubmit = async (data) => {
+    setLoading(true);
+
+    try {
+      // Create formData object manually
+      const formData = {
+        // Personal Info
+        fullName: data.fullName,
+        fatherName: data.fatherName,
+        email: data.email,
+        cnic: data.cnic,
+        cnicphoto: data.cnicphoto,
+        phone: data.phone,
+        emphone: data.emphone,
+        currentaddress: data.currentaddress,
+        parmenentaddress: data.parmenentaddress,
+        photo: data.photo,
+
+        // Service Details
+        services: data.services,
+        skills: data.skills,
+        certification: data.certification || "",
+        experience: Number(data.experience),
+        languages: data.languages,
+        preferredArea: data.preferredArea,
+        additionalInfo: data.additionalInfo || "",
+
+        // Availability & Salary
+        workType: data.workType,
+        livePreference: data.livePreference,
+        availableDays: data.availableDays,
+        timeSlot: data.timeSlot,
+        customTime: data.customTime || "",
+        expectedSalary: Number(data.expectedSalary),
+        salaryType: data.salaryType,
+        willingToTravel: data.willingToTravel,
+
+        // Bank & Trust
+        paymentMethod: data.paymentMethod,
+        bankName: data.bankName,
+        accountHolder: data.accountHolder,
+        accountNumber: data.accountNumber,
+        iban: data.iban || "",
+        branchCode: data.branchCode || "",
+        criminalRecord: data.criminalRecord,
+        criminalExplanation: data.criminalExplanation || "",
+        healthCondition: data.healthCondition || "",
+        policeVerification: data.policeVerification,
+        agreePlatformRules: data.agreePlatformRules,
+      };
+
+      console.log("Sending data to backend:", formData);
+
+      // Send to backend
+      const res = await axios.post(
+        `${backend_Url}api/candidateform/createcandidate`,
+        formData,
+      );
+
+      console.log("Response from backend:", res.formData);
+
+      if (res.data.success) {
+        // Show success message
+        toast.success("Application submitted successfully!");
+
+        // Reset form after 2 seconds
+        setTimeout(() => {
+          methods.reset();
+          setStep(1);
+        }, 2000);
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
+
+      // Show error message
+      const errorMsg =
+        error.res?.data?.message || "Submission failed! Please try again.";
+      toast.error(errorMsg);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <FormProvider {...methods }>
+    <FormProvider {...methods}>
+      <ToastContainer />
       <BackNavigation />
       <main className="form-wrapper">
         <section className="form-card">
@@ -239,15 +318,22 @@ const CandidateForm = () => {
 
           <ProgressBar step={step} />
 
-          {step === 1 && <PersonalInfo nextStep={nextStep} />}
-          {step === 2 && (
-            <ServiceDetails nextStep={nextStep} prevStep={prevStep} />
-          )}
-          {step === 3 && (
-            <AvailabilitySalary nextStep={nextStep} prevStep={prevStep} />
-          )}
-          {step === 4 && <BankTrust nextStep={nextStep} prevStep={prevStep} />}
-          {step === 5 && <ReviewSubmit prevStep={prevStep} />}
+          {/* Wrap in form tag */}
+          <form onSubmit={methods.handleSubmit(onSubmit)}>
+            {step === 1 && <PersonalInfo nextStep={nextStep} />}
+            {step === 2 && (
+              <ServiceDetails nextStep={nextStep} prevStep={prevStep} />
+            )}
+            {step === 3 && (
+              <AvailabilitySalary nextStep={nextStep} prevStep={prevStep} />
+            )}
+            {step === 4 && (
+              <BankTrust nextStep={nextStep} prevStep={prevStep} />
+            )}
+            {step === 5 && (
+              <ReviewSubmit prevStep={prevStep} loading={loading} />
+            )}
+          </form>
         </section>
       </main>
     </FormProvider>

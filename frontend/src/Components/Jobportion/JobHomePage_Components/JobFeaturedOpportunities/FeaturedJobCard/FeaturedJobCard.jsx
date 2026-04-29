@@ -35,7 +35,7 @@ const FeaturedJobCard = ({ job }) => {
 
   return (
     <>
-      <Link to={`/jobdetail`} className="job-card">
+      <main className="job-card">
         <div className="job-card-body">
           <div className="job-header">
             <img src={job.logo} alt={job.company} className="company-logo" />
@@ -114,23 +114,15 @@ const FeaturedJobCard = ({ job }) => {
             ))}
           </div>
         </div>
+        <Link to={`/jobs/${job.id}`} className="details-btn">
+          View Details
+        </Link>
 
-        {/* footer */}
-
-        <div className="job-footer">
-          <button
-            className="apply-btn"
-            onClick={(e) => {
-              e.preventDefault();
-              window.location.href = `/jobs/apply/${job.id}`;
-            }}
-          >
-            Quick Apply
-          </button>
-
-          <button className="details-btn">View Details</button>
-        </div>
-      </Link>
+        <Link to={`/jobs/apply/${job.id}`} className="apply-btn">
+          Quick Apply
+        </Link>
+      </main>
+      {/* footer */}
     </>
   );
 };

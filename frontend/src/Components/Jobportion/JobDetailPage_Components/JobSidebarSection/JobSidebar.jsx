@@ -106,7 +106,7 @@ const JobSidebar = () => {
               <p className="salary-label">Annual Salary</p>
             </header>
 
-            <Link to="/candidateform" className="apply-btn">
+            <Link to="/jobs/apply/:id" className="apply-btn">
               Apply Now
             </Link>
 

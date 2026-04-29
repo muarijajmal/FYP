@@ -18,8 +18,7 @@
   --grid-gap: 25px;
 }
 
-/* FeaturedOpportunities.module.scss */
-/* @import './variables.module'; */
+
 
 .featured-jobs {
   padding: var(--spacing-2xl) var(--spacing-md);
@@ -30,6 +29,7 @@
 
     .featured-header {
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
       align-items: center;
       margin-bottom: var(--spacing-xl);
@@ -45,6 +45,7 @@
 
       .view-all {
         display: flex;
+
         align-items: center;
         gap: var(--spacing-sm);
         color: var(--color-primary);
@@ -69,7 +70,7 @@
   .featured-jobs {
     .featured-container {
       .featured-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
     }
   }

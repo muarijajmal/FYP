@@ -12,7 +12,7 @@ const BankTrust = ({ nextStep, prevStep }) => {
 
   return (
     <>
-      <form>
+      
         <fieldset>
           <legend>Bank Details</legend>
 
@@ -139,7 +139,7 @@ const BankTrust = ({ nextStep, prevStep }) => {
             </button>
           </div>
         </fieldset>
-      </form>
+      
     </>
   );
 };

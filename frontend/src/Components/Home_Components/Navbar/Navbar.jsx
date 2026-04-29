@@ -43,7 +43,7 @@ const Navbar = () => {
           </Link>
           <Link
             className={`nav-link ${isActive("/jobs") ? "active" : ""}`}
-            to="/jobhome"
+            to="/jobs"
           >
             <Briefcase size={16} />
             Jobs

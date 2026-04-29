@@ -31,7 +31,7 @@ const ServiceDetails = ({ nextStep, prevStep }) => {
   };
 
   return (
-    <form>
+    
       <fieldset>
         <legend>Service Details & Skills</legend>
 
@@ -127,7 +127,7 @@ const ServiceDetails = ({ nextStep, prevStep }) => {
           </button>
         </div>
       </fieldset>
-    </form>
+   
   );
 };
 

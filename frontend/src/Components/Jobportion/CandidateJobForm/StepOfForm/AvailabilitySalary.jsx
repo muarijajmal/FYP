@@ -33,7 +33,7 @@ const AvailabilitySalary = ({ nextStep, prevStep }) => {
   };
 
   return (
-    <form>
+    
       <fieldset>
         <legend>Availability & Salary Expectations</legend>
 
@@ -149,7 +149,7 @@ const AvailabilitySalary = ({ nextStep, prevStep }) => {
           </button>
         </div>
       </fieldset>
-    </form>
+   
   );
 };
 

@@ -54,7 +54,7 @@ const JobCard = ({ job }) => {
 
         <button
           className="apply-btn"
-          onClick={() => navigate("/candidateform")}
+          onClick={() => navigate("/jobs/apply/:id")}
         >
           Apply Now
         </button>

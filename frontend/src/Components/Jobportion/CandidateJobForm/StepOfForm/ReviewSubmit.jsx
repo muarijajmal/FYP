@@ -1,8 +1,8 @@
 import React from "react";
-import { useFormContext, useWatch } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
-const ReviewSubmit = ({ prevStep }) => {
+const ReviewSubmit = ({ prevStep , loading }) => {
   const navigate = useNavigate();
   const {
     getValues,
@@ -177,12 +177,37 @@ const ReviewSubmit = ({ prevStep }) => {
       </article>
 
       {/* BUTTONS */}
-      <div className="button-group">
+      {/* <div className="button-group">
         <button type="button" onClick={prevStep}>
           Back
         </button>
         <button type="button" onClick={handleSubmit}>
           Submit Application
+        </button>
+      </div> */}
+
+      <div className="button-group">
+        <button type="button" onClick={prevStep} disabled={loading}>
+          Back
+        </button>
+
+        <button
+          type="button"
+          onClick={handleSubmit}
+          disabled={loading || !isValid}
+          style={{
+            opacity: loading || !isValid ? 0.6 : 1,
+            cursor: loading || !isValid ? "not-allowed" : "pointer",
+          }}
+        >
+          {loading ? (
+            <>
+              <span className="spinner"></span>
+              Submitting...
+            </>
+          ) : (
+            "Submit Application"
+          )}
         </button>
       </div>
     </section>

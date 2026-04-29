@@ -63,7 +63,6 @@ const CandidateFormSchema = new mongoose.Schema(
     },
     languages: {
       type: String,
-
       trim: true,
     },
     preferredArea: {
@@ -169,6 +168,6 @@ const CandidateFormSchema = new mongoose.Schema(
   },
 );
 
-const CandidateForm = mongoose.model("CandidateForm", candidateFormSchema);
+const CandidateForm = mongoose.model("CandidateForm", CandidateFormSchema);
 
 export { CandidateForm };

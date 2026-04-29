@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import axios from "axios";
 import { backend_Url } from "../../../../Config";
+import { toast } from "react-toastify";
 
 // Zod validation schema
 const loginSchema = z.object({
@@ -45,35 +46,47 @@ const Login = () => {
   ];
 
   const onSubmit = async (data) => {
-    const res = await axios.post(`${backend_Url}/api/login/login`, data);
-    console.log("data for backend", data);
+    try {
+      const res = await axios.post(`${backend_Url}/api/login/login`, data);
+      console.log("data for backend", data);
 
-    if (data.email && data.password) {
-      switch (data.role) {
-        case "seller":
-          navigate("/seller/dashboard");
-          break;
-        case "client":
-          navigate("/client/dashboard");
-          break;
-        case "employee":
-          navigate("/employee/dashboard");
-          break;
-        // case "admin":
-        //   navigate("/admin/dashboard");
-        //   break;
-        case "candidate":
-          navigate("/jobs");
-          break;
-        default:
-          navigate("/");
+      if (data.email && data.password) {
+        switch (data.role) {
+          case "seller":
+            navigate("/seller/dashboard");
+            break;
+          case "client":
+            navigate("/client/dashboard");
+            break;
+          case "employee":
+            navigate("/employee/dashboard");
+            break;
+          // case "admin":
+          //   navigate("/admin/dashboard");
+          //   break;
+          case "candidate":
+            navigate("/jobs");
+            break;
+          default:
+            navigate("/");
+        }
       }
+    } catch (error) {
+      toast.error(" Unauthorized login! Redirecting...", {
+        position: "top-right",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "colored",
+      });
     }
   };
 
   return (
     <main className="login-page">
-      {/* LEFT SIDE BRANDING */}
+      {/* LEFT SIDE BRANDING */} 
       <aside className="login-branding">
         <div className="overlay"></div>
         <div className="branding-content">

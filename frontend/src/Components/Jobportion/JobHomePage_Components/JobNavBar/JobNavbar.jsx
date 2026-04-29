@@ -20,14 +20,14 @@ const JobNavbar = () => {
         </div>
 
         <nav className="pages">
-          <Link to="/Jobhome">Home</Link>
-          <Link to="/candidateform">Candidate</Link>
-          <Link to="/emplayout">Dashboard</Link>
+          <Link to="/jobs">Home</Link>
+          <Link to="/jobs/apply/:id">Candidate</Link>
+          <Link to="/dashboard/employee">Dashboard</Link>
         </nav>
 
         <div className="signup-section">
           <div className="btn">
-            <button onClick={() => navigate("/jobposting")}>post a job</button>
+            <button onClick={() => navigate("/jobs/post")}>post a job</button>
           </div>
           <div className="signup">
             <User size={16} />
@@ -58,13 +58,13 @@ const JobNavbar = () => {
         </button>
 
         <nav className="sidebar-pages">
-          <Link to="/Jobhome" onClick={() => setSidebarOpen(false)}>
+          <Link to="/jobs" onClick={() => setSidebarOpen(false)}>
             Home
           </Link>
-          <Link to="/candidateform" onClick={() => setSidebarOpen(false)}>
+          <Link to="/jobs/apply/:id" onClick={() => setSidebarOpen(false)}>
             Candidate
           </Link>
-          <Link to="/emplayout" onClick={() => setSidebarOpen(false)}>
+          <Link to="/dashboard/employee" onClick={() => setSidebarOpen(false)}>
             Dashboard
           </Link>
         </nav>
@@ -73,7 +73,7 @@ const JobNavbar = () => {
           <div className="btn">
             <button
               onClick={() => {
-                navigate("/jobposting");
+                navigate("/jobs/post");
                 setSidebarOpen(false);
               }}
             >

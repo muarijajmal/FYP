@@ -33,7 +33,7 @@ const JobHero = () => {
           </p>
 
           <div className="hero-buttons">
-            <Link to="/jobs/search" className="btn-primary">
+            <Link to="/jobcategories" className="btn-primary">
               Find Work
             </Link>
 
