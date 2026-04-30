@@ -12,7 +12,7 @@ import { ProgressBar } from "./ProgressBar";
 import { BackNavigation } from "../JobComponents/JobBackNavigation/BackNavigation";
 import { backend_Url } from "../../../../Config";
 import axios from "axios";
-import { toast , ToastContainer} from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 
 // Main Zod schema for the entire form
 const candidateFormSchema = z
@@ -274,15 +274,13 @@ const CandidateForm = () => {
         agreePlatformRules: data.agreePlatformRules,
       };
 
-      console.log("Sending data to backend:", formData);
-
       // Send to backend
       const res = await axios.post(
-        `${backend_Url}api/candidateform/createcandidate`,
+        `${backend_Url}/api/candidateform/createcandidate`,
         formData,
       );
 
-      console.log("Response from backend:", res.formData);
+      console.log("Sending data to backend:", formData);
 
       if (res.data.success) {
         // Show success message

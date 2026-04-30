@@ -1,15 +1,24 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { CheckCircle } from "lucide-react";
 import "./FumigationPricing.css";
 
 const FumigationPricing = () => {
-  const [selectedPackage, setSelectedPackage] = useState("");
+  const navigate = useNavigate();
+  const [selectedPackage, setSelectedPackage] = useState(null);
+
+  const serviceTypeMap = {
+    "Basic Package": "General Pest Control",
+    "Standard Package": "Comprehensive Pest Control",
+    "Premium Package": "Complete Pest Control",
+  };
+
   const pricingPackages = [
     {
       name: "Basic Package",
       price: "PKR 3,500",
       description: "Perfect for small apartments and single-room treatments",
+      serviceType: "Cockroach Control",
       features: [
         "Single pest treatment",
         "Basic inspection",
@@ -22,6 +31,7 @@ const FumigationPricing = () => {
       price: "PKR 8,500",
       description:
         "Ideal for medium-sized homes and comprehensive pest control",
+      serviceType: "Termite Treatment",
       features: [
         "Multiple pest treatment",
         "Detailed inspection",
@@ -36,6 +46,7 @@ const FumigationPricing = () => {
       price: "PKR 15,000",
       description:
         "Complete solution for large properties and commercial spaces",
+      serviceType: "Commercial Fumigation",
       features: [
         "All pest types covered",
         "Complete property inspection",
@@ -46,6 +57,27 @@ const FumigationPricing = () => {
       ],
     },
   ];
+
+  const handleSelectPackage = (pkg) => {
+    setSelectedPackage(pkg);
+  };
+
+  const handleContinueToBooking = () => {
+    if (selectedPackage) {
+      navigate("/fumigation/booking", {
+        state: {
+          selectedPackage: {
+            packageName: selectedPackage.name,
+            price: selectedPackage.price,
+            description: selectedPackage.description,
+            serviceType: selectedPackage.serviceType,
+            features: selectedPackage.features,
+          },
+        },
+      });
+    }
+  };
+
   return (
     <>
       <section className="pricing-section">
@@ -61,12 +93,11 @@ const FumigationPricing = () => {
           {/* Grid */}
           <div className="pricing-grid">
             {pricingPackages.map((pkg, index) => {
-              const isSelected = selectedPackage === index;
+              const isSelected = selectedPackage?.name === pkg.name;
 
               return (
-                <button
+                <div
                   key={index}
-                  onClick={() => setSelectedPackage(index)}
                   className={`pricing-card 
                   ${isSelected ? "active" : ""}
                   ${pkg.popular && !isSelected ? "popular" : ""}
@@ -99,21 +130,44 @@ const FumigationPricing = () => {
                       ))}
                     </ul>
 
-                    {/* Button */}
-                    <Link
-                      to="/fumigation/booking"
+                    {/* Select Button */}
+                    <button
+                      onClick={() => handleSelectPackage(pkg)}
                       className={`choose-btn ${
-                        isSelected ? "primary" : "secondary"
+                        isSelected ? "primary selected" : "secondary"
                       }`}
-                      onClick={(e) => e.stopPropagation()}
                     >
-                      Choose Plan
-                    </Link>
+                      {isSelected ? "✓ Selected" : "Select Plan"}
+                    </button>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
+
+          {/* Continue Button */}
+          {selectedPackage && (
+            <div className="continue-section">
+              <button
+                onClick={handleContinueToBooking}
+                className="continue-btn"
+              >
+                Continue to Booking
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </>

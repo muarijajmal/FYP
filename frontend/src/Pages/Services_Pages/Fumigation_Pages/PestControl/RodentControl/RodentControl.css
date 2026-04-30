@@ -1,0 +1,500 @@
+/* RodentControl.css */
+.rodent_control {
+  min-height: 100vh;
+  background: #f8fafc;
+
+  /* Hero Section */
+  .rodent_hero {
+    background: linear-gradient(135deg, #374151 0%, #1f2937 50%, #111827 100%);
+    padding: 5rem 1rem;
+
+    .rodent_hero_container {
+      max-width: 1280px;
+      margin: 0 auto;
+
+      .rodent_back_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        margin-bottom: 2rem;
+        transition: color 0.3s;
+
+        &:hover {
+          color: white;
+        }
+      }
+
+      .rodent_hero_content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+
+        .rodent_hero_icon {
+          width: 4rem;
+          height: 4rem;
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          svg {
+            color: white;
+          }
+        }
+
+        .rodent_hero_title {
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: white;
+
+          @media (min-width: 768px) {
+            font-size: 3rem;
+          }
+        }
+      }
+
+      .rodent_hero_subtitle {
+        font-size: 1.25rem;
+        color: #d1d5db;
+        max-width: 768px;
+      }
+    }
+  }
+
+  /* Common Container */
+  .rodent_container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Section Common Styles */
+  .rodent_section_header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    .rodent_section_title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+
+      @media (min-width: 768px) {
+        font-size: 2.25rem;
+      }
+    }
+
+    .rodent_section_subtitle {
+      font-size: 1.125rem;
+      color: #64748b;
+    }
+  }
+
+  /* Description Section */
+  .rodent_description {
+    padding: 4rem 0;
+
+    .rodent_description_grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+
+      @media (min-width: 1024px) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .rodent_description_content {
+        .rodent_section_title {
+          font-size: 2rem;
+          font-weight: 700;
+          color: #1e293b;
+          margin-bottom: 1rem;
+        }
+
+        .rodent_description_text {
+          color: #64748b;
+          font-size: 1rem;
+          line-height: 1.6;
+          margin-bottom: 1rem;
+        }
+
+        .rodent_features {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1rem;
+          margin-top: 1.5rem;
+
+          .rodent_feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #f1f5f9;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #1e293b;
+
+            svg {
+              color: #374151;
+            }
+          }
+        }
+      }
+
+      .rodent_description_image {
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        border-radius: 1rem;
+        padding: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .rodent_image_icon {
+          color: #9ca3af;
+          opacity: 0.8;
+        }
+      }
+    }
+  }
+
+  /* Process Section */
+  .rodent_process {
+    padding: 4rem 0;
+    background: white;
+
+    .rodent_process_grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (min-width: 1024px) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .rodent_process_card {
+        background: #f9fafb;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        transition: all 0.3s;
+
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .rodent_process_number {
+          width: 3rem;
+          height: 3rem;
+          background: #374151;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-weight: 700;
+          font-size: 1.25rem;
+          margin-bottom: 1rem;
+        }
+
+        .rodent_process_title {
+          font-size: 1.125rem;
+          font-weight: 700;
+          color: #1e293b;
+          margin-bottom: 0.5rem;
+        }
+
+        .rodent_process_description {
+          font-size: 0.875rem;
+          color: #64748b;
+          line-height: 1.5;
+        }
+      }
+    }
+  }
+
+  /* Benefits Section */
+  .rodent_benefits {
+    padding: 4rem 0;
+
+    .rodent_benefits_grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+      }
+
+      .rodent_section_title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 1.5rem;
+      }
+
+      .rodent_list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        .rodent_list_item {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          svg {
+            color: #10b981;
+            flex-shrink: 0;
+          }
+
+          span {
+            color: #475569;
+          }
+        }
+      }
+    }
+  }
+
+  /* Pricing Section */
+  .rodent_pricing {
+    padding: 4rem 0;
+    background: white;
+
+    .rodent_pricing_card {
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      border-radius: 1rem;
+      padding: 2rem;
+      border: 2px solid #d1d5db;
+      max-width: 768px;
+      margin: 0 auto;
+
+      .rodent_price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #374151;
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .rodent_price_subtitle {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 1.5rem;
+      }
+
+      .rodent_price_grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+
+        @media (min-width: 768px) {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .rodent_price_item {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+
+          svg {
+            color: #10b981;
+          }
+
+          span {
+            font-size: 0.875rem;
+            color: #475569;
+          }
+        }
+      }
+
+      .rodent_price_note {
+        text-align: center;
+        font-size: 0.75rem;
+        color: #94a3b8;
+      }
+    }
+  }
+
+  /* FAQ Section */
+  .rodent_faq {
+    padding: 4rem 0;
+
+    .rodent_faq_list {
+      max-width: 768px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      .rodent_faq_item {
+        background: white;
+        border-radius: 0.75rem;
+        border: 1px solid #e5e7eb;
+        overflow: hidden;
+
+        .rodent_faq_question {
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1rem 1.5rem;
+          background: white;
+          border: none;
+          cursor: pointer;
+          text-align: left;
+          transition: background 0.3s;
+
+          &:hover {
+            background: #f8fafc;
+          }
+
+          span {
+            font-weight: 600;
+            color: #1e293b;
+            padding-right: 1rem;
+          }
+
+          .rodent_faq_icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #64748b;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+
+            &.rotated {
+              transform: rotate(180deg);
+            }
+          }
+        }
+
+        .rodent_faq_answer {
+          padding: 0 1.5rem 1.5rem 1.5rem;
+          border-top: 1px solid #f1f5f9;
+
+          p {
+            color: #64748b;
+            font-size: 0.875rem;
+            line-height: 1.6;
+          }
+        }
+      }
+    }
+  }
+
+  /* CTA Section */
+  .rodent_cta {
+    padding: 5rem 1rem;
+    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+
+    .rodent_cta_container {
+      max-width: 768px;
+      margin: 0 auto;
+      text-align: center;
+
+      .rodent_cta_title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 1rem;
+
+        @media (min-width: 768px) {
+          font-size: 2.5rem;
+        }
+      }
+
+      .rodent_cta_subtitle {
+        font-size: 1.125rem;
+        color: #d1d5db;
+        margin-bottom: 2rem;
+      }
+
+      .rodent_cta_btn {
+        background: white;
+        color: #374151;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 0.75rem;
+        font-weight: 700;
+        font-size: 1.125rem;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &:hover {
+          background: #f3f4f6;
+          transform: translateY(-2px);
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+      }
+    }
+  }
+}
+
+/* ============================================ */
+/* MEDIA QUERIES */
+/* ============================================ */
+
+@media (max-width: 768px) {
+  .rodent_control {
+    .rodent_hero_title {
+      font-size: 1.75rem;
+    }
+
+    .rodent_hero_subtitle {
+      font-size: 1rem;
+    }
+
+    .rodent_section_title {
+      font-size: 1.5rem;
+    }
+
+    .rodent_description_image {
+      display: none;
+    }
+
+    .rodent_price {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .rodent_control {
+    .rodent_hero_content {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .rodent_features {
+      justify-content: center;
+    }
+
+    .rodent_process_number {
+      margin: 0 auto 1rem auto;
+    }
+
+    .rodent_process_card {
+      text-align: center;
+    }
+
+    .rodent_faq_question span {
+      font-size: 0.875rem;
+    }
+
+    .rodent_cta_title {
+      font-size: 1.5rem;
+    }
+  }
+}

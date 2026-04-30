@@ -2,7 +2,7 @@ import React from "react";
 import { useFormContext } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
-const ReviewSubmit = ({ prevStep , loading }) => {
+const ReviewSubmit = ({ prevStep, loading }) => {
   const navigate = useNavigate();
   const {
     getValues,
@@ -10,13 +10,13 @@ const ReviewSubmit = ({ prevStep , loading }) => {
   } = useFormContext();
   const formData = getValues();
 
-  const handleSubmit = () => {
-    if (isValid) {
-      alert("Successfully Applied for a Job ✅");
-      console.log("Form Data:", formData);
-      navigate("/jobs");
-    }
-  };
+  // const handleSubmit = () => {
+  //   if (isValid) {
+  //     alert("Successfully Applied for a Job ✅");
+  //     console.log("Form Data:", formData);
+  //     // navigate("/jobs");
+  //   }
+  // };
 
   return (
     <section>
@@ -192,8 +192,7 @@ const ReviewSubmit = ({ prevStep , loading }) => {
         </button>
 
         <button
-          type="button"
-          onClick={handleSubmit}
+          type="submit"
           disabled={loading || !isValid}
           style={{
             opacity: loading || !isValid ? 0.6 : 1,

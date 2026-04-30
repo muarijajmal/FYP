@@ -4,12 +4,12 @@ import "./PopularLocations.css";
 
 const PopularLocations = () => {
   const popularLocations = [
-    { city: "Faisalabad", jobs: 120 },
-    { city: "Lahore", jobs: 210 },
-    { city: "Karachi", jobs: 300 },
-    { city: "Islamabad", jobs: 95 },
-    { city: "Rawalpindi", jobs: 80 },
-    { city: "Multan", jobs: 70 },
+    { city: "Four Season", jobs: 20 },
+    { city: "Sagal City", jobs: 10 },
+    { city: "Canal View", jobs: 5 },
+    { city: "Dasoha", jobs: 15 },
+    { city: "Jahangir Kalan", jobs: 8 },
+    { city: "Allied Housing", jobs: 7 },
   ];
   return (
     <>

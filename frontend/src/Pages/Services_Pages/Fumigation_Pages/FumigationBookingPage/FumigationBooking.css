@@ -172,6 +172,10 @@
             padding: 12px;
             font-size: 14px;
           }
+
+          &.error {
+            border-color: #dc2626;
+          }
         }
 
         /* Icon Colour Helpers */
@@ -185,9 +189,8 @@
 
         /* Field Group */
         .field-group {
+          margin: 24px;
           border: none;
-          padding: 0;
-          margin: 0 0 24px;
 
           legend {
             display: flex;
@@ -340,11 +343,28 @@
       }
     }
 
+    .error-message {
+      color: #dc2626;
+      font-size: 12px;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .text-input.error,
+    .textarea-input.error {
+      border-color: #dc2626 !important;
+
+      &:focus {
+        box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15) !important;
+      }
+    }
+
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      margin-top: 12px;
       padding: 12px 24px;
       border-radius: 8px;
       font-size: 16px;
@@ -383,6 +403,81 @@
 
         &:hover {
           background-color: #15803d;
+        }
+      }
+    }
+
+    /* Add these styles to FumigationBooking.css */
+
+    .selected-package-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #d1fae5;
+      color: #065f46;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: 0.75rem;
+    }
+
+    .selected-package-card {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 2px solid #fcd34d;
+
+      .package-info {
+        text-align: center;
+        margin-bottom: 1.5rem;
+
+        h3 {
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: #92400e;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          color: #78350f;
+          font-size: 0.875rem;
+          margin-bottom: 0.75rem;
+        }
+
+        .package-price-large {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #ca8a04;
+        }
+      }
+
+      .package-features {
+        h4 {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #92400e;
+          margin-bottom: 0.75rem;
+        }
+
+        ul {
+          list-style: none;
+          padding: 0;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+          gap: 0.5rem;
+
+          li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #78350f;
+
+            svg {
+              color: #10b981;
+            }
+          }
         }
       }
     }

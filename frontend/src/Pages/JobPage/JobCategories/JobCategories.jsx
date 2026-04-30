@@ -183,8 +183,8 @@ const JobCategories = () => {
       ),
   );
 
-  const handleViewJobs = (categoryId) => {
-    navigate(`/jobs?category=${categoryId}`);
+  const handleViewJobs = () => {
+    navigate(`/joblistings`);
   };
 
   const clearSearch = () => {
@@ -193,7 +193,7 @@ const JobCategories = () => {
 
   return (
     <>
-    <BackNavigation/>
+      <BackNavigation />
       <div className="job_categories">
         {/* Hero Section */}
         <section className="job_hero">
@@ -297,7 +297,7 @@ const JobCategories = () => {
               Browse available jobs in your preferred category and apply today
             </p>
             <button onClick={() => navigate("/jobs")} className="job_cta_btn">
-              Browse All Jobs
+               back to Jobs
             </button>
           </div>
         </section>

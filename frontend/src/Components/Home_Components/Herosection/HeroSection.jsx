@@ -26,7 +26,7 @@ const HeroSection = () => {
                 <ArrowRight size={20} />
               </Link>
 
-              <Link to="/jobhome" className="btn-secondary">
+              <Link to="/jobs" className="btn-secondary">
                 Find Jobs
               </Link>
 

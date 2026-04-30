@@ -21,7 +21,7 @@ const Features = () => {
       title: "Find Jobs",
       description: "Explore cleaning and household job opportunities.",
       icon: Briefcase,
-      link: "/jobhome",
+      link: "/jobs",
     },
     {
       title: "Marketplace",

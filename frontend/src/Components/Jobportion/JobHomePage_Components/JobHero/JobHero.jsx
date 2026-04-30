@@ -39,7 +39,7 @@ const JobHero = () => {
 
             <button
               className="btn-secondary"
-              onClick={() => navigate("/jobposting")}
+              onClick={() => navigate("/jobs/post")}
             >
               Post a Job
             </button>

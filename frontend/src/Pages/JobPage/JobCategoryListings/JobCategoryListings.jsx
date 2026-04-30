@@ -14,7 +14,71 @@ import {
   CheckCircle,
   AlertCircle,
 } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import "./JobCategoryListings.css";
+import axios from "axios";
+import { backend_Url } from "../../../../Config";
+
+// Zod validation schema for job application
+const applicationSchema = z.object({
+  fullName: z
+    .string()
+    .min(2, "Full name must be at least 2 characters")
+    .max(50, "Full name is too long"),
+  email: z.string().email("Please enter a valid email address"),
+  phone: z
+    .string()
+    .regex(
+      /^\+?[\d\s()-]{10,}$/,
+      "Please enter a valid phone number (minimum 10 digits)",
+    ),
+  experience: z.string().min(1, "Please select your experience level"),
+  skills: z
+    .string()
+    .min(3, "Please list your relevant skills")
+    .max(500, "Skills list is too long"),
+  coverMessage: z
+    .string()
+    .min(20, "Cover message must be at least 20 characters")
+    .max(1000, "Cover message is too long"),
+  employeecode: z
+    .string()
+    .max(4, "employee code must be 4 number")
+    .min(4, "employee code must be 4 number"),
+
+  resume: z
+    .any()
+    .refine((file) => file && file instanceof File, {
+      message: "Please upload your resume",
+    })
+    .refine(
+      (file) => {
+        if (!file) return true;
+        const allowedTypes = [
+          "application/pdf",
+          "application/msword",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ];
+        return allowedTypes.includes(file.type);
+      },
+      {
+        message: "Only PDF, DOC, or DOCX files are allowed",
+      },
+    )
+    .refine(
+      (file) => {
+        if (!file) return true;
+        const maxSize = 5 * 1024 * 1024; // 5MB
+        return file.size <= maxSize;
+      },
+      {
+        message: "File size must be less than 5MB",
+      },
+    )
+    .optional(),
+});
 
 const JobCategoryListings = () => {
   const [searchParams] = useSearchParams();
@@ -25,17 +89,31 @@ const JobCategoryListings = () => {
   const [selectedJob, setSelectedJob] = useState(null);
   const [showApplicationForm, setShowApplicationForm] = useState(false);
   const [applicationSuccess, setApplicationSuccess] = useState(false);
-  const [formErrors, setFormErrors] = useState({});
+  const [sortBy, setSortBy] = useState("Most Recent");
 
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    experience: "",
-    skills: "",
-    coverMessage: "",
-    resume: null,
+  const {
+    register,
+    handleSubmit,
+    watch,
+    reset,
+    setValue,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(applicationSchema),
+    defaultValues: {
+      fullName: "",
+      email: "",
+      phone: "",
+      experience: "",
+      skills: "",
+      coverMessage: "",
+      employeecode: "",
+      resume: null,
+    },
+    mode: "onChange",
   });
+
+  const selectedResume = watch("resume");
 
   const categoryNames = {
     cleaning: "Cleaning Jobs",
@@ -255,14 +333,45 @@ const JobCategoryListings = () => {
     },
   ];
 
-  const filteredJobs = jobs.filter((job) => {
-    const matchesCategory = categoryId === "all" || job.category === categoryId;
-    const matchesSearch =
-      job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      job.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      job.location.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  // Sort jobs based on selected option
+  const getSortedJobs = (jobsToSort) => {
+    switch (sortBy) {
+      case "Highest Salary":
+        return [...jobsToSort].sort((a, b) => {
+          const getMaxSalary = (salaryStr) => {
+            const matches = salaryStr.match(/\d{2,3},?\d*/g);
+            if (!matches) return 0;
+            const numbers = matches.map((m) => parseInt(m.replace(/,/g, "")));
+            return Math.max(...numbers);
+          };
+          return getMaxSalary(b.salary) - getMaxSalary(a.salary);
+        });
+      case "Most Recent":
+        const priority = { today: 1, yesterday: 2, days: 3, week: 4 };
+        return [...jobsToSort].sort((a, b) => {
+          const getPriority = (posted) => {
+            if (posted.includes("day")) return 2;
+            if (posted.includes("week")) return 3;
+            return 4;
+          };
+          return getPriority(a.posted) - getPriority(b.posted);
+        });
+      default:
+        return jobsToSort;
+    }
+  };
+
+  const filteredJobs = getSortedJobs(
+    jobs.filter((job) => {
+      const matchesCategory =
+        categoryId === "all" || job.category === categoryId;
+      const matchesSearch =
+        job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        job.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        job.location.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesCategory && matchesSearch;
+    }),
+  );
 
   const handleJobClick = (jobId) => {
     setSelectedJob(jobId);
@@ -272,82 +381,59 @@ const JobCategoryListings = () => {
     setSelectedJob(jobId);
     setShowApplicationForm(true);
     setApplicationSuccess(false);
-    setFormErrors({});
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (formErrors[name]) {
-      setFormErrors((prev) => ({ ...prev, [name]: "" }));
-    }
+    reset();
   };
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0] || null;
-    setFormData((prev) => ({ ...prev, resume: file }));
-    if (formErrors.resume) {
-      setFormErrors((prev) => ({ ...prev, resume: "" }));
+    setValue("resume", file, { shouldValidate: true });
+  };
+
+  // In JobCategoryListings.jsx
+  const onSubmit = async (data) => {
+    try {
+      const applicationData = {
+        jobId: selectedJobData.id,
+        jobTitle: selectedJobData.title,
+        jobCategory: selectedJobData.category,
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        experience: data.experience,
+        skills: data.skills,
+        coverMessage: data.coverMessage,
+        employeecode: data.employeecode,
+      };
+
+      console.log("Submitting:", applicationData);
+
+      const response = await axios.post(
+        `${backend_Url}/api/jobapplication/submit`,
+        applicationData,
+      );
+
+      if (response.data.success) {
+        setApplicationSuccess(true);
+        setTimeout(() => {
+          setShowApplicationForm(false);
+          reset();
+          setApplicationSuccess(false);
+        }, 2000);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert(error.response?.data?.message || "Application failed!");
     }
   };
-
-  const validateForm = () => {
-    const errors = {};
-    if (!formData.fullName.trim()) errors.fullName = "Full name is required";
-    if (!formData.email.trim()) errors.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
-      errors.email = "Please enter a valid email address";
-    if (!formData.phone.trim()) errors.phone = "Phone number is required";
-    else if (!/^\+?[\d\s()-]{10,}$/.test(formData.phone))
-      errors.phone = "Please enter a valid phone number";
-    if (!formData.experience)
-      errors.experience = "Please select your experience level";
-    if (!formData.skills.trim())
-      errors.skills = "Please list your relevant skills";
-    if (!formData.coverMessage.trim())
-      errors.coverMessage = "Cover message is required";
-    if (!formData.resume) errors.resume = "Please upload your resume";
-    setFormErrors(errors);
-    return Object.keys(errors).length === 0;
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-    console.log("Application submitted:", formData);
-    setApplicationSuccess(true);
-    setTimeout(() => {
-      setShowApplicationForm(false);
-      setFormData({
-        fullName: "",
-        email: "",
-        phone: "",
-        experience: "",
-        skills: "",
-        coverMessage: "",
-        resume: null,
-      });
-      setFormErrors({});
-      setApplicationSuccess(false);
-    }, 2000);
-  };
-
   const handleCancel = () => {
     setShowApplicationForm(false);
-    setFormData({
-      fullName: "",
-      email: "",
-      phone: "",
-      experience: "",
-      skills: "",
-      coverMessage: "",
-      resume: null,
-    });
-    setFormErrors({});
+    reset();
     setApplicationSuccess(false);
   };
 
   const currentCategoryName = categoryNames[categoryId] || "All Jobs";
+  const selectedJobData = jobs.find((j) => j.id === selectedJob);
+
   return (
     <>
       <div className="job_listings">
@@ -355,7 +441,7 @@ const JobCategoryListings = () => {
         <section className="job_listings_header">
           <div className="job_listings_header_container">
             <button
-              onClick={() => navigate("/job-categories")}
+              onClick={() => navigate("/jobcategories")}
               className="job_listings_back_btn"
             >
               <ChevronLeft size={20} />
@@ -397,7 +483,11 @@ const JobCategoryListings = () => {
               <h2 className="job_listings_jobs_count">
                 {filteredJobs.length} Jobs Found
               </h2>
-              <select className="job_listings_sort_select">
+              <select
+                className="job_listings_sort_select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+              >
                 <option>Most Recent</option>
                 <option>Highest Salary</option>
                 <option>Most Relevant</option>
@@ -468,71 +558,63 @@ const JobCategoryListings = () => {
                 </div>
 
                 {/* Job Details Sidebar */}
-                {selectedJob && (
+                {selectedJob && selectedJobData && (
                   <div className="job_listings_sidebar">
                     <div className="job_listings_sidebar_card">
-                      {(() => {
-                        const job = jobs.find((j) => j.id === selectedJob);
-                        if (!job) return null;
-                        return (
-                          <>
-                            <h3 className="job_listings_sidebar_title">
-                              {job.title}
-                            </h3>
-                            <p className="job_listings_sidebar_company">
-                              {job.company}
-                            </p>
+                      <h3 className="job_listings_sidebar_title">
+                        {selectedJobData.title}
+                      </h3>
+                      <p className="job_listings_sidebar_company">
+                        {selectedJobData.company}
+                      </p>
 
-                            <div className="job_listings_sidebar_details">
-                              <div className="job_listings_sidebar_detail">
-                                <MapPin size={20} />
-                                <span>{job.location}</span>
-                              </div>
-                              {job.salary && (
-                                <div className="job_listings_sidebar_detail">
-                                  <DollarSign size={20} />
-                                  <span>{job.salary}</span>
-                                </div>
-                              )}
-                              <div className="job_listings_sidebar_detail">
-                                <Briefcase size={20} />
-                                <span>{job.type}</span>
-                              </div>
-                              <div className="job_listings_sidebar_detail">
-                                <Clock size={20} />
-                                <span>Posted {job.posted}</span>
-                              </div>
-                            </div>
+                      <div className="job_listings_sidebar_details">
+                        <div className="job_listings_sidebar_detail">
+                          <MapPin size={20} />
+                          <span>{selectedJobData.location}</span>
+                        </div>
+                        {selectedJobData.salary && (
+                          <div className="job_listings_sidebar_detail">
+                            <DollarSign size={20} />
+                            <span>{selectedJobData.salary}</span>
+                          </div>
+                        )}
+                        <div className="job_listings_sidebar_detail">
+                          <Briefcase size={20} />
+                          <span>{selectedJobData.type}</span>
+                        </div>
+                        <div className="job_listings_sidebar_detail">
+                          <Clock size={20} />
+                          <span>Posted {selectedJobData.posted}</span>
+                        </div>
+                      </div>
 
-                            <div className="job_listings_sidebar_section">
-                              <h4>Description</h4>
-                              <p>{job.description}</p>
-                            </div>
+                      <div className="job_listings_sidebar_section">
+                        <h4>Description</h4>
+                        <p>{selectedJobData.description}</p>
+                      </div>
 
-                            <div className="job_listings_sidebar_section">
-                              <h4>Requirements</h4>
-                              <ul className="job_listings_requirements">
-                                {job.requirements.map((req, idx) => (
-                                  <li key={idx}>
-                                    <CheckCircle size={16} />
-                                    {req}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
+                      <div className="job_listings_sidebar_section">
+                        <h4>Requirements</h4>
+                        <ul className="job_listings_requirements">
+                          {selectedJobData.requirements.map((req, idx) => (
+                            <li key={idx}>
+                              <CheckCircle size={16} />
+                              {req}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
 
-                            <button
-                              onClick={() => handleApplyClick(job.id)}
-                              className="job_listings_apply_now_btn"
-                            >
-                              Apply Now
-                            </button>
-                            <button className="job_listings_save_btn">
-                              Save Job
-                            </button>
-                          </>
-                        );
-                      })()}
+                      <button
+                        onClick={() => handleApplyClick(selectedJobData.id)}
+                        className="job_listings_apply_now_btn"
+                      >
+                        Apply Now
+                      </button>
+                      <button className="job_listings_save_btn">
+                        Save Job
+                      </button>
                     </div>
                   </div>
                 )}
@@ -543,7 +625,7 @@ const JobCategoryListings = () => {
                 <h3>No jobs found</h3>
                 <p>Try adjusting your search or browse other categories</p>
                 <button
-                  onClick={() => navigate("/job-categories")}
+                  onClick={() => navigate("/jobcategories")}
                   className="job_listings_empty_btn"
                 >
                   Browse All Categories
@@ -581,24 +663,25 @@ const JobCategoryListings = () => {
                     Job Application Form
                   </h2>
                   <p className="job_listings_modal_subtitle">
-                    Apply for: {jobs.find((j) => j.id === selectedJob)?.title}
+                    Apply for: {selectedJobData?.title}
                   </p>
 
-                  <form onSubmit={handleSubmit} className="job_listings_form">
+                  <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    className="job_listings_form"
+                  >
                     <div className="job_listings_form_group">
                       <label>
                         Full Name <span>*</span>
                       </label>
                       <input
                         type="text"
-                        name="fullName"
-                        value={formData.fullName}
-                        onChange={handleInputChange}
-                        className={formErrors.fullName ? "error" : ""}
+                        {...register("fullName")}
+                        className={errors.fullName ? "error" : ""}
                       />
-                      {formErrors.fullName && (
+                      {errors.fullName && (
                         <p className="job_listings_error">
-                          {formErrors.fullName}
+                          {errors.fullName.message}
                         </p>
                       )}
                     </div>
@@ -609,13 +692,13 @@ const JobCategoryListings = () => {
                       </label>
                       <input
                         type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        className={formErrors.email ? "error" : ""}
+                        {...register("email")}
+                        className={errors.email ? "error" : ""}
                       />
-                      {formErrors.email && (
-                        <p className="job_listings_error">{formErrors.email}</p>
+                      {errors.email && (
+                        <p className="job_listings_error">
+                          {errors.email.message}
+                        </p>
                       )}
                     </div>
 
@@ -625,13 +708,13 @@ const JobCategoryListings = () => {
                       </label>
                       <input
                         type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        className={formErrors.phone ? "error" : ""}
+                        {...register("phone")}
+                        className={errors.phone ? "error" : ""}
                       />
-                      {formErrors.phone && (
-                        <p className="job_listings_error">{formErrors.phone}</p>
+                      {errors.phone && (
+                        <p className="job_listings_error">
+                          {errors.phone.message}
+                        </p>
                       )}
                     </div>
 
@@ -640,10 +723,8 @@ const JobCategoryListings = () => {
                         Years of Experience <span>*</span>
                       </label>
                       <select
-                        name="experience"
-                        value={formData.experience}
-                        onChange={handleInputChange}
-                        className={formErrors.experience ? "error" : ""}
+                        {...register("experience")}
+                        className={errors.experience ? "error" : ""}
                       >
                         <option value="">Select experience level...</option>
                         <option value="0-1">0-1 years</option>
@@ -652,9 +733,9 @@ const JobCategoryListings = () => {
                         <option value="5-10">5-10 years</option>
                         <option value="10+">10+ years</option>
                       </select>
-                      {formErrors.experience && (
+                      {errors.experience && (
                         <p className="job_listings_error">
-                          {formErrors.experience}
+                          {errors.experience.message}
                         </p>
                       )}
                     </div>
@@ -665,14 +746,12 @@ const JobCategoryListings = () => {
                       </label>
                       <input
                         type="text"
-                        name="skills"
-                        value={formData.skills}
-                        onChange={handleInputChange}
-                        className={formErrors.skills ? "error" : ""}
+                        {...register("skills")}
+                        className={errors.skills ? "error" : ""}
                       />
-                      {formErrors.skills && (
+                      {errors.skills && (
                         <p className="job_listings_error">
-                          {formErrors.skills}
+                          {errors.skills.message}
                         </p>
                       )}
                     </div>
@@ -682,15 +761,13 @@ const JobCategoryListings = () => {
                         Cover Message <span>*</span>
                       </label>
                       <textarea
-                        name="coverMessage"
-                        value={formData.coverMessage}
-                        onChange={handleInputChange}
+                        {...register("coverMessage")}
                         rows={4}
-                        className={formErrors.coverMessage ? "error" : ""}
+                        className={errors.coverMessage ? "error" : ""}
                       />
-                      {formErrors.coverMessage && (
+                      {errors.coverMessage && (
                         <p className="job_listings_error">
-                          {formErrors.coverMessage}
+                          {errors.coverMessage.message}
                         </p>
                       )}
                     </div>
@@ -703,16 +780,32 @@ const JobCategoryListings = () => {
                         type="file"
                         accept=".pdf,.doc,.docx"
                         onChange={handleFileChange}
-                        className={formErrors.resume ? "error" : ""}
+                        className={errors.resume ? "error" : ""}
                       />
-                      {formData.resume && (
+                      {selectedResume && selectedResume.name && (
                         <p className="job_listings_file">
-                          Selected: {formData.resume.name}
+                          Selected: {selectedResume.name}
                         </p>
                       )}
-                      {formErrors.resume && (
+                      {errors.resume && (
                         <p className="job_listings_error">
-                          {formErrors.resume}
+                          {errors.resume.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="job_listings_form_group">
+                      <label>
+                        Empolyee Code<span>*</span>
+                      </label>
+                      <input
+                        type="text"
+                        {...register("employeecode")}
+                        className={errors.employeecode ? "error" : ""}
+                      />
+                      {errors.employeecode && (
+                        <p className="job_listings_error">
+                          {errors.employeecode.message}
                         </p>
                       )}
                     </div>

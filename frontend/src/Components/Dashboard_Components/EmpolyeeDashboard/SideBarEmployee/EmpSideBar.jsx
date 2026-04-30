@@ -43,7 +43,7 @@ const EmpSideBar = ({ setActivePage, activePage }) => {
         </div>
         <div className="logo-text">
           <h2>Employee Panel</h2>
-          <p onClick={() => navigate("/jobhome")}>Household Helping Services</p>
+          <p onClick={() => navigate("/jobs")}>Household Helping Services</p>
         </div>
       </div>
 

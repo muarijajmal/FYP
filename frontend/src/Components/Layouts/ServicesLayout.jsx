@@ -8,6 +8,14 @@ import { ProviderProfile } from "../../Pages/Services_Pages/ProviderProfilePage/
 import { ServiceDetail } from "../../Pages/Services_Pages/CleaningServicesDetail/ServiceDetail";
 import { FumigationServices } from "../../Pages/Services_Pages/Fumigation_Pages/FumigationHomePage/FumigationServices";
 import { FumigationBooking } from "../../Pages/Services_Pages/Fumigation_Pages/FumigationBookingPage/FumigationBooking";
+import { CockroachControl } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/CockroachControl/CockroachControl";
+import { TermiteTreatment } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/TermiteTreatment/TermiteTreatment";
+import { RodentControl } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/RodentControl/RodentControl";
+import { BedBugTreatment } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/BedBugTreatment/BedBugTreatment";
+import { MosquitoControl } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/MosquitoControl/MosquitoControl";
+import { CommercialFumigation } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/CommercialFumigation/CommercialFumigation";
+import { AntControl } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/AntControl/AntControl";
+import { BeeWaspRemoval } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/BeeWaspRemoval/BeeWaspRemoval";
 
 const Services = () => {
   return (
@@ -25,6 +33,32 @@ const Services = () => {
           <Route path="/fumigationpage" element={<FumigationServices />} />
           <Route path="/fumigation/booking" element={<FumigationBooking />} />
         </Route>
+        <Route
+          path="/fumigation/cockroachcontrol"
+          element={<CockroachControl />}
+        />
+        <Route
+          path="/fumigation/termitetreatment"
+          element={<TermiteTreatment />}
+        />
+        <Route path="/fumigation/rodentcontrol" element={<RodentControl />} />
+        <Route
+          path="/fumigation/bed-bug-treatment"
+          element={<BedBugTreatment />}
+        />
+        <Route
+          path="/fumigation/mosquito-control"
+          element={<MosquitoControl />}
+        />
+        <Route
+          path="/fumigation/commercial-fumigation"
+          element={<CommercialFumigation />}
+        />
+        <Route
+          path="/fumigation/bee-wasp-removal"
+          element={<BeeWaspRemoval />}
+        />
+        <Route path="/fumigation/ant-control" element={<AntControl />} />
       </Routes>
     </>
   );
