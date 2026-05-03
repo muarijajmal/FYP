@@ -20,6 +20,7 @@ import { ContactFormRoute } from "./Routes/ContactFormRoute.js";
 import { CVRoutes } from "./Routes/CVRoutes.js";
 import { InterviewTrainingRoutes } from "./Routes/InterviewRoute.js";
 import { BlogRoutes } from "./Routes/BlogRoute.js";
+import { cleaningBookingRoutes } from "./Routes/CleaningBookingRoute.js";
 
 //connect MOnGODB
 connectDB();
@@ -34,6 +35,7 @@ app.use("/api/fumigationbooking", FumigationBookingRoute);
 app.use("/api/cv", CVRoutes);
 app.use("/api/training", InterviewTrainingRoutes);
 app.use("/api/blogs", BlogRoutes);
+app.use("/api/cleaningbooking" , cleaningBookingRoutes)
 
 const port = 5000;
 app.listen(port, () => {

@@ -1,7 +1,7 @@
 import React from "react";
 import { Route, Routes } from "react-router-dom";
 import { MainLayout } from "./Home/MainLayout";
-import { ServicesPage } from "../../Pages/Services_Pages/ServicesPage/ServicesPage";
+import { ServicesPage } from "../../Pages/Services_Pages/ServiceHomePage/ServicesPage";
 import { CleaningPage } from "../../Pages/Services_Pages/CleaningPage/CleaningPage";
 import { CleaningBookingFlow } from "../../Pages/Services_Pages/CleaningBookingFlow/CleaningBookingFlow";
 import { ProviderProfile } from "../../Pages/Services_Pages/ProviderProfilePage/ProviderProfile";

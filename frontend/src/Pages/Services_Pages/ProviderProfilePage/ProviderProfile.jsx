@@ -7,10 +7,13 @@ import {
   CheckCircle,
   Calendar,
   Clock,
-  Award,
-  Briefcase,
   Shield,
   MessageCircle,
+  Award,
+  Zap,
+  MoreVertical,
+  ThumbsUp,
+  Share2,
 } from "lucide-react";
 import "./ProviderProfile.css";
 
@@ -18,67 +21,60 @@ const ProviderProfile = () => {
   const { providerId } = useParams();
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
 
-  // Mock provider data
+  // Mock provider data - Refined for Elite Tier
   const provider = {
-    id: providerId,
+    id: providerId || "P-4829",
     name: "Sarah Johnson",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800",
     rating: 4.9,
     reviews: 324,
-    experience: "5 years",
-    completedJobs: 458,
-    location: "Downtown Area",
+    experience: "5+ Years",
+    completedJobs: 1240,
+    location: "Executive District, Downtown",
     verified: true,
-    pricePerHour: 25,
+    pricePerHour: 35,
     availability: "Available Today",
-    bio: "Professional cleaner with 5 years of experience in residential and commercial cleaning. I take pride in delivering exceptional service and ensuring customer satisfaction. Specialized in deep cleaning, move-in/move-out cleaning, and regular housekeeping.",
+    bio: "Certified environmental sanitation specialist with over 5 years of tenure in high-value residential maintenance. My methodology emphasizes surgical precision, chemical safety protocols, and absolute client discretion. Specialized in estate deep-cleans and sophisticated surface restoration.",
     skills: [
-      "Deep Cleaning",
-      "Kitchen Cleaning",
-      "Bathroom Sanitization",
-      "Carpet & Upholstery",
-      "Office Cleaning",
-      "Eco-Friendly Products",
+      "Bespoke Deep Cleaning",
+      "Sanitary Suite Sterilization",
+      "Culinary Hygiene Management",
+      "High-Value Upholstery Care",
+      "Corporate Environment Sync",
+      "Bio-Safe Chemical Protocols",
     ],
     certifications: [
-      "Professional Cleaning Certification",
-      "Safety & Hygiene Certified",
-      "Background Verified",
+      "Masters of Housekeeping Certification",
+      "Bio-Hazard & Safety Protocol Certified",
+      "Elite Tier Background Clearance",
+      "Advanced Surface Ethics diploma",
     ],
   };
 
   const reviews = [
     {
       id: 1,
-      author: "John Davis",
+      author: "Lord Julian Sterling",
       rating: 5,
-      date: "2 days ago",
+      date: "Oct 14, 2023",
       comment:
-        "Excellent service! Sarah was very professional and thorough. My home has never looked this clean. Highly recommended!",
+        "Sarah's attention to detail is institutional. Our estate was managed with absolute precision and the turnaround time was exceptional. A true professional.",
     },
     {
       id: 2,
-      author: "Emily Chen",
+      author: "Vance Architecture",
       rating: 5,
-      date: "1 week ago",
+      date: "Oct 12, 2023",
       comment:
-        "Very satisfied with the cleaning service. Punctual, efficient, and paid attention to every detail. Will definitely book again.",
+        "Highly efficient sterilization for our studio floors. The utilization of non-toxic agents was a priority for us, and Sarah delivered perfectly.",
     },
     {
       id: 3,
-      author: "Michael Brown",
-      rating: 4,
-      date: "2 weeks ago",
-      comment:
-        "Great job overall. The kitchen and bathrooms look amazing. Would appreciate a bit more attention to the living room next time.",
-    },
-    {
-      id: 4,
-      author: "Lisa Rodriguez",
+      author: "Katherine Thorne",
       rating: 5,
-      date: "3 weeks ago",
+      date: "Sept 28, 2023",
       comment:
-        "Outstanding work! Very friendly and professional. Used eco-friendly products which I really appreciated. 5 stars!",
+        "Consistently exceptional work. The deep cleaning protocol used for our moving transition was the best I've ever commissioned.",
     },
   ];
 
@@ -87,175 +83,229 @@ const ProviderProfile = () => {
     "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400",
     "https://images.unsplash.com/photo-1584622781867-f0347ba8a78c?w=400",
     "https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400",
-    "https://images.unsplash.com/photo-1588854337221-4cf9fa96589e?w=400",
-    "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400",
   ];
 
-  // Simple calendar days
+  // Simple calendar simulation
   const daysInMonth = 30;
   const availableDays = [5, 6, 7, 12, 13, 14, 19, 20, 21, 26, 27, 28];
 
   return (
-    <>
-      <main className="provider-container">
-        {/* HEADER */}
-        <header className="provider-header">
-          <Link to="/cleaningPage" className="back-link">
-            <ArrowLeft size={16} />
-            Back
+    <main className="elite-provider-profile">
+      <div className="container">
+        {/* Navigation Bar */}
+        <nav className="profile-navigation">
+          <Link to="/cleaningPage" className="back-button">
+            <ArrowLeft size={18} />
+            <span>Return to Operators</span>
           </Link>
-        </header>
-
-        <section className="provider-layout">
-          {/* LEFT */}
-          <aside className="profile-card">
-            <div className="image-box">
-              <img src={provider.image} alt={provider.name} />
-              {provider.verified && <span className="badge">Verified</span>}
-            </div>
-
-            <h1>{provider.name}</h1>
-
-            <p className="rating">
-              <Star className=" star" />
-              {provider.rating} ({provider.reviews} reviews)
-            </p>
-
-            <div className="info">
-              <p>
-                <MapPin className=" small" />
-                {provider.location}
-              </p>
-              <p>
-                <Briefcase className=" small" />
-                {provider.experience} experience
-              </p>
-              <p className="available">
-                <Clock className=" small" />
-                {provider.availability}
-              </p>
-            </div>
-
-            <h2 className="price">${provider.pricePerHour}/hr</h2>
-
-            <Link to={`/cleaning/booking?provider=${provider.id}`}>
-              <button className="primary-btn">Book Now</button>
-            </Link>
-
-            <button className="secondary-btn">
-              <MessageCircle className=" small" />
-              Message
+          <div className="nav-actions">
+            <button className="icon-btn">
+              <Share2 size={18} />
             </button>
+            <button className="icon-btn">
+              <MoreVertical size={18} />
+            </button>
+          </div>
+        </nav>
+
+        <div className="profile-grid">
+          {/* LEFT COLUMN: IDENTIFICATION CARD */}
+          <aside className="identity-sidebar">
+            <div className="sticky-content">
+              <div className="profile-image-wrap">
+                <img
+                  src={provider.image}
+                  alt={provider.name}
+                  className="main-image"
+                />
+                {provider.verified && (
+                  <div className="elite-seal">
+                    <Shield size={14} /> Elite Verified
+                  </div>
+                )}
+              </div>
+
+              <div className="identity-header">
+                <h1>{provider.name}</h1>
+                <div className="rating-row">
+                  <Star className="star-filled" size={16} />
+                  <span className="rating-score">{provider.rating}</span>
+                  <span className="review-count">
+                    ({provider.reviews} Verified Inquiries)
+                  </span>
+                </div>
+              </div>
+
+              <div className="identity-metrics">
+                <div className="metric-row">
+                  <MapPin size={16} />
+                  <span>{provider.location}</span>
+                </div>
+                <div className="metric-row">
+                  <Award size={16} />
+                  <span>{provider.experience} Tenure</span>
+                </div>
+                <div className="metric-row status-online">
+                  <Clock size={16} />
+                  <span>{provider.availability}</span>
+                </div>
+              </div>
+
+              <div className="price-contract">
+                <div className="price-label">Hourly Protocol Rate</div>
+                <div className="price-value">
+                  <span className="curr">$</span>
+                  {provider.pricePerHour}
+                  <span className="unit">/hr</span>
+                </div>
+              </div>
+
+              <div className="action-hub">
+                <Link
+                  to={`/bookcleaning?provider=${provider.id}`}
+                  className="btn-primary"
+                >
+                  Initialize Booking Protocol
+                </Link>
+                <button className="btn-secondary">
+                  <MessageCircle size={18} /> Direct Mediation
+                </button>
+              </div>
+            </div>
           </aside>
 
-          {/* RIGHT */}
-          <section className="details">
-            {/* ABOUT */}
-            <article className="card">
-              <h2>About</h2>
-              <p>{provider.bio}</p>
+          {/* RIGHT COLUMN: PROFESSIONAL DOSSIER */}
+          <section className="dossier-main">
+            {/* Professional Summary */}
+            <article className="dossier-section segment">
+              <div className="section-header">
+                <Zap size={20} className="text-emerald" />
+                <h2>Institutional Summary</h2>
+              </div>
+              <p className="bio-text">{provider.bio}</p>
             </article>
 
-            {/* STATS */}
-            <section className="stats">
-              <div>
-                <strong>{provider.completedJobs}</strong>
-                <p>Jobs Completed</p>
+            {/* Core Competencies (Stats) */}
+            <div className="performance-grid">
+              <div className="tile">
+                <span className="num">{provider.completedJobs}+</span>
+                <span className="lab">Sessions Synced</span>
               </div>
-              <div>
-                <strong>{provider.rating}</strong>
-                <p>Rating</p>
+              <div className="tile">
+                <span className="num">100%</span>
+                <span className="lab">Reliability Tier</span>
               </div>
-              <div>
-                <strong>{provider.experience}</strong>
-                <p>Experience</p>
+              <div className="tile">
+                <span className="num">4.9/5</span>
+                <span className="lab">Elite Rating</span>
               </div>
-            </section>
+            </div>
 
-            {/* SKILLS */}
-            <article className="card">
-              <h2>Skills & Services</h2>
-              <div className="tags">
+            {/* Specializations Tags */}
+            <article className="dossier-section">
+              <h3>Core Specializations</h3>
+              <div className="skill-matrix">
                 {provider.skills.map((s, i) => (
-                  <span key={i}>{s}</span>
+                  <span key={i} className="skill-tag">
+                    {s}
+                  </span>
                 ))}
               </div>
             </article>
 
-            {/* CERTIFICATIONS */}
-            <article className="card">
-              <h2>Certifications</h2>
-              <div className="cert-list">
+            {/* Certifications Verified */}
+            <article className="dossier-section">
+              <h3>Institutional Credentials</h3>
+              <div className="credential-stack">
                 {provider.certifications.map((cert, i) => (
-                  <div key={i} className="cert">
-                    <Shield className=" small green" />
+                  <div key={i} className="credential-item">
+                    <Shield size={18} className="text-emerald" />
                     <span>{cert}</span>
                   </div>
                 ))}
               </div>
             </article>
 
-            {/* GALLERY */}
-            <article className="card">
-              <h2>Work Gallery</h2>
-              <div className="gallery">
+            {/* Visual Portfolio */}
+            <article className="dossier-section">
+              <h3>Protocol Evidence (Gallery)</h3>
+              <div className="portfolio-gallery">
                 {gallery.map((img, i) => (
-                  <img key={i} src={img} alt="work" />
+                  <div key={i} className="gallery-frame">
+                    <img src={img} alt="Work Reference" />
+                  </div>
                 ))}
               </div>
             </article>
 
-            {/* CALENDAR */}
-            <article className="card">
-              <h2>Availability Calendar</h2>
+            {/* Temporal Availability */}
+            <article className="dossier-section calendar-segment">
+              <div className="calendar-header">
+                <h3>Temporal Availability</h3>
+                <select
+                  className="elite-select"
+                  value={selectedMonth}
+                  onChange={(e) => setSelectedMonth(Number(e.target.value))}
+                >
+                  <option value={selectedMonth}>October 2023</option>
+                  <option value={selectedMonth + 1}>November 2023</option>
+                </select>
+              </div>
 
-              <select
-                className="month-select"
-                value={selectedMonth}
-                onChange={(e) => setSelectedMonth(Number(e.target.value))}
-              >
-                <option value={0}>January</option>
-                <option value={1}>February</option>
-                <option value={2}>March</option>
-              </select>
-
-              <div className="calendar">
+              <div className="calendar-grid">
                 {Array.from({ length: daysInMonth }).map((_, i) => {
                   const day = i + 1;
                   const available = availableDays.includes(day);
                   return (
                     <div
                       key={day}
-                      className={available ? "day available" : "day"}
+                      className={`calendar-day ${available ? "active" : ""}`}
                     >
-                      {day}
+                      <span className="day-num">{day}</span>
+                      {available && <span className="status-dot"></span>}
                     </div>
                   );
                 })}
               </div>
+              <div className="calendar-legend">
+                <span className="legend-item">
+                  <span className="dot active"></span> Available Protocol
+                </span>
+                <span className="legend-item">
+                  <span className="dot"></span> Committed Session
+                </span>
+              </div>
             </article>
 
-            {/* REVIEWS */}
-            <article className="card">
-              <h2>Customer Reviews</h2>
-              {reviews.map((r) => (
-                <div key={r.id} className="review">
-                  <div className="review-header">
-                    <strong>{r.author}</strong>
-                    <div className="review-rating">
-                      <Star className=" star small" />
-                      <span>{r.rating}</span>
+            {/* Peer Reviews */}
+            <article className="dossier-section">
+              <div className="section-header">
+                <h3>Institutional Peer Reviews</h3>
+                <ThumbsUp size={18} className="text-slate" />
+              </div>
+              <div className="review-scroll">
+                {reviews.map((r) => (
+                  <div key={r.id} className="elite-review-card">
+                    <div className="review-meta">
+                      <div className="reviewer">
+                        <strong>{r.author}</strong>
+                        <span className="date">{r.date}</span>
+                      </div>
+                      <div className="stars">
+                        {Array.from({ length: r.rating }).map((_, i) => (
+                          <Star key={i} size={14} className="star-filled" />
+                        ))}
+                      </div>
                     </div>
+                    <p className="comment">"{r.comment}"</p>
                   </div>
-                  <small className="review-date">{r.date}</small>
-                  <p className="review-comment">{r.comment}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </article>
           </section>
-        </section>
-      </main>
-    </>
+        </div>
+      </div>
+    </main>
   );
 };
 

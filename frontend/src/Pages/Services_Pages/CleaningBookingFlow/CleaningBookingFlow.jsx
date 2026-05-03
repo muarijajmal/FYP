@@ -1,5 +1,9 @@
 import React, { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import axios from "axios";
 import {
   ArrowLeft,
   CheckCircle,
@@ -9,488 +13,445 @@ import {
   Clock,
   User,
   Star,
+  ChevronRight,
+  ShieldCheck,
+  Zap,
+  Loader,
 } from "lucide-react";
 import "./CleaningBookingFlow.css";
+import { backend_Url } from "../../../../Config";
+
+// 1. ELITE VALIDATION SCHEMA
+const bookingSchema = z.object({
+  service: z.string().min(1, "Please select an institutional service."),
+  duration: z.string().min(1, "Temporal duration is required."),
+  provider: z.string().min(1, "Please select a verified professional."),
+  date: z.string().min(1, "Operational date is required."),
+  time: z.string().min(1, "Operational time is required."),
+  address: z.string().min(5, "Comprehensive address required."),
+  city: z.string().min(2, "City identification required."),
+  phone: z.string().min(10, "Valid contact protocol required."),
+  paymentMethod: z.enum(["credit_card", "debit_card", "cash_protocol"]),
+  specialInstructions: z.string().optional(),
+});
 
 const CleaningBookingFlow = () => {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const providerId = searchParams.get("provider");
-
+  const providerIdFromParams = searchParams.get("provider");
   const [currentStep, setCurrentStep] = useState(0);
-  const [bookingData, setBookingData] = useState({
-    service: "",
-    duration: "",
-    provider: providerId || "",
-    date: "",
-    time: "",
-    address: "",
-    city: "",
-    zipCode: "",
-    phone: "",
-    specialInstructions: "",
-    paymentMethod: "",
+  const [isSyncing, setIsSyncing] = useState(false);
+
+  // 2. FORM INITIALIZATION
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    trigger,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(bookingSchema),
+    defaultValues: {
+      service: "",
+      duration: "",
+      provider: providerIdFromParams || "",
+      date: "",
+      time: "",
+      address: "",
+      city: "",
+      phone: "",
+      paymentMethod: "credit_card",
+      specialInstructions: "",
+    },
+    mode: "onChange",
   });
 
+  const watchAll = watch();
+
   const steps = [
-    { name: "Service", icon: "service" },
-    { name: "Duration", icon: "duration" },
-    { name: "Provider", icon: "user" },
-    { name: "Address", icon: "address" },
-    { name: "Payment", icon: "payment" },
-    { name: "Confirmation", icon: "check" },
+    { id: "protocol", label: "Protocol", fields: ["service"] },
+    { id: "temporal", label: "Temporal", fields: ["duration"] },
+    { id: "operator", label: "Operator", fields: ["provider"] },
+    {
+      id: "coordinates",
+      label: "Coordinates",
+      fields: ["date", "time", "address", "city", "phone"],
+    },
+    { id: "transaction", label: "Transaction", fields: ["paymentMethod"] },
+    { id: "validation", label: "Validation", fields: [] },
   ];
 
+  // Logic to advance steps with field-level validation
+  const nextStep = async () => {
+    const fieldsToValidate = steps[currentStep].fields;
+    const isValid = await trigger(fieldsToValidate);
+
+    if (isValid && currentStep < steps.length - 1) {
+      setCurrentStep((s) => s + 1);
+      window.scrollTo(0, 0);
+    }
+  };
+
+  const prevStep = () => {
+    if (currentStep > 0) setCurrentStep((s) => s - 1);
+  };
+
+  const onSubmit = async (data) => {
+    setIsSyncing(true);
+    try {
+      console.log("Transmitting Booking Dossier:", data);
+
+      const res = await axios.post(
+        `${backend_Url}/api/cleaningbooking/create`,
+        data,
+      );
+      setTimeout(() => {
+        setIsSyncing(false);
+        setCurrentStep(steps.length - 1);
+      }, 1500);
+    } catch (error) {
+      console.error("Dossier Transmission Failed", error);
+      setIsSyncing(false);
+    }
+  };
+
+  // Mock Assets
   const services = [
-    "Home Deep Cleaning",
-    "Kitchen Cleaning",
-    "Bathroom Cleaning",
-    "Room Cleaning",
-    "Sofa & Carpet Cleaning",
-    "Office Cleaning",
-    "Move-in / Move-out",
-    "Full-Time Maid",
-    "Part-Time Maid",
+    "Estate Deep Clean",
+    "Culinary Hygiene",
+    "Sanitary Suite",
+    "Upholstery Sync",
+    "Corporate Care",
+    "Transition Protocol",
   ];
-
   const durations = [
     {
-      id: "2-4",
-      label: "2-4 hours",
+      id: "d1",
+      label: "Maintenance Tier (2-4h)",
       price: 60,
-      description: "Perfect for small apartments",
+      desc: "Standard residential upkeep.",
     },
     {
-      id: "4-6",
-      label: "4-6 hours",
+      id: "d2",
+      label: "Standard Sync (4-6h)",
       price: 100,
-      description: "Ideal for standard homes",
+      desc: "Full apartment sanitization.",
     },
     {
-      id: "8-10",
-      label: "8-10 hours (Full-time)",
+      id: "d3",
+      label: "Enterprise Tier (8h+)",
       price: 180,
-      description: "Complete deep cleaning",
-    },
-    {
-      id: "24-7",
-      label: "24/7 (Live-in)",
-      price: 1000,
-      description: "Full-time maid service",
+      desc: "Deep structural remediation.",
     },
   ];
-
   const providers = [
     {
       id: "1",
       name: "Sarah Johnson",
       rating: 4.9,
-      price: 25,
-      image:
-        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100",
+      price: 35,
+      img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100",
     },
     {
       id: "2",
       name: "Michael Chen",
       rating: 4.8,
       price: 30,
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100",
-    },
-    {
-      id: "3",
-      name: "Emily Rodriguez",
-      rating: 4.9,
-      price: 28,
-      image:
-        "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100",
+      img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100",
     },
   ];
 
-  const handleNext = () => {
-    if (currentStep < steps.length - 1) {
-      setCurrentStep(currentStep + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
-  const handleBack = () => {
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
-  const handleSubmit = () => {
-    console.log("Booking submitted:", bookingData);
-    setCurrentStep(steps.length - 1);
-  };
-
-  const updateBookingData = (field, value) => {
-    setBookingData({ ...bookingData, [field]: value });
-  };
-
-  const isStepValid = () => {
-    switch (currentStep) {
-      case 0:
-        return bookingData.service !== "";
-      case 1:
-        return bookingData.duration !== "";
-      case 2:
-        return bookingData.provider !== "";
-      case 3:
-        return bookingData.address !== "" && bookingData.date !== "";
-      case 4:
-        return bookingData.paymentMethod !== "";
-      default:
-        return true;
-    }
-  };
-
   return (
-    <main className="booking-container">
-      {/* HEADER */}
-      <header className="booking-header">
-        <Link to="/cleaningPage" className="back-link">
-          <ArrowLeft size={18} />
-          Cancel Booking
-        </Link>
-      </header>
-
-      <div className="booking-wrapper">
-        <header className="booking-title">
-          <h1>Book Cleaning Service</h1>
-          <p>Complete the steps below to schedule your cleaning</p>
+    <main className="elite-booking-system">
+      <div className="container">
+        {/* Institutional Header */}
+        <header className="booking-status-bar">
+          <Link to="/cleaningPage" className="exit-btn">
+            <ArrowLeft size={16} /> Exit Protocol
+          </Link>
+          <div className="system-identity">
+            <ShieldCheck size={20} className="text-emerald" />
+            <span>Secure Booking Module v2.4</span>
+          </div>
         </header>
 
-        {/* PROGRESS BAR */}
-        <nav className="progress" aria-label="Booking steps">
-          {steps.map((step, index) => (
-            <div
-              key={index}
-              className={`progress-step ${currentStep === index ? "current" : ""} ${currentStep > index ? "completed" : ""}`}
-            >
-              <div className={`circle ${currentStep >= index ? "active" : ""}`}>
-                {currentStep > index ? <CheckCircle size={18} /> : index + 1}
-              </div>
-              <span className="step-label">{step.name}</span>
-              {index < steps.length - 1 && <div className="step-line" />}
-            </div>
-          ))}
-        </nav>
-
-        {/* CONTENT */}
-        <div className="card">
-          {/* STEP 1 - SERVICE */}
-          {currentStep === 0 && (
-            <section className="step-content">
-              <header className="step-header">
-                <h2>Select Service Type</h2>
-                <p>Choose the cleaning service you need</p>
-              </header>
-              <div className="services-grid">
-                {services.map((service) => (
-                  <label
-                    key={service}
-                    className={`service-option ${bookingData.service === service ? "selected" : ""}`}
-                  >
-                    <input
-                      type="radio"
-                      name="service"
-                      checked={bookingData.service === service}
-                      onChange={() => updateBookingData("service", service)}
-                    />
-                    <div className="option-content">
-                      <span className="option-title">{service}</span>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* STEP 2 - DURATION */}
-          {currentStep === 1 && (
-            <section className="step-content">
-              <header className="step-header">
-                <h2>Select Duration</h2>
-                <p>Choose how long you need the service</p>
-              </header>
-              <div className="durations-grid">
-                {durations.map((duration) => (
-                  <label
-                    key={duration.id}
-                    className={`duration-option ${bookingData.duration === duration.id ? "selected" : ""}`}
-                  >
-                    <input
-                      type="radio"
-                      name="duration"
-                      checked={bookingData.duration === duration.id}
-                      onChange={() =>
-                        updateBookingData("duration", duration.id)
-                      }
-                    />
-                    <div className="duration-content">
-                      <div className="duration-header">
-                        <Clock size={18} />
-                        <strong>{duration.label}</strong>
-                      </div>
-                      <p className="duration-desc">{duration.description}</p>
-                      <div className="duration-price">${duration.price}</div>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* STEP 3 - PROVIDER */}
-          {currentStep === 2 && (
-            <section className="step-content">
-              <header className="step-header">
-                <h2>Select Provider</h2>
-                <p>Choose from our top-rated professionals</p>
-              </header>
-              <div className="providers-grid">
-                {providers.map((provider) => (
-                  <label
-                    key={provider.id}
-                    className={`provider-option ${bookingData.provider === provider.id ? "selected" : ""}`}
-                  >
-                    <input
-                      type="radio"
-                      name="provider"
-                      checked={bookingData.provider === provider.id}
-                      onChange={() =>
-                        updateBookingData("provider", provider.id)
-                      }
-                    />
-                    <div className="provider-content">
-                      <img
-                        src={provider.image}
-                        alt={provider.name}
-                        className="provider-image"
-                      />
-                      <div className="provider-info">
-                        <strong className="provider-name">
-                          {provider.name}
-                        </strong>
-                        <div className="provider-rating">
-                          <Star size={14} className="star-icon" />
-                          <span>{provider.rating}</span>
-                        </div>
-                        <span className="provider-price">
-                          ${provider.price}/hr
-                        </span>
-                      </div>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* STEP 4 - ADDRESS */}
-          {currentStep === 3 && (
-            <section className="step-content">
-              <header className="step-header">
-                <h2>Address & Schedule</h2>
-                <p>Tell us where and when you need the service</p>
-              </header>
-              <form className="address-form">
-                <div className="form-row">
-                  <div className="form-group">
-                    <label>
-                      <Calendar size={16} />
-                      Select Date
-                    </label>
-                    <input
-                      type="date"
-                      value={bookingData.date}
-                      onChange={(e) =>
-                        updateBookingData("date", e.target.value)
-                      }
-                      min={new Date().toISOString().split("T")[0]}
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>
-                      <Clock size={16} />
-                      Select Time
-                    </label>
-                    <select
-                      value={bookingData.time}
-                      onChange={(e) =>
-                        updateBookingData("time", e.target.value)
-                      }
-                    >
-                      <option value="">Select time</option>
-                      <option value="09:00">9:00 AM</option>
-                      <option value="10:00">10:00 AM</option>
-                      <option value="11:00">11:00 AM</option>
-                      <option value="12:00">12:00 PM</option>
-                      <option value="13:00">1:00 PM</option>
-                      <option value="14:00">2:00 PM</option>
-                      <option value="15:00">3:00 PM</option>
-                      <option value="16:00">4:00 PM</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <label>
-                    <MapPin size={16} />
-                    Street Address
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Enter your full address"
-                    value={bookingData.address}
-                    onChange={(e) =>
-                      updateBookingData("address", e.target.value)
-                    }
-                    required
-                  />
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label>City</label>
-                    <input
-                      type="text"
-                      placeholder="City"
-                      value={bookingData.city}
-                      onChange={(e) =>
-                        updateBookingData("city", e.target.value)
-                      }
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label>Zip Code</label>
-                    <input
-                      type="text"
-                      placeholder="Zip Code"
-                      value={bookingData.zipCode}
-                      onChange={(e) =>
-                        updateBookingData("zipCode", e.target.value)
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <label>Phone Number</label>
-                  <input
-                    type="tel"
-                    placeholder="Your contact number"
-                    value={bookingData.phone}
-                    onChange={(e) => updateBookingData("phone", e.target.value)}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>Special Instructions (Optional)</label>
-                  <textarea
-                    placeholder="Any special requests or instructions..."
-                    value={bookingData.specialInstructions}
-                    onChange={(e) =>
-                      updateBookingData("specialInstructions", e.target.value)
-                    }
-                    rows={3}
-                  />
-                </div>
-              </form>
-            </section>
-          )}
-
-          {/* STEP 5 - PAYMENT */}
-          {currentStep === 4 && (
-            <section className="step-content">
-              <header className="step-header">
-                <h2>Payment Method</h2>
-                <p>Select how you want to pay</p>
-              </header>
-              <div className="payment-methods">
-                {["Credit Card", "Debit Card", "Cash"].map((method) => (
-                  <label
-                    key={method}
-                    className={`payment-option ${bookingData.paymentMethod === method ? "selected" : ""}`}
-                  >
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      checked={bookingData.paymentMethod === method}
-                      onChange={() =>
-                        updateBookingData("paymentMethod", method)
-                      }
-                    />
-                    <div className="payment-content">
-                      <CreditCard size={20} />
-                      <span>{method}</span>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* STEP 6 - CONFIRMATION */}
-          {currentStep === 5 && (
-            <section className="confirmation">
-              <div className="confirmation-icon">
-                <CheckCircle size={64} />
-              </div>
-              <h2>Booking Confirmed!</h2>
-              <p>Your cleaning service has been successfully booked.</p>
-              <div className="booking-summary">
-                <h3>Booking Summary</h3>
-                <div className="summary-item">
-                  <span>Service:</span>
-                  <strong>{bookingData.service}</strong>
-                </div>
-                <div className="summary-item">
-                  <span>Provider:</span>
-                  <strong>
-                    {providers.find((p) => p.id === bookingData.provider)?.name}
-                  </strong>
-                </div>
-                <div className="summary-item">
-                  <span>Date & Time:</span>
-                  <strong>
-                    {bookingData.date} at {bookingData.time || "9:00 AM"}
-                  </strong>
-                </div>
-                <div className="summary-item">
-                  <span>Address:</span>
-                  <strong>{bookingData.address}</strong>
-                </div>
-              </div>
-              <Link to="/cleaningPage" className="home-btn">
-                Back to Home
-              </Link>
-            </section>
-          )}
-
-          {/* NAVIGATION BUTTONS */}
-          {currentStep < 5 && (
-            <div className="actions">
-              {currentStep > 0 && (
-                <button onClick={handleBack} className="btn-secondary">
-                  Back
-                </button>
-              )}
-              <button
-                onClick={currentStep === 4 ? handleSubmit : handleNext}
-                className="btn-primary"
-                disabled={!isStepValid()}
+        <section className="booking-interface">
+          {/* Step Navigation */}
+          <nav className="step-stepper">
+            {steps.slice(0, -1).map((step, idx) => (
+              <div
+                key={step.id}
+                className={`step-node ${currentStep === idx ? "active" : ""} ${currentStep > idx ? "complete" : ""}`}
               >
-                {currentStep === 4 ? "Confirm Booking" : "Continue"}
-              </button>
-            </div>
-          )}
-        </div>
+                <div className="node-circle">
+                  {currentStep > idx ? <CheckCircle size={18} /> : idx + 1}
+                </div>
+                <span className="node-label">{step.label}</span>
+                {idx < steps.length - 2 && <div className="node-line"></div>}
+              </div>
+            ))}
+          </nav>
+
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="booking-card shadow-2xl"
+          >
+            {/* STEP 0: PROTOCOL SELECTION */}
+            {currentStep === 0 && (
+              <div className="step-view">
+                <h2>Select Service Protocol</h2>
+                <p>Define the nature of the environmental maintenance.</p>
+                <div className="options-grid">
+                  {services.map((s) => (
+                    <label
+                      key={s}
+                      className={`box-option ${watchAll.service === s ? "selected" : ""}`}
+                    >
+                      <input type="radio" value={s} {...register("service")} />
+                      <div className="inner">
+                        <Zap size={20} />
+                        <span>{s}</span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+                {errors.service && (
+                  <span className="alert-err">{errors.service.message}</span>
+                )}
+              </div>
+            )}
+
+            {/* STEP 1: TEMPORAL DURATION */}
+            {currentStep === 1 && (
+              <div className="step-view">
+                <h2>Temporal Duration</h2>
+                <p>Allocate the required operational time window.</p>
+                <div className="vertical-stack">
+                  {durations.map((d) => (
+                    <label
+                      key={d.id}
+                      className={`stack-option ${watchAll.duration === d.id ? "selected" : ""}`}
+                    >
+                      <input
+                        type="radio"
+                        value={d.id}
+                        {...register("duration")}
+                      />
+                      <div className="stack-inner">
+                        <div className="meta">
+                          <Clock size={18} />
+                          <strong>{d.label}</strong>
+                          <span>{d.desc}</span>
+                        </div>
+                        <div className="pricing">${d.price}</div>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* STEP 2: OPERATOR SELECTION */}
+            {currentStep === 2 && (
+              <div className="step-view">
+                <h2>Select Certified Operator</h2>
+                <p>Choose a verified specialist for deployment.</p>
+                <div className="horizontal-list">
+                  {providers.map((p) => (
+                    <label
+                      key={p.id}
+                      className={`provider-box ${watchAll.provider === p.id ? "selected" : ""}`}
+                    >
+                      <input
+                        type="radio"
+                        value={p.id}
+                        {...register("provider")}
+                      />
+                      <div className="p-inner">
+                        <img src={p.img} alt={p.name} />
+                        <div className="p-details">
+                          <h4>{p.name}</h4>
+                          <div className="p-rating">
+                            <Star size={12} className="fill-emerald" />{" "}
+                            {p.rating}
+                          </div>
+                          <div className="p-price">${p.price}/hr</div>
+                        </div>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* STEP 3: COORDINATES */}
+            {currentStep === 3 && (
+              <div className="step-view">
+                <h2>Location & Schedule Coordinates</h2>
+                <p>Specify the destination and synchronization window.</p>
+                <div className="form-matrix">
+                  <div className="field-row">
+                    <div className="input-wrap">
+                      <label>
+                        <Calendar size={14} /> Operational Date
+                      </label>
+                      <input
+                        type="date"
+                        {...register("date")}
+                        min={new Date().toISOString().split("T")[0]}
+                      />
+                    </div>
+                    <div className="input-wrap">
+                      <label>
+                        <Clock size={14} /> Operational Time
+                      </label>
+                      <select {...register("time")}>
+                        <option value="">Select Time Window</option>
+                        <option value="09:00">09:00 UTC (AM)</option>
+                        <option value="13:00">13:00 UTC (PM)</option>
+                        <option value="17:00">17:00 UTC (EVE)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="input-wrap">
+                    <label>
+                      <MapPin size={14} /> Street Destination
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Full institutional or residential address"
+                      {...register("address")}
+                    />
+                  </div>
+                  <div className="field-row">
+                    <div className="input-wrap">
+                      <label>City Identification</label>
+                      <input
+                        type="text"
+                        placeholder="Metro City"
+                        {...register("city")}
+                      />
+                    </div>
+                    <div className="input-wrap">
+                      <label>Contact Protocol</label>
+                      <input
+                        type="tel"
+                        placeholder="+92 XXX XXXXXXX"
+                        {...register("phone")}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* STEP 4: TRANSACTION */}
+            {currentStep === 4 && (
+              <div className="step-view">
+                <h2>Transaction Protocol</h2>
+                <div className="payment-grid">
+                  {[
+                    {
+                      id: "credit_card",
+                      label: "Institutional Credit",
+                      icon: <CreditCard />,
+                    },
+                    {
+                      id: "cash_protocol",
+                      label: "On-Site Settlement",
+                      icon: <Zap />,
+                    },
+                  ].map((method) => (
+                    <label
+                      key={method.id}
+                      className={`pay-option ${watchAll.paymentMethod === method.id ? "selected" : ""}`}
+                    >
+                      <input
+                        type="radio"
+                        value={method.id}
+                        {...register("paymentMethod")}
+                      />
+                      <div className="pay-inner">
+                        {method.icon}
+                        <span>{method.label}</span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+                <div className="instruction-box">
+                  <label>Special Dossier Notes</label>
+                  <textarea
+                    placeholder="e.g. Discretion requested, gate code 4082..."
+                    {...register("specialInstructions")}
+                    rows={4}
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* STEP 5: VALIDATION (SUCCESS) */}
+            {currentStep === 5 && (
+              <div className="step-view center-view">
+                <div className="success-icon">
+                  <CheckCircle size={60} />
+                </div>
+                <h1>Protocol Synchronized</h1>
+                <p>
+                  Your environmental maintenance dossier has been verified and
+                  registered.
+                </p>
+                <div className="dossier-receipt">
+                  <div className="receipt-line">
+                    <span>Ref ID:</span>{" "}
+                    <strong>
+                      #B-{Math.random().toString(36).substr(2, 9).toUpperCase()}
+                    </strong>
+                  </div>
+                  <div className="receipt-line">
+                    <span>Service:</span> <strong>{watchAll.service}</strong>
+                  </div>
+                  <div className="receipt-line">
+                    <span>Time:</span>{" "}
+                    <strong>
+                      {watchAll.date} @ {watchAll.time}
+                    </strong>
+                  </div>
+                </div>
+                <Link to="/cleaningPage" className="return-home">
+                  Back to Central Command
+                </Link>
+              </div>
+            )}
+
+            {/* Action Controller */}
+            {currentStep < 5 && (
+              <footer className="form-controls">
+                {currentStep > 0 && (
+                  <button type="button" onClick={prevStep} className="btn-back">
+                    Backward
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={
+                    currentStep === 4 ? handleSubmit(onSubmit) : nextStep
+                  }
+                  className="btn-next"
+                  disabled={isSyncing}
+                >
+                  {isSyncing ? (
+                    <Loader size={18} className="spin" />
+                  ) : currentStep === 4 ? (
+                    "Finalize Booking"
+                  ) : (
+                    "Proceed Forward"
+                  )}
+                  {!isSyncing && <ChevronRight size={18} />}
+                </button>
+              </footer>
+            )}
+          </form>
+        </section>
       </div>
     </main>
   );
