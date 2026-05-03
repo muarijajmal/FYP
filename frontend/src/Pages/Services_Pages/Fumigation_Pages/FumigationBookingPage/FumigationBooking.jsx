@@ -175,7 +175,7 @@ const FumigationBooking = () => {
       console.log("Booking submitted:", data);
       if (res.data.success) {
         alert("✅ Booking submitted successfully!");
-        navigate("/bookings");
+        navigate("/client/dashboard");
       }
     } catch (error) {
       console.error("Error:", error);

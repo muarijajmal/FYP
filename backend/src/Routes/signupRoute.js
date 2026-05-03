@@ -1,8 +1,18 @@
 import express from "express";
-import { SignupController } from "../Controllers/SignupController.js";
+import {
+  createUser,
+  deleteUser,
+  getAllUsers,
+  loginUser,
+  updateUser,
+} from "../Controllers/SignupController.js";
 
-const router = express.Router();
+const userRoutes = express.Router();
 
-router.post("/user", SignupController);
+userRoutes.post("/signup", createUser);
+userRoutes.post("/login", loginUser);
+userRoutes.get("/users", getAllUsers);
+userRoutes.put("/upadte", updateUser);
+userRoutes.delete("/delete", deleteUser);
 
-export { router };
+export { userRoutes };

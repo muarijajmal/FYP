@@ -1,7 +1,14 @@
 import React, { useState } from "react";
 import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
-import { LogIn, Eye, EyeOff, Sparkles } from "lucide-react";
+import {
+  LogIn,
+  Eye,
+  EyeOff,
+  Sparkles,
+  ShieldCheck,
+  ArrowRight,
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -47,7 +54,7 @@ const Login = () => {
 
   const onSubmit = async (data) => {
     try {
-      const res = await axios.post(`${backend_Url}/api/login/login`, data);
+      const res = await axios.post(`${backend_Url}/api/login`, data);
       console.log("data for backend", data);
 
       if (data.email && data.password) {
@@ -61,9 +68,6 @@ const Login = () => {
           case "employee":
             navigate("/employee/dashboard");
             break;
-          // case "admin":
-          //   navigate("/admin/dashboard");
-          //   break;
           case "candidate":
             navigate("/jobs");
             break;
@@ -85,125 +89,144 @@ const Login = () => {
   };
 
   return (
-    <main className="login-page">
-      {/* LEFT SIDE BRANDING */} 
-      <aside className="login-branding">
-        <div className="overlay"></div>
-        <div className="branding-content">
-          <header className="brand-logo">
-            <Sparkles size={40} />
+    <main className="elite-login-page">
+      {/* Visual Context Side */}
+      <aside className="login-visual">
+        <div className="visual-background"></div>
+        <div className="visual-content">
+          <header className="brand-intro">
+            <Sparkles size={48} className="text-emerald-400" />
             <h1>CleanHub</h1>
           </header>
 
-          <h2>Welcome Back</h2>
+          <div className="intro-text">
+            <h2>Access the Elite Ecosystem</h2>
+            <p>
+              Sign in to manage your premium services, inventory, and exclusive
+              professional opportunities.
+            </p>
+          </div>
 
-          <p>
-            Sign in to access your dashboard and manage your services, bookings
-            and opportunities.
-          </p>
-
-          <ul className="brand-features">
+          <ul className="elite-features">
             <li>
-              <span className="tick">✓</span>
-              Manage your account and services
+              <div className="feature-icon">
+                <ShieldCheck size={20} />
+              </div>
+              <span>Secure Multi-Role Management</span>
             </li>
-
             <li>
-              <span className="tick">✓</span>
-              Track orders and bookings
+              <div className="feature-icon">
+                <Sparkles size={20} />
+              </div>
+              <span>Premium Resource Dashboard</span>
             </li>
-
             <li>
-              <span className="tick">✓</span>
-              Connect with opportunities
+              <div className="feature-icon">
+                <ArrowRight size={20} />
+              </div>
+              <span>Real-time Service Tracking</span>
             </li>
           </ul>
         </div>
       </aside>
 
-      {/* LOGIN FORM AREA */}
-      <section className="login-section">
-        <header className="login-header">
-          <h2>Log In</h2>
-          <p>Enter your credentials to continue</p>
-        </header>
+      {/* Form Side */}
+      <section className="login-interface">
+        <div className="login-container">
+          <header className="interface-header">
+            <h2>Institutional Login</h2>
+            <p>Authenticated access for registered members</p>
+          </header>
 
-        <form className="login-form" onSubmit={handleSubmit(onSubmit)}>
-          {/* ROLE */}
-          <label htmlFor="role">I am a</label>
+          <form className="elite-login-form" onSubmit={handleSubmit(onSubmit)}>
+            {/* ROLE SELECTOR */}
+            <div className="form-group">
+              <label htmlFor="role">Institutional Identity</label>
+              <select
+                id="role"
+                {...register("role")}
+                className={errors.role ? "error" : ""}
+              >
+                {roles.map((r) => (
+                  <option key={r.value} value={r.value}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+              {errors.role && (
+                <span className="error-message">{errors.role.message}</span>
+              )}
+            </div>
 
-          <select id="role" {...register("role")}>
-            {roles.map((r) => (
-              <option key={r.value} value={r.value}>
-                {r.label}
-              </option>
-            ))}
-          </select>
-          {errors.role && (
-            <span className="error-message">{errors.role.message}</span>
-          )}
+            {/* EMAIL */}
+            <div className="form-group">
+              <label htmlFor="email">Credential Email</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="identity@domain.com"
+                {...register("email")}
+                className={errors.email ? "error" : ""}
+              />
+              {errors.email && (
+                <span className="error-message">{errors.email.message}</span>
+              )}
+            </div>
 
-          {/* EMAIL */}
-          <label htmlFor="email">Email Address</label>
+            {/* PASSWORD */}
+            <div className="form-group">
+              <label htmlFor="password">Security Protocol (Password)</label>
+              <div
+                className={`password-input-wrapper ${errors.password ? "error" : ""}`}
+              >
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="••••••••"
+                  {...register("password")}
+                />
+                <button
+                  type="button"
+                  className="toggle-visibility"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+              {errors.password && (
+                <span className="error-message">{errors.password.message}</span>
+              )}
+            </div>
 
-          <input
-            id="email"
-            type="email"
-            placeholder="you@example.com"
-            {...register("email")}
-          />
-          {errors.email && (
-            <span className="error-message">{errors.email.message}</span>
-          )}
+            {/* OPTIONS */}
+            <div className="form-settings">
+              <label className="remember-protocol">
+                <input type="checkbox" {...register("rememberMe")} />
+                <span>Maintain session persistence</span>
+              </label>
 
-          {/* PASSWORD */}
-          <label htmlFor="password">Password</label>
+              <Link to="/forgetpassword">Recover Protocol</Link>
+            </div>
 
-          <div className="password-field">
-            <input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              placeholder="Enter your password"
-              {...register("password")}
-            />
-
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            {/* SUBMIT */}
+            <button type="submit" className="login-action-btn">
+              <LogIn size={20} />
+              Verify Credentials
             </button>
-          </div>
-          {errors.password && (
-            <span className="error-message">{errors.password.message}</span>
-          )}
+          </form>
 
-          {/* OPTIONS */}
-          <div className="login-options">
-            <label className="remember">
-              <input type="checkbox" {...register("rememberMe")} />
-              Remember me
-            </label>
+          {/* SECONDARY LINKS */}
+          <footer className="interface-footer">
+            <p>
+              New to the Network?
+              <Link to="/signup"> Initialize Membership</Link>
+            </p>
 
-            <Link to="/forgetpassword">Forgot password?</Link>
-          </div>
-
-          {/* SUBMIT */}
-          <button type="submit" className="login-btn">
-            <LogIn size={18} />
-            Log In
-          </button>
-        </form>
-
-        {/* LINKS */}
-        <nav className="login-links">
-          <p>
-            Don't have an account?
-            <Link to="/signup"> Create Account</Link>
-          </p>
-
-          <Link to="/">← Back to Home</Link>
-        </nav>
+            <Link to="/" className="back-link">
+              Return to Public Overview
+            </Link>
+          </footer>
+        </div>
       </section>
     </main>
   );

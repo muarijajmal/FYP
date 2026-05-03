@@ -25,30 +25,6 @@ const contactFormSchema = new mongoose.Schema(
       enum: ["Pending", "Read", "Replied", "Resolved"],
       default: "Pending",
     },
-
-    // Admin response
-    adminResponse: {
-      type: String,
-      default: null,
-      trim: true,
-    },
-
-    // Timestamps
-    repliedAt: {
-      type: Date,
-      default: null,
-    },
-
-    resolvedAt: {
-      type: Date,
-      default: null,
-    },
-
-    // IP Address for security (optional)
-    ipAddress: {
-      type: String,
-      default: null,
-    },
   },
   {
     timestamps: true,

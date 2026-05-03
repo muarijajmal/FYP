@@ -11,22 +11,29 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // import routes
-import { router } from "./Routes/signupRoute.js";
-import { loginRoute } from "./Routes/LoginRoute.js";
+import { userRoutes } from "./Routes/signupRoute.js";
 import { CandidateFormRouter } from "./Routes/CandidateFormRoute.js";
 import { JobPostRoute } from "./Routes/JobPostingRoute.js";
 import { EmployeeJobApplicationRoute } from "./Routes/EmployeeJobApplicationRoute.js";
 import { FumigationBookingRoute } from "./Routes/FumigationBookingRoute.js";
+import { ContactFormRoute } from "./Routes/ContactFormRoute.js";
+import { CVRoutes } from "./Routes/CVRoutes.js";
+import { InterviewTrainingRoutes } from "./Routes/InterviewRoute.js";
+import { BlogRoutes } from "./Routes/BlogRoute.js";
 
 //connect MOnGODB
 connectDB();
+
 //routes
-app.use("/api/signup", router);
-app.use("/api/login", loginRoute);
+app.use("/api", userRoutes);
+app.use("/api/contactform", ContactFormRoute);
 app.use("/api/candidateform", CandidateFormRouter);
 app.use("/api/jobpost", JobPostRoute);
 app.use("/api/jobapplication", EmployeeJobApplicationRoute);
-app.use("/api/fumigationbooking" , FumigationBookingRoute)
+app.use("/api/fumigationbooking", FumigationBookingRoute);
+app.use("/api/cv", CVRoutes);
+app.use("/api/training", InterviewTrainingRoutes);
+app.use("/api/blogs", BlogRoutes);
 
 const port = 5000;
 app.listen(port, () => {

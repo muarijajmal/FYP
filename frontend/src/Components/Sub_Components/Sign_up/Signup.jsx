@@ -1,7 +1,15 @@
 import React, { useState } from "react";
 import "./Signup.css";
 import { Link, useNavigate } from "react-router-dom";
-import { UserPlus, Eye, EyeOff, Sparkles, Upload } from "lucide-react";
+import {
+  UserPlus,
+  Eye,
+  EyeOff,
+  Sparkles,
+  Upload,
+  ShieldCheck,
+  ArrowRight,
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -99,14 +107,9 @@ const Signup = () => {
         // ...(data.role === "admin" && { secureCode: data.secureCode }),
       };
 
-      const res = await axios.post(
-        `${backend_Url}/api/signup/user`,
-        payload,
-      );
+      const res = await axios.post(`${backend_Url}/api/signup`, payload);
 
-      console.log("data for backend" , payload);
-      
-      
+      console.log("data for backend", payload);
 
       console.log("Signup Success:", res.data);
 
@@ -120,9 +123,6 @@ const Signup = () => {
             break;
           case "employee":
             navigate("/employee/dashboard");
-            break;
-          case "admin":
-            navigate("/admin/dashboard");
             break;
           case "candidate":
             navigate("/jobs");
@@ -138,258 +138,180 @@ const Signup = () => {
 
   return (
     <>
-      <main className="signup-page">
-        {/* LEFT SIDE */}
-        <section className="signup-branding">
-          <div className="overlay"></div>
-
-          <div className="branding-content">
-            <header className="brand-logo">
-              <Sparkles size={48} />
-              <h1>CleanHub</h1>
+      <main className="elite-signup-page">
+        {/* Visual Side */}
+        <section className="signup-showcase">
+          <div className="showcase-overlay"></div>
+          <div className="showcase-content">
+            <header className="brand-header">
+              <Sparkles size={40} color="white" className="text-emerald-400" />
+              <span className="brand-name">EliteHome</span>
             </header>
 
-            <h2>Join CleanHub Today!</h2>
+            <div className="value-proposition">
+              <h2>The Gateway to Global Excellence</h2>
+              <p>
+                Join the world's most sophisticated network for household
+                management and professional service placements.
+              </p>
 
-            <p>
-              Create your account and start your journey with our comprehensive
-              platform for cleaning services, jobs, and marketplace.
-            </p>
-
-            <ul className="brand-features">
-              <li>
-                <span className="tick">✓</span>
-                Access all platform features
-              </li>
-
-              <li>
-                <span className="tick">✓</span>
-                Personalized dashboard
-              </li>
-
-              <li>
-                <span className="tick">✓</span>
-                Connect and grow your business
-              </li>
-            </ul>
+              <div className="trust-badges">
+                <div className="badge">
+                  <ShieldCheck size={20} />
+                  <span>Verified Standards</span>
+                </div>
+                <div className="badge">
+                  <Sparkles size={20} />
+                  <span>Premium Network</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* RIGHT SIDE */}
-        <section className="signup-form-section">
-          <div className="form-container">
-            <header className="form-header">
-              <div className="mobile-logo">
-                <Sparkles size={32} />
-                <span>CleanHub</span>
-              </div>
-
-              <h2>Create Account</h2>
-              <p>Fill in your details to get started</p>
+        {/* Form Side */}
+        <section className="signup-interaction">
+          <div className="signup-card">
+            <header className="card-header">
+              <h1>Create Profile</h1>
+              <p>Select your path within the EliteHome ecosystem</p>
             </header>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="signup-form">
-              {/* ROLE */}
-              <div className="form-group">
-                <label>I want to join as</label>
-
-                <div className="role-options">
+            <form onSubmit={handleSubmit(onSubmit)} className="elite-form">
+              <div className="role-selector">
+                <label className="section-label">Plateform Role</label>
+                <div className="role-grid">
                   {roles.map((r) => (
                     <label
                       key={r.value}
-                      className={`role-card ${
-                        selectedRole === r.value ? "active" : ""
-                      }`}
+                      className={`role-item ${selectedRole === r.value ? "active" : ""}`}
                     >
                       <input
                         type="radio"
                         value={r.value}
                         {...register("role")}
                       />
-
-                      <div className="role-info">
+                      <div className="role-meta">
                         <span className="role-title">{r.label}</span>
                         <span className="role-desc">{r.description}</span>
                       </div>
                     </label>
                   ))}
                 </div>
-                {errors.role && (
-                  <span className="error-message">{errors.role.message}</span>
-                )}
               </div>
 
-              {/* FULL NAME */}
-              <div className="form-group">
-                <label>Full Name</label>
-                <input
-                  type="text"
-                  placeholder="John Doe"
-                  {...register("fullName")}
-                />
-                {errors.fullName && (
-                  <span className="error-message">
-                    {errors.fullName.message}
-                  </span>
-                )}
-              </div>
-
-              {/* EMAIL */}
-              <div className="form-group">
-                <label>Email Address</label>
-                <input
-                  type="email"
-                  placeholder="you@example.com"
-                  {...register("email")}
-                />
-                {errors.email && (
-                  <span className="error-message">{errors.email.message}</span>
-                )}
-              </div>
-
-              {/* SELLER FIELD */}
-              {selectedRole === "seller" && (
-                <div className="form-group">
-                  <label>Store Name</label>
+              <div className="fields-grid">
+                <div className="input-group">
+                  <label>Legal Full Name</label>
                   <input
                     type="text"
-                    placeholder="My Awesome Store"
-                    {...register("storeName")}
+                    placeholder="e.g. Sebastian Vael"
+                    {...register("fullName")}
                   />
-                  {errors.storeName && (
-                    <span className="error-message">
-                      {errors.storeName.message}
-                    </span>
+                  {errors.fullName && (
+                    <span className="error-tip">{errors.fullName.message}</span>
                   )}
                 </div>
-              )}
 
-              {/* EMPLOYEE FIELD */}
-              {selectedRole === "employee" && (
-                <div className="form-group">
-                  <label>Skills</label>
-                  <textarea
-                    rows="3"
-                    placeholder="Deep cleaning, window cleaning..."
-                    {...register("skills")}
+                <div className="input-group">
+                  <label>Corporate/Personal Email</label>
+                  <input
+                    type="email"
+                    placeholder="name@domain.com"
+                    {...register("email")}
                   />
-                  {errors.skills && (
-                    <span className="error-message">
-                      {errors.skills.message}
-                    </span>
+                  {errors.email && (
+                    <span className="error-tip">{errors.email.message}</span>
                   )}
                 </div>
-              )}
 
-              {/* CANDIDATE FIELD */}
+                {selectedRole === "seller" && (
+                  <div className="input-group full-width">
+                    <label>Luxury Brand/Store Name</label>
+                    <input
+                      type="text"
+                      placeholder="The Curated Collection"
+                      {...register("storeName")}
+                    />
+                  </div>
+                )}
+
+                <div className="input-group">
+                  <label>Security Password</label>
+                  <div className="password-wrapper">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      {...register("password")}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="input-group">
+                  <label>Verify Password</label>
+                  <div className="password-wrapper">
+                    <input
+                      type={showConfirmPassword ? "text" : "password"}
+                      {...register("confirmPassword")}
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setShowConfirmPassword(!showConfirmPassword)
+                      }
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff size={18} />
+                      ) : (
+                        <Eye size={18} />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               {selectedRole === "candidate" && (
-                <div className="form-group">
-                  <label>Resume (Optional)</label>
-
-                  <div className="file-upload">
+                <div className="resume-section">
+                  <label className="section-label">
+                    Professional Dossier (Resume)
+                  </label>
+                  <div className="upload-zone">
                     <input
                       type="file"
-                      accept=".pdf,.doc,.docx"
+                      id="resume-upload"
                       onChange={handleFileChange}
                     />
-
-                    <div className="upload-box">
+                    <label htmlFor="resume-upload" className="upload-trigger">
                       <Upload size={20} />
-
                       <span>
-                        {resumeFile ? resumeFile.name : "Upload Resume"}
+                        {resumeFile
+                          ? resumeFile.name
+                          : "Select PDF/Word Document"}
                       </span>
-                    </div>
+                    </label>
                   </div>
                 </div>
               )}
 
-              {/* ADMIN FIELD */}
-              {selectedRole === "admin" && (
-                <div className="form-group">
-                  <label>Admin Secure Code</label>
-                  <input
-                    type="password"
-                    placeholder="Enter admin code"
-                    {...register("secureCode")}
-                  />
-                  {errors.secureCode && (
-                    <span className="error-message">
-                      {errors.secureCode.message}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              {/* PASSWORD */}
-              <div className="form-group">
-                <label>Password</label>
-                <div className="password-field">
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Create password"
-                    {...register("password")}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                  >
-                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-                  </button>
-                </div>
-                {errors.password && (
-                  <span className="error-message">
-                    {errors.password.message}
-                  </span>
-                )}
-              </div>
-
-              {/* CONFIRM PASSWORD */}
-              <div className="form-group">
-                <label>Confirm Password</label>
-                <div className="password-field">
-                  <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    placeholder="Confirm password"
-                    {...register("confirmPassword")}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff size={20} />
-                    ) : (
-                      <Eye size={20} />
-                    )}
-                  </button>
-                </div>
-                {errors.confirmPassword && (
-                  <span className="error-message">
-                    {errors.confirmPassword.message}
-                  </span>
-                )}
-              </div>
-
-              {/* SUBMIT */}
-              <button
-                type="submit"
-                className="signup-btn"
-                onClick={() => onSubmit}
-              >
-                <UserPlus size={20} />
-                Create Account
+              <button type="submit" className="submit-action">
+                <span>Generate Profile</span>
+                <ArrowRight size={20} />
               </button>
             </form>
 
-            <p className="login-link">
-              Already have an account?
-              <Link to="/login"> Login</Link>
-            </p>
-
-            <div className="back-home">
-              <Link to="/">← Back to Home</Link>
-            </div>
+            <footer className="card-footer">
+              <p>
+                Already Registered? <Link to="/login">Access Portal</Link>
+              </p>
+              <Link to="/" className="home-link">
+                Return to Home
+              </Link>
+            </footer>
           </div>
         </section>
       </main>
