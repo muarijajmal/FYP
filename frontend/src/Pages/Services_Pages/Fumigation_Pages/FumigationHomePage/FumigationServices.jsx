@@ -6,11 +6,13 @@ import { FumigationSafety } from "../../../../Components/Servicesportion/Fumigat
 import { FumigationPricing } from "../../../../Components/Servicesportion/Fumigation/FumigationServices_Components/FumigationPricing_Section/FumigationPricing";
 import { FumigationFAQ } from "../../../../Components/Servicesportion/Fumigation/FumigationServices_Components/FumigationFAQ_Section/FumigationFAQ";
 import { FumigationCTA } from "../../../../Components/Servicesportion/Fumigation/FumigationServices_Components/FumigationCTA_Section/FumigationCTA";
+import { FumigationFeatures } from "../../../../Components/Servicesportion/Fumigation/FumigationServices_Components/FumigationFeatures/FumigationFeatures";
 
 const FumigationServices = () => {
   return (
     <>
       <FumigationHero />
+      <FumigationFeatures />
       <FumigationServicesPortion />
       <FumigationProcess />
       <FumigationSafety />

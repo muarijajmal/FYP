@@ -24,7 +24,8 @@ import {
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { CleaningServices } from "../CleaningServicesPage/CleaningServices";
 
 const searchSchema = z.object({
   serviceType: z.string().min(1, "Service type is required"),
@@ -33,6 +34,7 @@ const searchSchema = z.object({
 });
 
 const CleaningPage = () => {
+ 
   return (
     <main className="elite-cleaning-page">
       <CleaningHero />
@@ -44,6 +46,7 @@ const CleaningPage = () => {
 };
 
 const CleaningHero = () => {
+   const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -54,7 +57,7 @@ const CleaningHero = () => {
 
   const onSearch = (data) => {
     console.log("Search Protocol Initiated:", data);
-    // Logic for redirection or filtering
+    navigate("/cleaning-service");
   };
 
   return (
@@ -111,10 +114,9 @@ const CleaningHero = () => {
                 min={new Date().toISOString().split("T")[0]}
               />
             </div>
-            <button type="submit" className="search-btn">
-              Book Protocol <ArrowRight size={18} />
+            <button type="submit" className="search-btn"  >
+              Book Service <ArrowRight size={18} />
             </button>
-
           </form>
           {(errors.serviceType || errors.location || errors.date) && (
             <div className="error-summary">
@@ -128,6 +130,7 @@ const CleaningHero = () => {
 };
 
 const CleaningCategories = () => {
+  const navigate = useNavigate();
   const categories = [
     {
       id: "h-deep",
@@ -193,6 +196,14 @@ const CleaningCategories = () => {
             </Link>
           ))}
         </div>
+
+        <button
+          type="button"
+          className="search-btn"
+          onClick={() => navigate("/cleaning-service")}
+        >
+         All Available Services<ArrowRight size={18} />
+        </button>
       </div>
     </section>
   );
@@ -326,7 +337,7 @@ const TopProviders = () => {
                         <Link to="/providerProfile" className="btn-sec">
                           Profile
                         </Link>
-                        <Link to="/bookcleaning" className="btn-pri">
+                        <Link to="/maidbooking" className="btn-pri">
                           Book
                         </Link>
                       </div>

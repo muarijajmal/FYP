@@ -211,131 +211,124 @@ const FumigationBooking = () => {
   const totalSteps = selectedPackageFromPricing ? 4 : 5;
 
   return (
-    <>
-      <main className="booking-page">
-        <div className="booking-container">
-          {/* Page Header */}
-          <header className="booking-header">
-            <h1>Book Fumigation Service</h1>
-            <p>Complete the steps below to schedule your fumigation service</p>
-            {selectedPackageFromPricing && (
-              <div className="selected-package-badge">
-                <CheckCircle size={16} />
-                <span>
-                  Selected: {selectedPackageFromPricing.packageName} -{" "}
-                  {selectedPackageFromPricing.price}
-                </span>
-              </div>
-            )}
-          </header>
+    <main className="booking-page">
+      <div className="booking-container">
+        {/* Page Header */}
+        <header className="booking-header animate-up">
+          <h1>
+            Book <span className="text-emerald">Fumigation</span> Service
+          </h1>
+          <p>Strategic deployment scheduling for molecular pest eradication.</p>
+          {selectedPackageFromPricing && (
+            <div className="selected-package-badge shadow-sm">
+              <CheckCircle size={16} />
+              <span>
+                Protocol: {selectedPackageFromPricing.packageName} •{" "}
+                {selectedPackageFromPricing.price}
+              </span>
+            </div>
+          )}
+        </header>
 
-          {/* Progress Stepper */}
-          <nav className="stepper" aria-label="Booking progress">
-            {[...Array(totalSteps)].map((_, idx) => {
-              const step = idx + 1;
-              return (
-                <div key={step} className="stepper-item">
-                  <div className="stepper-node-wrapper">
-                    <div
-                      className={`stepper-circle ${currentStep >= step ? "stepper-circle-active" : ""}`}
-                      aria-current={currentStep === step ? "step" : undefined}
-                    >
-                      {currentStep > step ? <CheckCircle size={20} /> : step}
-                    </div>
-                    <span className="stepper-label">
-                      {step === 1 && !selectedPackageFromPricing && "Service"}
-                      {step === 1 && selectedPackageFromPricing && "Package"}
-                      {step === 2 && "Property"}
-                      {step === 3 && "Schedule"}
-                      {step === 4 && "Contact"}
-                      {step === 5 && "Confirm"}
-                    </span>
+        {/* Progress Stepper */}
+        <nav
+          className="stepper animate-up delay-1"
+          aria-label="Booking progress"
+        >
+          {[...Array(totalSteps)].map((_, idx) => {
+            const step = idx + 1;
+            return (
+              <div key={step} className="stepper-item">
+                <div className="stepper-node-wrapper">
+                  <div
+                    className={`stepper-circle ${currentStep >= step ? "stepper-circle-active" : ""} ${currentStep > step ? "completed" : ""}`}
+                    aria-current={currentStep === step ? "step" : undefined}
+                  >
+                    {currentStep > step ? <CheckCircle size={22} /> : step}
                   </div>
-                  {step < totalSteps && (
-                    <div
-                      className={`stepper-connector ${currentStep > step ? "stepper-connector-active" : ""}`}
-                    />
-                  )}
+                  <span
+                    className={`stepper-label ${currentStep >= step ? "active" : ""}`}
+                  >
+                    {step === 1 && "Service"}
+                    {step === 2 && "Property"}
+                    {step === 3 && "Schedule"}
+                    {step === 4 && "Contact"}
+                    {step === 5 && "Confirm"}
+                  </span>
                 </div>
-              );
-            })}
-          </nav>
+                {step < totalSteps && (
+                  <div
+                    className={`stepper-connector ${currentStep > step ? "stepper-connector-active" : ""}`}
+                  />
+                )}
+              </div>
+            );
+          })}
+        </nav>
 
-          {/* Step Card */}
-          <section className="step-card" aria-live="polite">
-            <form onSubmit={handleSubmit(onSubmit)}>
-              {/* Step 1 — Service / Package Info (Only if no package selected) */}
-              {currentStep === 1 && !selectedPackageFromPricing && (
-                <article className="step-section">
-                  <h2>Select Fumigation Service</h2>
-                  <ul className="service-grid" role="list">
-                    {SERVICE_TYPES.map((service) => (
-                      <li key={service}>
-                        <button
-                          type="button"
-                          onClick={() => update("serviceType", service)}
-                          className={`option-card ${formValues.serviceType === service ? "option-card-selected" : ""}`}
-                          aria-pressed={formValues.serviceType === service}
-                        >
+        {/* Step Card */}
+        <section className="step-card animate-up delay-2" aria-live="polite">
+          <form onSubmit={handleSubmit(onSubmit)}>
+            {/* Step 1 — Service / Package Info */}
+            {currentStep === 1 && (
+              <article className="step-section">
+                <div className="section-header">
+                  <h2>
+                    Select <span className="text-emerald">Service</span> Type
+                  </h2>
+                  <p>
+                    Choose the specific pest protocol required for your
+                    environment.
+                  </p>
+                </div>
+                <ul className="service-grid" role="list">
+                  {SERVICE_TYPES.map((service) => (
+                    <li key={service}>
+                      <button
+                        type="button"
+                        onClick={() => update("serviceType", service)}
+                        className={`option-card ${formValues.serviceType === service ? "option-card-selected" : ""}`}
+                        aria-pressed={formValues.serviceType === service}
+                      >
+                        <div className="icon-container">
                           <Bug
-                            size={22}
+                            size={24}
                             className={
                               formValues.serviceType === service
                                 ? "icon-active"
                                 : "icon-muted"
                             }
                           />
-                          <span>{service}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  {errors.serviceType && (
-                    <span className="error-message">
-                      {errors.serviceType.message}
-                    </span>
-                  )}
-                </article>
-              )}
+                        </div>
+                        <span>{service}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {errors.serviceType && (
+                  <span className="error-message">
+                    {errors.serviceType.message}
+                  </span>
+                )}
+              </article>
+            )}
 
-              {/* Step 1 — Package Info Display (When package selected from pricing) */}
-              {currentStep === 1 && selectedPackageFromPricing && (
-                <article className="step-section">
-                  <h2>Selected Package</h2>
-                  <div className="selected-package-card">
-                    <div className="package-info">
-                      <h3>{selectedPackageFromPricing.packageName}</h3>
-                      <p>{selectedPackageFromPricing.description}</p>
-                      <div className="package-price-large">
-                        {selectedPackageFromPricing.price}
-                      </div>
-                    </div>
-                    <div className="package-features">
-                      <h4>Package Includes:</h4>
-                      <ul>
-                        {selectedPackageFromPricing.features?.map(
-                          (feature, idx) => (
-                            <li key={idx}>
-                              <CheckCircle size={16} />
-                              <span>{feature}</span>
-                            </li>
-                          ),
-                        )}
-                      </ul>
-                    </div>
-                  </div>
-                  <input type="hidden" {...register("serviceType")} />
-                </article>
-              )}
+            {/* Step 2 — Property */}
+            {currentStep === 2 && (
+              <article className="step-section">
+                <div className="section-header">
+                  <h2>
+                    Property <span className="text-emerald">Environment</span>
+                  </h2>
+                  <p>
+                    Provide details about the physical space requiring
+                    treatment.
+                  </p>
+                </div>
 
-              {/* Step 2 — Property */}
-              {(currentStep === 2 ||
-                (selectedPackageFromPricing && currentStep === 1)) && (
-                <article className="step-section">
-                  <h2>Property Information</h2>
-
-                  <fieldset className="field-group">
-                    <legend>Property Type</legend>
+                <div className="form-grid">
+                  <fieldset className="field-group full-width">
+                    <legend>Property Classification</legend>
                     <ul className="property-type-grid" role="list">
                       {PROPERTY_TYPES.map((type) => (
                         <li key={type}>
@@ -366,13 +359,16 @@ const FumigationBooking = () => {
                   </fieldset>
 
                   <fieldset className="field-group">
-                    <legend>Property Size (sq ft)</legend>
-                    <input
-                      type="text"
-                      {...register("propertySize")}
-                      placeholder="e.g., 1500"
-                      className={`text-input ${errors.propertySize ? "error" : ""}`}
-                    />
+                    <legend>Property Area (sq ft)</legend>
+                    <div className="input-with-icon">
+                      <MapPin size={18} className="input-icon" />
+                      <input
+                        type="text"
+                        {...register("propertySize")}
+                        placeholder="e.g., 1500"
+                        className={`text-input ${errors.propertySize ? "error" : ""}`}
+                      />
+                    </div>
                     {errors.propertySize && (
                       <span className="error-message">
                         {errors.propertySize.message}
@@ -381,7 +377,7 @@ const FumigationBooking = () => {
                   </fieldset>
 
                   <fieldset className="field-group">
-                    <legend>Number of Rooms</legend>
+                    <legend>Volume (Rooms)</legend>
                     <input
                       type="text"
                       {...register("numberOfRooms")}
@@ -395,13 +391,11 @@ const FumigationBooking = () => {
                     )}
                   </fieldset>
 
-                  <fieldset className="field-group">
-                    <legend>
-                      <MapPin size={14} aria-hidden="true" /> Address / Location
-                    </legend>
+                  <fieldset className="field-group full-width">
+                    <legend>Precise Location / Address</legend>
                     <textarea
                       {...register("address")}
-                      placeholder="Enter your complete address"
+                      placeholder="Military grade precision required. Enter your complete address."
                       rows={3}
                       className={`textarea-input ${errors.address ? "error" : ""}`}
                     />
@@ -411,24 +405,35 @@ const FumigationBooking = () => {
                       </span>
                     )}
                   </fieldset>
-                </article>
-              )}
+                </div>
+              </article>
+            )}
 
-              {/* Step 3 — Schedule */}
-              {currentStep === 3 && (
-                <article className="step-section">
-                  <h2>Schedule Service</h2>
+            {/* Step 3 — Schedule */}
+            {currentStep === 3 && (
+              <article className="step-section">
+                <div className="section-header">
+                  <h2>
+                    Deployment <span className="text-emerald">Schedule</span>
+                  </h2>
+                  <p>
+                    Select your preferred operational window for the treatment
+                    protocol.
+                  </p>
+                </div>
 
-                  <fieldset className="field-group">
-                    <legend>
-                      <Calendar size={14} aria-hidden="true" /> Preferred Date
-                    </legend>
-                    <input
-                      type="date"
-                      {...register("preferredDate")}
-                      min={todayStr}
-                      className={`text-input ${errors.preferredDate ? "error" : ""}`}
-                    />
+                <div className="form-grid">
+                  <fieldset className="field-group full-width">
+                    <legend>Preferred Operation Date</legend>
+                    <div className="input-with-icon">
+                      <Calendar size={18} className="input-icon" />
+                      <input
+                        type="date"
+                        {...register("preferredDate")}
+                        min={todayStr}
+                        className={`text-input date-input ${errors.preferredDate ? "error" : ""}`}
+                      />
+                    </div>
                     {errors.preferredDate && (
                       <span className="error-message">
                         {errors.preferredDate.message}
@@ -436,10 +441,8 @@ const FumigationBooking = () => {
                     )}
                   </fieldset>
 
-                  <fieldset className="field-group">
-                    <legend>
-                      <Clock size={14} aria-hidden="true" /> Preferred Time
-                    </legend>
+                  <fieldset className="field-group full-width">
+                    <legend>Operational Window</legend>
                     <ul className="time-grid" role="list">
                       {timeSlots.map((slot) => (
                         <li key={slot}>
@@ -449,6 +452,7 @@ const FumigationBooking = () => {
                             className={`option-card option-card-time ${formValues.preferredTime === slot ? "option-card-selected" : ""}`}
                             aria-pressed={formValues.preferredTime === slot}
                           >
+                            <Clock size={14} />
                             {slot}
                           </button>
                         </li>
@@ -461,34 +465,42 @@ const FumigationBooking = () => {
                     )}
                   </fieldset>
 
-                  <fieldset className="field-group">
-                    <legend>Special Instructions (Optional)</legend>
+                  <fieldset className="field-group full-width">
+                    <legend>Protocol Nuances (Special Instructions)</legend>
                     <textarea
                       {...register("specialInstructions")}
-                      placeholder="Any special instructions or requirements"
+                      placeholder="Specify any localized hazards, pet presence, or sensitive technical equipment."
                       rows={4}
                       className="textarea-input"
                     />
                   </fieldset>
-                </article>
-              )}
+                </div>
+              </article>
+            )}
 
-              {/* Step 4 — Contact */}
-              {currentStep === 4 && (
-                <article className="step-section">
-                  <h2>Contact Details</h2>
+            {/* Step 4 — Contact */}
+            {currentStep === 4 && (
+              <article className="step-section">
+                <div className="section-header">
+                  <h2>
+                    Personnel <span className="text-emerald">Credentials</span>
+                  </h2>
+                  <p>Contact information for the site authorized personnel.</p>
+                </div>
 
+                <div className="form-grid">
                   <fieldset className="field-group">
-                    <legend>
-                      <User size={14} aria-hidden="true" /> Full Name
-                    </legend>
-                    <input
-                      type="text"
-                      {...register("fullName")}
-                      placeholder="Enter your full name"
-                      className={`text-input ${errors.fullName ? "error" : ""}`}
-                      autoComplete="name"
-                    />
+                    <legend>Authorized Person Name</legend>
+                    <div className="input-with-icon">
+                      <User size={18} className="input-icon" />
+                      <input
+                        type="text"
+                        {...register("fullName")}
+                        placeholder="Operational Lead Name"
+                        className={`text-input ${errors.fullName ? "error" : ""}`}
+                        autoComplete="name"
+                      />
+                    </div>
                     {errors.fullName && (
                       <span className="error-message">
                         {errors.fullName.message}
@@ -497,16 +509,17 @@ const FumigationBooking = () => {
                   </fieldset>
 
                   <fieldset className="field-group">
-                    <legend>
-                      <Phone size={14} aria-hidden="true" /> Phone Number
-                    </legend>
-                    <input
-                      type="tel"
-                      {...register("phoneNumber")}
-                      placeholder="Enter your phone number"
-                      className={`text-input ${errors.phoneNumber ? "error" : ""}`}
-                      autoComplete="tel"
-                    />
+                    <legend>Communication Line</legend>
+                    <div className="input-with-icon">
+                      <Phone size={18} className="input-icon" />
+                      <input
+                        type="tel"
+                        {...register("phoneNumber")}
+                        placeholder="+92 XXX XXXXXXX"
+                        className={`text-input ${errors.phoneNumber ? "error" : ""}`}
+                        autoComplete="tel"
+                      />
+                    </div>
                     {errors.phoneNumber && (
                       <span className="error-message">
                         {errors.phoneNumber.message}
@@ -514,146 +527,153 @@ const FumigationBooking = () => {
                     )}
                   </fieldset>
 
-                  <fieldset className="field-group">
-                    <legend>
-                      <Mail size={14} aria-hidden="true" /> Email Address
-                    </legend>
-                    <input
-                      type="email"
-                      {...register("email")}
-                      placeholder="Enter your email address"
-                      className={`text-input ${errors.email ? "error" : ""}`}
-                      autoComplete="email"
-                    />
+                  <fieldset className="field-group full-width">
+                    <legend>Encrypted Dispatch Email</legend>
+                    <div className="input-with-icon">
+                      <Mail size={18} className="input-icon" />
+                      <input
+                        type="email"
+                        {...register("email")}
+                        placeholder="dispatch@elitehome.com"
+                        className={`text-input ${errors.email ? "error" : ""}`}
+                        autoComplete="email"
+                      />
+                    </div>
                     {errors.email && (
                       <span className="error-message">
                         {errors.email.message}
                       </span>
                     )}
                   </fieldset>
-                </article>
-              )}
+                </div>
+              </article>
+            )}
 
-              {/* Step 5 — Confirmation (Only when no package selected) */}
-              {currentStep === 5 && !selectedPackageFromPricing && (
-                <article className="step-section">
-                  <h2>Booking Summary</h2>
+            {/* Step 5 — Confirmation */}
+            {currentStep === 5 && (
+              <article className="step-section">
+                <div className="section-header">
+                  <h2>
+                    Mission <span className="text-emerald">Finalization</span>
+                  </h2>
+                  <p>
+                    Review the calculated deployment metrics before
+                    confirmation.
+                  </p>
+                </div>
 
-                  <section className="summary-block summary-block-accent">
-                    <h3>Service Details</h3>
+                <div className="summary-grid">
+                  <section className="summary-block">
+                    <div className="block-header">
+                      <Bug size={18} />
+                      <h3>Protocol Profile</h3>
+                    </div>
                     <dl>
                       <div className="summary-row">
-                        <dt>Service Type</dt>
+                        <dt>Target Agent</dt>
                         <dd>{formValues.serviceType}</dd>
                       </div>
                       <div className="summary-row">
-                        <dt>Property Type</dt>
+                        <dt>Environment</dt>
                         <dd>{formValues.propertyType}</dd>
                       </div>
                       <div className="summary-row">
-                        <dt>Property Size</dt>
-                        <dd>{formValues.propertySize} sq ft</dd>
-                      </div>
-                      <div className="summary-row">
-                        <dt>Number of Rooms</dt>
-                        <dd>{formValues.numberOfRooms}</dd>
+                        <dt>Magnitude</dt>
+                        <dd>
+                          {formValues.propertySize} sq ft •{" "}
+                          {formValues.numberOfRooms} Rooms
+                        </dd>
                       </div>
                     </dl>
                   </section>
 
                   <section className="summary-block">
-                    <h3>Schedule</h3>
+                    <div className="block-header">
+                      <Calendar size={18} />
+                      <h3>Operational Timeline</h3>
+                    </div>
                     <dl>
                       <div className="summary-row">
-                        <dt>Date</dt>
+                        <dt>Target Date</dt>
                         <dd>{formValues.preferredDate}</dd>
                       </div>
                       <div className="summary-row">
-                        <dt>Time</dt>
+                        <dt>Schedule</dt>
                         <dd>{formValues.preferredTime}</dd>
                       </div>
                     </dl>
                   </section>
 
-                  <section className="summary-block">
-                    <h3>Contact Information</h3>
-                    <dl>
+                  <section className="summary-block full-width">
+                    <div className="block-header">
+                      <User size={18} />
+                      <h3>Personnel & Logistics</h3>
+                    </div>
+                    <dl className="horizontal-dl">
                       <div className="summary-row">
-                        <dt>Name</dt>
-                        <dd>{formValues.fullName}</dd>
+                        <dt>Contact</dt>
+                        <dd>
+                          {formValues.fullName} • {formValues.phoneNumber}
+                        </dd>
                       </div>
                       <div className="summary-row">
-                        <dt>Phone</dt>
-                        <dd>{formValues.phoneNumber}</dd>
-                      </div>
-                      <div className="summary-row">
-                        <dt>Email</dt>
-                        <dd>{formValues.email}</dd>
+                        <dt>Location</dt>
+                        <dd>{formValues.address}</dd>
                       </div>
                     </dl>
                   </section>
 
-                  <section className="summary-block">
-                    <h3>Address</h3>
-                    <address>{formValues.address}</address>
-                  </section>
-
                   {formValues.specialInstructions && (
-                    <section className="summary-block">
-                      <h3>Special Instructions</h3>
+                    <section className="summary-block full-width instructions-summary">
+                      <h3>Tactical Notes</h3>
                       <p>{formValues.specialInstructions}</p>
                     </section>
                   )}
-                </article>
-              )}
-
-              {/* Navigation Buttons */}
-              <footer className="booking-footer">
-                <div className="booking-footer-prev">
-                  {currentStep > 1 && (
-                    <button
-                      type="button"
-                      onClick={prevStep}
-                      className="btn btn-outline"
-                    >
-                      <ChevronLeft size={18} aria-hidden="true" />
-                      Previous
-                    </button>
-                  )}
                 </div>
+              </article>
+            )}
 
+            {/* Navigation Buttons */}
+            <footer className="booking-footer">
+              <div className="footer-left">
+                {currentStep > 1 && (
+                  <button type="button" onClick={prevStep} className="btn-back">
+                    <ChevronLeft size={20} />
+                    Back
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => navigate(-1)}
-                  className="booking-footer-cancel"
+                  onClick={() => navigate("/fumigationPage")}
+                  className="btn-cancel"
                 >
-                  Cancel
+                  Abort
                 </button>
+              </div>
 
-                <div className="booking-footer-next">
-                  {currentStep < totalSteps ? (
-                    <button
-                      type="button"
-                      onClick={nextStep}
-                      disabled={!isStepValid()}
-                      className="btn btn-primary"
-                    >
-                      Next
-                      <ChevronRight size={18} aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <button type="submit" className="btn btn-success">
-                      <CheckCircle size={18} aria-hidden="true" />
-                      Confirm Booking
-                    </button>
-                  )}
-                </div>
-              </footer>
-            </form>
-          </section>
-        </div>
-      </main>
-    </>
+              <div className="footer-right">
+                {currentStep < totalSteps ? (
+                  <button
+                    type="button"
+                    onClick={nextStep}
+                    disabled={!isStepValid()}
+                    className="btn-next"
+                  >
+                    Process Next
+                    <ChevronRight size={20} />
+                  </button>
+                ) : (
+                  <button type="submit" className="btn-submit">
+                    Launch Protocol
+                    <CheckCircle size={20} />
+                  </button>
+                )}
+              </div>
+            </footer>
+          </form>
+        </section>
+      </div>
+    </main>
   );
 };
 

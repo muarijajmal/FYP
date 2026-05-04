@@ -1,301 +1,157 @@
-/* // Section */
 .process-section {
-  padding: 80px 0;
-  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+  padding: 140px 0;
+  background: #0f172a;
+  color: white;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      circle at 10% 20%,
+      rgba(16, 185, 129, 0.05) 0%,
+      transparent 50%
+    );
+    pointer-events: none;
+  }
 
   .container {
-    max-width: 1280px;
+    max-width: 1300px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
 
-    /* // Header */
-    .process-header {
-      text-align: center;
-      margin-bottom: 56px;
+  .process-header {
+    text-align: center;
+    margin-bottom: 120px;
 
-      .header-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #dbeafe;
-        color: #2563eb;
-        padding: 6px 16px;
-        border-radius: 50px;
-        font-size: 14px;
-        font-weight: 500;
-        margin-bottom: 16px;
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.05);
+    }
 
-        svg {
-          width: 16px;
-          height: 16px;
-        }
-      }
+    .process-title {
+      font-size: 4rem;
+      font-weight: 950;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin-bottom: 1.5rem;
 
-      .process-title {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #111827;
-        margin-bottom: 12px;
-
-        @media (min-width: 768px) {
-          font-size: 2.5rem;
-        }
-      }
-
-      .process-subtitle {
-        font-size: 1.125rem;
-        color: #6b7280;
-        max-width: 600px;
-        margin: 0 auto;
+      @media (max-width: 768px) {
+        font-size: 2.5rem;
       }
     }
 
-    /* // Grid */
-    .process-grid {
-      display: grid;
+    .process-subtitle {
+      font-size: 1.25rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 60px 40px;
+    }
+
+    @media (max-width: 640px) {
       grid-template-columns: 1fr;
-      gap: 40px;
-      position: relative;
-      margin-bottom: 60px;
+    }
+  }
 
-      @media (min-width: 768px) {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 48px;
-      }
+  .process-card {
+    position: relative;
 
-      @media (min-width: 1024px) {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 32px;
-      }
-
-      /* // Card */
-      .process-card {
-        text-align: center;
-        position: relative;
-        padding: 20px;
-        border-radius: 20px;
-        transition: all 0.3s ease;
+    &:hover {
+      .process-icon {
         background: white;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-
-        &:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 20px 25px -12px rgba(37, 99, 235, 0.15);
-
-          .process-icon {
-            background: linear-gradient(135deg, #2563eb, #1e40af);
-            transform: scale(1.05);
-
-            .icon {
-              color: white;
-              transform: scale(1.1);
-            }
-          }
-
-          .process-step-number {
-            background: #1e40af;
-            transform: scale(1.05);
-          }
-        }
-
-        /* // Icon Wrapper */
-        .process-icon-wrapper {
-          position: relative;
-          margin-bottom: 28px;
-          display: inline-block;
-          width: 100%;
-
-          /* // Main Icon Circle */
-          .process-icon {
-            width: 100px;
-            height: 100px;
-
-            color: #2563eb;
-
-            background: linear-gradient(135deg, #eff6ff, #dbeafe);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto;
-            transition: all 0.3s ease;
-          }
-
-          /* // Step Number Circle */
-          .process-step-number {
-            position: absolute;
-            bottom: -8px;
-            right: 50%;
-            transform: translateX(50%);
-            width: 32px;
-            height: 32px;
-            background: #2563eb;
-            color: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.875rem;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-          }
-        }
-
-        /* // Title */
-        .process-card-title {
-          font-size: 1.25rem;
-          font-weight: 700;
-          color: #111827;
-          margin-bottom: 12px;
-        }
-
-        /* // Description */
-        .process-card-description {
-          color: #6b7280;
-          line-height: 1.6;
-          margin-bottom: 16px;
-          font-size: 0.875rem;
-        }
-
-        /* // Footer */
-        .process-card-footer {
-          .process-detail {
-            display: inline-block;
-            font-size: 0.75rem;
-            color: #2563eb;
-            font-weight: 500;
-            background: #eff6ff;
-            padding: 4px 12px;
-            border-radius: 20px;
-          }
-        }
-
-        /* // Connector line (desktop only) */
-        .process-connector {
-          display: none;
-
-          @media (min-width: 1024px) {
-            display: block;
-            position: absolute;
-            top: 50px;
-            right: -30px;
-            width: 40px;
-            height: 2px;
-            background: linear-gradient(90deg, #2563eb, #dbeafe);
-
-            &::after {
-              content: "→";
-              position: absolute;
-              right: -10px;
-              top: -8px;
-              color: #2563eb;
-              font-size: 14px;
-            }
-          }
-        }
+        color: #0f172a;
+        transform: scale(1.1) rotate(-5deg);
+      }
+      .process-card-title {
+        color: #10b981;
       }
     }
 
-    /* // Trust Badges */
-    .trust-badges {
+    .process-icon-wrapper {
       display: flex;
-      justify-content: center;
-      gap: 32px;
-      flex-wrap: wrap;
-      padding-top: 40px;
-      border-top: 1px solid #e5e7eb;
-      margin-top: 20px;
+      align-items: flex-end;
+      gap: 15px;
+      margin-bottom: 2.5rem;
+      position: relative;
 
-      .trust-item {
+      .process-icon {
+        width: 80px;
+        height: 80px;
+        background: #10b981;
+        border-radius: 24px;
         display: flex;
         align-items: center;
-        gap: 10px;
-        font-size: 14px;
-        font-weight: 500;
-        color: #4b5563;
-        padding: 8px 16px;
-        background: #f9fafb;
-        border-radius: 50px;
+        justify-content: center;
+        color: white;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.3);
+      }
 
-        svg {
-          color: #2563eb;
-          width: 18px;
-          height: 18px;
-        }
-
-        &:hover {
-          background: #eff6ff;
-          transform: translateY(-2px);
-          transition: all 0.3s;
-        }
+      .process-step-number {
+        font-size: 3rem;
+        font-weight: 950;
+        color: rgba(255, 255, 255, 0.05);
+        line-height: 1;
+        letter-spacing: -0.05em;
       }
     }
-  }
-}
 
-/* // Tablet */
-@media (max-width: 768px) {
-  .process-section {
-    padding: 50px 0;
-
-    .container {
-      .process-header {
-        margin-bottom: 32px;
-
-        .process-title {
-          font-size: 1.75rem;
-        }
-
-        .process-subtitle {
-          font-size: 1rem;
-        }
-      }
-
-      .process-grid {
-        gap: 24px;
-
-        .process-card {
-          padding: 16px;
-
-          .process-icon-wrapper {
-            .process-icon {
-              width: 80px;
-              height: 80px;
-
-              .icon {
-                width: 38px;
-                height: 38px;
-              }
-            }
-          }
-
-          .process-card-title {
-            font-size: 1.125rem;
-          }
-        }
-      }
-
-      .trust-badges {
-        gap: 16px;
-
-        .trust-item {
-          font-size: 12px;
-          padding: 6px 12px;
-        }
-      }
+    .process-card-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 1.25rem;
+      color: white;
+      transition: color 0.3s;
     }
-  }
-}
 
-/* // Mobile */
-@media (max-width: 480px) {
-  .process-section {
-    .container {
-      .trust-badges {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
+    .process-card-description {
+      font-size: 1rem;
+      color: #94a3b8;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .process-connector {
+      position: absolute;
+      top: 40px;
+      left: calc(100% + 15px);
+      width: calc(100% - 110px);
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        rgba(16, 185, 129, 0.3),
+        transparent
+      );
+
+      @media (max-width: 1024px) {
+        display: none;
       }
     }
   }

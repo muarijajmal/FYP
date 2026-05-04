@@ -1,17 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, ShieldCheck, ArrowRight } from "lucide-react";
 import "./FumigationPricing.css";
 
 const FumigationPricing = () => {
   const navigate = useNavigate();
   const [selectedPackage, setSelectedPackage] = useState(null);
-
-  const serviceTypeMap = {
-    "Basic Package": "General Pest Control",
-    "Standard Package": "Comprehensive Pest Control",
-    "Premium Package": "Complete Pest Control",
-  };
 
   const pricingPackages = [
     {
@@ -79,98 +73,83 @@ const FumigationPricing = () => {
   };
 
   return (
-    <>
-      <section className="pricing-section">
-        <div className="container">
-          {/* Header */}
-          <header className="pricing-header">
-            <h2 className="pricing-title">Flexible Pricing Packages</h2>
-            <p className="pricing-subtitle">
-              Choose the perfect plan for your needs
-            </p>
-          </header>
+    <section className="pricing-section">
+      <div className="container">
+        <header className="pricing-header animate-up">
+          <span className="badge">Flexible Pricing</span>
+          <h2 className="pricing-title">Flexible <span className="text-emerald">Pricing</span> Packages</h2>
+          <p className="pricing-subtitle">
+            Choose the perfect plan for your needs. Professional protection within your budget.
+          </p>
+        </header>
 
-          {/* Grid */}
-          <div className="pricing-grid">
-            {pricingPackages.map((pkg, index) => {
-              const isSelected = selectedPackage?.name === pkg.name;
+        <div className="pricing-grid">
+          {pricingPackages.map((pkg, index) => {
+            const isSelected = selectedPackage?.name === pkg.name;
 
-              return (
-                <div
-                  key={index}
-                  className={`pricing-card 
-                  ${isSelected ? "active" : ""}
-                  ${pkg.popular && !isSelected ? "popular" : ""}
-                `}
-                >
-                  {/* Popular Badge */}
-                  {pkg.popular && (
-                    <div className="popular-badge">Most Popular</div>
-                  )}
-
-                  <div className="pricing-content">
-                    <h3 className="package-name">{pkg.name}</h3>
-
-                    <p className="package-description">{pkg.description}</p>
-
-                    <div className="package-price">
-                      <span className="price">{pkg.price}</span>
-                      <span className="per">/ service</span>
-                    </div>
-
-                    {/* Features */}
-                    <ul className="features-list">
-                      {pkg.features.map((feature, fIndex) => (
-                        <li key={fIndex} className="feature-item">
-                          <div className="check-icon">
-                            <CheckCircle />
-                          </div>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Select Button */}
-                    <button
-                      onClick={() => handleSelectPackage(pkg)}
-                      className={`choose-btn ${
-                        isSelected ? "primary selected" : "secondary"
-                      }`}
-                    >
-                      {isSelected ? "✓ Selected" : "Select Plan"}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Continue Button */}
-          {selectedPackage && (
-            <div className="continue-section">
-              <button
-                onClick={handleContinueToBooking}
-                className="continue-btn"
+            return (
+              <div
+                key={index}
+                className={`pricing-card animate-up delay-${index + 1} 
+                ${isSelected ? "active" : ""}
+                ${pkg.popular && !isSelected ? "popular" : ""}
+              `}
+                onClick={() => handleSelectPackage(pkg)}
               >
-                Continue to Booking
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          )}
+                {pkg.popular && (
+                  <div className="popular-badge">
+                    <ShieldCheck size={14} /> Most Popular
+                  </div>
+                )}
+
+                <div className="pricing-content">
+                  <h3 className="package-name">{pkg.name}</h3>
+                  <p className="package-description">{pkg.description}</p>
+
+                  <div className="package-price">
+                    <span className="currency">PKR</span>
+                    <span className="amount">{pkg.price.replace("PKR ", "").replace(",", "")}</span>
+                    <span className="per">/ service</span>
+                  </div>
+
+                  <ul className="features-list">
+                    {pkg.features.map((feature, fIndex) => (
+                      <li key={fIndex} className="feature-item">
+                        <div className="check-icon">
+                          <CheckCircle size={16} />
+                        </div>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    className={`choose-btn ${isSelected ? "selected" : ""}`}
+                  >
+                    {isSelected ? "✓ Selected" : "Select Plan"}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </section>
-    </>
+
+        {selectedPackage && (
+          <div className="continue-section animate-up">
+             <div className="selected-summary">
+              Selected: <strong>{selectedPackage.name}</strong> • Total: <span className="text-emerald">{selectedPackage.price}</span>
+            </div>
+            <button
+              onClick={handleContinueToBooking}
+              className="continue-btn"
+            >
+              Continue to Booking
+              <ArrowRight size={20} />
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 

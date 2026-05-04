@@ -55,6 +55,22 @@ const bookingSchema = new mongoose.Schema(
       default: 0,
     },
 
+    // Location Information (Updated according to your form)
+    colony: {
+      type: String,
+      required: true,
+    },
+
+    houseNumber: {
+      type: String,
+      required: true,
+    },
+
+    nearbyIdentifier: {
+      type: String,
+      required: true,
+    },
+
     // Date & Time
     date: {
       type: String,
@@ -64,18 +80,7 @@ const bookingSchema = new mongoose.Schema(
     time: {
       type: String,
       required: true,
-      enum: ["09:00", "13:00", "17:00"],
-    },
-
-    // Location Information
-    address: {
-      type: String,
-      required: true,
-    },
-
-    city: {
-      type: String,
-      required: true,
+      enum: ["09:00", "12:00", "15:00", "18:00"],
     },
 
     // Contact Information
@@ -84,11 +89,11 @@ const bookingSchema = new mongoose.Schema(
       required: true,
     },
 
-    // Payment Information
+    // Payment Information (Updated for local methods)
     paymentMethod: {
       type: String,
       required: true,
-      enum: ["credit_card", "debit_card", "cash_protocol"],
+      enum: ["jazzcash", "easypaisa", "cash_protocol"],
     },
 
     // Additional Information
@@ -118,6 +123,12 @@ const bookingSchema = new mongoose.Schema(
       type: String,
       enum: ["pending", "paid", "failed", "refunded"],
       default: "pending",
+    },
+
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
     },
   },
   {

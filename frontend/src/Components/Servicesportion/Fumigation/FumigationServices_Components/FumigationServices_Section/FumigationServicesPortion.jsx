@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./FumigationServicesPortion.css";
-import { Bug } from "lucide-react";
+import { Bug, ArrowRight } from "lucide-react";
 
 const FumigationServicesPortion = () => {
   const services = [
@@ -72,39 +72,45 @@ const FumigationServicesPortion = () => {
   ];
   return (
     <>
-      <section className="services-section">
+      <section className="fumigation-service-list">
         <div className="container">
-          {/* Section Header */}
-          <header className="section-header">
-            <h2 className="section-title">Our Fumigation Services</h2>
+          <header className="section-header animate-up">
+            <span className="sub-tag">Specific Protocols</span>
+            <h2 className="section-title">
+              Specialized <span className="text-emerald">Eradication</span>{" "}
+              Units
+            </h2>
             <p className="section-subtitle">
-              Comprehensive pest control solutions for every need
+              Targeted molecular solutions engineered for specific biological
+              threats.
             </p>
           </header>
 
-          {/* Services Grid */}
           <div className="services-grid">
-            {services.map((service) => (
-              <article key={service.id} className="service-card">
-                {/* Icon Area */}
-                <div className="card-icon">
-                  <Bug />
+            {services.map((service, idx) => (
+              <article
+                key={service.id}
+                className={`service-card animate-up delay-${(idx % 3) + 1}`}
+              >
+                <div className="card-image">
+                  <img src={service.image} alt={service.name} />
+                  <div className="price-tag">{service.price}</div>
                 </div>
 
-                {/* Content */}
                 <div className="card-content">
-                  <h3 className="card-title">{service.name}</h3>
+                  <div className="card-top">
+                    <div className="icon-badge">
+                      <Bug size={18} />
+                    </div>
+                    <h3 className="card-title">{service.name}</h3>
+                  </div>
                   <p className="card-description">{service.description}</p>
 
-                  <div className="card-price">Starting at {service.price}</div>
-
-                  {/* Buttons */}
                   <div className="card-actions">
-                    <Link to={service.detailPath} className="btn btn-secondary">
-                      View Details
+                    <Link to={service.detailPath} className="btn-details">
+                      Protocol <ArrowRight size={14} />
                     </Link>
-
-                    <Link to="/fumigation/booking" className="btn btn-primary">
+                    <Link to="/fumigation/booking" className="btn-book">
                       Book Now
                     </Link>
                   </div>

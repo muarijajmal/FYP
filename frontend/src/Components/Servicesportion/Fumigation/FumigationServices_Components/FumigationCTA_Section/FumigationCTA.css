@@ -1,279 +1,187 @@
-/* Section Styles */
-.cta-section {
-  padding: 80px 20px;
-  background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
-  color: #ffffff;
-  position: relative;
-  overflow: hidden;
+.fumigation-cta-section {
+  padding: 100px 0 160px;
+  background: white;
 
-  /* Background pattern overlay */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    opacity: 0.3;
-  }
-
-  /* Container */
-  .cta-container {
-    max-width: 1000px;
+  .container {
+    max-width: 1200px;
     margin: 0 auto;
-    position: relative;
-    z-index: 1;
+    padding: 0 40px;
   }
 
-  /* Content */
-  .cta-content {
-    display: flex;
-    flex-direction: column;
+  .cta-wrapper {
+    background: #0f172a;
+    border-radius: 60px;
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
     align-items: center;
-    text-align: center;
+    position: relative;
+    overflow: hidden;
 
-    /* Badge */
-    .cta-badge {
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+      padding: 60px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      padding: 40px 20px;
+      border-radius: 40px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(
+        circle at 60% 50%,
+        rgba(16, 185, 129, 0.1) 0%,
+        transparent 60%
+      );
+      pointer-events: none;
+    }
+  }
+
+  .cta-content {
+    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.15);
-      /* backdrop-filter: blur(10px); */
-      padding: 8px 20px;
-      border-radius: 50px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-bottom: 24px;
-
-      svg {
-        width: 16px;
-        height: 16px;
-      }
-    }
-
-    /* Title */
-    .cta-title {
-      font-size: 2rem;
+      gap: 10px;
+      font-size: 0.65rem;
       font-weight: 800;
-      margin-bottom: 20px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-
-      /* Responsive title */
-      @media (min-width: 768px) {
-        font-size: 2.5rem;
-      }
-
-      @media (min-width: 1024px) {
-        font-size: 3rem;
-      }
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #10b981;
+      margin-bottom: 2rem;
     }
 
-    /* Description */
-    .cta-description {
-      font-size: 1.125rem;
-      margin-bottom: 32px;
-      color: #dbeafe;
-      max-width: 600px;
+    h2 {
+      font-size: 3.5rem;
+      font-weight: 950;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      letter-spacing: -0.04em;
+    }
+
+    p {
+      font-size: 1.25rem;
+      color: #94a3b8;
       line-height: 1.6;
-
-      @media (min-width: 768px) {
-        font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 3.5rem;
+      max-width: 500px;
+      @media (max-width: 1024px) {
+        margin: 0 auto 3.5rem;
       }
     }
 
-    /* Button Wrapper */
-    .cta-action {
+    .cta-buttons {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
-      justify-content: center;
-      margin-bottom: 48px;
-      width: 100%;
-      max-width: 400px;
-
-      /* Responsive buttons row */
-      @media (min-width: 640px) {
-        flex-direction: row;
-        max-width: none;
-      }
-
-      /* Primary Button */
-      .cta-btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        background: #ffffff;
-        color: #2563eb;
-        padding: 14px 32px;
-        border-radius: 50px;
-        font-size: 1rem;
-        font-weight: 700;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-
-        &:hover {
-          background: #eff6ff;
-          transform: translateY(-2px);
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        svg {
-          width: 18px;
-          height: 18px;
-        }
-      }
-
-      /* Secondary Button */
-      .cta-btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: transparent;
-        color: #ffffff;
-        padding: 14px 32px;
-        border-radius: 50px;
-        font-size: 1rem;
-        font-weight: 600;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        border: 2px solid rgba(255, 255, 255, 0.3);
-
-        &:hover {
-          border-color: #ffffff;
-          background: rgba(255, 255, 255, 0.1);
-          transform: translateY(-2px);
-        }
-      }
-    }
-
-    /* Features */
-    .cta-features {
-      display: flex;
-      flex-direction: column;
       gap: 20px;
-      width: 100%;
 
-      /* Responsive features row */
-      @media (min-width: 640px) {
-        flex-direction: row;
+      @media (max-width: 1024px) {
         justify-content: center;
-        gap: 32px;
+      }
+      @media (max-width: 640px) {
+        flex-direction: column;
       }
 
-      /* Feature Item */
-      .cta-feature {
+      .btn-primary {
+        background: #10b981;
+        color: white;
+        padding: 22px 48px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 950;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
         display: flex;
         align-items: center;
         gap: 12px;
-        background: rgba(255, 255, 255, 0.1);
-        padding: 12px 20px;
-        border-radius: 12px;
-        /* backdrop-filter: blur(5px); */
-        transition: all 0.3s ease;
+        transition: all 0.3s;
+        box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.3);
 
         &:hover {
-          background: rgba(255, 255, 255, 0.15);
-          transform: translateY(-2px);
+          background: #059669;
+          transform: translateY(-5px);
+          box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.4);
         }
+      }
 
-        .feature-icon {
-          width: 24px;
-          height: 24px;
-          color: #93c5fd;
-          flex-shrink: 0;
+      .btn-outline {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        color: white;
+        padding: 22px 48px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 950;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.3s;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.05);
+          border-color: white;
         }
+      }
+    }
+  }
 
-        .feature-text {
-          display: flex;
-          flex-direction: column;
-          text-align: left;
+  .cta-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-          strong {
-            font-size: 0.875rem;
-            font-weight: 700;
-            color: #ffffff;
-          }
+    .pulsing-radar {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
 
-          span {
-            font-size: 0.75rem;
-            color: #dbeafe;
-          }
+      .radar-icon {
+        color: #10b981;
+        z-index: 2;
+      }
+
+      .ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 2px solid #10b981;
+        border-radius: 50%;
+        animation: pulseRadar 3s infinite linear;
+        opacity: 0;
+
+        &.delay-1 {
+          animation-delay: 1s;
+        }
+        &.delay-2 {
+          animation-delay: 2s;
         }
       }
     }
   }
 }
 
-/* Tablet Styles */
-@media (max-width: 768px) {
-  .cta-section {
-    padding: 60px 16px;
-
-    .cta-container {
-      .cta-content {
-        .cta-title {
-          font-size: 1.75rem;
-        }
-
-        .cta-description {
-          font-size: 1rem;
-        }
-
-        .cta-action {
-          .cta-btn-primary,
-          .cta-btn-secondary {
-            padding: 12px 24px;
-            font-size: 0.875rem;
-          }
-        }
-
-        .cta-features {
-          gap: 16px;
-
-          .cta-feature {
-            padding: 10px 16px;
-
-            .feature-icon {
-              width: 20px;
-              height: 20px;
-            }
-
-            .feature-text {
-              strong {
-                font-size: 0.75rem;
-              }
-
-              span {
-                font-size: 0.6875rem;
-              }
-            }
-          }
-        }
-      }
-    }
+@keyframes pulseRadar {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
   }
-}
-
-/* Mobile Styles */
-@media (max-width: 480px) {
-  .cta-section {
-    .cta-container {
-      .cta-content {
-        .cta-features {
-          flex-direction: column;
-          align-items: center;
-
-          .cta-feature {
-            width: 100%;
-            justify-content: center;
-          }
-        }
-      }
-    }
+  100% {
+    transform: scale(2);
+    opacity: 0;
   }
 }

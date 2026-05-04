@@ -5,7 +5,7 @@ import { ServicesPage } from "../../Pages/Services_Pages/ServiceHomePage/Service
 import { CleaningPage } from "../../Pages/Services_Pages/CleaningPage/CleaningPage";
 import { CleaningBookingFlow } from "../../Pages/Services_Pages/CleaningBookingFlow/CleaningBookingFlow";
 import { ProviderProfile } from "../../Pages/Services_Pages/ProviderProfilePage/ProviderProfile";
-import { ServiceDetail } from "../../Pages/Services_Pages/CleaningServicesDetail/ServiceDetail";
+// import { ServiceDetail } from "../../Pages/Services_Pages/CleaningServicesDetail/ServiceDetail";
 import { FumigationServices } from "../../Pages/Services_Pages/Fumigation_Pages/FumigationHomePage/FumigationServices";
 import { FumigationBooking } from "../../Pages/Services_Pages/Fumigation_Pages/FumigationBookingPage/FumigationBooking";
 import { CockroachControl } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/CockroachControl/CockroachControl";
@@ -16,6 +16,10 @@ import { MosquitoControl } from "../../Pages/Services_Pages/Fumigation_Pages/Pes
 import { CommercialFumigation } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/CommercialFumigation/CommercialFumigation";
 import { AntControl } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/AntControl/AntControl";
 import { BeeWaspRemoval } from "../../Pages/Services_Pages/Fumigation_Pages/PestControl/BeeWaspRemoval/BeeWaspRemoval";
+import { ServiceDetailPage } from "../../Pages/Services_Pages/CleaningServicesDetail/ServiceDetailPage";
+import { ServiceDetailHeader } from "../Servicesportion/Cleaning/CleaningDetailPage_Components/ServiceDetailHeader/ServiceDetailHeader";
+import { CleaningServices } from "../../Pages/Services_Pages/CleaningServicesPage/CleaningServices";
+import { MaidBookingFlow } from "../../Pages/Services_Pages/MaidBookingFlow/MaidBookingFlow";
 
 const Services = () => {
   return (
@@ -23,13 +27,24 @@ const Services = () => {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/services" element={<ServicesPage />} />
+
+           
+           {/* cleaning routes */}
+
           <Route path="/cleaningpage" element={<CleaningPage />} />
           <Route path="/providerProfile" element={<ProviderProfile />} />
+          <Route path="/cleaning-service" element={<CleaningServices />} />
+
+          <Route path="/cleaning/service/:serviceId" element={<ServiceDetailPage />} />
           <Route
             path="/cleaning/category/:categoryId"
-            element={<ServiceDetail />}
+            element={<ServiceDetailHeader />}
           />
           <Route path="/bookcleaning" element={<CleaningBookingFlow />} />
+          <Route path="/maidbooking" element={<MaidBookingFlow />} />
+
+         {/* fumigation routes */}
+
           <Route path="/fumigationpage" element={<FumigationServices />} />
           <Route path="/fumigation/booking" element={<FumigationBooking />} />
         </Route>

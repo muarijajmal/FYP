@@ -43,77 +43,76 @@ const FumigationFAQ = () => {
   ];
 
   return (
-    <>
-      <section className="faq-section">
-        <div className="faq-container">
-          {/* Header */}
-          <header className="faq-header">
-            <div className="header-badge">
-              <HelpCircle size={18} />
-              <span>FAQ</span>
-            </div>
-            <h2 className="faq-title">Frequently Asked Questions</h2>
-            <p className="faq-subtitle">Got questions? We've got answers</p>
-          </header>
+    <section className="faq-section">
+      <div className="faq-container">
+        {/* Header */}
+        <header className="faq-header animate-up">
+          <div className="header-badge">
+            <HelpCircle size={14} />
+            <span>Operational Intelligence</span>
+          </div>
+          <h2 className="faq-title">Frequently Asked <span className="text-emerald">Questions</span></h2>
+          <p className="faq-subtitle">Got questions? We've got answers regarding our precision protocols.</p>
+        </header>
 
-          {/* FAQ List */}
-          <div className="faq-list">
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
+        {/* FAQ List */}
+        <div className="faq-list">
+          {faqs.map((faq, index) => {
+            const isOpen = openFaq === index;
 
-              return (
-                <article
-                  key={index}
-                  className={`faq-item ${isOpen ? "open" : ""}`}
+            return (
+              <article
+                key={index}
+                className={`faq-item animate-up delay-${index + 1} ${isOpen ? "open" : ""}`}
+              >
+                {/* Question */}
+                <button
+                  className="faq-question"
+                  onClick={() => toggleFaq(index)}
+                  aria-expanded={isOpen}
                 >
-                  {/* Question */}
-                  <button
-                    className="faq-question"
-                    onClick={() => toggleFaq(index)}
-                    aria-expanded={isOpen}
-                    aria-label={`Toggle answer for ${faq.question}`}
-                  >
-                    <span className="faq-text">{faq.question}</span>
+                  <span className="faq-text">{faq.question}</span>
+                  <div className={`icon-box ${isOpen ? "active" : ""}`}>
                     <ChevronDown
                       className={`faq-icon ${isOpen ? "rotate" : ""}`}
                       size={20}
                     />
-                  </button>
-
-                  {/* Answer */}
-                  <div
-                    className={`faq-answer-wrapper ${isOpen ? "expanded" : ""}`}
-                  >
-                    {isOpen && (
-                      <div className="faq-answer">
-                        <p>{faq.answer}</p>
-                      </div>
-                    )}
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                </button>
 
-          {/* Still have questions */}
-          <div className="still-questions">
-            <div className="questions-content">
-              <MessageCircle size={24} />
-              <div className="questions-text">
-                <h3>Still have questions?</h3>
-                <p>
-                  Can't find the answer you're looking for? Please contact our
-                  support team.
-                </p>
-              </div>
-              <a href="/contact" className="contact-btn">
-                Contact Support
-              </a>
+                {/* Answer */}
+                <div
+                  className={`faq-answer-wrapper ${isOpen ? "expanded" : ""}`}
+                >
+                  <div className="faq-answer">
+                    <p>{faq.answer}</p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Still have questions */}
+        <div className="still-questions animate-up delay-4">
+          <div className="questions-content">
+            <div className="msg-icon">
+              <MessageCircle size={30} />
             </div>
+            <div className="questions-text">
+              <h3>Still have questions?</h3>
+              <p>
+                Can't find the answer you're looking for? Please contact our
+                support team for immediate expert assistance.
+              </p>
+            </div>
+            <a href="/contact" className="contact-btn">
+              Contact Support
+            </a>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

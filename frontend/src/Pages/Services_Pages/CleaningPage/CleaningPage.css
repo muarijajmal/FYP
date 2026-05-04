@@ -166,10 +166,12 @@
 
   /* 2. Categories Section */
   .cleaning-categories {
-    padding: 100px 0;
+    padding: 50px 0;
     background: #fcfcfd;
 
     .section-header {
+      display: flex;
+      flex-direction: column;
       margin-bottom: 60px;
       h2 {
         font-size: 2.5rem;
@@ -190,7 +192,7 @@
     }
 
     .cat-card {
-      background: white;
+      background: var(--emerald-hover);
       padding: 2.5rem;
       border-radius: 24px;
       border: 1px solid var(--border);
@@ -204,6 +206,7 @@
         transform: translateY(-8px);
         border-color: var(--emerald);
         box-shadow: 0 30px 60px rgba(15, 23, 42, 0.05);
+        background-color: var(--slate);
 
         .cat-icon {
           background: var(--navy);
@@ -242,7 +245,7 @@
         }
         p {
           font-size: 0.9rem;
-          color: var(--slate);
+          color: var(--white);
           line-height: 1.5;
           margin-bottom: 1.25rem;
         }
@@ -257,6 +260,30 @@
           color: var(--navy);
           transition: all 0.3s;
         }
+      }
+    }
+
+    .search-btn {
+      text-align: center;
+      background: var(--navy);
+      color: white;
+      padding: 14px 18px;
+      margin: 12px;
+      border-radius: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+
+      gap: 10px;
+      transition: all 0.3s;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+
+      &:hover {
+        background: var(--emerald);
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
       }
     }
   }

@@ -5,7 +5,7 @@
 
   /* Hero Section */
   .cockroach_hero {
-    background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+    background: linear-gradient(135deg, #374151 0%, #1f2937 50%, #111827 100%);
     padding: 5rem 1rem;
 
     .cockroach_hero_container {
@@ -142,7 +142,7 @@
             color: #1e293b;
 
             svg {
-              color: #ea580c;
+              color: #374151;
             }
           }
         }
@@ -157,7 +157,7 @@
         justify-content: center;
 
         .cockroach_image_icon {
-          color: #ea580c;
+          color:  #9ca3af;
           opacity: 0.5;
         }
       }

@@ -133,6 +133,42 @@ const ServicesOverview = () => {
               </Link>
             </div>
           </article>
+          <article className="service-card maid">
+            <div className="card-image">
+              <img
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800"
+                alt="Maid Services"
+              />
+              <div className="overlay-icon">
+                <UserCheck size={40} />
+              </div>
+            </div>
+            <div className="card-body">
+              <h3>Institutional Maid Care</h3>
+              <p>
+                Vetted domestic professionals for sustained household
+                maintenance, culinary support, and specialized family care
+                protocols.
+              </p>
+              <ul className="service-list">
+                <li>
+                  <CheckCircle2 size={14} /> Full-Time Residency Protocols
+                </li>
+                <li>
+                  <CheckCircle2 size={14} /> Culinary Hygiene Experts
+                </li>
+                <li>
+                  <CheckCircle2 size={14} /> Elderly & Monitoring Care
+                </li>
+                <li>
+                  <CheckCircle2 size={14} /> Monthly Tenure Engagements
+                </li>
+              </ul>
+              <Link to="/maidbooking" className="explore-btn">
+                Hire Personnel <ArrowRight size={18} />
+              </Link>
+            </div>
+          </article>
         </div>
       </div>
     </section>

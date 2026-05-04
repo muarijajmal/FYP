@@ -162,7 +162,7 @@ const ProviderProfile = () => {
 
               <div className="action-hub">
                 <Link
-                  to={`/bookcleaning?provider=${provider.id}`}
+                  to={`/maidbooking?provider=${provider.id}`}
                   className="btn-primary"
                 >
                   Initialize Booking Protocol
