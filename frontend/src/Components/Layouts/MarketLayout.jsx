@@ -8,30 +8,40 @@ import { WishlistPage } from "../../Pages/MarketplacePage/WishlistPage/WishlistP
 import { OrderTrackingPage } from "../../Pages/MarketplacePage/OrderTrackingPage/OrderTrackingPage";
 import { SellerProfilePage } from "../../Pages/MarketplacePage/SellerProfilePage/SellerProfilePage";
 import { ProductDetailPage } from "../../Pages/MarketplacePage/ProductDetailPage/ProductDetailPage";
+import { CategoryProductsPage } from "../../Pages/MarketplacePage/CategoryProductsPage/CategoryProductsPage";
+import { CartProvider } from "../../Pages/Contexts/CartContext";
 
 const MarketLayout = () => {
   return (
     <>
-      <Routes>
-        <Route element={<MainLayout />}>
-          <Route path="/markethomepage" element={<MarketHomePage />} />
-          <Route path="/marketplace/cart" element={<ShoppingCartPage />} />
-          <Route path="/marketplace/checkout" element={<CheckoutPage />} />
-          <Route path="/marketplace/wishlist" element={<WishlistPage />} />
-          <Route
-            path="/marketplace/order-tracking/:orderId"
-            element={<OrderTrackingPage />}
-          />
-          <Route
-            path="/marketplace/seller/:id"
-            element={<SellerProfilePage />}
-          />
-          <Route
-            path="/marketplace/product/:id"
-            element={<ProductDetailPage />}
-          />
-        </Route>
-      </Routes>
+      <CartProvider>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path="/markethomepage" element={<MarketHomePage />} />
+            <Route path="/marketplace/cart" element={<ShoppingCartPage />} />
+            <Route path="/marketplace/checkout" element={<CheckoutPage />} />
+            <Route path="/marketplace/wishlist" element={<WishlistPage />} />
+
+            <Route
+              path="/marketplace/category/:categoryId"
+              element={<CategoryProductsPage />}
+            />
+            <Route
+              path="/marketplace/order-tracking/:orderId"
+              element={<OrderTrackingPage />}
+            />
+
+            <Route
+              path="/marketplace/seller/:id"
+              element={<SellerProfilePage />}
+            />
+            <Route
+              path="/marketplace/product/:id"
+              element={<ProductDetailPage />}
+            />
+          </Route>
+        </Routes>
+      </CartProvider>
     </>
   );
 };

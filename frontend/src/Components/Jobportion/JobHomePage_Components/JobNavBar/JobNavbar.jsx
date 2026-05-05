@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Sparkles, Menu, X, User, Lock } from "lucide-react";
+import { Sparkles, Menu, X, User, Lock, Briefcase } from "lucide-react";
 import "./JobNavbar.css";
 
 const JobNavbar = () => {
@@ -9,89 +9,110 @@ const JobNavbar = () => {
 
   return (
     <>
-      <header className="job-navbar-container" id="jobtop">
-        <div className="logo">
-          <h1>
+      <header className="job-navbar" id="jobtop">
+        <div className="job-navbar-container">
+          <div className="logo">
             <Link to="/">
-              <Sparkles size={32} />
-              CleanHub
+              <div className="logo-icon">
+                <Sparkles size={24} />
+              </div>
+              <span>EliteHome</span>
             </Link>
-          </h1>
+          </div>
+
+          <nav className="nav-links">
+            <Link to="/jobs" className="nav-link">
+              Marketplace
+            </Link>
+            <Link to="/jobs/candidates" className="nav-link">
+              Talent
+            </Link>
+            <Link to="/dashboard/employee" className="nav-link">
+              Console
+            </Link>
+          </nav>
+
+          <div className="action-area">
+            <button
+              className="post-job-btn"
+              onClick={() => navigate("/jobs/post")}
+            >
+              <Briefcase size={16} />
+              <span>Post Opening</span>
+            </button>
+            <div className="auth-group">
+              <Link to="/login" className="auth-link">
+                <Lock size={14} />
+                <span>Login</span>
+              </Link>
+              <Link to="/signup" className="signup-btn">
+                <span>Join Elite</span>
+              </Link>
+            </div>
+          </div>
+
+          <button
+            className="mobile-menu-toggle"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open menu"
+          >
+            <Menu size={24} />
+          </button>
         </div>
-
-        <nav className="pages">
-          <Link to="/jobs">Home</Link>
-          <Link to="/jobs/apply/:id">Candidate</Link>
-          <Link to="/dashboard/employee">Dashboard</Link>
-        </nav>
-
-        <div className="signup-section">
-          <div className="btn">
-            <button onClick={() => navigate("/jobs/post")}>post a job</button>
-          </div>
-          <div className="signup">
-            <User size={16} />
-            <Link to="/signup">signup</Link>
-          </div>
-          <div className="login">
-            <Lock size={16} />
-            <Link to="/login">login</Link>
-          </div>
-        </div>
-
-        <button
-          className="menu"
-          onClick={() => setSidebarOpen(true)}
-          aria-label="Open menu"
-        >
-          <Menu size={24} />
-        </button>
       </header>
 
-      <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
-        <button
-          className="close-btn"
-          onClick={() => setSidebarOpen(false)}
-          aria-label="Close menu"
-        >
-          <X size={24} />
-        </button>
+      {/* Sidebar / Drawer */}
+      <div
+        className={`mobile-sidebar-overlay ${sidebarOpen ? "active" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+      />
+      <aside className={`mobile-sidebar ${sidebarOpen ? "open" : ""}`}>
+        <div className="sidebar-header">
+          <div className="logo">
+            <Sparkles size={24} />
+            <span>CleanHub</span>
+          </div>
+          <button className="close-btn" onClick={() => setSidebarOpen(false)}>
+            <X size={24} />
+          </button>
+        </div>
 
-        <nav className="sidebar-pages">
+        <nav className="sidebar-nav">
           <Link to="/jobs" onClick={() => setSidebarOpen(false)}>
             Home
           </Link>
-          <Link to="/jobs/apply/:id" onClick={() => setSidebarOpen(false)}>
-            Candidate
+          <Link to="/jobs/apply" onClick={() => setSidebarOpen(false)}>
+            Candidate Portfolio
           </Link>
           <Link to="/dashboard/employee" onClick={() => setSidebarOpen(false)}>
             Dashboard
           </Link>
         </nav>
 
-        <div className="sidebar-signup-section">
-          <div className="btn">
-            <button
-              onClick={() => {
-                navigate("/jobs/post");
-                setSidebarOpen(false);
-              }}
-            >
-              post a job
-            </button>
-          </div>
-          <div className="signup">
-            <User size={16} />
-            <Link to="/signup" onClick={() => setSidebarOpen(false)}>
-              signup
-            </Link>
-          </div>
-          <div className="login">
-            <Lock size={16} />
-            <Link to="/login" onClick={() => setSidebarOpen(false)}>
-              login
-            </Link>
-          </div>
+        <div className="sidebar-actions">
+          <button
+            onClick={() => {
+              navigate("/jobs/post");
+              setSidebarOpen(false);
+            }}
+            className="sidebar-post-btn"
+          >
+            Post a Job
+          </button>
+          <Link
+            to="/login"
+            className="sidebar-auth-link"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Lock size={16} /> Login
+          </Link>
+          <Link
+            to="/signup"
+            className="sidebar-signup-link"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <User size={16} /> Register
+          </Link>
         </div>
       </aside>
     </>

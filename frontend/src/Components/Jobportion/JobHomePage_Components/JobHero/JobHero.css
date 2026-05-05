@@ -1,53 +1,15 @@
-/* variables.module.scss */
-:root {
-  /* Colors */
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-light: #93c5fd;
-  --color-text-white: white;
-  --color-text-light: #dbeafe;
-  --color-bg-white: white;
-  --color-bg-hover: #eff6ff;
-
-  /* Gradients */
-  --gradient-hero: linear-gradient(
-    to right,
-    rgba(30, 58, 138, 0.85),
-    rgba(30, 64, 175, 0.65)
-  );
-
-  /* Spacing */
-  --spacing-xs: 15px;
-  --spacing-sm: 20px;
-  --spacing-md: 32px;
-  --spacing-lg: 40px;
-  --spacing-xl: 80px;
-
-  /* Border Radius */
-  --radius-md: 8px;
-
-  /* Transitions */
-  --transition-default: 0.3s;
-
-  /* Layout */
-  --hero-height-desktop: 500px;
-  --hero-height-mobile: auto;
-  --container-max-width: 1280px;
-}
-
-/* JobHero.css */
-/* @import "./variables.module"; */
-
 .job-hero {
   position: relative;
-  width: 100%;
-  height: var(--hero-height-desktop);
+  min-height: 800px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
+  background: #0f172a;
 
-  /* BACKGROUND IMAGE */
-  .hero-image-wrapper {
+  .hero-background {
     position: absolute;
     inset: 0;
+    z-index: 0;
 
     img {
       width: 100%;
@@ -55,107 +17,151 @@
       object-fit: cover;
       opacity: 0.5;
     }
+
+    .overlay-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.95) 0%,
+        rgba(15, 23, 42, 0.7) 50%,
+        rgba(15, 23, 42, 0.4) 100%
+      );
+      z-index: 1;
+    }
   }
 
-  /* GRADIENT OVERLAY */
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: var(--gradient-hero);
-  }
-
-  /* CONTENT */
-  .hero-content {
+  .hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 2rem;
     position: relative;
-    max-width: var(--container-max-width);
-    height: 100%;
-    margin: auto;
-    padding: 0 var(--spacing-sm);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    z-index: 2;
+  }
 
-    /* HEADING */
-    h1 {
-      font-size: 56px;
-      color: var(--color-text-white);
-      margin-bottom: var(--spacing-sm);
-      max-width: 700px;
-      line-height: 1.2;
+  .hero-content {
+    max-width: 800px;
 
-      span {
-        color: var(--color-primary-light);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.5rem 1.25rem;
+      border-radius: 2rem;
+      color: #10b981;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 950;
+      color: white;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 2rem;
+
+      .text-highlight {
+        color: #10b981;
+        /* background: linear-gradient(to right, #10b981, #34d399); */
+        /* -webkit-background-clip: text; */
+        /* -webkit-text-fill-color: transparent; */
       }
     }
 
-    /* TEXT */
-    p {
-      font-size: 20px;
-      color: var(--color-text-white);
-      margin-bottom: var(--spacing-lg);
+    .hero-description {
+      font-size: 1.25rem;
+      color: #94a3b8;
+      font-weight: 500;
+      line-height: 1.6;
       max-width: 600px;
+      margin-bottom: 3.5rem;
     }
 
-    /* BUTTONS */
-    .hero-buttons {
+    .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--spacing-xs);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
 
-      .btn-primary {
-        padding: 10px var(--spacing-md);
-        margin: 5px 20px 5px 0;
-        background: var(--color-primary);
-        color: var(--color-text-white);
-        border-radius: var(--radius-md);
+      .primary-cta {
+        background: #10b981;
+        color: white;
         text-decoration: none;
-        font-size: 18px;
-        font-weight: 500;
-        transition: var(--transition-default);
+        padding: 1.25rem 2.5rem;
+        border-radius: 1.25rem;
+        font-weight: 900;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        transition: all 0.3s;
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
 
         &:hover {
-          background: var(--color-primary-dark);
+          background: #059669;
+          transform: translateY(-3px);
+          box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
         }
       }
 
-      .btn-secondary {
-        padding: 10px var(--spacing-md);
-        margin: 5px 20px;
-        background: var(--color-bg-white);
-        color: var(--color-primary);
-        border-radius: var(--radius-md);
-        border: none;
-        font-size: 18px;
-        font-weight: 500;
+      .secondary-cta {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 1.25rem 2.5rem;
+        border-radius: 1.25rem;
+        font-weight: 900;
+        font-size: 1.1rem;
         cursor: pointer;
-        transition: var(--transition-default);
+        transition: all 0.3s;
+        /* backdrop-filter: blur(10px); */
 
         &:hover {
-          background: var(--color-bg-hover);
+          background: rgba(255, 255, 255, 0.1);
+          border-color: rgba(255, 255, 255, 0.3);
         }
       }
     }
 
-    .jobstate {
-      margin-top: var(--spacing-sm);
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #64748b;
+        font-weight: 700;
+        font-size: 0.9rem;
+
+        svg {
+          color: #10b981;
+        }
+      }
     }
   }
 }
 
-/* RESPONSIVE - MUST be at the end */
-@media (max-width: 900px) {
-  .job-hero {
-    height: var(--hero-height-mobile);
-    padding: var(--spacing-xl) 0;
-
-    .hero-content {
-      h1 {
-        font-size: 38px;
-      }
-
-      p {
-        font-size: 18px;
-      }
-    }
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade {
+  animation: fade 0.8s ease forwards;
 }

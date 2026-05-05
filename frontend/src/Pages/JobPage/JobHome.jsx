@@ -4,7 +4,7 @@ import { JobNavbar } from "../../Components/Jobportion/JobHomePage_Components/Jo
 import { Footer } from "../../Components/Home_Components/Footer/Footer";
 import { JobHero } from "../../Components/Jobportion/JobHomePage_Components/JobHero/JobHero";
 import { TopCategory } from "../../Components/Jobportion/JobHomePage_Components/JobCategory/TopCategory";
-import { BecomeEmpolyee } from "../../Components/Jobportion/JobHomePage_Components/BecomeEmpolyee/BecomeEmpolyee";
+import { BecomeEmployee } from "../../Components/Jobportion/JobHomePage_Components/BecomeEmpolyee/BecomeEmployee";
 import { JobWorking } from "../../Components/Jobportion/JobHomePage_Components/JobWorking/JobWorking";
 import { Testimonials } from "../../Components/Home_Components/Testimonials/Testimonials";
 import { BlogPreview } from "../../Components/Home_Components/BlogPreview/BlogPreview";
@@ -28,16 +28,16 @@ const JobHome = () => {
         <FeaturedOpportunities />
         <AllJobsSection />
         <TopCategory />
-        <BecomeEmpolyee />
+        <BecomeEmployee />
         <TopCompanies />
         <SalaryInsights />
         <JobWorking />
-        <PopularLocations/>
-        <JobAlertSubscription/>
-        <WhyWorkWithUs/>
+        <PopularLocations />
+        <JobAlertSubscription />
+        <WhyWorkWithUs />
         <Testimonials />
         <BlogPreview />
-        <SafetyVerification/>
+        <SafetyVerification />
         <Footer />
       </div>
     </>

@@ -1,102 +1,106 @@
-/* CategoryCard Styles */
 .category-card-link {
   text-decoration: none;
   display: block;
-}
 
-.category-card {
-  border-radius: 1rem;
-  padding: 1.5rem;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  height: 100%;
-  min-height: 180px;
-}
+  .elite-category-card {
+    position: relative;
+    padding: 30px;
+    border-radius: 32px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 
-.category-card:hover {
-  transform: translateY(-0.25rem);
-  box-shadow:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
+    &:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
 
-/* Gradient Backgrounds - Fixed */
-.category-card-from-blue-400-to-blue-500 {
-  background: linear-gradient(135deg, #60a5fa, #3b82f6);
-}
+    .category-card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+      z-index: 1;
+    }
 
-.category-card-from-orange-400-to-orange-500 {
-  background: linear-gradient(135deg, #fb923c, #f97316);
-}
+    .category-card-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
 
-.category-card-from-purple-400-to-purple-500 {
-  background: linear-gradient(135deg, #c084fc, #a855f7);
-}
+      .icon-wrapper {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        flex-shrink: 0;
 
-.category-card-from-pink-400-to-pink-500 {
-  background: linear-gradient(135deg, #f472b6, #ec4899);
-}
+        .category-icon {
+          color: #0f172a;
+        }
+      }
 
-.category-card-from-green-400-to-green-500 {
-  background: linear-gradient(135deg, #4ade80, #22c55e);
-}
+      .category-text {
+        flex: 1;
 
-.category-card-from-red-400-to-red-500 {
-  background: linear-gradient(135deg, #f87171, #ef4444);
-}
+        .category-name {
+          font-size: 1.1rem;
+          font-weight: 900;
+          color: #0f172a;
+          margin-bottom: 2px;
+          letter-spacing: -0.01em;
+        }
 
-.category-card-from-teal-400-to-teal-500 {
-  background: linear-gradient(135deg, #2dd4bf, #14b8a6);
-}
+        .category-count {
+          font-size: 0.8rem;
+          font-weight: 700;
+          color: rgba(15, 23, 42, 0.6);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+      }
+    }
 
-.category-card-from-indigo-400-to-indigo-500 {
-  background: linear-gradient(135deg, #818cf8, #6366f1);
-}
-
-.category-card-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  height: 100%;
-}
-
-.icon-wrapper {
-  width: 4rem;
-  height: 4rem;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-radius: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 3rem;
-  transition: transform 0.3s ease;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-
-  .category-icon {
-    margin-top: 15px;
-    height: 2rem;
-    width: 2rem;
-    color: #2563eb;
+    /* Elite Gradients */
+    &.elite-cat-blue {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    }
+    &.elite-cat-orange {
+      background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+    }
+    &.elite-cat-purple {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+    }
+    &.elite-cat-pink {
+      background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+    }
+    &.elite-cat-green {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    }
+    &.elite-cat-red {
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    }
+    &.elite-cat-teal {
+      background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+    }
+    &.elite-cat-indigo {
+      background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+    }
   }
-}
-
-.category-text {
-  margin-top: 0.3rem;
-}
-
-.category-name {
-  width: 14rem;
-  color: black;
-  margin-bottom: 2rem;
-  font-size: 1.125rem;
-  background: none;
-  /* text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); */
-}
-
-.category-count {
-  font-size: 0.875rem;
-  color:gray;
-  font-weight: 500;
 }

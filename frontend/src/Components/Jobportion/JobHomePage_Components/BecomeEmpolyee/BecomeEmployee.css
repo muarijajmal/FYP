@@ -1,0 +1,163 @@
+.become-employee-section {
+  padding: 8rem 0;
+  background: white;
+
+  .section-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .employee-card {
+    background: #0f172a;
+    border-radius: 3.5rem;
+    padding: 5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5rem;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+    position: relative;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(
+        circle,
+        rgba(16, 185, 129, 0.1) 0%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+  }
+
+  .card-content {
+    .badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 2rem;
+      color: #10b981;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 950;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
+      line-height: 1.1;
+    }
+
+    p {
+      color: #94a3b8;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin-bottom: 3.5rem;
+      max-width: 500px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+
+      .benefit {
+        display: flex;
+        gap: 1.25rem;
+
+        .benefit-icon {
+          width: 44px;
+          height: 44px;
+          min-width: 44px;
+          background: rgba(16, 185, 129, 0.1);
+          border-radius: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #10b981;
+        }
+
+        h4 {
+          font-size: 1rem;
+          font-weight: 800;
+          margin-bottom: 0.25rem;
+        }
+        p {
+          font-size: 0.85rem;
+          color: #64748b;
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .enroll-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 1.25rem 2.5rem;
+      border-radius: 1.25rem;
+      font-size: 1.1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+
+      &:hover {
+        background: #059669;
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3);
+      }
+    }
+  }
+
+  .card-image {
+    .image-stack {
+      position: relative;
+      height: 450px;
+
+      .main-img {
+        width: 80%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 2.5rem;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .accent-img {
+        position: absolute;
+        bottom: -30px;
+        right: 0;
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 2rem;
+        border: 8px solid #0f172a;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        display: none;
+
+        @media (min-width: 500px) {
+          display: block;
+        }
+      }
+    }
+  }
+}

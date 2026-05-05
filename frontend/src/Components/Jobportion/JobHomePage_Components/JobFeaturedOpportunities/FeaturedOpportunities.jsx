@@ -1,83 +1,86 @@
 import React from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./FeaturedOpportunities.css";
-import { FeaturedJobCard } from "./FeaturedJobCard/FeaturedJobCard";
+import { FeaturedJobCard } from "../../JobHomePage_Components/JobFeaturedOpportunities/FeaturedJobCard/FeaturedJobCard";
+
 const FeaturedOpportunities = () => {
   const featuredJobs = [
     {
       id: 1,
-      title: "Senior Residential Cleaning Specialist",
+      title: "Senior Residential Fleet Lead",
       company: "Sparkle Clean Services",
       logo: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=100&h=100&fit=crop",
       location: "Faisalabad, Punjab",
-      salary: "PKR 55,000 - 70,000 / month",
+      salary: "PKR 55,000 - 70,000",
       type: "Full-time",
-      experience: "3-5 years",
-      rating: 4.8,
+      experience: "Elite Level",
+      rating: 4.9,
       reviews: 124,
       verified: true,
       urgent: true,
-      skills: ["Deep Cleaning", "Home Sanitization", "Equipment Handling"],
-      posted: "2 hours ago",
+      skills: ["Molecular Cleaning", "Staff Mentorship", "Quality Auditing"],
+      posted: "2h ago",
     },
     {
       id: 2,
-      title: "Commercial Cleaning Supervisor",
+      title: "Commercial Protocol Supervisor",
       company: "Elite Facility Management",
-      logo: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=100&h=100&fit=crop",
+      logo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=100&h=100&fit=crop",
       location: "Lahore, Punjab",
-      salary: "PKR 65,000 - 85,000 / month",
+      salary: "PKR 65,000 - 85,000",
       type: "Full-time",
-      experience: "5+ years",
+      experience: "Expert",
       rating: 4.7,
       reviews: 98,
       verified: true,
       urgent: false,
-      skills: ["Team Supervision", "Quality Control", "Safety Procedures"],
-      posted: "5 hours ago",
+      skills: ["Ops Management", "Chemical Safety", "HSE Standards"],
+      posted: "5h ago",
     },
     {
       id: 3,
-      title: "Part-Time House Cleaner",
-      company: "Fresh Home Cleaning",
-      logo: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=100&h=100&fit=crop",
-      location: "Faisalabad, Punjab",
-      salary: "PKR 1,200 - 1,800 / day",
-      type: "Part-time",
-      experience: "1-3 years",
-      rating: 4.6,
+      title: "Bespoke Estate Curator",
+      company: "Fresh Home Artisans",
+      logo: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=100&h=100&fit=crop",
+      location: "Islamabad, Capital",
+      salary: "PKR 1,500 - 2,500 / day",
+      type: "Flexible",
+      experience: "Senior",
+      rating: 4.8,
       reviews: 76,
       verified: true,
       urgent: false,
-      skills: ["House Cleaning", "Time Management", "Customer Service"],
-      posted: "1 day ago",
+      skills: ["Premium Care", "Inventory Control", "Customer Relations"],
+      posted: "Today",
     },
   ];
 
   return (
-    <>
-      <section className="featured-jobs">
-        <div className="featured-container">
-          <div className="featured-header">
-            <div>
-              <h2>Featured Opportunities</h2>
-              <p>Hand-picked positions from top-rated employers</p>
+    <section className="featured-opportunities">
+      <div className="section-container">
+        <header className="section-head">
+          <div className="head-text">
+            <div className="badge">
+              <Sparkles size={14} />
+              <span>Prime Selection</span>
             </div>
-
-            <Link to="/jobs/search" className="view-all">
-              View All <ChevronRight size={16} />
-            </Link>
+            <h2>Hand-Pick Opportunities</h2>
+            <p>Curated positions from certified EliteHome partners.</p>
           </div>
 
-          <div className="featured-grid">
-            {featuredJobs.map((job) => (
-              <FeaturedJobCard key={job.id} job={job} />
-            ))}
-          </div>
+          <Link to="/jobs/search" className="view-all-link">
+            Explore All Openings <ChevronRight size={18} />
+          </Link>
+        </header>
+
+        <div className="featured-grid">
+          {featuredJobs.map((job) => (
+            <FeaturedJobCard key={job.id} job={job} />
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

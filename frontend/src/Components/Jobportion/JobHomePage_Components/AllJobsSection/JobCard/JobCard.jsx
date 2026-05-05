@@ -1,65 +1,43 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
-import {
-  MapPin,
-  DollarSign,
-  Briefcase,
-  Clock,
-  TrendingUp,
-  Users,
-} from "lucide-react";
+import { Link } from "react-router-dom";
+import { MapPin, DollarSign, Briefcase, Users, ArrowRight } from "lucide-react";
 import "./JobCard.css";
 
 const JobCard = ({ job }) => {
-  const navigate = useNavigate();
   return (
-    <>
-      <Link to={`/jobs/${job.id}`} className="jobcard">
-        <div className="jobcard-header">
-          <div className="job-info">
-            <h3>{job.title}</h3>
-            <p>{job.company}</p>
-          </div>
+    <div className="job-row-card">
+      <div className="job-basic-info">
+        <h3>{job.title}</h3>
+        <p>{job.company}</p>
+      </div>
 
-          <span className="job-type">{job.type}</span>
+      <div className="job-tags-info">
+        <span className="info-tag">
+          <MapPin size={12} /> {job.location}
+        </span>
+        <span className="info-tag">
+          <Briefcase size={12} /> {job.type}
+        </span>
+        <span className="info-tag">
+          <DollarSign size={12} /> {job.salary}
+        </span>
+      </div>
+
+      <div className="job-activity">
+        <div className="applicant-stat">
+          <Users size={14} />
+          <span>{job.applicants} Applied</span>
         </div>
+        <span className="posted-time">{job.posted}</span>
+      </div>
 
-        <div className="jobcard-details">
-          <p>
-            <MapPin size={16} /> {job.location}
-          </p>
-
-          <p>
-            <DollarSign size={16} /> {job.salary}
-          </p>
-
-          <p>
-            <Clock size={16} /> {job.posted}
-          </p>
-          <p>
-            <Briefcase size={16} /> {job.type}
-          </p>
-
-          <p>
-            <Users size={16} /> {job.applicants} applicants
-          </p>
-        </div>
-
-        {job.positions > 1 && (
-          <div className="job-positions">
-            <TrendingUp size={16} />
-            <span>{job.positions} positions available</span>
-          </div>
-        )}
-
-        <button
-          className="apply-btn"
-          onClick={() => navigate("/jobs/apply/:id")}
-        >
-          Apply Now
-        </button>
-      </Link>
-    </>
+      <div className="job-action">
+        <Link to={`/jobs/${job.id}`} className="view-link">
+          Protocol Details
+          <ArrowRight size={16} />
+        </Link>
+      </div>
+    </div>
   );
 };
 

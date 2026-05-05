@@ -1,7 +1,6 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Heart, ShoppingCart, Star, TrendingUp } from "lucide-react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "./FeaturedProductCard.css";
 
 const FeaturedProductCard = ({
@@ -12,111 +11,89 @@ const FeaturedProductCard = ({
   isInCart,
 }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
+
   return (
-    <>
-      <div className="featured-product-card">
-        <Link
-          to={`/marketplace/product/${product.id}`}
-          className="product-link"
-        >
-          {/* Product Image Section */}
-          <div className="product-image-wrapper">
-            {!imageLoaded && <div className="image-loader" />}
-            <img
-              src={product.image}
-              alt={product.name}
-              className={`product-image ${imageLoaded ? "image-loaded" : "image-hidden"}`}
-              onLoad={() => setImageLoaded(true)}
-            />
+    <article className="elite-featured-card shadow-lg animate-up">
+      <Link
+        to={`/marketplace/product/${product.id}`}
+        className="featured-image-link"
+      >
+        <div className="featured-image-container">
+          {!imageLoaded && <div className="featured-loader" />}
+          <img
+            src={product.image}
+            alt={product.name}
+            className={`featured-main-img ${imageLoaded ? "visible" : "hidden"}`}
+            onLoad={() => setImageLoaded(true)}
+            loading="lazy"
+          />
 
-            {/* Featured Badge */}
-            <div className="featured-badge">
-              <TrendingUp className="badge-icon" />
-              FEATURED
-            </div>
-
-            {/* Discount Badge */}
-            {product.discount && (
-              <div className="discount-badge">{product.discount}% OFF</div>
-            )}
-
-            {/* Wishlist Button */}
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onToggleWishlist?.(product.id);
-              }}
-              className={`wishlist-button ${isInWishlist ? "wishlist-active" : ""}`}
-            >
-              <Heart
-                className={`heart-icon ${isInWishlist ? "heart-filled" : ""}`}
-              />
-            </button>
-
-            {/* Quick View Overlay */}
-            <div className="quick-view-overlay">
-              <span className="quick-view-text">Quick View</span>
-            </div>
+          <div className="exclusive-badge">
+            <TrendingUp size={14} />
+            <span>EXCLUSIVELY FEATURED</span>
           </div>
-        </Link>
 
-        {/* Product Info Section */}
-        <div className="product-info">
-          <Link
-            to={`/marketplace/product/${product.id}`}
-            className="product-title-link"
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onToggleWishlist?.(product.id);
+            }}
+            className={`featured-wish-btn ${isInWishlist ? "active" : ""}`}
           >
-            <h3 className="product-title">{product.name}</h3>
-          </Link>
+            <Heart size={20} fill={isInWishlist ? "currentColor" : "none"} />
+          </button>
+        </div>
+      </Link>
 
-          <p className="product-seller">{product.seller}</p>
-
-          {/* Rating Section */}
-          <div className="rating-container">
-            <div className="stars-container">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className={`star-icon ${
-                    i < Math.floor(product.rating)
-                      ? "star-filled"
-                      : "star-empty"
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="rating-value">{product.rating}</span>
-            <span className="reviews-count">({product.reviews} reviews)</span>
-          </div>
-
-          {/* Price & Actions */}
-          <div className="price-actions">
-            <div className="price-container">
-              <div className="current-price">
-                PKR {product.price.toLocaleString()}
-              </div>
-              {product.originalPrice && (
-                <span className="original-price">
-                  PKR {product.originalPrice.toLocaleString()}
-                </span>
-              )}
-            </div>
-
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onAddToCart?.(product.id);
-              }}
-              className={`cart-button ${isInCart ? "cart-button-active" : ""}`}
-            >
-              <ShoppingCart className="cart-icon" />
-            </button>
+      <div className="featured-content">
+        <div className="featured-header">
+          <span className="elite-tag">Elite Choice</span>
+          <div className="featured-stars">
+            <Star size={14} fill="#fbbf24" color="#fbbf24" />
+            <span className="rate-val">{product.rating}</span>
           </div>
         </div>
+
+        <Link
+          to={`/marketplace/product/${product.id}`}
+          className="featured-name-link"
+        >
+          <h2 className="featured-name">{product.name}</h2>
+        </Link>
+        <p className="featured-seller">
+          Curated from <strong>{product.seller}</strong>
+        </p>
+
+        <div className="featured-footer">
+          <div className="featured-pricing">
+            <div className="featured-price">
+              <span className="featured-currency">PKR</span>
+              <span className="featured-val">
+                {product.price.toLocaleString()}
+              </span>
+            </div>
+            {product.originalPrice && (
+              <span className="featured-old-price">
+                PKR {product.originalPrice.toLocaleString()}
+              </span>
+            )}
+          </div>
+
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onAddToCart?.(product);
+            }}
+            className={`featured-cart-btn ${isInCart ? "in-cart" : ""}`}
+          >
+            {isInCart ? "✓ IN CART" : "ADD TO CART"}
+            <ShoppingCart size={18} />
+          </button>
+        </div>
       </div>
-    </>
+    </article>
   );
 };
 

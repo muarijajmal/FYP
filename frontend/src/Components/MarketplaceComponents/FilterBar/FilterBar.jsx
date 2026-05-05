@@ -1,6 +1,5 @@
-import React from "react";
-import { useState } from "react";
-import { SlidersHorizontal, X } from "lucide-react";
+import React, { useState } from "react";
+import { SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import "./FilterBar.css";
 
 const FilterBar = ({ onFilterChange, categories }) => {
@@ -40,151 +39,136 @@ const FilterBar = ({ onFilterChange, categories }) => {
     filters.rating !== 0 ||
     filters.location !== "all" ||
     filters.deliveryOption !== "all";
-  return (
-    <>
-      <div className="filter-bar">
-        <div className="filter-bar-container">
-          <div className="filter-bar-header">
-            {/* Mobile Filter Toggle */}
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="mobile-filter-toggle"
-            >
-              <SlidersHorizontal className="toggle-icon" />
-              <span>Filters</span>
-              {hasActiveFilters && <span className="active-indicator"></span>}
-            </button>
 
-            {/* Sort By */}
-            <div className="sort-by-container">
-              <label className="sort-by-label">Sort by:</label>
+  return (
+    <div className="elite-filter-bar shadow-sm">
+      <div className="filter-container">
+        <div className="filter-main-row">
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className={`filter-toggle-btn ${showFilters || hasActiveFilters ? "active" : ""}`}
+            aria-expanded={showFilters}
+          >
+            <SlidersHorizontal size={18} />
+            <span>Advanced Filters</span>
+            {hasActiveFilters && <span className="active-dot"></span>}
+          </button>
+
+          <div className="sort-control">
+            <span className="sort-lbl">Sort by</span>
+            <div className="select-wrapper">
               <select
                 value={filters.sortBy}
                 onChange={(e) => handleFilterUpdate("sortBy", e.target.value)}
-                className="sort-by-select"
+                className="elite-select"
               >
-                <option value="popular">Most Popular</option>
-                <option value="newest">Newest First</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="rating">Highest Rated</option>
+                <option value="popular">Popularity</option>
+                <option value="newest">Newest Arrivals</option>
+                <option value="price-low">Price: Lowest</option>
+                <option value="price-high">Price: Highest</option>
+                <option value="rating">Top Rated</option>
               </select>
+              <ChevronDown className="select-arrow" size={14} />
             </div>
           </div>
+        </div>
 
-          {/* Desktop Filters / Mobile Dropdown */}
-          <div
-            className={`filters-dropdown ${showFilters ? "filters-dropdown-open" : ""}`}
-          >
-            <div className="filters-grid">
-              {/* Category Filter */}
-              <div className="filter-group">
-                <label className="filter-label">Category</label>
+        <div className={`filter-expandable ${showFilters ? "open" : ""}`}>
+          <div className="filter-grid">
+            {/* Category */}
+            <div className="filter-col">
+              <label>Pest Category</label>
+              <div className="select-wrapper">
                 <select
                   value={filters.category}
                   onChange={(e) =>
                     handleFilterUpdate("category", e.target.value)
                   }
-                  className="filter-select"
+                  className="elite-select"
                 >
-                  <option value="all">All Categories</option>
+                  <option value="all">All Specialties</option>
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
                       {cat.name}
                     </option>
                   ))}
                 </select>
+                <ChevronDown className="select-arrow" size={14} />
               </div>
+            </div>
 
-              {/* Price Range */}
-              <div className="filter-group">
-                <label className="filter-label">Price Range (PKR)</label>
-                <div className="price-range-container">
-                  <input
-                    type="range"
-                    min="0"
-                    max="100000"
-                    step="1000"
-                    value={filters.priceRange[1]}
-                    onChange={(e) =>
-                      handleFilterUpdate("priceRange", [
-                        0,
-                        parseInt(e.target.value),
-                      ])
-                    }
-                    className="price-slider"
-                  />
-                  <div className="price-labels">
-                    <span>PKR 0</span>
-                    <span>PKR {filters.priceRange[1].toLocaleString()}</span>
-                  </div>
-                </div>
-              </div>
+            {/* Price */}
+            <div className="filter-col price-col">
+              <label>
+                Budget (PKR 0 - {filters.priceRange[1].toLocaleString()})
+              </label>
+              <input
+                type="range"
+                min="0"
+                max="100000"
+                step="1000"
+                value={filters.priceRange[1]}
+                onChange={(e) =>
+                  handleFilterUpdate("priceRange", [
+                    0,
+                    parseInt(e.target.value),
+                  ])
+                }
+                className="elite-range"
+              />
+            </div>
 
-              {/* Rating Filter */}
-              <div className="filter-group">
-                <label className="filter-label">Min Rating</label>
+            {/* Rating */}
+            <div className="filter-col">
+              <label>Customer Rating</label>
+              <div className="select-wrapper">
                 <select
                   value={filters.rating}
                   onChange={(e) =>
                     handleFilterUpdate("rating", parseInt(e.target.value))
                   }
-                  className="filter-select"
+                  className="elite-select"
                 >
-                  <option value="0">All Ratings</option>
-                  <option value="4">4★ & above</option>
-                  <option value="4.5">4.5★ & above</option>
+                  <option value="0">Review Status (All)</option>
+                  <option value="4">Highly Rated (4+)</option>
+                  <option value="4.5">Exceptional (4.5+)</option>
                 </select>
+                <ChevronDown className="select-arrow" size={14} />
               </div>
+            </div>
 
-              {/* Location Filter */}
-              <div className="filter-group">
-                <label className="filter-label">Location</label>
+            {/* Location */}
+            <div className="filter-col">
+              <label>Regional Office</label>
+              <div className="select-wrapper">
                 <select
                   value={filters.location}
                   onChange={(e) =>
                     handleFilterUpdate("location", e.target.value)
                   }
-                  className="filter-select"
+                  className="elite-select"
                 >
-                  <option value="all">All Locations</option>
-                  <option value="lahore">Lahore</option>
-                  <option value="karachi">Karachi</option>
-                  <option value="islamabad">Islamabad</option>
-                  <option value="rawalpindi">Rawalpindi</option>
-                  <option value="faisalabad">Faisalabad</option>
+                  <option value="all">Across Pakistan</option>
+                  <option value="lahore">Lahore Hub</option>
+                  <option value="karachi">Karachi Hub</option>
+                  <option value="islamabad">Islamabad Capital</option>
                 </select>
-              </div>
-
-              {/* Delivery Options */}
-              <div className="filter-group">
-                <label className="filter-label">Delivery</label>
-                <select
-                  value={filters.deliveryOption}
-                  onChange={(e) =>
-                    handleFilterUpdate("deliveryOption", e.target.value)
-                  }
-                  className="filter-select"
-                >
-                  <option value="all">All Options</option>
-                  <option value="fast">Fast Delivery</option>
-                  <option value="free">Free Delivery</option>
-                  <option value="cod">Cash on Delivery</option>
-                </select>
+                <ChevronDown className="select-arrow" size={14} />
               </div>
             </div>
+          </div>
 
-            {/* Reset Filters */}
+          <div className="filter-actions">
             {hasActiveFilters && (
-              <button onClick={resetFilters} className="reset-filters-btn">
-                <X className="reset-icon" />
-                Clear all filters
+              <button onClick={resetFilters} className="clear-filters-btn">
+                <X size={14} />
+                Reset Deployment Filters
               </button>
             )}
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

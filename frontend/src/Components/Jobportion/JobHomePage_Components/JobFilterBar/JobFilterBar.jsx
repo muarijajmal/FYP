@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import {
   Search,
   MapPin,
@@ -8,245 +11,178 @@ import {
   Clock,
   Briefcase,
   Calendar,
+  ChevronDown,
 } from "lucide-react";
 import "./JobFilterBar.css";
-import * as Slider from "@radix-ui/react-slider";
+
+const filterSchema = z.object({
+  searchQuery: z.string().optional(),
+  location: z.string().optional(),
+  jobType: z.string().optional(),
+  experience: z.string().optional(),
+  postedDate: z.string().optional(),
+  minSalary: z.number().optional(),
+  maxSalary: z.number().optional(),
+});
 
 const JobFilterBar = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [location, setLocation] = useState("");
-  const [jobType, setJobType] = useState("");
-  const [showFilters, setShowFilters] = useState(false);
-  const [salaryRange, setSalaryRange] = useState([20000, 80000]);
-  const [experience, setExperience] = useState("");
-  const [postedDate, setPostedDate] = useState("");
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
-  const activeFiltersCount = [jobType, experience, postedDate, location].filter(
-    Boolean,
+  const { register, watch, reset, setValue } = useForm({
+    resolver: zodResolver(filterSchema),
+    defaultValues: {
+      searchQuery: "",
+      location: "",
+      jobType: "",
+      experience: "",
+      postedDate: "",
+      minSalary: 20000,
+      maxSalary: 150000,
+    },
+  });
+
+  const formValues = watch();
+  const activeFiltersCount = Object.values(formValues).filter(
+    (val) => val !== "" && val !== 20000 && val !== 150000,
   ).length;
 
-  const resetFilters = () => {
-    setSearchQuery("");
-    setLocation("");
-    setJobType("");
-    setExperience("");
-    setPostedDate("");
-    setSalaryRange([20000, 80000]);
+  const resetAll = () => {
+    reset();
   };
+
   return (
-    <>
-      <section className="filterbar">
-        <div className="filter-container">
-          {/* SEARCH AREA */}
-          <div className="search-row">
-            <div className="search-input">
-              <Search className="icon" />
-              <input
-                type="text"
-                placeholder="Job title, company, or keywords..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-
-            <div className="location-select">
-              <MapPin className="icon" />
-              <select
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-              >
-                <option value="">All Locations</option>
-                <option>New York</option>
-                <option>Los Angeles</option>
-                <option>Chicago</option>
-                <option>Houston</option>
-              </select>
-            </div>
-
-            <div className="jobtype-select">
-              <Briefcase className="icon" />
-              <select
-                value={jobType}
-                onChange={(e) => setJobType(e.target.value)}
-              >
-                <option value="">All Types</option>
-                <option>Full-time</option>
-                <option>Part-time</option>
-                <option>Contract</option>
-                <option>Shift</option>
-              </select>
-            </div>
-
-            <button
-              className="filter-btn"
-              onClick={() => setShowFilters(!showFilters)}
-            >
-              <Filter size={18} />
-              More Filters
-              {activeFiltersCount > 0 && (
-                <span className="filter-count">{activeFiltersCount}</span>
-              )}
-            </button>
+    <section className="filter-bar">
+      <div className="filter-container">
+        {/* Main Search Row */}
+        <div className="search-grid">
+          <div className="input-wrap">
+            <Search className="prefix-icon" size={18} />
+            <input
+              {...register("searchQuery")}
+              placeholder="Job title, skills or employer..."
+              className="main-input"
+            />
           </div>
 
-          {/* ACTIVE FILTER TAGS */}
+          <div className="select-wrap">
+            <MapPin className="prefix-icon" size={18} />
+            <select {...register("location")}>
+              <option value="">All Regions</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Karachi">Karachi</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Faisalabad">Faisalabad</option>
+            </select>
+          </div>
 
-          {activeFiltersCount > 0 && (
-            <div className="active-filters">
-              {location && (
-                <span className="filter-tag">
-                  Location: {location}
-                  <button onClick={() => setLocation("")}>
-                    <X size={12} />
-                  </button>
-                </span>
-              )}
+          <div className="select-wrap">
+            <Briefcase className="prefix-icon" size={18} />
+            <select {...register("jobType")}>
+              <option value="">Contract Type</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Project Based</option>
+              <option value="Shift">Hourly Shift</option>
+            </select>
+          </div>
 
-              {jobType && (
-                <span className="filter-tag">
-                  Type: {jobType}
-                  <button onClick={() => setJobType("")}>
-                    <X size={12} />
-                  </button>
-                </span>
-              )}
-
-              {experience && (
-                <span className="filter-tag">
-                  Experience: {experience}
-                  <button onClick={() => setExperience("")}>
-                    <X size={12} />
-                  </button>
-                </span>
-              )}
-
-              {postedDate && (
-                <span className="filter-tag">
-                  Posted: {postedDate}
-                  <button onClick={() => setPostedDate("")}>
-                    <X size={12} />
-                  </button>
-                </span>
-              )}
-
-              <button className="reset-link" onClick={resetFilters}>
-                Reset all
-              </button>
-            </div>
-          )}
-
-          {/* ADVANCED FILTERS */}
-
-          {showFilters && (
-            <div className="advanced-filters">
-              <div className="filters-grid">
-                {/* SALARY */}
-                <div className="filter-group">
-                  <label>
-                    <DollarSign size={16} />
-                    Salary Range
-                  </label>
-
-                  <Slider.Root
-                    value={salaryRange}
-                    onValueChange={setSalaryRange}
-                    min={10000}
-                    max={150000}
-                    step={5000}
-                    className="slider"
-                  >
-                    <Slider.Track className="slider-track">
-                      <Slider.Range className="slider-range" />
-                    </Slider.Track>
-
-                    <Slider.Thumb className="slider-thumb" />
-                    <Slider.Thumb className="slider-thumb" />
-                  </Slider.Root>
-
-                  <div className="salary-values">
-                    <span>${salaryRange[0]}</span>
-                    <span>${salaryRange[1]}</span>
-                  </div>
-                </div>
-
-                {/* EXPERIENCE */}
-                <div className="filter-group">
-                  <label>
-                    <Briefcase size={16} />
-                    Experience
-                  </label>
-
-                  <select
-                    value={experience}
-                    onChange={(e) => setExperience(e.target.value)}
-                  >
-                    <option value="">Any Level</option>
-                    <option>Entry</option>
-                    <option>Mid</option>
-                    <option>Senior</option>
-                  </select>
-                </div>
-
-                {/* POSTED DATE */}
-                <div className="filter-group">
-                  <label>
-                    <Calendar size={16} />
-                    Posted Date
-                  </label>
-
-                  <select
-                    value={postedDate}
-                    onChange={(e) => setPostedDate(e.target.value)}
-                  >
-                    <option value="">Any Time</option>
-                    <option>Last 24 hours</option>
-                    <option>Last 3 days</option>
-                    <option>Last week</option>
-                  </select>
-                </div>
-
-                {/* AVAILABILITY */}
-                <div className="filter-group">
-                  <label>
-                    <Clock size={16} />
-                    Availability
-                  </label>
-
-                  <div className="checkboxes">
-                    <label>
-                      <input type="checkbox" /> Immediate Start
-                    </label>
-                    <label>
-                      <input type="checkbox" /> Flexible Hours
-                    </label>
-                    <label>
-                      <input type="checkbox" /> Weekend Work
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <div className="filter-actions">
-                <button onClick={resetFilters} className="reset-btn">
-                  Reset
-                </button>
-                <button
-                  onClick={() => setShowFilters(false)}
-                  className="apply-btn"
-                >
-                  Apply Filters
-                </button>
-              </div>
-            </div>
-          )}
-
-          <p className="results">
-            Showing <strong>2,847 jobs</strong>
-            {(searchQuery || location || jobType) && " based on your search"}
-          </p>
+          <button
+            type="button"
+            className={`advanced-toggle ${showAdvanced ? "active" : ""}`}
+            onClick={() => setShowAdvanced(!showAdvanced)}
+          >
+            <Filter size={18} />
+            <span>Refine</span>
+            <ChevronDown size={14} className={showAdvanced ? "rotate" : ""} />
+          </button>
         </div>
-      </section>
-    </>
+
+        {/* Active Tags */}
+        {activeFiltersCount > 0 && (
+          <div className="active-tags">
+            {formValues.location && (
+              <span className="tag">
+                {formValues.location}{" "}
+                <X size={12} onClick={() => setValue("location", "")} />
+              </span>
+            )}
+            {formValues.jobType && (
+              <span className="tag">
+                {formValues.jobType}{" "}
+                <X size={12} onClick={() => setValue("jobType", "")} />
+              </span>
+            )}
+            {formValues.experience && (
+              <span className="tag">
+                {formValues.experience}{" "}
+                <X size={12} onClick={() => setValue("experience", "")} />
+              </span>
+            )}
+            <button className="clear-all" onClick={resetAll}>
+              Reset All Filters
+            </button>
+          </div>
+        )}
+
+        {/* Advanced Filters Panel */}
+        <div
+          className={`advanced-panel ${showAdvanced ? "visible" : "hidden"}`}
+        >
+          <div className="panel-grid">
+            <div className="filter-group">
+              <label>
+                <DollarSign size={14} /> Compensation Expectation (PKR)
+              </label>
+              <div className="range-inputs">
+                <input
+                  type="number"
+                  {...register("minSalary", { valueAsNumber: true })}
+                  placeholder="Min"
+                />
+                <span>to</span>
+                <input
+                  type="number"
+                  {...register("maxSalary", { valueAsNumber: true })}
+                  placeholder="Max"
+                />
+              </div>
+            </div>
+
+            <div className="filter-group">
+              <label>
+                <Briefcase size={14} /> Career Level
+              </label>
+              <select {...register("experience")}>
+                <option value="">Any Experience</option>
+                <option value="entry">Artisan / Entry</option>
+                <option value="mid">Senior Professional</option>
+                <option value="senior">Management / Lead</option>
+              </select>
+            </div>
+
+            <div className="filter-group">
+              <label>
+                <Calendar size={14} /> Publish Date
+              </label>
+              <select {...register("postedDate")}>
+                <option value="">Evergreen</option>
+                <option value="24h">Last 24 Hours</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d">Last 30 Days</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div className="results-indicator">
+          <Clock size={14} />
+          <span>
+            Showing <strong>1,240</strong> live opportunities in the Elite
+            network.
+          </span>
+        </div>
+      </div>
+    </section>
   );
 };
 

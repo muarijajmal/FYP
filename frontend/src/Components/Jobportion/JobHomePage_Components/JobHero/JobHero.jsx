@@ -1,55 +1,67 @@
 import React from "react";
 import "./JobHero.css";
-
 import { Link, useNavigate } from "react-router-dom";
-import { JobStates } from "./JobState/JobStates";
+import { Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
 
 const JobHero = () => {
   const navigate = useNavigate();
   return (
-    <>
-      <header className="job-hero">
-        {/* Background Image */}
-        <div className="hero-image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1627669915725-d0c8a0002fce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920"
-            alt="Professional cleaning team"
-          />
-        </div>
+    <section className="job-hero">
+      <div className="hero-background">
+        <div className="overlay-gradient" />
+        <img
+          src="https://images.unsplash.com/photo-1627669915725-d0c8a0002fce?auto=format&fit=crop&q=80&w=1920"
+          alt="Elite Cleaning Professional"
+        />
+      </div>
 
-        {/* Gradient Overlay */}
-        <div className="hero-overlay"></div>
-
-        {/* Content */}
+      <div className="hero-container">
         <div className="hero-content">
-          <h1>
-            Build Your Career in <span>Professional Cleaning</span>
+          <div className="badge animate-fade">
+            <Sparkles size={14} />
+            <span>Premier Cleaning Network</span>
+          </div>
+
+          <h1 className="hero-title">
+            Architect Your Career in
+            <span className="text-highlight">  Molecular Excellence.</span>
           </h1>
 
-          <p>
-            Join thousands of cleaning professionals finding meaningful work
-            with verified employers. Flexible schedules, competitive pay, and
-            growth opportunities.
+          <p className="hero-description">
+            Connect with distinguished households and commercial entities
+            seeking the gold standard in professional sanitation and management.
           </p>
 
-          <div className="hero-buttons">
-            <Link to="/jobcategories" className="btn-primary">
-              Find Work
+          <div className="hero-cta">
+            <Link to="/jobcategories" className="primary-cta">
+              Discover Openings
+              <ArrowRight size={20} />
             </Link>
-
             <button
-              className="btn-secondary"
+              className="secondary-cta"
               onClick={() => navigate("/jobs/post")}
             >
-              Post a Job
+              Talent Acquisition
             </button>
           </div>
-          <div className="jobstate">
-            <JobStates />
+
+          <div className="hero-stats">
+            <div className="stat-item">
+              <CheckCircle2 size={16} />
+              <span>Verified Employers</span>
+            </div>
+            <div className="stat-item">
+              <CheckCircle2 size={16} />
+              <span>72h Selection Cycle</span>
+            </div>
+            <div className="stat-item">
+              <CheckCircle2 size={16} />
+              <span>Premium Compensation</span>
+            </div>
           </div>
         </div>
-      </header>
-    </>
+      </div>
+    </section>
   );
 };
 

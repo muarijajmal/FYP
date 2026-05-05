@@ -1,47 +1,169 @@
-.alljobs-section {
-  padding: 60px 20px;
-}
-
-.alljobs-container {
-  max-width: 1200px;
-  margin: auto;
-}
-
-.alljobs-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.alljobs-header h2 {
-  font-size: 28px;
-}
-
-.job-sort {
-  padding: 8px 14px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+.all-jobs-section {
+  padding-bottom: 8rem;
   background: white;
-  cursor: pointer;
-}
 
-.alljobs-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-/* responsive */
-
-@media (max-width: 768px) {
-  .alljobs-grid {
-    grid-template-columns: 1fr;
+  .section-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
   }
 
-  .alljobs-header {
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+
+    .title-area {
+      h2 {
+        font-size: 1.75rem;
+        font-weight: 950;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+
+        span {
+          color: #94a3b8;
+          font-weight: 700;
+          font-size: 1.25rem;
+          margin-left: 0.5rem;
+        }
+      }
+      p {
+        color: #64748b;
+        font-weight: 500;
+        font-size: 0.95rem;
+        margin-top: 0.25rem;
+      }
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+
+      .view-toggle {
+        display: flex;
+        background: #f8fafc;
+        padding: 0.35rem;
+        border-radius: 0.75rem;
+        border: 1px solid #e2e8f0;
+
+        button {
+          width: 32px;
+          height: 32px;
+          border-radius: 0.5rem;
+          border: none;
+          background: transparent;
+          color: #94a3b8;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s;
+
+          &.active {
+            background: white;
+            color: #10b981;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+          }
+          &:hover:not(.active) {
+            color: #0f172a;
+          }
+        }
+      }
+
+      .sort-box {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: white;
+        border: 1px solid #e2e8f0;
+        padding: 0.6rem 1rem;
+        border-radius: 0.75rem;
+
+        svg {
+          color: #64748b;
+        }
+        select {
+          border: none;
+          outline: none;
+          font-size: 0.85rem;
+          font-weight: 800;
+          color: #334155;
+          background: transparent;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .jobs-list {
+    display: flex;
     flex-direction: column;
-    gap: 15px;
-    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .pagination {
+    margin-top: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+
+    .prev,
+    .next {
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.75rem;
+      border: 1.5px solid #e2e8f0;
+      background: white;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #0f172a;
+      transition: all 0.2s;
+
+      &:hover:not(:disabled) {
+        border-color: #10b981;
+        color: #10b981;
+      }
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+
+    .pages {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1.5px solid transparent;
+        background: transparent;
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #f8fafc;
+          color: #0f172a;
+        }
+        &.active {
+          background: #10b981;
+          color: white;
+        }
+      }
+      span {
+        color: #94a3b8;
+        font-weight: 800;
+      }
+    }
   }
 }

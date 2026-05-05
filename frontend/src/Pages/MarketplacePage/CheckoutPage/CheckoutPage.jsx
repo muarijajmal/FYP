@@ -1,6 +1,7 @@
-import React from "react";
-import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import {
   ArrowLeft,
   MapPin,
@@ -8,388 +9,515 @@ import {
   User,
   CreditCard,
   Package,
+  Truck,
+  ShieldCheck,
+  Gift,
+  Clock,
+  ChevronRight,
+  CheckCircle2,
+  AlertCircle,
+  Mail,
 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useCart } from "../../contexts/CartContext";
 import "./CheckoutPage.css";
+
+// Zod Schema for Checkout Validation
+const checkoutSchema = z.object({
+  fullName: z.string().min(3, "Name must be at least 3 characters"),
+  phone: z
+    .string()
+    .regex(/^03\d{9}$/, "Invalid Pakistani format (03XXXXXXXXX)"),
+  email: z.string().email("Invalid email address").optional().or(z.literal("")),
+  address: z.string().min(10, "Address is too short"),
+  city: z.string().min(1, "Please select a city"),
+  postalCode: z.string().min(5, "Postal code must be 5 digits").max(5),
+  deliveryWindow: z.enum(["anytime", "morning", "afternoon", "evening"]),
+  isGift: z.boolean().default(false),
+  giftMessage: z.string().max(200, "Message too long").optional(),
+  paymentMethod: z.enum(["cod", "card", "bank"]),
+  terms: z.literal(true, {
+    errorMap: () => ({ message: "You must accept the terms" }),
+  }),
+});
 
 const CheckoutPage = () => {
   const navigate = useNavigate();
+  const { cart, cartTotal, clearCart } = useCart();
   const [step, setStep] = useState(1);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    phone: "",
-    email: "",
-    address: "",
-    city: "",
-    postalCode: "",
-    notes: "",
+
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    watch,
+    formState: { errors, isValid },
+  } = useForm({
+    resolver: zodResolver(checkoutSchema),
+    mode: "onChange",
+    defaultValues: {
+      deliveryWindow: "anytime",
+      isGift: false,
+      paymentMethod: "cod",
+      city: "",
+    },
   });
 
-  const cartItems = [
-    {
-      id: 1,
-      name: "Handmade Ceramic Vase",
-      price: 4500,
-      quantity: 1,
-      image:
-        "https://images.unsplash.com/photo-1656626277991-0fd06ae52d5c?w=100",
-    },
-    {
-      id: 2,
-      name: "Organic Honey Jar Set",
-      price: 2800,
-      quantity: 2,
-      image:
-        "https://images.unsplash.com/photo-1645549826194-1956802d83c2?w=100",
-    },
-  ];
-
-  const subtotal = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0,
-  );
-  const deliveryCharges = 200;
+  const isGift = watch("isGift");
+  const subtotal = cartTotal;
+  const deliveryCharges = subtotal > 5000 ? 0 : 200;
   const total = subtotal + deliveryCharges;
 
-  const handleInputChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const nextStep = async () => {
+    let fieldsToValidate = [];
+    if (step === 1) {
+      fieldsToValidate = [
+        "fullName",
+        "phone",
+        "email",
+        "address",
+        "city",
+        "postalCode",
+        "deliveryWindow",
+      ];
+    } else if (step === 2) {
+      fieldsToValidate = ["isGift", "giftMessage", "terms"];
+    }
+
+    const isStepValid = await trigger(fieldsToValidate);
+    if (isStepValid) {
+      setStep((prev) => prev + 1);
+      window.scrollTo(0, 0);
+    }
   };
 
-  const handlePlaceOrder = (e) => {
-    e.preventDefault();
-    navigate("/marketplace/order-tracking/12345");
+  const prevStep = () => {
+    setStep((prev) => prev - 1);
+    window.scrollTo(0, 0);
   };
+
+  const onFinalSubmit = (data) => {
+    console.log("Order Placed:", data, "Items:", cart);
+    // In a real app, send to backend here
+    clearCart();
+    navigate(
+      "/marketplace/order-tracking/ELITE-" +
+        Math.random().toString(36).substr(2, 9).toUpperCase(),
+    );
+  };
+
+  if (cart.length === 0 && step !== 4) {
+    return (
+      <div className="empty-checkout">
+        <Package size={80} strokeWidth={1} />
+        <h2>Your bag is empty</h2>
+        <p>Add some artisanal treasures before checking out.</p>
+        <Link to="/marketplace" className="browse-link">
+          Back to Marketplace
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <>
-      <div className="checkout-page">
-        {/* Header */}
-        <section className="checkout-header">
-          <div className="checkout-header-container">
-            <Link to="/marketplace/cart" className="back-link">
-              <ArrowLeft className="back-icon" />
-              Back to Cart
-            </Link>
-          </div>
-        </section>
+    <div className="checkout-page">
+      <section className="checkout-header">
+        <div className="checkout-container">
+          <Link to="/marketplace/cart" className="back-link">
+            <ArrowLeft size={18} />
+            <span>Return to Bag</span>
+          </Link>
+        </div>
+      </section>
 
-        <section className="checkout-content">
-          <div className="checkout-content-container">
-            <h1 className="checkout-title">Checkout</h1>
+      <section className="checkout-main">
+        <div className="checkout-container">
+          <header className="page-title">
+            <h1>Secure Checkout</h1>
+            <p>Finalizing your exquisite selection</p>
+          </header>
 
-            {/* Progress Steps */}
-            <div className="progress-steps">
-              <div className="steps-wrapper">
-                {[
-                  { num: 1, label: "Shipping" },
-                  { num: 2, label: "Review" },
-                  { num: 3, label: "Payment" },
-                ].map((s, idx) => (
-                  <div key={s.num} className="step-item">
-                    <div className="step-content">
-                      <div
-                        className={`step-circle ${step >= s.num ? "step-circle-active" : "step-circle-inactive"}`}
-                      >
-                        {s.num}
-                      </div>
-                      <span
-                        className={`step-label ${step >= s.num ? "step-label-active" : "step-label-inactive"}`}
-                      >
-                        {s.label}
-                      </span>
-                    </div>
-                    {idx < 2 && (
-                      <div
-                        className={`step-line ${step > s.num ? "step-line-active" : "step-line-inactive"}`}
-                      />
-                    )}
-                  </div>
-                ))}
+          {/* Stepper */}
+          <div className="checkout-stepper">
+            {[
+              { n: 1, l: "Shipping", i: MapPin },
+              { n: 2, l: "Preferences", i: Gift },
+              { n: 3, l: "Payment", i: CreditCard },
+            ].map((s) => (
+              <div
+                key={s.n}
+                className={`step ${step >= s.n ? "active" : ""} ${step > s.n ? "completed" : ""}`}
+              >
+                <div className="step-icon">
+                  {step > s.n ? <CheckCircle2 size={16} /> : <s.i size={16} />}
+                </div>
+                <span className="step-label">{s.l}</span>
+                {s.n < 3 && <div className="step-line" />}
               </div>
-            </div>
+            ))}
+          </div>
 
-            <div className="checkout-grid">
-              {/* Checkout Form */}
-              <div className="checkout-form">
-                <form onSubmit={handlePlaceOrder} className="form-container">
-                  {/* Step 1: Shipping Information */}
-                  {step === 1 && (
-                    <div className="form-card">
-                      <h2 className="form-card-title">
-                        <MapPin className="form-card-icon" />
-                        Shipping Information
-                      </h2>
+          <div className="checkout-layout">
+            <div className="form-column">
+              <form
+                onSubmit={handleSubmit(onFinalSubmit)}
+                className="checkout-multi-form"
+              >
+                {/* STEP 1: SHIPPING */}
+                <div
+                  className={`form-section ${step === 1 ? "visible" : "hidden"}`}
+                >
+                  <div className="section-head">
+                    <MapPin size={24} />
+                    <h2>Shipping Logistics</h2>
+                  </div>
 
-                      <div className="form-fields">
-                        <div className="form-row">
-                          <div className="form-group">
-                            <label className="form-label">Full Name *</label>
-                            <input
-                              type="text"
-                              name="fullName"
-                              value={formData.fullName}
-                              onChange={handleInputChange}
-                              required
-                              className="form-input"
-                              placeholder="Enter your full name"
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label className="form-label">Phone Number *</label>
-                            <input
-                              type="tel"
-                              name="phone"
-                              value={formData.phone}
-                              onChange={handleInputChange}
-                              required
-                              className="form-input"
-                              placeholder="03XX-XXXXXXX"
-                            />
-                          </div>
-                        </div>
+                  <div className="nested-grid">
+                    <div className="input-group">
+                      <label>
+                        <User size={14} /> Full Name
+                      </label>
+                      <input
+                        {...register("fullName")}
+                        placeholder="e.g. Abdullah Khan"
+                        className={errors.fullName ? "error" : ""}
+                      />
+                      {errors.fullName && (
+                        <p className="field-err">{errors.fullName.message}</p>
+                      )}
+                    </div>
 
-                        <div className="form-group">
-                          <label className="form-label">Email (Optional)</label>
-                          <input
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleInputChange}
-                            className="form-input"
-                            placeholder="your@email.com"
-                          />
-                        </div>
+                    <div className="input-group">
+                      <label>
+                        <Phone size={14} /> Phone (WhatsApp preferred)
+                      </label>
+                      <input
+                        {...register("phone")}
+                        placeholder="03XXXXXXXXX"
+                        className={errors.phone ? "error" : ""}
+                      />
+                      {errors.phone && (
+                        <p className="field-err">{errors.phone.message}</p>
+                      )}
+                    </div>
 
-                        <div className="form-group">
-                          <label className="form-label">
-                            Delivery Address *
-                          </label>
-                          <textarea
-                            name="address"
-                            value={formData.address}
-                            onChange={handleInputChange}
-                            required
-                            rows={3}
-                            className="form-textarea"
-                            placeholder="House/Flat No., Street Name, Area"
-                          />
-                        </div>
+                    <div className="input-group full-width">
+                      <label>
+                        <Mail size={14} /> Email Address (For tracking)
+                      </label>
+                      <input
+                        {...register("email")}
+                        placeholder="you@domain.com"
+                        className={errors.email ? "error" : ""}
+                      />
+                      {errors.email && (
+                        <p className="field-err">{errors.email.message}</p>
+                      )}
+                    </div>
 
-                        <div className="form-row">
-                          <div className="form-group">
-                            <label className="form-label">City *</label>
-                            <select
-                              name="city"
-                              value={formData.city}
-                              onChange={handleInputChange}
-                              required
-                              className="form-select"
-                            >
-                              <option value="">Select City</option>
-                              <option value="lahore">Lahore</option>
-                              <option value="karachi">Karachi</option>
-                              <option value="islamabad">Islamabad</option>
-                              <option value="rawalpindi">Rawalpindi</option>
-                              <option value="faisalabad">Faisalabad</option>
-                              <option value="multan">Multan</option>
-                            </select>
-                          </div>
-                          <div className="form-group">
-                            <label className="form-label">Postal Code</label>
-                            <input
-                              type="text"
-                              name="postalCode"
-                              value={formData.postalCode}
-                              onChange={handleInputChange}
-                              className="form-input"
-                              placeholder="54000"
-                            />
-                          </div>
-                        </div>
+                    <div className="input-group full-width">
+                      <label>
+                        <MapPin size={14} /> Delivery Address
+                      </label>
+                      <textarea
+                        {...register("address")}
+                        placeholder="House #, Street name, Famous landmark..."
+                        className={errors.address ? "error" : ""}
+                      />
+                      {errors.address && (
+                        <p className="field-err">{errors.address.message}</p>
+                      )}
+                    </div>
 
-                        <div className="form-group">
-                          <label className="form-label">
-                            Order Notes (Optional)
-                          </label>
-                          <textarea
-                            name="notes"
-                            value={formData.notes}
-                            onChange={handleInputChange}
-                            rows={2}
-                            className="form-textarea"
-                            placeholder="Any special instructions for delivery"
-                          />
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setStep(2)}
-                        className="continue-btn"
+                    <div className="input-group">
+                      <label>City</label>
+                      <select
+                        {...register("city")}
+                        className={errors.city ? "error" : ""}
                       >
-                        Continue to Review
-                      </button>
+                        <option value="">Select city...</option>
+                        <option value="Lahore">Lahore</option>
+                        <option value="Karachi">Karachi</option>
+                        <option value="Islamabad">Islamabad</option>
+                        <option value="Rawalpindi">Rawalpindi</option>
+                        <option value="Faisalabad">Faisalabad</option>
+                        <option value="Multan">Multan</option>
+                        <option value="Peshawar">Peshawar</option>
+                        <option value="Quetta">Quetta</option>
+                      </select>
+                      {errors.city && (
+                        <p className="field-err">{errors.city.message}</p>
+                      )}
                     </div>
-                  )}
 
-                  {/* Step 2: Order Review */}
-                  {step === 2 && (
-                    <div className="form-card">
-                      <h2 className="form-card-title">
-                        <Package className="form-card-icon" />
-                        Review Your Order
-                      </h2>
-
-                      <div className="review-items">
-                        {cartItems.map((item) => (
-                          <div key={item.id} className="review-item">
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              className="review-item-image"
-                            />
-                            <div className="review-item-details">
-                              <h3 className="review-item-name">{item.name}</h3>
-                              <p className="review-item-quantity">
-                                Quantity: {item.quantity}
-                              </p>
-                            </div>
-                            <span className="review-item-price">
-                              PKR{" "}
-                              {(item.price * item.quantity).toLocaleString()}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="delivery-address-review">
-                        <h3 className="delivery-address-title">
-                          Delivery Address
-                        </h3>
-                        <p className="delivery-address-text">
-                          {formData.fullName}
-                        </p>
-                        <p className="delivery-address-text">
-                          {formData.phone}
-                        </p>
-                        <p className="delivery-address-text">
-                          {formData.address}
-                        </p>
-                        <p className="delivery-address-text">{formData.city}</p>
-                      </div>
-
-                      <div className="review-buttons">
-                        <button
-                          type="button"
-                          onClick={() => setStep(1)}
-                          className="back-btn"
-                        >
-                          Back
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setStep(3)}
-                          className="continue-btn"
-                        >
-                          Continue to Payment
-                        </button>
-                      </div>
+                    <div className="input-group">
+                      <label>Postal Code</label>
+                      <input
+                        {...register("postalCode")}
+                        placeholder="54000"
+                        className={errors.postalCode ? "error" : ""}
+                      />
+                      {errors.postalCode && (
+                        <p className="field-err">{errors.postalCode.message}</p>
+                      )}
                     </div>
-                  )}
+                  </div>
 
-                  {/* Step 3: Payment Method */}
-                  {step === 3 && (
-                    <div className="form-card">
-                      <h2 className="form-card-title">
-                        <CreditCard className="form-card-icon" />
-                        Payment Method
-                      </h2>
-
-                      <div className="payment-method">
-                        <div className="payment-method-card">
-                          <div className="payment-method-header">
-                            <div className="payment-method-icon">
-                              <CreditCard className="payment-icon" />
-                            </div>
-                            <div>
-                              <h3 className="payment-method-title">
-                                Cash on Delivery (COD)
-                              </h3>
-                              <p className="payment-method-description">
-                                Pay when you receive your order
-                              </p>
-                            </div>
+                  <div className="delivery-pref">
+                    <h3>
+                      <Clock size={18} /> Preferred Delivery Window
+                    </h3>
+                    <div className="pref-options">
+                      {[
+                        { v: "anytime", l: "Anytime", d: "Standard delivery" },
+                        { v: "morning", l: "Morning", d: "8 AM - 12 PM" },
+                        { v: "afternoon", l: "Afternoon", d: "12 PM - 5 PM" },
+                        { v: "evening", l: "Evening", d: "5 PM - 9 PM" },
+                      ].map((opt) => (
+                        <label key={opt.v} className="pref-card">
+                          <input
+                            type="radio"
+                            value={opt.v}
+                            {...register("deliveryWindow")}
+                          />
+                          <div className="pref-content">
+                            <span className="pref-label">{opt.l}</span>
+                            <span className="pref-desc">{opt.d}</span>
                           </div>
-                          <p className="payment-method-note">
-                            Please keep exact change ready. Our delivery person
-                            will hand over your order after payment.
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button type="button" onClick={nextStep} className="next-btn">
+                    Review Preferences <ChevronRight size={18} />
+                  </button>
+                </div>
+
+                {/* STEP 2: PREFERENCES */}
+                <div
+                  className={`form-section ${step === 2 ? "visible" : "hidden"}`}
+                >
+                  <div className="section-head">
+                    <Gift size={24} />
+                    <h2>Elite Experience</h2>
+                  </div>
+
+                  <div className="gift-toggle-box">
+                    <div className="toggle-main">
+                      <div className="toggle-info">
+                        <Gift className="icon-glow" />
+                        <div>
+                          <h4>Is this a gift?</h4>
+                          <p>
+                            We'll add premium packaging and remove price tags.
                           </p>
                         </div>
                       </div>
+                      <label className="switch">
+                        <input type="checkbox" {...register("isGift")} />
+                        <span className="slider round"></span>
+                      </label>
+                    </div>
 
-                      <div className="payment-buttons">
-                        <button
-                          type="button"
-                          onClick={() => setStep(2)}
-                          className="back-btn"
-                        >
-                          Back
-                        </button>
-                        <button type="submit" className="place-order-btn">
-                          Place Order
-                        </button>
+                    {isGift && (
+                      <div className="gift-message-area animate-fade">
+                        <label>Your Personal Message (max 200 chars)</label>
+                        <textarea
+                          {...register("giftMessage")}
+                          placeholder="Write something beautiful..."
+                        />
+                        {errors.giftMessage && (
+                          <p className="field-err">
+                            {errors.giftMessage.message}
+                          </p>
+                        )}
                       </div>
-                    </div>
-                  )}
-                </form>
-              </div>
-
-              {/* Order Summary Sidebar */}
-              <div className="order-summary-sidebar">
-                <div className="order-summary-card">
-                  <h2 className="order-summary-title">Order Summary</h2>
-
-                  <div className="order-summary-details">
-                    <div className="summary-row">
-                      <span className="summary-label">Subtotal</span>
-                      <span className="summary-value">
-                        PKR {subtotal.toLocaleString()}
-                      </span>
-                    </div>
-                    <div className="summary-row">
-                      <span className="summary-label">Delivery</span>
-                      <span className="summary-value">
-                        PKR {deliveryCharges}
-                      </span>
-                    </div>
-                    <div className="summary-total">
-                      <span className="total-label">Total</span>
-                      <span className="total-value">
-                        PKR {total.toLocaleString()}
-                      </span>
-                    </div>
+                    )}
                   </div>
 
-                  <div className="order-features">
-                    <div className="feature-item">
-                      <span className="feature-check">✓</span>
-                      <span>Cash on Delivery</span>
+                  <div className="terms-opt-in">
+                    <label className="checkbox-container">
+                      <input type="checkbox" {...register("terms")} />
+                      <span className="checkmark"></span>
+                      <span className="terms-text">
+                        I agree to the <strong>EliteHome</strong> Privacy Policy
+                        and Terms of Services.
+                      </span>
+                    </label>
+                    {errors.terms && (
+                      <p className="field-err">{errors.terms.message}</p>
+                    )}
+                  </div>
+
+                  <div className="btn-row">
+                    <button
+                      type="button"
+                      onClick={prevStep}
+                      className="back-btn"
+                    >
+                      Back
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextStep}
+                      className="next-btn"
+                    >
+                      Continue to Payment
+                    </button>
+                  </div>
+                </div>
+
+                {/* STEP 3: PAYMENT */}
+                <div
+                  className={`form-section ${step === 3 ? "visible" : "hidden"}`}
+                >
+                  <div className="section-head">
+                    <CreditCard size={24} />
+                    <h2>Secured Payment</h2>
+                  </div>
+
+                  <div className="payment-options">
+                    <label
+                      className={`payment-card cod ${watch("paymentMethod") === "cod" ? "selected" : ""}`}
+                    >
+                      <input
+                        type="radio"
+                        value="cod"
+                        {...register("paymentMethod")}
+                      />
+                      <div className="pay-icon">
+                        <Package size={24} />
+                      </div>
+                      <div className="pay-info">
+                        <h3>Cash on Delivery</h3>
+                        <p>Pay when our curator delivers to your door.</p>
+                      </div>
+                      <div className="selection-indicator">
+                        <CheckCircle2 size={16} />
+                      </div>
+                    </label>
+
+                    <label className={`payment-card inactive`}>
+                      <input type="radio" value="card" disabled />
+                      <div className="pay-icon">
+                        <CreditCard size={24} />
+                      </div>
+                      <div className="pay-info">
+                        <h3>Credit / Debit Card</h3>
+                        <p>Coming soon: Secure online transactions.</p>
+                      </div>
+                    </label>
+
+                    <label className={`payment-card inactive`}>
+                      <input type="radio" value="bank" disabled />
+                      <div className="pay-icon">
+                        <ShieldCheck size={24} />
+                      </div>
+                      <div className="pay-info">
+                        <h3>Direct Bank Transfer</h3>
+                        <p>Manual verification required.</p>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div className="payment-notice">
+                    <ShieldCheck size={16} />
+                    <span>
+                      Your transaction is encrypted and protected by
+                      EliteSecurity™ protocols.
+                    </span>
+                  </div>
+
+                  <div className="btn-row">
+                    <button
+                      type="button"
+                      onClick={prevStep}
+                      className="back-btn"
+                    >
+                      Review Order
+                    </button>
+                    <button type="submit" className="final-btn">
+                      Place Order - PKR {total.toLocaleString()}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            {/* Sidebar Summary */}
+            <div className="summary-column">
+              <div className="order-summary-box">
+                <h2>Cart Resumé</h2>
+                <div className="mini-item-list">
+                  {cart.map((item) => (
+                    <div key={item.id} className="mini-item">
+                      <div className="mini-img">
+                        <img src={item.image} alt={item.name} />
+                        <span className="qty-tag">{item.quantity}</span>
+                      </div>
+                      <div className="mini-details">
+                        <h4>{item.name}</h4>
+                        <p>{item.seller}</p>
+                      </div>
+                      <span className="mini-price">
+                        PKR {(item.price * item.quantity).toLocaleString()}
+                      </span>
                     </div>
-                    <div className="feature-item">
-                      <span className="feature-check">✓</span>
-                      <span>7 Days Return</span>
-                    </div>
-                    <div className="feature-item">
-                      <span className="feature-check">✓</span>
-                      <span>Secure Packaging</span>
-                    </div>
+                  ))}
+                </div>
+
+                <div className="summary-calc">
+                  <div className="calc-line">
+                    <span>Subtotal</span>
+                    <span>PKR {subtotal.toLocaleString()}</span>
+                  </div>
+                  <div className="calc-line">
+                    <span>Delivery</span>
+                    <span className={deliveryCharges === 0 ? "free" : ""}>
+                      {deliveryCharges === 0
+                        ? "Complimentary"
+                        : `PKR ${deliveryCharges}`}
+                    </span>
+                  </div>
+                  <div className="total-line">
+                    <span>Grand Total</span>
+                    <span>PKR {total.toLocaleString()}</span>
+                  </div>
+                </div>
+
+                {subtotal < 5000 && (
+                  <div className="upsell-hint">
+                    <AlertCircle size={14} />
+                    <span>
+                      Add PKR {(5000 - subtotal).toLocaleString()} for{" "}
+                      <strong>FREE</strong> shipping
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div className="trust-column">
+                <div className="trust-item">
+                  <Truck size={18} />
+                  <div>
+                    <h5>Elite Logistics</h5>
+                    <p>White-glove delivery experience guaranteed.</p>
+                  </div>
+                </div>
+                <div className="trust-item">
+                  <ShieldCheck size={18} />
+                  <div>
+                    <h5>Buyer Protection</h5>
+                    <p>7-day full refund for any artisan disputes.</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
-      </div>
-    </>
+        </div>
+      </section>
+    </div>
   );
 };
 

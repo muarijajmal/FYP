@@ -1,8 +1,6 @@
-import React from "react";
-
+import React, { useState } from "react";
 import { Heart, ShoppingCart, Star, MapPin, Truck } from "lucide-react";
-import { Link } from "react-router";
-import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./ProductCard.css";
 
 const ProductCard = ({
@@ -17,119 +15,101 @@ const ProductCard = ({
   const handleImageError = () => {
     setImageError(true);
   };
+
   return (
-    <>
-      <div className="product-card">
-        <Link
-          to={`/marketplace/product/${product.id}`}
-          className="product-link"
-        >
-          {/* Product Image */}
-          <div className="product-image-wrapper">
-            {imageError ? (
-              <div className="fallback-image">
-                <span className="fallback-text">{product.name.charAt(0)}</span>
-              </div>
-            ) : (
-              <img
-                src={product.image}
-                alt={product.name}
-                className="product-image"
-                onError={handleImageError}
-              />
-            )}
-
-            {/* Discount Badge */}
-            {product.discount && (
-              <div className="discount-badge">{product.discount}% OFF</div>
-            )}
-
-            {/* Wishlist Button */}
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onToggleWishlist?.(product.id);
-              }}
-              className={`wishlist-button ${isInWishlist ? "wishlist-button-active" : ""}`}
-            >
-              <Heart
-                className={`wishlist-icon ${isInWishlist ? "wishlist-icon-active" : ""}`}
-              />
-            </button>
-          </div>
-        </Link>
-
-        {/* Product Info */}
-        <div className="product-info">
-          <Link
-            to={`/marketplace/product/${product.id}`}
-            className="product-name-link"
-          >
-            <h3 className="product-name">{product.name}</h3>
-          </Link>
-
-          <p className="product-seller">{product.seller}</p>
-
-          {/* Rating */}
-          <div className="rating-wrapper">
-            <div className="stars-wrapper">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className={`star-icon ${
-                    i < Math.floor(product.rating)
-                      ? "star-icon-filled"
-                      : "star-icon-empty"
-                  }`}
-                />
-              ))}
+    <article className="elite-product-card shadow-sm">
+      <Link to={`/marketplace/product/${product.id}`} className="product-image-link">
+        <div className="product-image-container">
+          {imageError ? (
+            <div className="product-fallback-image">
+              <span className="fallback-text">{product.name.charAt(0)}</span>
             </div>
-            <span className="rating-value">{product.rating}</span>
+          ) : (
+            <img
+              src={product.image}
+              alt={product.name}
+              className="product-main-image"
+              onError={handleImageError}
+              loading="lazy"
+            />
+          )}
+
+          {/* Badges */}
+          <div className="product-badges">
+            {product.discount && (
+              <span className="badge-discount">{product.discount}% OFF</span>
+            )}
+            {product.newArrival && <span className="badge-new">NEW</span>}
+            {product.bestSeller && <span className="badge-bestseller">BEST SELLER</span>}
+          </div>
+
+          {/* Wishlist Button */}
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onToggleWishlist?.(product.id);
+            }}
+            className={`elite-wishlist-btn ${isInWishlist ? "active" : ""}`}
+            aria-label="Toggle Wishlist"
+          >
+            <Heart className={`heart-icon ${isInWishlist ? "filled" : ""}`} size={18} />
+          </button>
+        </div>
+      </Link>
+
+      <div className="product-details">
+        <div className="product-meta">
+          {/* <span className="product-category-tag">{product.category.replace("-", " ")}</span> */}
+          <div className="product-rating">
+            <Star className="star-filled" size={12} />
+            <span className="rating-num">{product.rating}</span>
             <span className="review-count">({product.reviews})</span>
           </div>
+        </div>
 
-          {/* Location & Delivery */}
-          <div className="location-delivery">
-            <div className="location">
-              <MapPin className="location-icon" />
-              <span>{product.location}</span>
-            </div>
-            <div className="delivery">
-              <Truck className="delivery-icon" />
-              <span>{product.deliveryTime}</span>
-            </div>
+        <Link to={`/marketplace/product/${product.id}`} className="product-title-link">
+          <h3 className="product-title">{product.name}</h3>
+        </Link>
+
+        <p className="product-vendor">by <strong>{product.seller}</strong></p>
+
+        <div className="product-logistics">
+          <div className="logistic-item">
+            <MapPin size={12} />
+            <span>{product.location}</span>
           </div>
-
-          {/* Price & Actions */}
-          <div className="price-actions">
-            <div className="price-wrapper">
-              <div className="current-price">
-                <span className="price-amount">
-                  PKR {product.price.toLocaleString()}
-                </span>
-              </div>
-              {product.originalPrice && (
-                <span className="original-price">
-                  PKR {product.originalPrice.toLocaleString()}
-                </span>
-              )}
-            </div>
-
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onAddToCart?.(product.id);
-              }}
-              className={`cart-button ${isInCart ? "cart-button-active" : ""}`}
-            >
-              <ShoppingCart className="cart-icon" />
-            </button>
+          <div className="logistic-item">
+            <Truck size={12} />
+            <span>{product.deliveryTime}</span>
           </div>
         </div>
+
+        <div className="product-footer">
+          <div className="price-stack">
+            <div className="current-price">
+              <span className="currency">PKR</span>
+              <span className="val">{product.price.toLocaleString()}</span>
+            </div>
+            {product.originalPrice && (
+              <span className="old-price">PKR {product.originalPrice.toLocaleString()}</span>
+            )}
+          </div>
+
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onAddToCart?.(product);
+            }}
+            className={`elite-cart-add-btn ${isInCart ? "in-cart" : ""}`}
+            aria-label="Add to cart"
+          >
+            {isInCart ? <ShoppingCart size={20} /> : <ShoppingCart size={20} />}
+          </button>
+        </div>
       </div>
-    </>
+    </article>
   );
 };
 

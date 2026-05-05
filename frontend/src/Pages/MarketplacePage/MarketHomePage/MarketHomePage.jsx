@@ -1,5 +1,7 @@
-import React, { useEffect } from "react";
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import z from "zod";
 import {
   Search,
   Home,
@@ -14,22 +16,40 @@ import {
   TrendingUp,
   Clock,
   Zap,
+  ShoppingBag,
 } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
+import { useCart } from "../../contexts/CartContext";
 import { CategoryCard } from "../../../Components/MarketplaceComponents/CategoryCard/CategoryCard";
 import { ProductCard } from "../../../Components/MarketplaceComponents/ProductCard/ProductCard";
 import { FeaturedProductCard } from "../../../Components/MarketplaceComponents/FeaturedProductCard/FeaturedProductCard";
 import { FilterBar } from "../../../Components/MarketplaceComponents/FilterBar/FilterBar";
 import "./MarketHomePage.css";
+import { categories, products } from "../CategoryProductsPage/marketData";
+
+const searchSchema = z.object({
+  query: z.string().max(100, "Search query is too long"),
+});
 
 const MarketHomePage = () => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(
     searchParams.get("search") || "",
   );
-  const [cart, setCart] = useState([]);
+
+  const { register, handleSubmit, setValue } = useForm({
+    resolver: zodResolver(searchSchema),
+    defaultValues: {
+      query: searchParams.get("search") || "",
+    },
+  });
+
+  const { cart, addToCart } = useCart();
   const [wishlist, setWishlist] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [activeFilter, setActiveFilter] = useState("");
+  const [inquiryProduct, setInquiryProduct] = useState(null);
+
   const [filters, setFilters] = useState({
     category: searchParams.get("category") || "all",
     priceRange: [0, 100000],
@@ -56,217 +76,17 @@ const MarketHomePage = () => {
     }
   }, [searchParams]);
 
-  const categories = [
-    {
-      id: "home-decor",
-      name: "Home Decor",
-      icon: Home,
-      productCount: 245,
-      color: "from-blue-400 to-blue-500",
-    },
-    {
-      id: "food-treats",
-      name: "Food & Treats",
-      icon: Utensils,
-      productCount: 189,
-      color: "from-orange-400 to-orange-500",
-    },
-    {
-      id: "art-crafts",
-      name: "Art & Crafts",
-      icon: Palette,
-      productCount: 312,
-      color: "from-purple-400 to-purple-500",
-    },
-    {
-      id: "beauty-wellness",
-      name: "Beauty & Wellness",
-      icon: Sparkles,
-      productCount: 156,
-      color: "from-pink-400 to-pink-500",
-    },
-    {
-      id: "accessories",
-      name: "Accessories",
-      icon: Watch,
-      productCount: 278,
-      color: "from-green-400 to-green-500",
-    },
-    {
-      id: "handmade-gifts",
-      name: "Handmade Gifts",
-      icon: Gift,
-      productCount: 198,
-      color: "from-red-400 to-red-500",
-    },
-    {
-      id: "local-products",
-      name: "Local Products",
-      icon: MapPin,
-      productCount: 234,
-      color: "from-teal-400 to-teal-500",
-    },
-    {
-      id: "custom-products",
-      name: "Custom Products",
-      icon: Package,
-      productCount: 167,
-      color: "from-indigo-400 to-indigo-500",
-    },
-  ];
-
-  const products = [
-    {
-      id: 1,
-      name: "Handmade Ceramic Vase with Traditional Design",
-      seller: "Sarah's Pottery Studio",
-      category: "home-decor",
-      price: 4500,
-      originalPrice: 6000,
-      rating: 4.9,
-      reviews: 127,
-      image:
-        "https://images.unsplash.com/photo-1656626277991-0fd06ae52d5c?w=600",
-      location: "Lahore",
-      deliveryTime: "2-3 days",
-      discount: 25,
-      featured: true,
-      trending: true,
-    },
-    {
-      id: 2,
-      name: "Organic Pure Honey Jar Set (3 Pack)",
-      seller: "Golden Bee Farm",
-      category: "food-treats",
-      price: 2800,
-      rating: 5.0,
-      reviews: 89,
-      image:
-        "https://images.unsplash.com/photo-1645549826194-1956802d83c2?w=600",
-      location: "Islamabad",
-      deliveryTime: "1-2 days",
-      featured: true,
-      newArrival: true,
-    },
-    {
-      id: 3,
-      name: "Watercolor Art Print - Mountain Landscape",
-      seller: "Emma's Gallery",
-      category: "art-crafts",
-      price: 3500,
-      originalPrice: 4500,
-      rating: 4.8,
-      reviews: 64,
-      image:
-        "https://images.unsplash.com/photo-1713813091326-6e455416f31c?w=600",
-      location: "Karachi",
-      deliveryTime: "3-4 days",
-      discount: 22,
-      featured: true,
-    },
-    {
-      id: 4,
-      name: "Natural Handmade Soap Collection",
-      seller: "Pure Soap Co",
-      category: "beauty-wellness",
-      price: 2200,
-      rating: 4.9,
-      reviews: 156,
-      image:
-        "https://images.unsplash.com/photo-1630942047135-0c65700df966?w=600",
-      location: "Lahore",
-      deliveryTime: "2-3 days",
-      featured: true,
-      bestSeller: true,
-    },
-    {
-      id: 5,
-      name: "Handcrafted Leather Journal & Notebook",
-      seller: "Crafted Books",
-      category: "accessories",
-      price: 3800,
-      rating: 4.7,
-      reviews: 92,
-      image:
-        "https://images.unsplash.com/photo-1677064061401-f77f966ff8a1?w=600",
-      location: "Rawalpindi",
-      deliveryTime: "2-3 days",
-      newArrival: true,
-    },
-    {
-      id: 6,
-      name: "Macrame Wall Hanging - Boho Style",
-      seller: "Knot & Thread",
-      category: "home-decor",
-      price: 5200,
-      originalPrice: 6500,
-      rating: 4.9,
-      reviews: 143,
-      image:
-        "https://images.unsplash.com/photo-1632761644913-0da6105863cb?w=600",
-      location: "Islamabad",
-      deliveryTime: "2-3 days",
-      discount: 20,
-      trending: true,
-    },
-    {
-      id: 7,
-      name: "Homemade Cookies Box - Assorted Flavors",
-      seller: "Sweet Treats Bakery",
-      category: "food-treats",
-      price: 1800,
-      rating: 5.0,
-      reviews: 201,
-      image:
-        "https://images.unsplash.com/photo-1612807163379-4e97fdfff061?w=600",
-      location: "Lahore",
-      deliveryTime: "1 day",
-      bestSeller: true,
-    },
-    {
-      id: 8,
-      name: "Custom Canvas Tote Bag - Eco Friendly",
-      seller: "Eco Bags Studio",
-      category: "accessories",
-      price: 2500,
-      rating: 4.8,
-      reviews: 78,
-      image: "https://images.unsplash.com/photo-1548863227-3af567fc3b27?w=600",
-      location: "Karachi",
-      deliveryTime: "3-4 days",
-      newArrival: true,
-    },
-    {
-      id: 9,
-      name: "Handmade Silver Jewelry Set",
-      seller: "Artistic Jewels",
-      category: "accessories",
-      price: 6500,
-      originalPrice: 8500,
-      rating: 4.9,
-      reviews: 112,
-      image:
-        "https://images.unsplash.com/photo-1659032882718-3e54e7da86ab?w=600",
-      location: "Lahore",
-      deliveryTime: "2-3 days",
-      discount: 24,
-      trending: true,
-    },
-    {
-      id: 10,
-      name: "Custom Gift Box with Personalization",
-      seller: "Gift Wrapper Pro",
-      category: "handmade-gifts",
-      price: 3200,
-      rating: 4.7,
-      reviews: 95,
-      image:
-        "https://images.unsplash.com/photo-1761110518837-689557b142bf?w=600",
-      location: "Islamabad",
-      deliveryTime: "2-3 days",
-      bestSeller: true,
-    },
-  ];
+  const onSearchSubmit = (data) => {
+    setSearchQuery(data.query);
+    setSearchParams((prev) => {
+      if (data.query) {
+        prev.set("search", data.query);
+      } else {
+        prev.delete("search");
+      }
+      return prev;
+    });
+  };
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
@@ -306,13 +126,7 @@ const MarketHomePage = () => {
   const newArrivals = products.filter((p) => p.newArrival);
   const bestSellers = products.filter((p) => p.bestSeller);
 
-  const toggleCart = (productId) => {
-    setCart((prev) =>
-      prev.includes(productId)
-        ? prev.filter((id) => id !== productId)
-        : [...prev, productId],
-    );
-  };
+  const isInCart = (productId) => cart.some((item) => item.id === productId);
 
   const toggleWishlist = (productId) => {
     setWishlist((prev) =>
@@ -321,95 +135,107 @@ const MarketHomePage = () => {
         : [...prev, productId],
     );
   };
+
   return (
-    <>
-      <div className="marketplace-container">
-        {/* Hero Section */}
-        <section className="hero-section">
-          <div className="hero-container">
-            <div className="hero-content">
-              <h1 className="hero-title">HomePro Store Marketplace</h1>
-              <p className="hero-description">
-                Discover unique handmade products from local entrepreneurs and
-                small businesses across Pakistan
+    <div className="marketplace-page">
+      {/* Hero Section */}
+      <section className="marketplace-hero">
+        <div className="market-container">
+          <div className="hero-flex">
+            <div className="hero-text animate-up">
+              <span className="elite-badge">Elite Home Marketplace</span>
+              <h1>
+                HomePro <span className="text-emerald">Boutique</span> Store
+              </h1>
+              <p>
+                Discover hand-curated treasures from Pakistan's most refined
+                artisan studios and independent creators.
               </p>
 
-              {/* Search Bar */}
-              <div className="search-container">
-                <div className="search-input-wrapper">
-                  <Search className="search-icon" />
-                  <input
-                    type="text"
-                    placeholder="Search for products, sellers, or categories..."
-                    className="search-input"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                </div>
-                <button className="search-button">Search</button>
-              </div>
+              {/* Advanced Search with React Hook Form & Zod */}
+              <form
+                onSubmit={handleSubmit(onSearchSubmit)}
+                className="elite-search-box"
+              >
+                <Search className="s-icon" size={20} />
+                <input
+                  {...register("query")}
+                  type="text"
+                  placeholder="Hunt for masterpiece decor, organic treats, or custom gifts..."
+                />
+                <button type="submit" className="elite-search-btn">
+                  Find Excellence
+                </button>
+              </form>
 
-              {/* Quick Category Shortcuts */}
-              <div className="quick-categories">
-                {categories.slice(0, 4).map((cat) => (
-                  <Link
+              <div className="hero-shortcuts">
+                <span className="sc-lbl">Trending:</span>
+                {categories.slice(0, 3).map((cat) => (
+                  <button
                     key={cat.id}
-                    to={`/marketplace?category=${cat.id}`}
-                    className="category-shortcut"
+                    onClick={() => {
+                      setValue("query", cat.name);
+                      onSearchSubmit({ query: cat.name });
+                    }}
+                    className="sc-link border-none bg-transparent cursor-pointer"
                   >
                     {cat.name}
-                  </Link>
+                  </button>
                 ))}
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Categories Section */}
-        <section className="categories-section">
-          <div className="categories-container">
-            <div className="categories-grid">
-              {categories.map((category) => (
-                <CategoryCard key={category.id} category={category} />
-              ))}
-            </div>
+      {/* Categories Horizontal */}
+      <section className="categories-grid-section">
+        <div className="market-container">
+          <div className="categories-scroller">
+            {categories.map((category) => (
+              <CategoryCard key={category.id} category={category} />
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Filter Bar */}
-        <FilterBar
-          onFilterChange={setFilters}
-          categories={categories.map((c) => ({ id: c.id, name: c.name }))}
-        />
+      {/* Filter Component */}
+      <FilterBar
+        onFilterChange={setFilters}
+        categories={categories.map((c) => ({ id: c.id, name: c.name }))}
+      />
 
-        {/* Featured Products Section */}
-        {featuredProducts.length > 0 && (
-          <section className="featured-section">
-            <div className="section-container">
-              <div className="section-header">
-                <div className="section-title-wrapper">
-                  <TrendingUp className="section-icon" />
+      {/* Featured Masterpieces */}
+      {featuredProducts.length > 0 &&
+        selectedCategory === "all" &&
+        !searchQuery && (
+          <section className="highlights-section standby">
+            <div className="market-container">
+              <header className="market-section-header">
+                <div className="h-left">
+                  <TrendingUp size={24} className="text-emerald" />
                   <div>
-                    <h2 className="section-title">Featured Products</h2>
-                    <p className="section-subtitle">Hand-picked by our team</p>
+                    <h2>
+                      Artisan <span className="text-emerald">Masterpieces</span>
+                    </h2>
+                    <p>
+                      Curated selections from our most acclaimed partner
+                      studios.
+                    </p>
                   </div>
                 </div>
-                <Link
-                  to="/marketplace?filter=featured"
-                  className="view-all-link"
-                >
-                  View All
-                  <ArrowRight className="arrow-icon" />
+                <Link to="/marketplace?filter=featured" className="elite-link">
+                  View Collection <ArrowRight size={16} />
                 </Link>
-              </div>
-              <div className="products-grid">
+              </header>
+              <div className="featured-scroll-grid">
                 {featuredProducts.map((product) => (
                   <FeaturedProductCard
                     key={product.id}
                     product={product}
-                    onAddToCart={toggleCart}
+                    onAddToCart={addToCart}
                     onToggleWishlist={toggleWishlist}
-                    isInCart={cart.includes(product.id)}
+                    isInCart={isInCart(product.id)}
                     isInWishlist={wishlist.includes(product.id)}
                   />
                 ))}
@@ -418,227 +244,207 @@ const MarketHomePage = () => {
           </section>
         )}
 
-        {/* Trending Products */}
-        {trendingProducts.length > 0 && (
-          <section className="trending-section">
-            <div className="section-container">
-              <div className="section-header">
-                <div className="section-title-wrapper">
-                  <Zap className="section-icon trending-icon" />
-                  <div>
-                    <h2 className="section-title">Trending Now</h2>
-                    <p className="section-subtitle">Most popular this week</p>
-                  </div>
+      {/* Trending & Bestsellers Row */}
+      <section className="market-info-grid">
+        <div className="market-container">
+          <div className="info-cols">
+            <div className="info-col">
+              <header className="market-section-header compact">
+                <div className="h-left">
+                  <Zap size={20} className="text-orange" />
+                  <h3>Viral Trends</h3>
                 </div>
-                <Link
-                  to="/marketplace?filter=trending"
-                  className="view-all-link"
-                >
-                  View All
-                  <ArrowRight className="arrow-icon" />
-                </Link>
-              </div>
-              <div className="products-grid-3col">
+              </header>
+              <div className="vertical-product-list">
                 {trendingProducts.slice(0, 3).map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
-                    onAddToCart={toggleCart}
+                    onAddToCart={addToCart}
                     onToggleWishlist={toggleWishlist}
-                    isInCart={cart.includes(product.id)}
+                    isInCart={isInCart(product.id)}
                     isInWishlist={wishlist.includes(product.id)}
                   />
                 ))}
               </div>
             </div>
-          </section>
-        )}
 
-        {/* Best Sellers */}
-        {bestSellers.length > 0 && (
-          <section className="bestsellers-section">
-            <div className="section-container">
-              <div className="section-header">
-                <div className="section-title-wrapper">
-                  <TrendingUp className="section-icon bestseller-icon" />
-                  <div>
-                    <h2 className="section-title">Best Sellers</h2>
-                    <p className="section-subtitle">Top rated by customers</p>
-                  </div>
+            <div className="info-col">
+              <header className="market-section-header compact">
+                <div className="h-left">
+                  <Sparkles size={20} className="text-emerald" />
+                  <h3>Customer Favorites</h3>
                 </div>
-                <Link
-                  to="/marketplace?filter=bestsellers"
-                  className="view-all-link"
-                >
-                  View All
-                  <ArrowRight className="arrow-icon" />
-                </Link>
-              </div>
-              <div className="products-grid-3col">
+              </header>
+              <div className="vertical-product-list">
                 {bestSellers.slice(0, 3).map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
-                    onAddToCart={toggleCart}
+                    onAddToCart={addToCart}
                     onToggleWishlist={toggleWishlist}
-                    isInCart={cart.includes(product.id)}
+                    isInCart={isInCart(product.id)}
                     isInWishlist={wishlist.includes(product.id)}
                   />
                 ))}
               </div>
             </div>
-          </section>
-        )}
+          </div>
+        </div>
+      </section>
 
-        {/* New Arrivals */}
-        {newArrivals.length > 0 && (
-          <section className="newarrivals-section">
-            <div className="section-container">
-              <div className="section-header">
-                <div className="section-title-wrapper">
-                  <Clock className="section-icon newarrival-icon" />
-                  <div>
-                    <h2 className="section-title">New Arrivals</h2>
-                    <p className="section-subtitle">
-                      Fresh products just added
-                    </p>
-                  </div>
-                </div>
-                <Link to="/marketplace?filter=new" className="view-all-link">
-                  View All
-                  <ArrowRight className="arrow-icon" />
-                </Link>
+      {/* Main Grid Section */}
+      <section className="main-inventory">
+        <div className="market-container">
+          <header className="market-section-header">
+            <div className="h-left">
+              <Package size={24} className="text-emerald" />
+              <div>
+                <h2>
+                  Global <span className="text-emerald">Inventory</span>
+                </h2>
+                <p>
+                  Browse all available products from our verified merchant
+                  network.
+                </p>
               </div>
-              <div className="products-grid-3col">
-                {newArrivals.slice(0, 3).map((product) => (
+            </div>
+          </header>
+
+          <div className="inventory-tabs">
+            <button
+              onClick={() => {
+                setSelectedCategory("all");
+                setFilters((prev) => ({ ...prev, category: "all" }));
+              }}
+              className={`i-tab ${selectedCategory === "all" ? "active" : ""}`}
+            >
+              All Assets
+            </button>
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => {
+                  setSelectedCategory(category.id);
+                  setFilters((prev) => ({ ...prev, category: category.id }));
+                }}
+                className={`i-tab ${selectedCategory === category.id ? "active" : ""}`}
+              >
+                {category.name}
+              </button>
+            ))}
+          </div>
+
+          {sortedProducts.length > 0 ? (
+            <div className="elite-inventory-grid">
+              {sortedProducts.map((product) => (
+                <div key={product.id} className="relative group">
                   <ProductCard
                     key={product.id}
                     product={product}
-                    onAddToCart={toggleCart}
+                    onAddToCart={addToCart}
                     onToggleWishlist={toggleWishlist}
-                    isInCart={cart.includes(product.id)}
+                    isInCart={isInCart(product.id)}
                     isInWishlist={wishlist.includes(product.id)}
                   />
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
-          </section>
-        )}
-
-        {/* Category Filter Tabs */}
-        <section className="filter-tabs-section">
-          <div className="filter-tabs-container">
-            <div className="filter-tabs-wrapper">
+          ) : (
+            <div className="market-empty-state">
+              <Package size={64} strokeWidth={1} />
+              <h3>Protocol Failure: No items detected</h3>
+              <p>
+                Re-adjust your filter parameters or search constraints to locate
+                products.
+              </p>
               <button
                 onClick={() => {
                   setSelectedCategory("all");
                   setFilters((prev) => ({ ...prev, category: "all" }));
+                  setValue("query", "");
+                  onSearchSubmit({ query: "" });
                 }}
-                className={`filter-tab ${selectedCategory === "all" ? "filter-tab-active" : ""}`}
+                className="reset-market-btn"
               >
-                All Products
+                Clear Search & Filters
               </button>
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => {
-                    setSelectedCategory(category.id);
-                    setFilters((prev) => ({ ...prev, category: category.id }));
-                  }}
-                  className={`filter-tab ${selectedCategory === category.id ? "filter-tab-active" : ""}`}
-                >
-                  {category.name}
-                </button>
-              ))}
             </div>
-          </div>
-        </section>
+          )}
+        </div>
+      </section>
 
-        {/* All Products Grid */}
-        <section className="all-products-section">
-          <div className="section-container">
-            <h2 className="all-products-title">
-              All Products ({sortedProducts.length})
-            </h2>
-
-            {sortedProducts.length > 0 ? (
-              <div className="products-grid-4col">
-                {sortedProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onAddToCart={toggleCart}
-                    onToggleWishlist={toggleWishlist}
-                    isInCart={cart.includes(product.id)}
-                    isInWishlist={wishlist.includes(product.id)}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state">
-                <Package className="empty-icon" />
-                <h3 className="empty-title">
-                  No products found in this category
-                </h3>
-                <p className="empty-description">
-                  Try adjusting your filters or explore other categories
-                </p>
-                <button
-                  onClick={() => {
-                    setSelectedCategory("all");
-                    setFilters((prev) => ({ ...prev, category: "all" }));
-                  }}
-                  className="empty-button"
-                >
-                  View All Products
-                </button>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Become a Seller CTA */}
-        <section className="seller-cta-section">
-          <div className="seller-cta-container">
-            <div className="seller-cta-content">
-              <h2 className="seller-cta-title">Start Selling Your Products</h2>
-              <p className="seller-cta-description">
-                Join our marketplace and reach thousands of customers looking
-                for unique handmade items across Pakistan
+      {/* Partner CTA */}
+      <section className="merchant-cta">
+        <div className="market-container">
+          <div className="cta-card shadow-lg">
+            <div className="cta-text">
+              <h2>
+                Join the <span className="text-emerald">Elite Merchant</span>{" "}
+                Network
+              </h2>
+              <p>
+                Scale your artisan business with our sophisticated logistics and
+                high-network customer base.
               </p>
-              <ul className="seller-benefits">
-                <li className="benefit-item">
-                  <div className="benefit-check">✓</div>
-                  Zero commission for first 3 months
-                </li>
-                <li className="benefit-item">
-                  <div className="benefit-check">✓</div>
-                  Easy product listing process
-                </li>
-                <li className="benefit-item">
-                  <div className="benefit-check">✓</div>
-                  Dedicated seller support
-                </li>
-              </ul>
-            </div>
-            <div className="seller-cta-button-wrapper">
-              <Link to="/signup?type=seller" className="seller-cta-button">
-                Become a Seller Today
+              <div className="cta-pts">
+                <span>
+                  <CheckCircle size={14} className="text-emerald" /> Zero
+                  listing latency
+                </span>
+                <span>
+                  <CheckCircle size={14} className="text-emerald" /> Elite
+                  marketing tools
+                </span>
+                <span>
+                  <CheckCircle size={14} className="text-emerald" /> Secured
+                  payments
+                </span>
+              </div>
+              <Link to="/signup?type=seller" className="cta-btn">
+                Register as Merchant <ArrowRight size={18} />
               </Link>
             </div>
+            <div className="cta-img-placeholder">
+              <ShoppingBag
+                size={120}
+                strokeWidth={1}
+                className="text-emerald/20"
+              />
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Floating Cart Button */}
-        {cart.length > 0 && (
-          <Link to="/marketplace/cart" className="floating-cart">
-            <Package className="cart-icon" />
-            <span className="cart-count">Cart ({cart.length})</span>
-          </Link>
-        )}
-      </div>
-    </>
+      {/* Floating Tactical Cart */}
+      {cart.length > 0 && (
+        <Link to="/marketplace/cart" className="tactical-cart animate-up">
+          <ShoppingBag size={20} />
+          <div className="cart-stack">
+            <span className="count">{cart.length} ITEMS</span>
+            <span className="total">VIEW BAG</span>
+          </div>
+        </Link>
+      )}
+    </div>
   );
 };
+
+const CheckCircle = ({ size, className }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+    <polyline points="22 4 12 14.01 9 11.01" />
+  </svg>
+);
 
 export { MarketHomePage };
