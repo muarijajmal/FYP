@@ -359,7 +359,7 @@ const CleaningWhyChooseUs = () => {
       <div className="container">
         <div className="why-box">
           <div className="why-content">
-            <span className="badge">CleanHub Advantage</span>
+            <span className="badge">EliteHome Advantage</span>
             <h2>
               Why Distinguished Clients{" "}
               <span className="highlight">Choose Us</span>

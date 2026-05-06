@@ -17,7 +17,6 @@ import {
   TrendingUp,
   AlertCircle,
 } from "lucide-react";
-// import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import "./JobCheck.css";
 
 const Jobs = () => {

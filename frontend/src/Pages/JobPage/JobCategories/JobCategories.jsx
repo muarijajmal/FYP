@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Search,
   Briefcase,
@@ -8,19 +8,32 @@ import {
   Shirt,
   Baby,
   HeartPulse,
-  User,
-  Car,
-  Package,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import "./JobCategories.css";
 import { BackNavigation } from "../../../Components/Jobportion/JobComponents/JobBackNavigation/BackNavigation";
 
+const searchSchema = z.object({
+  query: z.string().min(2, "Search query must be at least 2 characters."),
+});
+
 const JobCategories = () => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [activeSearch, setActiveSearch] = useState("");
   const navigate = useNavigate();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(searchSchema),
+    defaultValues: { query: "" },
+  });
 
   const categories = [
     {
@@ -28,25 +41,19 @@ const JobCategories = () => {
       name: "Cleaning Jobs",
       icon: Home,
       description: "Professional cleaning jobs for homes and businesses",
-      color: "blue",
+      color: "#3b82f6",
       types: [
         {
           title: "Home Cleaning",
-          description:
-            "Regular cleaning tasks for houses including dusting, mopping, and organizing",
+          description: "Regular tasks like dusting, mopping, and organizing.",
         },
         {
           title: "Office Cleaning",
-          description: "Maintaining cleanliness in offices and workplaces",
+          description: "Maintaining cleanliness in workplaces.",
         },
         {
           title: "Deep Cleaning",
-          description:
-            "Thorough cleaning of all areas including kitchens, bathrooms, and hidden spots",
-        },
-        {
-          title: "Post-Construction Cleaning",
-          description: "Cleaning after renovation or construction work",
+          description: "Thorough cleaning for kitchens and bathrooms.",
         },
       ],
     },
@@ -55,24 +62,19 @@ const JobCategories = () => {
       name: "Fumigation Jobs",
       icon: Bug,
       description: "Jobs related to pest control and fumigation services",
-      color: "green",
+      color: "#10b981",
       types: [
         {
           title: "Pest Control",
-          description: "Removing insects like cockroaches, ants, and bugs",
+          description: "Removing insects like cockroaches and ants.",
         },
         {
           title: "Termite Treatment",
-          description:
-            "Specialized treatment to eliminate termites from property",
+          description: "Specialized treatment to eliminate termites.",
         },
         {
           title: "Rodent Control",
-          description: "Handling rats and mice problems in homes or offices",
-        },
-        {
-          title: "Mosquito Control",
-          description: "Reducing mosquito population using safe chemicals",
+          description: "Handling rats and mice problems efficiently.",
         },
       ],
     },
@@ -81,19 +83,15 @@ const JobCategories = () => {
       name: "Cooking Jobs",
       icon: ChefHat,
       description: "Professional cooking and meal preparation opportunities",
-      color: "orange",
+      color: "#f59e0b",
       types: [
         {
           title: "Home Chef",
-          description: "Prepare daily meals for households",
+          description: "Prepare daily meals for households.",
         },
         {
           title: "Event Cooking",
-          description: "Cooking for parties, weddings, or events",
-        },
-        {
-          title: "Meal Preparation",
-          description: "Preparing pre-planned meals for clients",
+          description: "Cooking for parties, weddings, or events.",
         },
       ],
     },
@@ -102,15 +100,15 @@ const JobCategories = () => {
       name: "Laundry Jobs",
       icon: Shirt,
       description: "Laundry and garment care services",
-      color: "purple",
+      color: "#8b5cf6",
       types: [
         {
           title: "Washing & Ironing",
-          description: "Cleaning clothes and ironing them properly",
+          description: "Cleaning clothes and ironing them properly.",
         },
         {
-          title: "Dry Cleaning Assistance",
-          description: "Handling delicate fabrics and dry-cleaning tasks",
+          title: "Dry Cleaning",
+          description: "Handling delicate fabrics and care.",
         },
       ],
     },
@@ -119,16 +117,15 @@ const JobCategories = () => {
       name: "Babysitting Jobs",
       icon: Baby,
       description: "Child care and babysitting opportunities",
-      color: "pink",
+      color: "#ec4899",
       types: [
         {
           title: "Child Care",
-          description:
-            "Taking care of children including feeding and activities",
+          description: "Taking care of children including feeding.",
         },
         {
-          title: "Part-time Babysitting",
-          description: "Short-hour babysitting services for working parents",
+          title: "Part-time",
+          description: "Short-hour services for busy parents.",
         },
       ],
     },
@@ -137,172 +134,165 @@ const JobCategories = () => {
       name: "Elderly Care Jobs",
       icon: HeartPulse,
       description: "Care and assistance services for elderly individuals",
-      color: "red",
+      color: "#ef4444",
       types: [
         {
           title: "Home Nursing",
-          description: "Providing basic medical and health support at home",
+          description: "Providing basic medical support at home.",
         },
         {
-          title: "Personal Assistance",
-          description: "Helping elderly people with daily activities",
+          title: "Personal Prep",
+          description: "Helping with daily tasks and movement.",
         },
       ],
     },
     {
       id: "other-services",
-      name: "Other Service Jobs",
+      name: "Other Services",
       icon: Briefcase,
       description: "Various household and service job opportunities",
-      color: "teal",
+      color: "#14b8a6",
       types: [
         {
-          title: "House Helper",
-          description: "General household support and chores",
-        },
-        {
           title: "Driver",
-          description: "Driving services for personal or professional needs",
+          description: "Driving services for personal needs.",
         },
         {
-          title: "Delivery Jobs",
-          description: "Delivering goods to customers",
+          title: "House Help",
+          description: "General household support and chores.",
         },
       ],
     },
   ];
 
+  const onSubmit = (data) => {
+    setActiveSearch(data.query);
+  };
+
   const filteredCategories = categories.filter(
     (category) =>
-      category.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      category.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      category.name.toLowerCase().includes(activeSearch.toLowerCase()) ||
+      category.description.toLowerCase().includes(activeSearch.toLowerCase()) ||
       category.types.some(
         (type) =>
-          type.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          type.description.toLowerCase().includes(searchQuery.toLowerCase()),
+          type.title.toLowerCase().includes(activeSearch.toLowerCase()) ||
+          type.description.toLowerCase().includes(activeSearch.toLowerCase()),
       ),
   );
 
-  const handleViewJobs = () => {
-    navigate(`/joblistings`);
-  };
-
   const clearSearch = () => {
-    setSearchQuery("");
+    setActiveSearch("");
   };
 
   return (
-    <>
+    <div className="job-categories-page">
       <BackNavigation />
-      <div className="job_categories">
-        {/* Hero Section */}
-        <section className="job_hero">
-          <div className="job_hero_container">
-            <div className="job_hero_content">
-              <h1 className="job_hero_title">Explore Job Categories</h1>
-              <p className="job_hero_subtitle">
-                Find jobs based on your skills and interests
-              </p>
 
-              {/* Search Bar */}
-              <div className="job_search_bar">
-                <div className="job_search_wrapper">
-                  <Search className="job_search_icon" />
-                  <input
-                    type="text"
-                    placeholder="Search job categories..."
-                    className="job_search_input"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                </div>
-                <button className="job_search_btn">Search</button>
+      <div className="page-container">
+        {/* Hero Section */}
+        <section className="categories-hero">
+          <div className="hero-content">
+            <h1 className="hero-title">Job Categories</h1>
+            <p className="hero-subtitle">
+              Find the best jobs that match your skills.
+            </p>
+
+            <form
+              className="search-interface"
+              onSubmit={handleSubmit(onSubmit)}
+            >
+              <div className="input-group">
+                <Search className="search-icon" size={20} />
+                <input
+                  type="text"
+                  placeholder="Type to search..."
+                  {...register("query")}
+                  className={errors.query ? "error" : ""}
+                />
+                <button type="submit" className="search-button">
+                  Search
+                </button>
               </div>
-            </div>
+              {errors.query && (
+                <span className="error-hint">{errors.query.message}</span>
+              )}
+            </form>
           </div>
         </section>
 
         {/* Categories Grid */}
-        <section className="job_categories_section">
-          <div className="job_categories_container">
-            <div className="job_categories_grid">
-              {filteredCategories.map((category) => {
-                const Icon = category.icon;
-                return (
-                  <div
-                    key={category.id}
-                    className={`job_category_card job_category_card_${category.color}`}
-                  >
-                    {/* Category Header */}
-                    <div className="job_category_header">
-                      <div className="job_category_icon_wrapper">
-                        <Icon className="job_category_icon" />
-                      </div>
-                      <div className="job_category_info">
-                        <h2 className="job_category_name">{category.name}</h2>
-                        <p className="job_category_description">
-                          {category.description}
-                        </p>
-                      </div>
+        <section className="categories-main">
+          <div className="grid-layout">
+            {filteredCategories.map((category) => {
+              const Icon = category.icon;
+              return (
+                <article
+                  key={category.id}
+                  className="category-card"
+                  style={{ "--accent-color": category.color }}
+                >
+                  <div className="card-top">
+                    <div className="icon-wrapper">
+                      <Icon size={20} />
                     </div>
+                    <span className="status-badge">Available</span>
+                  </div>
 
-                    {/* Job Types List */}
-                    <div className="job_category_body">
-                      <div className="job_types_list">
-                        {category.types.map((type, index) => (
-                          <div key={index} className="job_type_item">
-                            <h3 className="job_type_title">{type.title}</h3>
-                            <p className="job_type_description">
-                              {type.description}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
+                  <div className="card-content">
+                    <h2 className="title">{category.name}</h2>
+                    <p className="desc">{category.description}</p>
 
-                      {/* View Jobs Button */}
-                      <button
-                        onClick={() => handleViewJobs(category.id)}
-                        className="job_view_btn"
-                      >
-                        View Jobs
-                        <ArrowRight className="job_view_btn_icon" />
-                      </button>
+                    <div className="bullet-protocols">
+                      {category.types.map((type, idx) => (
+                        <div key={idx} className="protocol">
+                          <strong>{type.title}:</strong>
+                          <span>{type.description}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                );
-              })}
-            </div>
 
-            {/* No Results */}
-            {filteredCategories.length === 0 && (
-              <div className="job_empty_state">
-                <Briefcase className="job_empty_icon" />
-                <h3 className="job_empty_title">No categories found</h3>
-                <p className="job_empty_text">
-                  Try adjusting your search terms
-                </p>
-                <button onClick={clearSearch} className="job_empty_btn">
-                  Clear Search
-                </button>
-              </div>
-            )}
+                  <div className="card-footer">
+                    <button
+                      onClick={() => navigate("/joblistings")}
+                      className="view-jobs-btn"
+                    >
+                      <span>View Jobs</span>
+                      <ArrowRight size={16} />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
+
+          {/* Empty State */}
+          {filteredCategories.length === 0 && (
+            <div className="empty-state">
+              <Briefcase size={40} />
+              <h3>No results found</h3>
+              <p>Please try searching for something else.</p>
+              <button onClick={clearSearch} className="reset-btn">
+                Reset
+              </button>
+            </div>
+          )}
         </section>
 
-        {/* CTA Section */}
-        <section className="job_cta">
-          <div className="job_cta_container">
-            <h2 className="job_cta_title">Ready to Start Your Job Search?</h2>
-            <p className="job_cta_subtitle">
-              Browse available jobs in your preferred category and apply today
+        {/* Global CTA */}
+        <section className="global-cta">
+          <div className="cta-card">
+            <h2>Ready to Start?</h2>
+            <p>
+              Go to our jobs board and apply for your favorite positions now.
             </p>
-            <button onClick={() => navigate("/jobs")} className="job_cta_btn">
-               back to Jobs
+            <button onClick={() => navigate("/jobs")} className="cta-action">
+              Explore Jobs Feed
             </button>
           </div>
         </section>
       </div>
-    </>
+    </div>
   );
 };
 

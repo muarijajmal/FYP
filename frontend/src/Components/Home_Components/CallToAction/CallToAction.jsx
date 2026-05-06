@@ -12,7 +12,7 @@ const CallToAction = () => {
             <h2>Ready to Get Started?</h2>
 
             <p>
-              Join CleanHub today and experience the convenience of our
+              Join EliteHome today and experience the convenience of our
               all-in-one platform
             </p>
           </header>

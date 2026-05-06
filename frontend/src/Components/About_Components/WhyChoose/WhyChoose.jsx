@@ -31,7 +31,7 @@ const WhyChoose = () => {
         <div className="whychoose-container">
           {/* Header */}
           <header className="whychoose-header">
-            <h2>Why Choose CleanHub</h2>
+            <h2>Why Choose EliteHome</h2>
             <p>We're committed to providing the best experience for everyone</p>
           </header>
 

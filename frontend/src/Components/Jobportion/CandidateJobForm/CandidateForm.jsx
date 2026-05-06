@@ -81,9 +81,11 @@ const candidateFormSchema = z
     paymentMethod: z.string().min(1, "Please select payment method"),
     bankName: z.string().min(2, "Bank name is required"),
     accountHolder: z.string().min(2, "Account holder name is required"),
-    accountNumber: z.string().min(5, "Account number is required"),
-    iban: z.string().optional(),
-    branchCode: z.string().optional(),
+    accountNumber: z
+      .string()
+      .min(13, "Account number is required")
+      .max(13, "Account number is required"),
+
     criminalRecord: z.enum(["Yes", "No"], {
       required_error: "Please select an option",
     }),
@@ -155,8 +157,6 @@ const CandidateForm = () => {
       bankName: "",
       accountHolder: "",
       accountNumber: "",
-      iban: "",
-      branchCode: "",
       criminalRecord: "",
       criminalExplanation: "",
       healthCondition: "",
@@ -265,8 +265,7 @@ const CandidateForm = () => {
         bankName: data.bankName,
         accountHolder: data.accountHolder,
         accountNumber: data.accountNumber,
-        iban: data.iban || "",
-        branchCode: data.branchCode || "",
+
         criminalRecord: data.criminalRecord,
         criminalExplanation: data.criminalExplanation || "",
         healthCondition: data.healthCondition || "",
@@ -307,16 +306,18 @@ const CandidateForm = () => {
   return (
     <FormProvider {...methods}>
       <ToastContainer />
-      <BackNavigation />
+      <div className="candidate_back_nav_wrapper">
+        <BackNavigation />
+      </div>
       <main className="form-wrapper">
         <section className="form-card">
           <header>
-            <h1>Job Application Form</h1>
+            <h1>Join Our Fleet</h1>
+            <p>Complete the form to start your career with EliteHome</p>
           </header>
 
           <ProgressBar step={step} />
 
-          {/* Wrap in form tag */}
           <form onSubmit={methods.handleSubmit(onSubmit)}>
             {step === 1 && <PersonalInfo nextStep={nextStep} />}
             {step === 2 && (

@@ -12,7 +12,7 @@ import {
   Clock,
   ArrowUpRight,
 } from "lucide-react";
-import "./FeaturedJobCard.css";
+import "../FeaturedJobCard/FeaturedJobCard.css";
 
 const FeaturedJobCard = ({ job }) => {
   const [isSaved, setIsSaved] = useState(false);
@@ -91,7 +91,7 @@ const FeaturedJobCard = ({ job }) => {
         </div>
         <div className="links">
           <Link to={`/jobs/${job.id}`} className="details-link">
-            Intel
+            View Details
           </Link>
           <Link to={`/jobs/apply/${job.id}`} className="apply-btn">
             Apply Now <ArrowUpRight size={14} />

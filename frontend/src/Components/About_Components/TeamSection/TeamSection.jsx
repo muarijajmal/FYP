@@ -41,7 +41,7 @@ const TeamSection = () => {
             <h2>Meet Our Team</h2>
 
             <p>
-              Dedicated professionals working to make CleanHub the best platform
+              Dedicated professionals working to make EliteHome the best platform
               for cleaning services
             </p>
           </header>

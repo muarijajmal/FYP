@@ -1,50 +1,77 @@
 import React from "react";
 import "./SafetyVerification.css";
-import { Award, CheckCircle } from "lucide-react";
+import { Award, CheckCircle, ShieldCheck, Lock, UserCheck } from "lucide-react";
 
 const SafetyVerification = () => {
   const safetyPoints = [
-    "Background-checked employers",
-    "Secure payment processing",
-    "24/7 support team",
-    "Worker rights protection",
-    "Insurance verification",
+    {
+      title: "Institutional Vetting",
+      desc: "Rigorous background checks for every hiring entity.",
+    },
+    {
+      title: "Financial Shield",
+      desc: "Secure transaction processing through elite gateways.",
+    },
+    {
+      title: "24/7 Intelligence Support",
+      desc: "Operational guidance available globally at all hours.",
+    },
+    {
+      title: "Artisan Rights Protocol",
+      desc: "Standardised contracts protecting professional specialists.",
+    },
   ];
+
   return (
-    <>
-      <section className="safety-section">
-        <div className="safety-container">
+    <section className="safety-section">
+      <div className="section-container">
+        <div className="safety-card">
           <div className="safety-grid">
-            <aside className="safety-icon-area">
-              <div className="safety-icon-wrapper">
-                <Award className="safety-icon" />
-              </div>
-            </aside>
-
-            <article className="safety-content">
-              <header>
-                <h2>Safety & Verification</h2>
-              </header>
-
+            <div className="safety-content">
+              <div className="badge">Trust Architecture</div>
+              <h2>Zero-Variance Safety</h2>
               <p>
-                Your safety is our priority. Every employer on our platform
-                undergoes thorough verification, including business registration
-                checks, insurance verification, and background screening.
+                We've engineered the industry's most robust verification
+                framework to ensure your professional security and peace of
+                mind.
               </p>
 
-              <ul className="safety-list">
+              <div className="points-list">
                 {safetyPoints.map((item, index) => (
-                  <li key={index}>
-                    <CheckCircle className="list-icon" />
-                    <span>{item}</span>
-                  </li>
+                  <div key={index} className="point-item">
+                    <div className="check-icon">
+                      <CheckCircle size={18} />
+                    </div>
+                    <div className="point-text">
+                      <h4>{item.title}</h4>
+                      <p>{item.desc}</p>
+                    </div>
+                  </div>
                 ))}
-              </ul>
-            </article>
+              </div>
+            </div>
+
+            <div className="safety-visual">
+              <div className="shield-ring">
+                <div className="shield-core">
+                  <ShieldCheck size={80} />
+                </div>
+                <div className="orbit orbit-1">
+                  <Lock size={20} />
+                </div>
+                <div className="orbit orbit-2">
+                  <UserCheck size={20} />
+                </div>
+                <div className="orbit orbit-3">
+                  <Award size={20} />
+                </div>
+              </div>
+              <div className="seal-text">EliteHome Certified Network</div>
+            </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

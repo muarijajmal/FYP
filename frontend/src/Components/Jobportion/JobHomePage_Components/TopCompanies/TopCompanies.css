@@ -1,87 +1,169 @@
-.top-agencies-section {
-  width: 100%;
-  padding: 40px 20px;
-}
-
-.top-agencies-section h2 {
-  font-size: 2rem;
-  color: #1e3a8a;
-  font-weight: 700;
-  margin-bottom: 24px;
-  text-align: center;
-}
-
-.agencies-grid {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(1, 1fr);
-}
-
-.agency-card {
+.top-companies-section {
+  padding: 8rem 0;
   background: white;
-  border-radius: 12px;
-  padding: 20px;
-  border: 1px solid #e5e7eb;
-  transition: 0.3s all;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
 
-.agency-card:hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  border-color: #2563eb;
-}
-
-.agency-logo {
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 12px;
-}
-
-.agency-name {
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.agency-info {
-  display: flex;
-  gap: 16px;
-  font-size: 0.875rem;
-  color: #4b5563;
-  margin-bottom: 12px;
-
-
-}
-
-.view-jobs-btn {
-  width: 100%;
-  padding: 10px 0;
-  font-size: 0.875rem;
-  font-weight: 500;
-  background-color: #eff6ff;
-  color: #2563eb;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.view-jobs-btn:hover {
-  background-color: #dbeafe;
-}
-
-@media (min-width: 768px) {
-  .agencies-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .section-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
   }
-}
 
-@media (min-width: 1024px) {
+  .section-head {
+    margin-bottom: 4rem;
+    .title-area {
+      h2 {
+        font-size: 2.75rem;
+        font-weight: 950;
+        letter-spacing: -0.03em;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+      }
+      p {
+        color: #64748b;
+        font-size: 1.125rem;
+        font-weight: 500;
+      }
+    }
+  }
+
   .agencies-grid {
-    grid-template-columns: repeat(4, 1fr);
+    display: grid;
+    grid-template-columns: repeat(4 , 1fr);
+    gap: 2rem;
+  }
+
+  .agency-card {
+    background: #f8fafc;
+    border-radius: 2rem;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: white;
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+      border-color: #10b98130;
+
+      .card-bg-glow {
+        opacity: 1;
+      }
+      .view-jobs-btn {
+        background: #10b981;
+        color: white;
+        border-color: #10b981;
+      }
+    }
+
+    .card-bg-glow {
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(
+        circle,
+        rgba(16, 185, 129, 0.1) 0%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .agency-logo-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      position: relative;
+      background: white;
+      padding: 4px;
+      border: 1px solid #e2e8f0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 1.25rem;
+      }
+
+      .verify-badge {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        background: #10b981;
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid white;
+      }
+    }
+
+    .agency-name {
+      font-size: 1.25rem;
+      font-weight: 850;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+    .specialty {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #10b981;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .agency-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #64748b;
+
+        &.rating {
+          color: #f59e0b;
+        }
+        svg {
+          color: currentColor;
+        }
+      }
+    }
+
+    .view-jobs-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: transparent;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1rem;
+      color: #64748b;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
   }
 }

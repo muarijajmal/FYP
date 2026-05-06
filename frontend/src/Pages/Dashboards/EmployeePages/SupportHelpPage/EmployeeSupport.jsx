@@ -266,10 +266,10 @@ const EmployeeSupport = () => {
                   <div>
                     <span className="employee_contact_label">Email</span>
                     <a
-                      href="mailto:support@cleanhub.com"
+                      href="mailto:support@EliteHome.com"
                       className="employee_contact_value"
                     >
-                      support@cleanhub.com
+                      support@EliteHome.com
                     </a>
                   </div>
                 </div>

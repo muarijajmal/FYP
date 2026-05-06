@@ -96,7 +96,10 @@ const Login = () => {
         <div className="visual-content">
           <header className="brand-intro">
             <Sparkles size={48} className="text-emerald-400" />
-            <h1>CleanHub</h1>
+            <div className="logo-text-auth">
+              <span>Elite</span>
+              <span className="accent">Home</span>
+            </div>
           </header>
 
           <div className="intro-text">

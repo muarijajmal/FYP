@@ -13,22 +13,25 @@ import { ClientLayout } from "../Dashboard_Components/ClientDashboard/ClientLayo
 import { SellerLayout } from "../Dashboard_Components/SellerDashboard/SellerLayout";
 import { JobCategories } from "../../Pages/JobPage/JobCategories/JobCategories";
 import { JobCategoryListings } from "../../Pages/JobPage/JobCategoryListings/JobCategoryListings";
+import { MainLayout } from "./Home/MainLayout";
 
 const JobLayout = () => {
   return (
     <>
       <Routes>
-        <Route path="/jobs" element={<JobHome />} />
-        <Route path="/jobs/check" element={<Jobs />} />
-        <Route path="/jobs/post" element={<ClientJobPosting />} />
-        <Route path="/jobs/:id" element={<JobDetail />} />
-        <Route path="/jobs/apply/:id" element={<CandidateForm />} />
-        <Route path="/jobcategories" element={<JobCategories />} />
-        <Route path="/joblistings" element={<JobCategoryListings />} />
+        <Route element={<MainLayout/>}>
+          <Route path="/jobs/check" element={<Jobs />} />
+          <Route path="/jobs/post" element={<ClientJobPosting />} />
+          <Route path="/jobs/:id" element={<JobDetail />} />
+          <Route path="/jobs/apply/:id" element={<CandidateForm />} />
+          <Route path="/jobcategories" element={<JobCategories />} />
+          <Route path="/joblistings" element={<JobCategoryListings />} />
 
-        <Route path="/dashboard/employee" element={<EmpLayout />} />
-        <Route path="/dashboard/client" element={<ClientLayout />} />
-        <Route path="/dashboard/seller" element={<SellerLayout />} />
+          <Route path="/dashboard/employee" element={<EmpLayout />} />
+          <Route path="/dashboard/client" element={<ClientLayout />} />
+          <Route path="/dashboard/seller" element={<SellerLayout />} />
+        </Route>
+        <Route path="/jobs" element={<JobHome />} />
 
         {/* <Route path="*" element={<Error404 />} /> */}
       </Routes>

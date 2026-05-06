@@ -1,20 +1,18 @@
 import React from "react";
 import { ChevronLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import "./BackNavigation.css";
-import { Link } from "react-router-dom";
 
 const BackNavigation = () => {
+  const navigate = useNavigate();
+
   return (
-    <>
-      <nav className="backnav">
-        <div className="backnav-container">
-          <Link to="/jobs" className="backnav-link">
-            <ChevronLeft className="backnav-icon" />
-            <span>Back to Jobs</span>
-          </Link>
-        </div>
-      </nav>
-    </>
+    <div className="back-nav-container">
+      <button onClick={() => navigate("/jobs")} className="back-btn">
+        <ChevronLeft size={20} />
+        <span>Return to Jobs </span>
+      </button>
+    </div>
   );
 };
 

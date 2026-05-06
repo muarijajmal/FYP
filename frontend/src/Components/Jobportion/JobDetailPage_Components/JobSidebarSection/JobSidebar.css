@@ -1,157 +1,216 @@
-.job-sidebar {
-  grid-column: span 1;
-}
-
-/* sticky */
-
-.sidebar-sticky {
+.job-sidebar-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   position: sticky;
-  top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
+  top: 100px;
 
-/* apply card */
+  .sidebar-card {
+    background: white;
+    border: 1px solid #f1f5f9;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 
-.apply-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 24px;
-  border: 2px solid #dbeafe;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
+    h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 1rem;
+    }
+  }
 
-/* salary */
+  /* Action Card */
+  .action-card {
+    .salary-display {
+      margin-bottom: 2rem;
+      text-align: center;
+      padding: 1.5rem;
+      background: #f8fafc;
+      border-radius: 1rem;
+      border: 1px solid #f1f5f9;
 
-.salary-box {
-  text-align: center;
-  margin-bottom: 20px;
-}
+      .label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.5rem;
+      }
 
-.salary {
-  font-size: 28px;
-  font-weight: 600;
-  color: #2563eb;
-  margin-bottom: 4px;
-}
+      .amount {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #1e293b;
+      }
+    }
 
-.salary-label {
-  font-size: 14px;
-  color: #666;
-}
+    .main-apply-btn {
+      width: 100%;
+      background: #10b981;
+      color: white;
+      padding: 1.1rem;
+      border-radius: 1rem;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
 
-/* apply button */
+      &:hover {
+        background: #059669;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.3);
+      }
+    }
 
-.apply-btn {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  background: #2563eb;
-  color: white;
-  text-align: center;
-  border-radius: 8px;
-  font-weight: 600;
-  text-decoration: none;
-  margin-bottom: 12px;
-  transition: 0.3s;
-}
+    .aux-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
 
-.apply-btn:hover {
-  background: #1d4ed8;
-}
+      .action-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: white;
+        border: 1.5px solid #f1f5f9;
+        padding: 0.75rem;
+        border-radius: 0.85rem;
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.2s;
 
-/* buttons */
+        &:hover {
+          border-color: #cbd5e1;
+          color: #1e293b;
+        }
 
-.action-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
+        &.active {
+          border-color: #10b981;
+          color: #10b981;
+          background: #f0fdf4;
+        }
+      }
+    }
 
-.save-btn,
-.share-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  background: white;
-  cursor: pointer;
-  transition: 0.3s;
-}
+    .quick-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 1.5rem;
 
-.share-btn:hover {
-  background: #f3f4f6;
-}
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
 
-.save-btn.saved {
-  background: #eff6ff;
-  border-color: #93c5fd;
-  color: #2563eb;
-}
+        span {
+          color: #94a3b8;
+          font-weight: 600;
+        }
+        strong {
+          color: #475569;
+          font-weight: 800;
+        }
+        .green {
+          color: #10b981;
+        }
+      }
+    }
+  }
 
-.filled {
-  fill: #2563eb;
-}
+  /* Tips Card */
+  .tips-card {
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      background: none;
 
-/* meta */
+      .icon-green {
+        color: #10b981;
+      }
+      h3 {
+        margin-bottom: 0;
+      }
+    }
 
-.job-meta {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #eee;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 14px;
-}
+    .tip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
 
-.meta-row {
-  display: flex;
-  justify-content: space-between;
-}
+      li {
+        font-size: 0.85rem;
+        color: #64748b;
+        font-weight: 500;
+        line-height: 1.4;
+        position: relative;
+        padding-left: 1.25rem;
+        list-style: none;
 
-.meta-row span {
-  color: #666;
-}
+        &::before {
+          content: "✔";
+          position: absolute;
+          left: 0;
+          color: #10b981;
+          font-weight: 900;
+        }
+      }
+    }
+  }
 
-.highlight {
-  color: #ea580c;
-}
+  /* Support Card */
+  .support-card {
+    background: #0f172a;
+    color: white;
 
-/* tips */
+    h3 {
+      color: white;
+    }
+    p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
 
-.tips-card {
-  background: #eff6ff;
-  border-radius: 12px;
-  padding: 20px;
-}
+    .support-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
 
-.tips-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-weight: 600;
-}
+      .sup-btn {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: all 0.2s;
 
-.tips-list {
-  font-size: 14px;
-  color: #444;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-left: 16px;
-}
-
-.icon {
-  width: 18px;
-  height: 18px;
-}
-
-.blue {
-  color: #2563eb;
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+          border-color: #10b981;
+        }
+      }
+    }
+  }
 }

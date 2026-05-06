@@ -9,6 +9,11 @@ import {
   Upload,
   ShieldCheck,
   ArrowRight,
+  Home,
+  User,
+  Store,
+  Briefcase,
+  Users,
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -143,26 +148,31 @@ const Signup = () => {
         <section className="signup-showcase">
           <div className="showcase-overlay"></div>
           <div className="showcase-content">
-            <header className="brand-header">
-              <Sparkles size={40} color="white" className="text-emerald-400" />
-              <span className="brand-name">EliteHome</span>
+            <header className="brand-header-auth">
+              <div className="logo-box-auth">
+                <Home size={28} />
+              </div>
+              <div className="logo-text-auth">
+                <span>Elite</span>
+                <span className="accent">Home</span>
+              </div>
             </header>
 
             <div className="value-proposition">
-              <h2>The Gateway to Global Excellence</h2>
+              <h2>The Standard of Excellence</h2>
               <p>
-                Join the world's most sophisticated network for household
-                management and professional service placements.
+                Join the premier network for elite household management and
+                verified professional placements.
               </p>
 
               <div className="trust-badges">
                 <div className="badge">
                   <ShieldCheck size={20} />
-                  <span>Verified Standards</span>
+                  <span>Verified Partners</span>
                 </div>
                 <div className="badge">
                   <Sparkles size={20} />
-                  <span>Premium Network</span>
+                  <span>Premium Quality</span>
                 </div>
               </div>
             </div>
@@ -173,13 +183,13 @@ const Signup = () => {
         <section className="signup-interaction">
           <div className="signup-card">
             <header className="card-header">
-              <h1>Create Profile</h1>
-              <p>Select your path within the EliteHome ecosystem</p>
+              <h1>Create Account</h1>
+              <p>Select your identity within the EliteHome platform</p>
             </header>
 
             <form onSubmit={handleSubmit(onSubmit)} className="elite-form">
               <div className="role-selector">
-                <label className="section-label">Plateform Role</label>
+                <label className="section-label">Select Your Identity</label>
                 <div className="role-grid">
                   {roles.map((r) => (
                     <label
@@ -191,6 +201,7 @@ const Signup = () => {
                         value={r.value}
                         {...register("role")}
                       />
+                      <div className="role-icon-box">{r.icon}</div>
                       <div className="role-meta">
                         <span className="role-title">{r.label}</span>
                         <span className="role-desc">{r.description}</span>
@@ -309,7 +320,7 @@ const Signup = () => {
                 Already Registered? <Link to="/login">Access Portal</Link>
               </p>
               <Link to="/" className="home-link">
-                Return to Home
+                Return to Dashboard
               </Link>
             </footer>
           </div>

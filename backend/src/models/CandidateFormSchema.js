@@ -124,16 +124,7 @@ const CandidateFormSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
-    iban: {
-      type: String,
-      default: null,
-      trim: true,
-    },
-    branchCode: {
-      type: String,
-      default: null,
-      trim: true,
-    },
+
     criminalRecord: {
       type: String,
       enum: ["Yes", "No"],

@@ -5,7 +5,7 @@ const AboutHero = () => {
     <>
       <header className="about-hero">
         <div className="about-content">
-          <h1>About CleanHub</h1>
+          <h1>About EliteHome</h1>
 
           <p>
             We're revolutionizing the cleaning services industry by connecting

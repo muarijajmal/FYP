@@ -70,7 +70,7 @@ const JobNavbar = () => {
         <div className="sidebar-header">
           <div className="logo">
             <Sparkles size={24} />
-            <span>CleanHub</span>
+            <span>EliteHome</span>
           </div>
           <button className="close-btn" onClick={() => setSidebarOpen(false)}>
             <X size={24} />

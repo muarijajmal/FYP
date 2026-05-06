@@ -33,7 +33,7 @@ const JobCard = ({ job }) => {
 
       <div className="job-action">
         <Link to={`/jobs/${job.id}`} className="view-link">
-          Protocol Details
+          View Details
           <ArrowRight size={16} />
         </Link>
       </div>

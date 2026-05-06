@@ -2,8 +2,10 @@ import React from "react";
 import "./AllJobsSection.css";
 import { JobCard } from "../AllJobsSection/JobCard/JobCard";
 import { Grid, List, SlidersHorizontal } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const AllJobsSection = () => {
+  const navigate = useNavigate();
   const allJobs = [
     {
       id: 4,
@@ -88,18 +90,8 @@ const AllJobsSection = () => {
           ))}
         </div>
 
-        <div className="pagination">
-          <button className="prev" disabled>
-            Previous
-          </button>
-          <div className="pages">
-            <button className="active">1</button>
-            <button>2</button>
-            <button>3</button>
-            <span>...</span>
-            <button>12</button>
-          </div>
-          <button className="next">Next Phase</button>
+        <div className="alljob-btn" onClick={() => navigate("/jobcategories")}>
+          <button>Checkout all jobs</button>
         </div>
       </div>
     </section>

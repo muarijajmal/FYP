@@ -131,7 +131,7 @@
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
   width: 240px;
@@ -144,6 +144,7 @@
   flex-direction: column;
   gap: 0.25rem;
   z-index: 100;
+  transition: ease 1s;
 }
 
 .dropdown-menu.career-wide {
@@ -160,13 +161,14 @@
   font-size: 0.9rem;
   font-weight: 700;
   border-radius: 10px;
-  transition: all 0.2s ease;
+  transition: all 1s ease;
 }
 
 .dropdown-item:hover {
   background: #f8fafc;
   color: var(--emerald-dark);
   transform: translateX(4px);
+  transition: all 1.5s ease;
 }
 
 /* Auth Actions */

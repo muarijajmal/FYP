@@ -1,134 +1,125 @@
 import React from "react";
 import { useFormContext } from "react-hook-form";
+import { Briefcase, ChevronLeft } from "lucide-react";
 
-const ServiceDetails = ({ nextStep, prevStep }) => {
+export const ServiceDetails = ({ nextStep, prevStep }) => {
   const {
     register,
-    watch,
-    setValue,
     formState: { errors },
   } = useFormContext();
 
-  const selectedServices = watch("services") || [];
   const serviceOptions = [
-    "House Cleaning",
+    "Cleaning",
     "Cooking",
     "Baby Sitting",
     "Elderly Care",
+    "Fumigation",
     "Laundry",
+    "Gardening",
+    "Pet Care",
     "Driver",
   ];
 
-  const handleServiceChange = (service, checked) => {
-    const currentServices = [...selectedServices];
-    if (checked) {
-      currentServices.push(service);
-    } else {
-      const index = currentServices.indexOf(service);
-      if (index > -1) currentServices.splice(index, 1);
-    }
-    setValue("services", currentServices, { shouldValidate: true });
-  };
-
   return (
-    
-      <fieldset>
-        <legend>Service Details & Skills</legend>
+    <div className="form-section">
+      <h2>
+        <Briefcase size={20} /> Work Expertise
+      </h2>
 
-        <div className="checkbox-group">
-          <p>Select Services You Provide:</p>
-          {serviceOptions.map((service) => (
-            <label key={service}>
+      <div className="input-group">
+        <label>
+          Select Services You Provide <span>*</span>
+        </label>
+        <div className="services-grid">
+          {serviceOptions.map((option) => (
+            <div key={option} className="service-tag">
               <input
                 type="checkbox"
-                checked={selectedServices.includes(service)}
-                onChange={(e) => handleServiceChange(service, e.target.checked)}
+                id={option}
+                value={option}
+                {...register("services")}
               />
-              {service}
-            </label>
+              <label htmlFor={option}>{option}</label>
+            </div>
           ))}
         </div>
         {errors.services && (
-          <span className="error-message">{errors.services.message}</span>
+          <p className="error-msg">{errors.services.message}</p>
         )}
+      </div>
 
-        <label>
-          Skills
-          <textarea
-            {...register("skills")}
-            placeholder="Describe your skills..."
-          />
-          {errors.skills && (
-            <span className="error-message">{errors.skills.message}</span>
-          )}
-        </label>
-
-        <label>
-          Certifications (if any)
-          <input
-            type="text"
-            {...register("certification")}
-            placeholder="First Aid, Nursing Course, Driving License etc."
-          />
-        </label>
-
-        <label>
-          Years of Experience
+      <div className="grid-2">
+        <div className="input-group">
+          <label>
+            Years of Experience <span>*</span>
+          </label>
           <input
             type="number"
             {...register("experience", { valueAsNumber: true })}
-            min="0"
+            placeholder="e.g. 5"
           />
           {errors.experience && (
-            <span className="error-message">{errors.experience.message}</span>
+            <p className="error-msg">{errors.experience.message}</p>
           )}
-        </label>
+        </div>
 
-        <label>
-          Languages Spoken
-          <input
-            type="text"
-            {...register("languages")}
-            placeholder="e.g., English, Urdu"
-          />
-          {errors.languages && (
-            <span className="error-message">{errors.languages.message}</span>
-          )}
-        </label>
-
-        <label>
-          Preferred Work Area
+        <div className="input-group">
+          <label>
+            Preferred Work Area <span>*</span>
+          </label>
           <input
             type="text"
             {...register("preferredArea")}
-            placeholder="City or specific area"
+            placeholder="e.g. Gulshan, DHA..."
           />
           {errors.preferredArea && (
-            <span className="error-message">
-              {errors.preferredArea.message}
-            </span>
+            <p className="error-msg">{errors.preferredArea.message}</p>
           )}
-        </label>
-
-        <label>
-          Additional Information
-          <textarea
-            {...register("additionalInfo")}
-            placeholder="Any additional skills or notes..."
-          />
-        </label>
-
-        <div className="button-group">
-          <button type="button" onClick={prevStep}>
-            Back
-          </button>
-          <button type="button" onClick={nextStep}>
-            Next
-          </button>
         </div>
-      </fieldset>
-   
+      </div>
+
+      <div className="input-group">
+        <label>
+          List Your Core Skills <span>*</span>
+        </label>
+        <textarea
+          {...register("skills")}
+          placeholder="e.g. Deep cleaning, Italian cuisine, Infant care..."
+        />
+        {errors.skills && <p className="error-msg">{errors.skills.message}</p>}
+      </div>
+
+      <div className="input-group">
+        <label>
+          Languages <span>*</span>
+        </label>
+        <input
+          type="text"
+          {...register("languages")}
+          placeholder="e.g. Urdu, English, Punjabi"
+        />
+        {errors.languages && (
+          <p className="error-msg">{errors.languages.message}</p>
+        )}
+      </div>
+
+      <div className="input-group">
+        <label>Certifications (Optional)</label>
+        <input
+          type="text"
+          {...register("certification")}
+          placeholder="e.g. First Aid, Culinary Diploma..."
+        />
+      </div>
+
+      <div className="form-actions">
+        <button type="button" onClick={prevStep} className="btn-prev">
+          <ChevronLeft size={18} /> Back
+        </button>
+        <button type="button" onClick={nextStep} className="btn-next">
+          Salary & Schedule
+        </button>
+      </div>
+    </div>
   );
 };
-
-export { ServiceDetails };

@@ -1,5 +1,5 @@
 .all-jobs-section {
-  padding-bottom: 8rem;
+  padding-bottom: 0.5rem;
   background: white;
 
   .section-container {
@@ -105,64 +105,22 @@
     gap: 1rem;
   }
 
-  .pagination {
-    margin-top: 4rem;
+  .alljob-btn {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 2rem;
+    justify-content: center;
+    margin: 1rem 0;
 
-    .prev,
-    .next {
-      padding: 0.75rem 1.75rem;
-      border-radius: 0.75rem;
-      border: 1.5px solid #e2e8f0;
-      background: white;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      color: #0f172a;
-      transition: all 0.2s;
+    button {
+      padding: 1rem 1.5rem;
+      color: #e2e8f0;
+      background: #0f172a;
+      border: none;
+      border-radius: 12px;
 
-      &:hover:not(:disabled) {
-        border-color: #10b981;
-        color: #10b981;
-      }
-      &:disabled {
-        opacity: 0.4;
-        cursor: not-allowed;
-      }
-    }
-
-    .pages {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-
-      button {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        border: 1.5px solid transparent;
-        background: transparent;
-        font-weight: 800;
-        font-size: 0.9rem;
-        color: #64748b;
-        cursor: pointer;
-        transition: all 0.2s;
-
-        &:hover {
-          background: #f8fafc;
-          color: #0f172a;
-        }
-        &.active {
-          background: #10b981;
-          color: white;
-        }
-      }
-      span {
-        color: #94a3b8;
-        font-weight: 800;
+      &:hover {
+        color: white;
+        background: #10b981;
       }
     }
   }

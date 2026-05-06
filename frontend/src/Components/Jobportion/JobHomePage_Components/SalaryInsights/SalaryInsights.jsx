@@ -1,44 +1,78 @@
 import React from "react";
 import "./SalaryInsights.css";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp, DollarSign, ArrowUpRight, Activity } from "lucide-react";
 
 const SalaryInsights = () => {
   const salaryInsights = [
     {
-      role: "Residential Cleaner",
-      salary: "PKR 35,000 - 45,000",
-      trend: "+5%",
+      role: "Molecular Sanitarian",
+      salary: "PKR 45,000 - 65,000",
+      trend: "+8.4%",
+      intensity: "High Demand",
     },
-
-    { role: "Housekeeping Staff", salary: "PKR 30,000 - 40,000", trend: "+4%" },
-    { role: "Laundry Technician", salary: "PKR 25,000 - 35,000", trend: "+6%" },
-
     {
-      role: "Pest Control Technician",
-      salary: "PKR 38,000 - 50,000",
-      trend: "+6%",
+      role: "Estate Curator",
+      salary: "PKR 40,000 - 55,000",
+      trend: "+6.1%",
+      intensity: "Premium",
+    },
+    {
+      role: "Textile Specialist",
+      salary: "PKR 35,000 - 45,000",
+      trend: "+12.2%",
+      intensity: "Rising",
+    },
+    {
+      role: "Eco-Control Expert",
+      salary: "PKR 50,000 - 75,000",
+      trend: "+5.3%",
+      intensity: "Stable",
     },
   ];
+
   return (
-    <>
-      <section className="salary-insights-section">
-        <h2>Salary Insights for Jobs</h2>
-        <div className="insights-container">
+    <section className="salary-insights-section">
+      <div className="section-container">
+        <header className="section-head">
+          <div className="title-box">
+            <h2>Yield Intelligence</h2>
+            <p>Data-driven compensation metrics for professional growth.</p>
+          </div>
+        </header>
+
+        <div className="insights-grid">
           {salaryInsights.map((insight, index) => (
             <div key={index} className="insight-card">
-              <div className="insight-header">
-                <h3>{insight.role}</h3>
-                <span className="trend">
-                  <TrendingUp className="icon" /> {insight.trend}
-                </span>
+              <div className="card-top">
+                <div className="role-info">
+                  <h3>{insight.role}</h3>
+                  <div className="intensity-badge">
+                    <Activity size={10} />
+                    <span>{insight.intensity}</span>
+                  </div>
+                </div>
+                <div className="trend-box">
+                  <TrendingUp size={16} />
+                  <span>{insight.trend}</span>
+                </div>
               </div>
-              <p className="salary">{insight.salary}</p>
-              <p className="note">Annual average</p>
+
+              <div className="salary-display">
+                <span className="currency">PKR</span>
+                <span className="amount">{insight.salary}</span>
+              </div>
+
+              <div className="card-footer">
+                <p>Market benchmark per month</p>
+                <button className="expand-btn">
+                  <ArrowUpRight size={16} />
+                </button>
+              </div>
             </div>
           ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

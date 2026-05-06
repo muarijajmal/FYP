@@ -1,156 +1,155 @@
 import React from "react";
 import { useFormContext } from "react-hook-form";
+import { Clock, ChevronLeft } from "lucide-react";
 
-const AvailabilitySalary = ({ nextStep, prevStep }) => {
+export const AvailabilitySalary = ({ nextStep, prevStep }) => {
   const {
     register,
-    watch,
-    setValue,
     formState: { errors },
+    watch,
   } = useFormContext();
-
-  const selectedDays = watch("availableDays") || [];
   const timeSlot = watch("timeSlot");
-  const daysOfWeek = [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
-  ];
 
-  const handleDayChange = (day, checked) => {
-    const currentDays = [...selectedDays];
-    if (checked) {
-      currentDays.push(day);
-    } else {
-      const index = currentDays.indexOf(day);
-      if (index > -1) currentDays.splice(index, 1);
-    }
-    setValue("availableDays", currentDays, { shouldValidate: true });
-  };
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   return (
-    
-      <fieldset>
-        <legend>Availability & Salary Expectations</legend>
+    <div className="form-section">
+      <h2>
+        <Clock size={20} /> Availability & Compensation
+      </h2>
 
-        <label>
-          Work Type
+      <div className="grid-2">
+        <div className="input-group">
+          <label>
+            Work Type <span>*</span>
+          </label>
           <select {...register("workType")}>
-            <option value="">Select Work Type</option>
+            <option value="">Select...</option>
             <option value="Full-Time">Full-Time</option>
             <option value="Part-Time">Part-Time</option>
           </select>
           {errors.workType && (
-            <span className="error-message">{errors.workType.message}</span>
+            <p className="error-msg">{errors.workType.message}</p>
           )}
-        </label>
+        </div>
 
-        <label>
-          Live Preference
+        <div className="input-group">
+          <label>
+            Live Preference <span>*</span>
+          </label>
           <select {...register("livePreference")}>
-            <option value="">Select Option</option>
-            <option value="Live-In">Live-In</option>
-            <option value="Live-Out">Live-Out</option>
+            <option value="">Select...</option>
+            <option value="Live-In">Live-In (Stay at home)</option>
+            <option value="Live-Out">Live-Out (Commute)</option>
           </select>
           {errors.livePreference && (
-            <span className="error-message">
-              {errors.livePreference.message}
-            </span>
+            <p className="error-msg">{errors.livePreference.message}</p>
           )}
-        </label>
+        </div>
+      </div>
 
-        <div className="checkbox-group">
-          <p>Available Days:</p>
-          {daysOfWeek.map((day) => (
-            <label key={day}>
+      <div className="input-group">
+        <label>
+          Available Days <span>*</span>
+        </label>
+        <div className="services-grid">
+          {days.map((day) => (
+            <div key={day} className="service-tag">
               <input
                 type="checkbox"
-                checked={selectedDays.includes(day)}
-                onChange={(e) => handleDayChange(day, e.target.checked)}
+                id={day}
+                value={day}
+                {...register("availableDays")}
               />
-              {day}
-            </label>
+              <label htmlFor={day}>{day}</label>
+            </div>
           ))}
         </div>
         {errors.availableDays && (
-          <span className="error-message">{errors.availableDays.message}</span>
+          <p className="error-msg">{errors.availableDays.message}</p>
         )}
+      </div>
 
-        <label>
-          Preferred Time Slot
+      <div className="grid-2">
+        <div className="input-group">
+          <label>
+            Preferred Time Slot <span>*</span>
+          </label>
           <select {...register("timeSlot")}>
-            <option value="">Select Time Slot</option>
-            <option value="Morning">Morning (6AM - 12PM)</option>
-            <option value="Afternoon">Afternoon (12PM - 5PM)</option>
-            <option value="Evening">Evening (5PM - 10PM)</option>
-            <option value="Full Day">Full Day</option>
+            <option value="">Select...</option>
+            <option value="Morning (8AM - 2PM)">Morning (8AM - 2PM)</option>
+            <option value="Evening (3PM - 10PM)">Evening (3PM - 10PM)</option>
+            <option value="Night (10PM - 6AM)">Night (10PM - 6AM)</option>
             <option value="Custom">Custom Time</option>
           </select>
           {errors.timeSlot && (
-            <span className="error-message">{errors.timeSlot.message}</span>
+            <p className="error-msg">{errors.timeSlot.message}</p>
           )}
-        </label>
+        </div>
 
         {timeSlot === "Custom" && (
-          <label>
-            Enter Custom Time
+          <div className="input-group">
+            <label>
+              Custom Time Details <span>*</span>
+            </label>
             <input
               type="text"
               {...register("customTime")}
-              placeholder="e.g., 8AM - 2PM"
+              placeholder="e.g. 10 AM to 4 PM"
             />
             {errors.customTime && (
-              <span className="error-message">{errors.customTime.message}</span>
+              <p className="error-msg">{errors.customTime.message}</p>
             )}
-          </label>
+          </div>
         )}
+      </div>
 
-        <label>
-          Expected Salary
+      <div className="grid-2">
+        <div className="input-group">
+          <label>
+            Expected Salary (RS) <span>*</span>
+          </label>
           <input
             type="number"
             {...register("expectedSalary", { valueAsNumber: true })}
+            placeholder="e.g. 35000"
           />
           {errors.expectedSalary && (
-            <span className="error-message">
-              {errors.expectedSalary.message}
-            </span>
+            <p className="error-msg">{errors.expectedSalary.message}</p>
           )}
-        </label>
+        </div>
 
-        <label>
-          Salary Type
+        <div className="input-group">
+          <label>
+            Salary Basis <span>*</span>
+          </label>
           <select {...register("salaryType")}>
-            <option value="">Select Salary Type</option>
+            <option value="">Select...</option>
             <option value="Monthly">Monthly</option>
             <option value="Daily">Daily</option>
             <option value="Hourly">Hourly</option>
           </select>
           {errors.salaryType && (
-            <span className="error-message">{errors.salaryType.message}</span>
+            <p className="error-msg">{errors.salaryType.message}</p>
           )}
-        </label>
-
-        <label className="checkbox-label">
-          <input type="checkbox" {...register("willingToTravel")} />I am willing
-          to travel to nearby areas
-        </label>
-
-        <div className="button-group">
-          <button type="button" onClick={prevStep}>
-            Back
-          </button>
-          <button type="button" onClick={nextStep}>
-            Next
-          </button>
         </div>
-      </fieldset>
-   
+      </div>
+
+      <div className="checkbox-group">
+        <input type="checkbox" id="travel" {...register("willingToTravel")} />
+        <label htmlFor="travel">
+          I am willing to travel across the city for work
+        </label>
+      </div>
+
+      <div className="form-actions">
+        <button type="button" onClick={prevStep} className="btn-prev">
+          <ChevronLeft size={18} /> Back
+        </button>
+        <button type="button" onClick={nextStep} className="btn-next">
+          Security & Trust
+        </button>
+      </div>
+    </div>
   );
 };
-
-export { AvailabilitySalary };

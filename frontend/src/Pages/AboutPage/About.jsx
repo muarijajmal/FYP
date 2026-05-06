@@ -199,7 +199,7 @@ const TeamSection = () => {
       <div className="container">
         <header className="section-header">
           <h2>
-            The Minds Behind <span className="accent">CleanHub</span>
+            The Minds Behind <span className="accent">EliteHome</span>
           </h2>
           <p>
             A collective of experts dedicated to revolutionizing the service

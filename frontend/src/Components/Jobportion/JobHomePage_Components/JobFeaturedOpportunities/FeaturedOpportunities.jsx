@@ -2,7 +2,7 @@ import React from "react";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./FeaturedOpportunities.css";
-import { FeaturedJobCard } from "../../JobHomePage_Components/JobFeaturedOpportunities/FeaturedJobCard/FeaturedJobCard";
+import { FeaturedJobCard } from "../JobFeaturedOpportunities/FeaturedJobCard/FeaturedJobCard";
 
 const FeaturedOpportunities = () => {
   const featuredJobs = [

@@ -8,7 +8,8 @@
   --white: #ffffff;
 
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   background: var(--white);
   font-family: "Plus Jakarta Sans", sans-serif;
 
@@ -19,10 +20,10 @@
     background-size: cover;
     background-position: center;
     position: relative;
-    padding: 5rem;
+    padding: 3rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
 
     &::before {
       content: "";
@@ -30,8 +31,8 @@
       inset: 0;
       background: linear-gradient(
         135deg,
-        rgba(15, 23, 42, 0.95) 0%,
-        rgba(15, 23, 42, 0.7) 100%
+        rgba(15, 23, 42, 0.98) 0%,
+        rgba(15, 23, 42, 0.85) 100%
       );
     }
 
@@ -39,54 +40,70 @@
       position: relative;
       z-index: 2;
 
-      .brand-header {
+      .brand-header-auth {
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        margin-bottom: 4rem;
+        gap: 12px;
+        margin-bottom: 3rem;
 
-        .brand-name {
+        .logo-box-auth {
+          background: var(--emerald);
+          color: white;
+          width: 44px;
+          height: 44px;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .logo-text-auth {
           font-size: 1.5rem;
           font-weight: 900;
           letter-spacing: -0.05em;
-          color: var(--white);
+          color: white;
+          display: flex;
+          align-items: center;
+
+          .accent {
+            color: var(--emerald);
+          }
         }
       }
 
       .value-proposition {
         h2 {
-          font-size: 3.5rem;
+          font-size: 2.75rem;
           font-weight: 900;
           color: var(--white);
           line-height: 1.1;
-          margin-bottom: 2rem;
+          margin-bottom: 1.5rem;
           letter-spacing: -0.03em;
         }
 
         p {
-          font-size: 1.25rem;
-          color: rgba(255, 255, 255, 0.7);
-          line-height: 1.6;
-          max-width: 500px;
-          margin-bottom: 3rem;
+          font-size: 1rem;
+          color: rgba(255, 255, 255, 0.6);
+          line-height: 1.5;
+          max-width: 440px;
+          margin-bottom: 2rem;
         }
 
         .trust-badges {
           display: flex;
-          gap: 1.5rem;
+          gap: 1rem;
 
           .badge {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 10px 20px;
+            padding: 8px 16px;
             border-radius: 50px;
             color: var(--emerald);
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             /* backdrop-filter: blur(10px); */
@@ -102,24 +119,26 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4rem;
+    padding: 20px;
     background: #fdfdfd;
 
     .signup-card {
       width: 100%;
-      max-width: 600px;
+      max-width: 580px;
+      animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 
       .card-header {
-        margin-bottom: 3rem;
+        margin-bottom: 12px;
+        text-align: center;
         background: none;
-
         h1 {
-          font-size: 2.25rem;
-          color: #0f172a;
+          font-size: 1.85rem;
           font-weight: 900;
-          margin-bottom: 0.5rem;
+          color: var(--navy);
+          margin-bottom: 4px;
         }
         p {
+          font-size: 0.9rem;
           color: var(--slate);
           font-weight: 600;
         }
@@ -130,59 +149,78 @@
   .elite-form {
     .section-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--emerald-dark);
-      margin-bottom: 1.5rem;
+      letter-spacing: 1.5px;
+      color: var(--navy);
+      margin-bottom: 12px;
     }
 
     .role-selector {
-      margin-bottom: 3rem;
+      margin-bottom: 24px;
 
       .role-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
 
         .role-item {
-          border: 2px solid var(--border);
-          border-radius: 20px;
-          padding: 1.5rem;
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 12px 8px;
           cursor: pointer;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: all 0.2s ease;
           position: relative;
           background: white;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 8px;
 
           input {
             position: absolute;
             opacity: 0;
           }
 
+          .role-icon-box {
+            width: 32px;
+            height: 32px;
+            background: #f8fafc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            background: none;
+          }
+
           .role-title {
             display: block;
             font-weight: 800;
+            font-size: 0.75rem;
             color: var(--navy);
-            margin-bottom: 4px;
           }
 
           .role-desc {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--slate);
-            line-height: 1.4;
+            display: none; /* Hide description to save space */
           }
 
           &:hover {
             border-color: var(--emerald);
-            background: var(--bg-light);
+            background: rgba(16, 185, 129, 0.02);
           }
 
           &.active {
             border-color: var(--emerald);
             background: rgba(16, 185, 129, 0.05);
-            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.1);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+
+            .role-icon-box {
+              background: var(--emerald);
+              color: white;
+            }
 
             .role-title {
               color: var(--emerald-dark);
@@ -195,8 +233,8 @@
     .fields-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
+      gap: 12px;
+      margin-bottom: 20px;
 
       .full-width {
         grid-column: span 2;
@@ -206,26 +244,27 @@
     .input-group {
       label {
         display: block;
-        font-size: 0.85rem;
+        font-size: 0.75rem;
         font-weight: 700;
         color: var(--navy);
-        margin-bottom: 8px;
+        margin-bottom: 4px;
+        opacity: 0.8;
       }
 
       input {
         width: 100%;
-        padding: 14px 18px;
+        padding: 10px 14px;
         background: white;
-        border: 2px solid var(--border);
-        border-radius: 12px;
-        font-size: 0.95rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 0.9rem;
         color: var(--navy);
-        transition: all 0.3s;
+        transition: all 0.2s;
 
         &:focus {
           outline: none;
-          border-color: var(--navy);
-          box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.05);
+          border-color: var(--emerald);
+          box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.05);
         }
 
         &::placeholder {
@@ -235,9 +274,9 @@
 
       .error-tip {
         color: #ef4444;
-        font-size: 0.75rem;
-        font-weight: 700;
-        margin-top: 6px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-top: 4px;
         display: block;
       }
     }
@@ -246,13 +285,15 @@
       position: relative;
       button {
         position: absolute;
-        right: 14px;
+        right: 12px;
         top: 50%;
         transform: translateY(-50%);
         background: none;
         border: none;
         color: var(--slate);
         cursor: pointer;
+        display: flex;
+        align-items: center;
         &:hover {
           color: var(--navy);
         }
@@ -260,7 +301,7 @@
     }
 
     .resume-section {
-      margin-bottom: 3rem;
+      margin-bottom: 20px;
       .upload-zone {
         input {
           display: none;
@@ -269,14 +310,14 @@
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 12px;
-          border: 2px dashed var(--border);
-          padding: 2rem;
-          border-radius: 20px;
+          gap: 10px;
+          border: 1px dashed var(--border);
+          padding: 12px;
+          border-radius: 12px;
           cursor: pointer;
           color: var(--slate);
+          font-size: 0.85rem;
           font-weight: 700;
-          transition: all 0.3s;
 
           &:hover {
             border-color: var(--emerald);
@@ -292,35 +333,35 @@
       background: var(--navy);
       color: var(--white);
       border: none;
-      padding: 20px;
-      border-radius: 16px;
-      font-weight: 900;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 15px;
+      gap: 12px;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      transition: all 0.3s ease;
 
       &:hover {
-        background: var(--navy-deep);
-        transform: translateY(-4px);
-        box-shadow: 0 25px 50px rgba(15, 23, 42, 0.3);
-        gap: 25px;
+        background: var(--emerald);
+        transform: translateY(-2px);
+        gap: 18px;
       }
     }
   }
 
   .card-footer {
-    margin-top: 3rem;
+    margin-top: 20px;
     text-align: center;
     p {
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--slate);
-      margin-bottom: 1.5rem;
+      margin-bottom: 8px;
     }
     a {
       color: var(--emerald-dark);
@@ -332,12 +373,12 @@
 
     .home-link {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--slate);
-      opacity: 0.6;
+      opacity: 0.5;
       &:hover {
         opacity: 1;
       }
@@ -345,49 +386,26 @@
   }
 }
 
-@media (max-width: 1024px) {
-  .signup-showcase {
-    display: none;
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
   }
-  .signup-interaction {
-    padding: 2rem;
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
-@media (max-width: 640px) {
-  .signup-showcase {
-    display: none;
-  }
-  .signup-interaction {
-    padding: 2rem 1rem;
-
-    .signup-card {
-      .card-header {
-        margin-bottom: 2rem;
-        h1 {
-          font-size: 1.75rem;
-        }
-      }
+@media (max-width: 1024px) {
+  .elite-signup-page {
+    height: auto;
+    overflow: visible;
+    .signup-showcase {
+      display: none;
     }
-  }
-
-  .elite-form {
-    .role-selector .role-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .fields-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-
-      .full-width {
-        grid-column: auto;
-      }
-    }
-
-    .submit-action {
-      padding: 16px;
-      font-size: 0.9rem;
+    .signup-interaction {
+      padding: 20px 20px;
     }
   }
 }

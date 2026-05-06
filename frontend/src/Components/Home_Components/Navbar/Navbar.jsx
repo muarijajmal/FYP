@@ -12,8 +12,16 @@ import {
   Home,
   BrushCleaning,
   SprayCan,
+  ShoppingCart,
+  PenTool,
+  BookOpen,
+  Newspaper,
+  ScrollText,
+  Info,
+  PhoneCall,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+// import { useCart } from "../../../Pages/Contexts/CartContext";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -22,6 +30,7 @@ const Navbar = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
+  // const { cartCount } = useCart();
 
   const isActive = (path) => location.pathname === path;
 
@@ -53,7 +62,7 @@ const Navbar = () => {
             Jobs
           </Link>
           <Link
-            className={`nav-link ${isActive("/markethomepage") ? "active" : ""}`}
+            className={`nav-link ${isActive("/marketplace") ? "active" : ""}`}
             to="/markethomepage"
           >
             <ShoppingBag size={16} />
@@ -102,22 +111,22 @@ const Navbar = () => {
             {careerOpen && (
               <div className="dropdown-menu career-wide">
                 <Link to="/cvbuilder" className="dropdown-item">
-                  <GraduationCap size={16} /> CV Builder
+                  <PenTool size={16} /> CV Builder
                 </Link>
-                <Link to="/interview-prep" className="dropdown-item">
-                  <FileText size={16} /> Training
+                <Link to="/training" className="dropdown-item">
+                  <BookOpen size={16} /> Training
                 </Link>
                 <Link to="/blogs" className="dropdown-item">
-                  <FileText size={16} /> Blog
+                  <Newspaper size={16} /> Blog
                 </Link>
                 <Link to="/terms" className="dropdown-item">
-                  <FileText size={16} /> Terms & Conditions
+                  <ScrollText size={16} /> Terms & Conditions
                 </Link>
                 <Link to="/about" className="dropdown-item">
-                  <FileText size={16} /> About Us
+                  <Info size={16} /> About Us
                 </Link>
                 <Link to="/contact" className="dropdown-item">
-                  <FileText size={16} /> Contact Us
+                  <PhoneCall size={16} /> Contact Us
                 </Link>
               </div>
             )}
@@ -125,6 +134,10 @@ const Navbar = () => {
 
           {/* Auth Buttons */}
           <div className="auth-actions">
+            <Link className="nav-cart-btn" to="/marketplace/cart">
+              <ShoppingCart size={20} />
+              {/* {cartCount > 0 && <span className="cart-badge">{cartCount}</span>} */}
+            </Link>
             <Link className="nav-auth" to="/login">
               Log In
             </Link>
@@ -152,21 +165,21 @@ const Navbar = () => {
               to="/"
               onClick={() => setMobileOpen(false)}
             >
-              Home
+              <Home size={20} /> Home
             </Link>
             <Link
               className={`mobile-link ${isActive("/jobs") ? "active" : ""}`}
               to="/jobs"
               onClick={() => setMobileOpen(false)}
             >
-              Jobs
+              <Briefcase size={20} /> Jobs
             </Link>
             <Link
-              className={`mobile-link ${isActive("/markethomepage") ? "active" : ""}`}
+              className={`mobile-link ${isActive("/marketplace") ? "active" : ""}`}
               to="/markethomepage"
               onClick={() => setMobileOpen(false)}
             >
-              Marketplace
+              <ShoppingBag size={20} /> Marketplace
             </Link>
 
             {/* Services */}
@@ -175,7 +188,7 @@ const Navbar = () => {
                 className="mobile-link"
                 onClick={() => setServicesOpen(!servicesOpen)}
               >
-                Services{" "}
+                <BrushCleaning size={20} /> Services{" "}
                 <ChevronDown
                   className={servicesOpen ? "rotate" : ""}
                   size={14}
@@ -188,14 +201,14 @@ const Navbar = () => {
                     to="/cleaningPage"
                     onClick={() => setMobileOpen(false)}
                   >
-                    Cleaning Services
+                    <BrushCleaning size={16} /> Cleaning Services
                   </Link>
                   <Link
                     className="mobile-sub-link"
                     to="/fumigationPage"
                     onClick={() => setMobileOpen(false)}
                   >
-                    Fumigation Services
+                    <SprayCan size={16} /> Fumigation Services
                   </Link>
                 </div>
               )}
@@ -207,7 +220,7 @@ const Navbar = () => {
                 className="mobile-link"
                 onClick={() => setCareerOpen(!careerOpen)}
               >
-                Career{" "}
+                <GraduationCap size={20} /> Career{" "}
                 <ChevronDown className={careerOpen ? "rotate" : ""} size={14} />
               </button>
               {careerOpen && (
@@ -217,28 +230,28 @@ const Navbar = () => {
                     to="/cvbuilder"
                     onClick={() => setMobileOpen(false)}
                   >
-                    CV Builder
+                    <PenTool size={16} /> CV Builder
                   </Link>
                   <Link
                     className="mobile-sub-link"
-                    to="/interview-prep"
+                    to="/training"
                     onClick={() => setMobileOpen(false)}
                   >
-                    Training
+                    <BookOpen size={16} /> Training
                   </Link>
                   <Link
                     className="mobile-sub-link"
                     to="/blogs"
                     onClick={() => setMobileOpen(false)}
                   >
-                    Blog
+                    <Newspaper size={16} /> Blog
                   </Link>
                   <Link
                     className="mobile-sub-link"
                     to="/about"
                     onClick={() => setMobileOpen(false)}
                   >
-                    About Us
+                    <Info size={16} /> About Us
                   </Link>
                 </div>
               )}

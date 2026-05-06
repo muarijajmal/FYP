@@ -259,10 +259,10 @@ const ClientSupport = () => {
                     <div>
                       <p className="client_contact_label">Email</p>
                       <a
-                        href="mailto:support@cleanhub.com"
+                        href="mailto:support@EliteHome.com"
                         className="client_contact_value"
                       >
-                        support@cleanhub.com
+                        support@EliteHome.com
                       </a>
                     </div>
                   </div>

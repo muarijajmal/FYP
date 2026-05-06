@@ -20,7 +20,7 @@ const TermsCondition = () => {
               <section>
                 <h2>1. Acceptance of Terms</h2>
                 <p>
-                  By accessing and using CleanHub's platform, you accept and
+                  By accessing and using EliteHome's platform, you accept and
                   agree to be bound by the terms and provision of this
                   agreement. If you do not agree to abide by the above, please
                   do not use this service.
@@ -31,7 +31,7 @@ const TermsCondition = () => {
                 <h2>2. Use License</h2>
                 <p>
                   Permission is granted to temporarily download one copy of the
-                  materials (information or software) on CleanHub's platform for
+                  materials (information or software) on EliteHome's platform for
                   personal, non-commercial transitory viewing only. This is the
                   grant of a license, not a transfer of title, and under this
                   license you may not
@@ -55,7 +55,7 @@ const TermsCondition = () => {
 
               <section>
                 <h2>3. Service Provider Terms</h2>
-                <p>Service providers registered on CleanHub agree to:</p>
+                <p>Service providers registered on EliteHome agree to:</p>
 
                 <ul>
                   <li>Provide accurate and truthful information</li>
@@ -68,7 +68,7 @@ const TermsCondition = () => {
 
               <section>
                 <h2>4. Client Responsibilities</h2>
-                <p>Clients using CleanHub services agree to:</p>
+                <p>Clients using EliteHome services agree to:</p>
 
                 <ul>
                   <li>Provide accurate booking information</li>
@@ -81,7 +81,7 @@ const TermsCondition = () => {
 
               <section>
                 <h2>5. Marketplace Terms</h2>
-                <p>Sellers on the CleanHub marketplace agree to:</p>
+                <p>Sellers on the EliteHome marketplace agree to:</p>
 
                 <ul>
                   <li>Sell only handmade or artisan products</li>
@@ -95,10 +95,10 @@ const TermsCondition = () => {
               <section>
                 <h2>6. Payment Terms</h2>
                 <p>
-                  All payments made through CleanHub are subject to payment
+                  All payments made through EliteHome are subject to payment
                   processing terms. Prices for services and products are set by
                   individual providers and sellers. All payments made through
-                  CleanHub are subject to our payment processing terms. CleanHub
+                  EliteHome are subject to our payment processing terms. EliteHome
                   may charge service fees for the use of the platform. Prices
                   for services and products are set by individual providers and
                   sellers.
@@ -110,7 +110,7 @@ const TermsCondition = () => {
                 <p>
                   Cancellations must be made according to the provider's
                   cancellation policy. Last-minute cancellations may be subject
-                  to fees. CleanHub reserves the right to cancel services for
+                  to fees. EliteHome reserves the right to cancel services for
                   non-compliance with terms.
                 </p>
               </section>
@@ -118,10 +118,10 @@ const TermsCondition = () => {
               <section>
                 <h2>8. Intellectual Property</h2>
                 <p>
-                  The content, graphics, and design related to CleanHub are
+                  The content, graphics, and design related to EliteHome are
                   protected under copyright laws. Copying or redistribution is
                   prohibited. The content, organization, graphics, design, and
-                  other matters related to CleanHub are protected under
+                  other matters related to EliteHome are protected under
                   applicable copyrights and other proprietary laws. Copying,
                   redistribution, use or publication of any such matters or any
                   part of the site is prohibited
@@ -131,9 +131,9 @@ const TermsCondition = () => {
               <section>
                 <h2>9. Limitation of Liability</h2>
                 <p>
-                  CleanHub acts only as a platform connecting providers and
+                  EliteHome acts only as a platform connecting providers and
                   clients. We are not responsible for service quality or
-                  damages. CleanHub acts as a platform connecting service
+                  damages. EliteHome acts as a platform connecting service
                   providers with clients. We are not liable for the quality of
                   services provided, damages to property, or injuries sustained
                   during service provision. Service providers maintain
@@ -144,7 +144,7 @@ const TermsCondition = () => {
               <section>
                 <h2>10. Dispute Resolution</h2>
                 <p>
-                  Any disputes arising from the use of CleanHub services should
+                  Any disputes arising from the use of EliteHome services should
                   first be addressed through our customer support. If resolution
                   cannot be reached, parties agree to binding arbitration in
                   accordance with the rules of the American Arbitration
@@ -155,14 +155,14 @@ const TermsCondition = () => {
               <section>
                 <h2>11. Privacy</h2>
                 <p>
-                  Your use of CleanHub is also governed by our Privacy Policy.
+                  Your use of EliteHome is also governed by our Privacy Policy.
                 </p>
               </section>
 
               <section>
                 <h2>12. Modifications to Terms</h2>
                 <p>
-                  CleanHub reserves the right to modify these terms at any time.
+                  EliteHome reserves the right to modify these terms at any time.
                   We will notify users of significant changes via email or
                   platform notifications. Continued use of the platform after
                   changes constitutes acceptance of modified terms.
@@ -172,7 +172,7 @@ const TermsCondition = () => {
               <section>
                 <h2>13. Termination</h2>
                 <p>
-                  CleanHub may terminate or suspend access to our service
+                  EliteHome may terminate or suspend access to our service
                   immediately, without prior notice or liability, for any
                   reason, including breach of these Terms. Upon termination,
                   your right to use the service will immediately cease.
@@ -193,7 +193,7 @@ const TermsCondition = () => {
                 <p>If you have questions about these Terms:</p>
 
                 <address>
-                  Email: legal@cleanhub.com <br />
+                  Email: legal@EliteHome.com <br />
                   Phone: +1 (555) 123-4567 <br />
                   Address: 123 Business Street, New York, NY 10001
                 </address>
