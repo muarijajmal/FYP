@@ -1,596 +1,139 @@
-/* ClientSupport.css - CORRECTED VERSION */
+.support-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 
-/* ✅ Main wrapper - Already correct */
-.client_support_main {
-  flex: 1;
-  min-height: 100vh;
-  background: #f4f6f9;
-  padding: 2rem;
-  margin-left: 260px;
-
-  .client_support_container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  /* Header Styles */
-  .client_support_header {
-    margin-bottom: 2rem;
-
-    .client_support_title {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-
-    .client_support_subtitle {
-      color: #64748b;
-      font-size: 0.95rem;
-    }
-  }
-
-  /* Success Message */
-  .client_success_message {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem;
-    background: #d1fae5;
-    border-left: 3px solid #059669;
-    border-radius: 0.75rem;
-    margin-bottom: 1.5rem;
-    color: #065f46;
-    font-size: 0.875rem;
-    font-weight: 500;
-    animation: slideIn 0.3s ease;
-
-    svg {
-      color: #059669;
-    }
-  }
-
-  /* Grid Layout */
-  .client_support_grid {
+  .support-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 1.5rem;
-  }
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
 
-  /* Common Card Styles */
-  .client_card {
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    overflow: hidden;
-    margin-bottom: 1.5rem;
+    @media (max-width: 1023px) {
+      grid-template-columns: 1fr;
+    }
 
-    .client_card_header {
+    .support-sidebar {
       display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid #e5e7eb;
-      background: #fafafa;
+      flex-direction: column;
+      gap: 20px;
 
-      svg {
-        color: #059669;
-      }
-
-      .client_card_title {
-        font-size: 1.125rem;
-        font-weight: 600;
-        color: #1e293b;
-        margin: 0;
-      }
-    }
-  }
-
-  /* Categories Grid */
-  .client_categories_grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-
-    .client_category_btn {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 1rem;
-      border: 2px solid #e5e7eb;
-      border-radius: 0.75rem;
-      background: white;
-      cursor: pointer;
-      transition: all 0.3s;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #475569;
-
-      svg {
-        transition: color 0.3s;
-      }
-
-      &:hover {
-        border-color: #cbd5e1;
-        background: #f8fafc;
-      }
-
-      &.active {
-        border-color: #059669;
-        background: #f0fdf4;
-
-        &.client_category_btn_brand {
-          border-color: #059669;
-          background: #f0fdf4;
-          color: #059669;
-          svg {
-            color: #059669;
-          }
-        }
-
-        &.client_category_btn_blue {
-          border-color: #2563eb;
-          background: #eff6ff;
-          color: #2563eb;
-          svg {
-            color: #2563eb;
-          }
-        }
-
-        &.client_category_btn_green {
-          border-color: #10b981;
-          background: #ecfdf5;
-          color: #10b981;
-          svg {
-            color: #10b981;
-          }
-        }
-
-        &.client_category_btn_purple {
-          border-color: #8b5cf6;
-          background: #f5f3ff;
-          color: #8b5cf6;
-          svg {
-            color: #8b5cf6;
-          }
-        }
-      }
-    }
-  }
-
-  /* Form Styles */
-  .client_support_form {
-    padding: 1.5rem;
-
-    .client_form_section {
-      margin-bottom: 1.25rem;
-    }
-
-    .client_form_group {
-      margin-bottom: 1.25rem;
-    }
-
-    .client_form_label {
-      display: block;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #334155;
-      margin-bottom: 0.5rem;
-    }
-
-    .client_form_input,
-    .client_form_textarea {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.5rem;
-      font-size: 0.875rem;
-      color: #1e293b;
-      transition: all 0.3s;
-
-      &:focus {
-        outline: none;
-        border-color: #059669;
-        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
-      }
-
-      &::placeholder {
-        color: #94a3b8;
-      }
-    }
-
-    .client_form_textarea {
-      resize: vertical;
-      font-family: inherit;
-    }
-
-    .client_submit_btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      width: 100%;
-      padding: 0.75rem;
-      background: #059669;
-      border: none;
-      border-radius: 0.5rem;
-      color: white;
-      font-weight: 600;
-      font-size: 0.875rem;
-      cursor: pointer;
-      transition: all 0.3s;
-
-      &:hover {
-        background: #047857;
-        transform: translateY(-2px);
-      }
-    }
-  }
-
-  /* Table Styles */
-  .client_table_wrapper {
-    overflow-x: auto;
-
-    .client_table {
-      width: 100%;
-      border-collapse: collapse;
-
-      thead {
-        background: #f8fafc;
-        tr {
-          th {
-            padding: 1rem 1.5rem;
-            text-align: left;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-bottom: 1px solid #e5e7eb;
-          }
-        }
-      }
-
-      tbody {
-        tr {
-          border-bottom: 1px solid #f1f5f9;
-          transition: background 0.3s;
-
-          &:hover {
-            background: #fafafa;
-          }
-
-          td {
-            padding: 1rem 1.5rem;
-            font-size: 0.875rem;
-            color: #475569;
-
-            &.client_ticket_id {
-              font-weight: 600;
-              color: #059669;
-            }
-
-            &.client_ticket_date {
-              color: #94a3b8;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  /* Status Badges */
-  .client_status_badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.7rem;
-    font-weight: 500;
-
-    &.client_status_resolved {
-      background: #d1fae5;
-      color: #065f46;
-    }
-
-    &.client_status_progress {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-  }
-
-  /* FAQ List */
-  .client_faq_list {
-    padding: 1rem 1.5rem 1.5rem;
-
-    .client_faq_item {
-      padding: 1rem 0;
-      border-bottom: 1px solid #f1f5f9;
-
-      &:last-child {
-        border-bottom: none;
-      }
-
-      .client_faq_question {
+      .contact-box {
+        background: white;
+        padding: 24px;
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 0.5rem;
+        text-align: center;
+        gap: 12px;
 
-        svg {
-          color: #059669;
-          flex-shrink: 0;
+        .icon-main {
+          width: 48px;
+          height: 48px;
+          background: #f8fafc;
+          color: #10b981;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         h3 {
-          font-size: 0.875rem;
-          font-weight: 600;
-          color: #1e293b;
-        }
-      }
-
-      .client_faq_answer {
-        font-size: 0.8rem;
-        color: #64748b;
-        line-height: 1.5;
-        margin-left: 1.5rem;
-      }
-    }
-  }
-
-  /* Sidebar Styles */
-  .client_support_sidebar {
-    .client_sidebar_card {
-      background: white;
-      border-radius: 1rem;
-      padding: 1.25rem;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      margin-bottom: 1.5rem;
-
-      .client_sidebar_title {
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: #1e293b;
-        margin-bottom: 1rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid #e5e7eb;
-      }
-    }
-
-    .client_contact_list {
-      .client_contact_item {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.75rem 0;
-        border-bottom: 1px solid #f1f5f9;
-
-        &:last-child {
-          border-bottom: none;
-        }
-
-        svg {
-          color: #059669;
-          flex-shrink: 0;
-        }
-
-        .client_contact_label {
-          font-size: 0.7rem;
-          color: #94a3b8;
-          margin-bottom: 0.25rem;
-        }
-
-        .client_contact_value {
-          font-size: 0.875rem;
-          font-weight: 500;
-          color: #1e293b;
-          text-decoration: none;
-
-          &:hover {
-            color: #059669;
-          }
-        }
-      }
-    }
-
-    .client_hours_card {
-      background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
-      border: 1px solid #bae6fd;
-      border-radius: 1rem;
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
-
-      .client_sidebar_title {
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: #0369a1;
-        margin-bottom: 1rem;
-      }
-
-      .client_hours_list {
-        .client_hours_item {
-          display: flex;
-          justify-content: space-between;
-          padding: 0.5rem 0;
-          font-size: 0.8rem;
-          color: #075985;
-          border-bottom: 1px solid #bae6fd;
-
-          &:last-child {
-            border-bottom: none;
-          }
-
-          span:first-child {
-            font-weight: 500;
-          }
-        }
-      }
-
-      .client_hours_note {
-        font-size: 0.7rem;
-        color: #0369a1;
-        margin-top: 0.75rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid #bae6fd;
-      }
-    }
-
-    .client_quick_actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-
-      .client_quick_action_btn {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.625rem 1rem;
-        background: transparent;
-        border: none;
-        border-radius: 0.5rem;
-        font-size: 0.8rem;
-        color: #475569;
-        cursor: pointer;
-        transition: all 0.3s;
-        width: 100%;
-        text-align: left;
-
-        svg {
-          color: #059669;
-        }
-
-        &:hover {
-          background: #f1f5f9;
-          color: #059669;
-          transform: translateX(4px);
-        }
-      }
-    }
-
-    .client_live_chat_card {
-      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-      border-radius: 1rem;
-      padding: 1.5rem;
-      text-align: center;
-      color: white;
-
-      .client_live_chat_content {
-        svg {
-          margin-bottom: 0.5rem;
-        }
-
-        h4 {
-          font-size: 1rem;
           font-weight: 700;
-          margin-bottom: 0.25rem;
+          font-size: 1rem;
         }
 
         p {
-          font-size: 0.75rem;
-          opacity: 0.9;
-          margin-bottom: 1rem;
+          font-size: 0.875rem;
+          color: #64748b;
+          font-weight: 600;
+        }
+      }
+
+      .faq-teaser {
+        background: #0f172a;
+        color: white;
+        padding: 24px;
+        border-radius: 20px;
+        display: flex;
+        gap: 16px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+    }
+
+    .support-form-card {
+      background: white;
+      padding: 32px;
+      border-radius: 24px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+
+      h2 {
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: #0f172a;
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+          font-size: 0.85rem;
+          font-weight: 700;
+          color: #64748b;
         }
 
-        .client_live_chat_btn {
-          width: 100%;
-          padding: 0.625rem;
-          background: white;
-          border: none;
-          border-radius: 0.5rem;
-          color: #059669;
-          font-size: 0.875rem;
+        input,
+        select,
+        textarea {
+          padding: 12px 16px;
+          border-radius: 12px;
+          border: 1px solid #e2e8f0;
+          background: #f8fafc;
           font-weight: 600;
-          cursor: pointer;
-          transition: all 0.3s;
+          color: #0f172a;
+          transition: all 0.2s;
 
-          &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+          &:focus {
+            outline: none;
+            border-color: #10b981;
+            background: white;
           }
         }
+
+        .error {
+          color: #ef4444;
+          font-size: 0.75rem;
+          font-weight: 700;
+        }
       }
-    }
-  }
-}
 
-/* Animations */
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
+      .btn-send {
+        background: #10b981;
+        color: white;
+        padding: 14px;
+        border-radius: 12px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
 
-/* ============================================ */
-/* MEDIA QUERIES - ✅ CORRECTED */
-/* ============================================ */
-
-/* Tablet Devices */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .client_support_main {  /* ✅ Changed from .client_support to .client_support_main */
-    padding: 1.5rem;
-
-    .client_support_grid {
-      grid-template-columns: 1fr;
-    }
-
-    .client_categories_grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-}
-
-/* Mobile Devices */
-@media (max-width: 767px) {
-  .client_support_main {  /* ✅ Changed from .client_support to .client_support_main */
-    padding: 1rem;
-    margin-left: 0 !important;
-
-    .client_support_header {
-      margin-bottom: 1rem;
-
-      .client_support_title {
-        font-size: 1.5rem;
-      }
-    }
-
-    .client_support_grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .client_categories_grid {
-      grid-template-columns: 1fr;
-    }
-
-    .client_card_header {
-      padding: 1rem;
-    }
-
-    .client_support_form {
-      padding: 1rem;
-    }
-
-    .client_table_wrapper {
-      .client_table {
-        th, td {
-          padding: 0.75rem 1rem;
+        &:hover {
+          background: #059669;
+          transform: translateY(-2px);
         }
       }
     }
-
-    .client_faq_list {
-      padding: 1rem;
-    }
-  }
-}
-
-/* Desktop Devices */
-@media (min-width: 1024px) {
-  .client_support_main {  /* ✅ Changed from .client_support to .client_support_main */
-    margin-left: 24px;
   }
 }

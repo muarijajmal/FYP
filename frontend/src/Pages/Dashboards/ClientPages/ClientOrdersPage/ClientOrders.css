@@ -1,566 +1,101 @@
-/* ClientOrders.css - CORRECTED VERSION */
+.orders-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 
-/* ✅ Main wrapper - Keep as is */
-.client_orders_main {
-  flex: 1;
-  min-height: 100vh;
-  background: #f4f6f9;
-  padding: 2rem;
-  margin-left: 260px;
-
-  /* Header Styles */
-  .client_orders_header {
-    margin-bottom: 2rem;
-
-    .client_orders_title {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
+  .page-header {
+    h1 {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: #0f172a;
     }
 
-    .client_orders_subtitle {
+    p {
       color: #64748b;
-      font-size: 0.95rem;
+      font-weight: 500;
     }
   }
 
-  /* Stats Section */
-  .client_orders_stats {
-    margin-bottom: 2rem;
+  .orders-table-container {
+    background: white;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    overflow-x: auto;
 
-    .client_stats_grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
 
-      .client_stat_card {
-        background: white;
-        border-radius: 1rem;
-        padding: 1.5rem;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-        transition: all 0.3s;
+      th {
+        padding: 20px 24px;
+        background: #f8fafc;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
 
-        &:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      td {
+        padding: 20px 24px;
+        border-bottom: 1px solid #f1f5f9;
+        font-weight: 600;
+        color: #475569;
+
+        &.order-id {
+          color: #0f172a;
+          font-weight: 700;
         }
 
-        .client_stat_icon {
+        &.order-total {
+          color: #0f172a;
+          font-weight: 700;
+        }
+
+        .status-tag {
           display: inline-flex;
-          padding: 0.75rem;
-          border-radius: 0.75rem;
-          margin-bottom: 1rem;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 14px;
+          border-radius: 20px;
+          font-size: 0.75rem;
+          font-weight: 700;
 
-          .client_stat_icon_svg {
-            width: 1.5rem;
-            height: 1.5rem;
+          &.delivered {
+            background: #f0fdf4;
+            color: #16a34a;
           }
-
-          &.client_stat_icon_blue {
+          &.shipped {
             background: #eff6ff;
             color: #2563eb;
           }
-
-          &.client_stat_icon_green {
-            background: #ecfdf5;
-            color: #059669;
-          }
-
-          &.client_stat_icon_purple {
-            background: #f5f3ff;
-            color: #7c3aed;
-          }
-
-          &.client_stat_icon_orange {
-            background: #fff7ed;
-            color: #ea580c;
+          &.processing {
+            background: #fffbeb;
+            color: #b45309;
           }
         }
 
-        .client_stat_value {
-          font-size: 1.875rem;
+        .btn-view-details {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 16px;
+          border-radius: 10px;
+          border: 1px solid #e2e8f0;
+          background: white;
+          color: #0f172a;
           font-weight: 700;
-          color: #1e293b;
-          margin-bottom: 0.25rem;
-        }
-
-        .client_stat_label {
           font-size: 0.875rem;
-          color: #64748b;
-        }
-      }
-    }
-  }
-
-  /* Orders List Section */
-  .client_orders_list {
-    margin-bottom: 2rem;
-
-    .client_card {
-      background: white;
-      border-radius: 1rem;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
-
-      .client_card_header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1.25rem 1.5rem;
-        border-bottom: 1px solid #e5e7eb;
-
-        .client_card_title {
-          font-size: 1.25rem;
-          font-weight: 600;
-          color: #1e293b;
-        }
-
-        .client_order_count {
-          font-size: 0.875rem;
-          padding: 0.25rem 0.75rem;
-          background: #f3f4f6;
-          border-radius: 9999px;
-          color: #64748b;
-        }
-      }
-
-      .client_card_body {
-        padding: 1.5rem;
-      }
-    }
-
-    .client_orders_grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .client_order_card {
-      border: 1px solid #e5e7eb;
-      border-radius: 0.75rem;
-      transition: all 0.3s;
-
-      &:hover {
-        border-color: #059669;
-        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
-      }
-
-      .client_order_content {
-        display: flex;
-        gap: 1rem;
-        padding: 1.5rem;
-
-        .client_order_image_placeholder {
-          width: 80px;
-          height: 80px;
-          background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-          border-radius: 0.75rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-
-          .client_placeholder_icon {
-            color: #9ca3af;
-          }
-        }
-
-        .client_order_info {
-          flex: 1;
-
-          .client_order_header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-
-            .client_order_id {
-              font-size: 0.75rem;
-              color: #94a3b8;
-              margin-bottom: 0.25rem;
-            }
-
-            .client_order_product {
-              font-size: 1rem;
-              font-weight: 700;
-              color: #1e293b;
-              margin-bottom: 0.25rem;
-            }
-
-            .client_order_seller {
-              font-size: 0.75rem;
-              color: #64748b;
-            }
-
-            .client_order_right {
-              text-align: right;
-
-              .client_order_amount {
-                font-size: 1.125rem;
-                font-weight: 700;
-                color: #059669;
-                margin-bottom: 0.5rem;
-              }
-            }
-          }
-
-          .client_order_meta {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-            padding: 0.75rem 0;
-            border-top: 1px solid #f3f4f6;
-            border-bottom: 1px solid #f3f4f6;
-
-            .client_meta_item {
-              display: flex;
-              align-items: center;
-              gap: 0.5rem;
-              font-size: 0.75rem;
-              color: #64748b;
-
-              svg {
-                color: #059669;
-              }
-            }
-          }
-
-          .client_order_actions {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-
-            button {
-              display: inline-flex;
-              align-items: center;
-              gap: 0.5rem;
-              padding: 0.5rem 1rem;
-              border-radius: 0.5rem;
-              font-size: 0.75rem;
-              font-weight: 500;
-              cursor: pointer;
-              transition: all 0.3s;
-            }
-
-            .client_btn_outline {
-              background: transparent;
-              border: 1px solid #cbd5e1;
-              color: #475569;
-
-              &:hover {
-                border-color: #059669;
-                color: #059669;
-              }
-            }
-
-            .client_btn_primary {
-              background: #059669;
-              border: none;
-              color: white;
-
-              &:hover {
-                background: #047857;
-                transform: translateY(-1px);
-              }
-            }
-
-            .client_btn_secondary {
-              background: #f3f4f6;
-              border: none;
-              color: #1e293b;
-
-              &:hover {
-                background: #e5e7eb;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-
-  /* Status Badges */
-  .client_status_badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.7rem;
-    font-weight: 500;
-
-    &.client_status_delivered {
-      background: #d1fae5;
-      color: #065f46;
-    }
-
-    &.client_status_shipped {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    &.client_status_processing {
-      background: #fed7aa;
-      color: #9a3412;
-    }
-
-    &.client_status_default {
-      background: #f3f4f6;
-      color: #6b7280;
-    }
-  }
-
-  /* Empty State */
-  .client_empty_state {
-    text-align: center;
-    padding: 3rem;
-
-    .client_empty_icon {
-      margin-bottom: 1rem;
-      color: #cbd5e1;
-    }
-
-    .client_empty_title {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-
-    .client_empty_text {
-      font-size: 0.875rem;
-      color: #64748b;
-      margin-bottom: 1.5rem;
-    }
-
-    .client_empty_btn {
-      padding: 0.625rem 1.25rem;
-      background: #059669;
-      color: white;
-      border: none;
-      border-radius: 0.5rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s;
-
-      &:hover {
-        background: #047857;
-      }
-    }
-  }
-
-  /* Delivery Information Section */
-  .client_delivery_info {
-    .client_info_card {
-      background: white;
-      border-radius: 1rem;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
-      transition: all 0.3s;
-
-      &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      }
-
-      .client_info_header {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 1rem 1.5rem;
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-        border-bottom: 1px solid #e5e7eb;
-
-        svg {
-          color: #059669;
-        }
-
-        h3 {
-          font-size: 1rem;
-          font-weight: 600;
-          color: #1e293b;
-        }
-      }
-
-      .client_info_content {
-        padding: 1.5rem;
-
-        .client_info_item {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 0.75rem 0;
-          border-bottom: 1px solid #f3f4f6;
-
-          &:last-of-type {
-            border-bottom: none;
-          }
-
-          .client_info_label {
-            font-size: 0.875rem;
-            color: #64748b;
-          }
-
-          .client_info_value {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: #1e293b;
-          }
-        }
-
-        .client_info_btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          margin-top: 1rem;
-          padding: 0.5rem 1rem;
-          background: transparent;
-          border: 1px solid #059669;
-          border-radius: 0.5rem;
-          color: #059669;
-          font-size: 0.75rem;
-          font-weight: 500;
           cursor: pointer;
-          transition: all 0.3s;
+          transition: all 0.2s;
 
           &:hover {
-            background: #059669;
-            color: white;
+            background: #f8fafc;
+            border-color: #cbd5e1;
           }
         }
       }
     }
-  }
-}
-
-/* ============================================ */
-/* MEDIA QUERIES - ✅ CORRECTED */
-/* ============================================ */
-
-/* Tablet Devices */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .client_orders_main {
-    /* ✅ Changed from .client_orders to .client_orders_main */
-    padding: 1.5rem;
-
-    .client_stats_grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    .client_order_content {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-
-      .client_order_info {
-        .client_order_header {
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-
-          .client_order_right {
-            text-align: center;
-          }
-        }
-
-        .client_order_meta {
-          justify-content: center;
-        }
-
-        .client_order_actions {
-          justify-content: center;
-        }
-      }
-    }
-  }
-}
-
-/* Mobile Devices */
-@media (max-width: 767px) {
-  .client_orders_main {
-    /* ✅ Changed from .client_orders to .client_orders_main */
-    padding: 1rem;
-    margin-left: 0 !important;
-
-    .client_orders_header {
-      margin-bottom: 1rem;
-
-      .client_orders_title {
-        font-size: 1.5rem;
-      }
-    }
-
-    .client_stats_grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .client_card_header {
-      flex-direction: column;
-      gap: 0.5rem;
-      align-items: flex-start;
-    }
-
-    .client_card_body {
-      padding: 1rem;
-    }
-
-    .client_order_content {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 1rem;
-
-      .client_order_image_placeholder {
-        width: 60px;
-        height: 60px;
-      }
-
-      .client_order_info {
-        .client_order_header {
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-
-          .client_order_right {
-            text-align: center;
-          }
-        }
-
-        .client_order_meta {
-          flex-direction: column;
-          align-items: center;
-          gap: 0.5rem;
-        }
-
-        .client_order_actions {
-          flex-direction: column;
-          align-items: stretch;
-
-          button {
-            justify-content: center;
-          }
-        }
-      }
-    }
-
-    .client_info_content {
-      .client_info_item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-      }
-    }
-  }
-}
-
-/* Desktop Devices */
-@media (min-width: 1024px) {
-  .client_orders_main {
-    margin-left: 24px;
   }
 }

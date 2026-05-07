@@ -18,7 +18,7 @@ import { toast } from "react-toastify";
 
 // Zod validation schema
 const loginSchema = z.object({
-  role: z.enum(["client", "seller", "employee", "candidate", "admin"]),
+  role: z.enum(["client", "seller", "employee", "candidate"]),
   email: z.string().email("Please enter a valid email address"),
   password: z.string().min(1, "Password is required"),
   rememberMe: z.boolean().optional(),
@@ -57,13 +57,13 @@ const Login = () => {
       const res = await axios.post(`${backend_Url}/api/login`, data);
       console.log("data for backend", data);
 
-      if (data.email && data.password) {
+      if (res.data.success) {
         switch (data.role) {
           case "seller":
             navigate("/seller/dashboard");
             break;
           case "client":
-            navigate("/client/dashboard");
+            navigate("/client");
             break;
           case "employee":
             navigate("/employee/dashboard");

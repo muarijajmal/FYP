@@ -40,7 +40,7 @@ const createUser = async (req, res) => {
 
 const loginUser = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password , role} = req.body;
 
     const user = await Signup.findOne({ email });
 
@@ -56,20 +56,21 @@ const loginUser = async (req, res) => {
         success: false,
         message: "password not found",
       });
-
-      res.status(200).json({
-        success: true,
-        message: "Login successful",
-        data: {
-          id: user._id,
-          fullName: user.fullName,
-          email: user.email,
-          role: user.role,
-          storeName: user.storeName || null,
-          skills: user.skills || null,
-        },
-      });
     }
+
+  
+    res.status(200).json({
+      success: true,
+      message: "Login successful",
+      data: {
+        id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        role: user.role,
+        storeName: user.storeName || null,
+        skills: user.skills || null,
+      },
+    });
   } catch (error) {
     console.error("login error :", error);
     res.status(500).json({

@@ -1,72 +1,95 @@
-.how-section{
-background:white;
-padding:80px 20px;
+.how-it-works {
+  padding: 96px 0;
+  background-color: #0f172a;
+  color: #ffffff;
+  overflow: hidden;
+
+  .how-it-works-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .how-it-works-header {
+    text-align: center;
+    margin-bottom: 80px;
+
+    .how-it-works-title {
+      font-size: clamp(2.25rem, 5vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .how-it-works-subtitle {
+      color: #94a3b8;
+      max-width: 42rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    position: relative;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .step-card {
+    position: relative;
+    padding-top: 40px;
+
+    .step-num {
+      position: absolute;
+      top: -20px;
+      left: 0;
+      font-size: 8rem;
+      font-weight: 900;
+      color: #10b981;
+      opacity: 0.15;
+      line-height: 1;
+      z-index: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .step-card-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-card-text {
+      color: #94a3b8;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    &:hover {
+      .step-num {
+        opacity: 0.3;
+        transform: scale(1.1) translateX(10px);
+      }
+    }
+  }
 }
 
-.how-container{
-max-width:1200px;
-margin:auto;
-}
-
-.how-header{
-text-align:center;
-margin-bottom:60px;
-}
-
-.how-header h2{
-font-size:36px;
-margin-bottom:10px;
-}
-
-.how-header p{
-font-size:18px;
-color:#6b7280;
-}
-
-.how-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:40px;
-}
-
-.how-card{
-text-align:center;
-padding:20px;
-}
-
-.step-circle{
-width:64px;
-height:64px;
-background:#dbeafe;
-color:#2563eb;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:22px;
-font-weight:600;
-margin:0 auto 15px auto;
-}
-
-.how-card h3{
-font-size:20px;
-margin-bottom:10px;
-}
-
-.how-card p{
-color:#6b7280;
-}
-
-/* Tablet */
-
-@media(max-width:900px){
-
-.how-grid{
-grid-template-columns:1fr;
-}
-
-.how-header h2{
-font-size:28px;
-}
-
+@media (max-width: 768px) {
+  .how-it-works {
+    .step-card {
+      text-align: center;
+      .step-num {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  }
 }

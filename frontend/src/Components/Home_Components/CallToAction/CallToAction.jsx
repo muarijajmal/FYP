@@ -1,35 +1,35 @@
 import React from "react";
+import "./CallToAction.css";
 import { Link } from "react-router-dom";
-import "./CallToAction.css"
 
 const CallToAction = () => {
   return (
-    <>
-      <section className="cta-section">
-        <div className="cta-container">
-          {/* Text */}
-          <header className="cta-header">
-            <h2>Ready to Get Started?</h2>
-
-            <p>
-              Join EliteHome today and experience the convenience of our
-              all-in-one platform
+    <section className="cta-section">
+      <div className="cta-container">
+        <div className="cta-banner">
+          <div className="cta-content">
+            <h2 className="cta-title">
+              Join the EliteHome <br /> Ecosystem Today
+            </h2>
+            <p className="cta-subtitle">
+              Become part of a global community dedicated to excellence in home
+              management and career development.
             </p>
-          </header>
-
-          {/* Buttons */}
-          <div className="cta-buttons">
-            <Link to="/services" className="cta-primary">
-              Get Started
-            </Link>
-
-            <Link to="/marketplace" className="cta-secondary">
-              Explore Marketplace
-            </Link>
+            <div className="cta-actions">
+              <Link to="/signup" className="cta-btn active">
+                Get Started Now
+              </Link>
+              <Link to="/contact" className="cta-btn">
+                Contact Sales
+              </Link>
+            </div>
+          </div>
+          <div className="cta-visual">
+            {/* Visual element or decorative icon */}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

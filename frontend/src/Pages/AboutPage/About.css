@@ -361,7 +361,7 @@
       position: relative;
       overflow: hidden;
 
-      &::before {
+      /* &::before {
         content: "";
         position: absolute;
         inset: 0;
@@ -370,7 +370,7 @@
           rgba(16, 185, 129, 0.1) 0%,
           transparent 40%
         );
-      }
+      } */
 
       h2 {
         font-size: 3rem;

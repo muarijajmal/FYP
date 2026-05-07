@@ -1,267 +1,160 @@
-import React, { useState } from "react";
+import React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import {
-  Camera,
-  Save,
   User,
   Mail,
   Phone,
   MapPin,
-  Star,
-  Calendar,
-  CheckCircle,
-  Edit2,
-  TrendingUp,
-  Clock
+  Save,
+  Camera,
+  ShieldCheck,
 } from "lucide-react";
 import "./ClientProfile.css";
 
+const profileSchema = z.object({
+  fullName: z.string().min(2, "Name is too short").max(50),
+  email: z.string().email("Invalid email address"),
+  phone: z.string().min(10, "Invalid phone number"),
+  address: z.string().min(5, "Address must be more detailed"),
+  bio: z.string().max(200).optional(),
+});
+
 const ClientProfile = () => {
-  const [formData, setFormData] = useState({
-    name: "John Smith",
-    email: "john.smith@example.com",
-    phone: "+1 (555) 234-5678",
-    address: "789 Park Avenue, New York, NY 10021",
-    preferences: "Regular weekly cleaning, eco-friendly products preferred",
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(profileSchema),
+    defaultValues: {
+      fullName: "John Smith",
+      email: "john.smith@example.com",
+      phone: "+1 555 123 4567",
+      address: "123 Elite District, NY",
+      bio: "Home owner looking for reliable cleaning and maintenance services.",
+    },
   });
-  const [saved, setSaved] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSaved(true);
-    setIsEditing(false);
-    setTimeout(() => setSaved(false), 3000);
+  const onSubmit = async (data) => {
+    // BACKEND INTEGRATION POINT
+    console.log("Saving Profile:", data);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    alert("Profile successfuly updated!");
+    return;
   };
 
-  const handleEdit = () => {
-    setIsEditing(true);
-  };
   return (
-    <>
-      <main className="client_profile_main">
-        <div className="client_profile_container">
-          {/* Header */}
-          <header className="client_profile_header">
-            <h1 className="client_profile_title">My Profile</h1>
-            <p className="client_profile_subtitle">
-              Manage your personal information and preferences
-            </p>
-          </header>
-
-          {/* Success Message */}
-          {saved && (
-            <div className="client_success_message">
-              <CheckCircle size={18} />
-              <span>Profile updated successfully!</span>
-            </div>
-          )}
-
-          {/* Profile Card */}
-          <div className="client_profile_card">
-            {/* Profile Header */}
-            <div className="client_profile_avatar_section">
-              <div className="client_avatar_wrapper">
-                <div className="client_avatar">
-                  <span className="client_avatar_text">JS</span>
-                </div>
-                <button className="client_avatar_edit_btn">
-                  <Camera size={16} />
-                </button>
-              </div>
-              <div className="client_profile_info">
-                <h2 className="client_profile_name">{formData.name}</h2>
-                <p className="client_profile_email">{formData.email}</p>
-                <div className="client_verified_badge">
-                  <CheckCircle size={14} />
-                  <span>Verified Account</span>
-                </div>
-              </div>
-              {!isEditing && (
-                <button onClick={handleEdit} className="client_edit_btn">
-                  <Edit2 size={16} />
-                  Edit Profile
-                </button>
-              )}
-            </div>
-
-            {/* Profile Form */}
-            <form onSubmit={handleSubmit}>
-              <div className="client_form_grid">
-                <div className="client_form_group">
-                  <label className="client_form_label">
-                    <User size={16} />
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="client_form_input"
-                    disabled={!isEditing}
-                  />
-                </div>
-
-                <div className="client_form_group">
-                  <label className="client_form_label">
-                    <Mail size={16} />
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className="client_form_input"
-                    disabled={!isEditing}
-                  />
-                </div>
-
-                <div className="client_form_group">
-                  <label className="client_form_label">
-                    <Phone size={16} />
-                    Phone
-                  </label>
-                  <input
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                    className="client_form_input"
-                    disabled={!isEditing}
-                  />
-                </div>
-
-                <div className="client_form_group">
-                  <label className="client_form_label">
-                    <MapPin size={16} />
-                    Address
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.address}
-                    onChange={(e) =>
-                      setFormData({ ...formData, address: e.target.value })
-                    }
-                    className="client_form_input"
-                    disabled={!isEditing}
-                  />
-                </div>
-
-                <div className="client_form_group_full">
-                  <label className="client_form_label">
-                    Service Preferences
-                  </label>
-                  <textarea
-                    value={formData.preferences}
-                    onChange={(e) =>
-                      setFormData({ ...formData, preferences: e.target.value })
-                    }
-                    rows={4}
-                    className="client_form_textarea"
-                    disabled={!isEditing}
-                    placeholder="Tell us about your service preferences..."
-                  />
-                </div>
-              </div>
-
-              {isEditing && (
-                <div className="client_form_actions">
-                  <button type="submit" className="client_save_btn">
-                    <Save size={18} />
-                    Save Changes
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsEditing(false)}
-                    className="client_cancel_btn"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              )}
-            </form>
+    <div className="profile-page">
+      <div className="profile-header">
+        <div className="profile-avatar-container">
+          <div className="profile-avatar">JS</div>
+          <button className="avatar-edit">
+            <Camera size={16} />
+          </button>
+        </div>
+        <div className="profile-intro">
+          <h1>My Profile</h1>
+          <div className="badge-verified">
+            <ShieldCheck size={14} /> Verified Account
           </div>
+        </div>
+      </div>
 
-          {/* Account Statistics */}
-          <div className="client_stats_card">
-            <div className="client_stats_header">
-              <TrendingUp size={20} />
-              <h2 className="client_stats_title">Account Statistics</h2>
-            </div>
-            <div className="client_stats_grid">
-              <div className="client_stat_item">
-                <div className="client_stat_icon_wrapper">
-                  <Calendar size={20} />
-                </div>
-                <div>
-                  <p className="client_stat_label">Total Bookings</p>
-                  <p className="client_stat_value">24</p>
-                </div>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="profile-form-container"
+      >
+        <div className="form-sections">
+          <div className="form-card">
+            <h2>Personal Information</h2>
+            <div className="input-grid">
+              <div className="input-group">
+                <label>
+                  <User size={14} /> Full Name
+                </label>
+                <input
+                  {...register("fullName")}
+                  className={errors.fullName ? "error" : ""}
+                />
+                {errors.fullName && (
+                  <span className="error-msg">{errors.fullName.message}</span>
+                )}
               </div>
-              <div className="client_stat_item">
-                <div className="client_stat_icon_wrapper">
-                  <Star size={20} />
-                </div>
-                <div>
-                  <p className="client_stat_label">Active Services</p>
-                  <p className="client_stat_value">3</p>
-                </div>
+              <div className="input-group">
+                <label>
+                  <Mail size={14} /> Email Address
+                </label>
+                <input
+                  {...register("email")}
+                  className={errors.email ? "error" : ""}
+                />
+                {errors.email && (
+                  <span className="error-msg">{errors.email.message}</span>
+                )}
               </div>
-              <div className="client_stat_item">
-                <div className="client_stat_icon_wrapper">
-                  <Calendar size={20} />
-                </div>
-                <div>
-                  <p className="client_stat_label">Member Since</p>
-                  <p className="client_stat_value">2025</p>
-                </div>
+              <div className="input-group">
+                <label>
+                  <Phone size={14} /> Contact Number
+                </label>
+                <input
+                  {...register("phone")}
+                  className={errors.phone ? "error" : ""}
+                />
+                {errors.phone && (
+                  <span className="error-msg">{errors.phone.message}</span>
+                )}
+              </div>
+              <div className="input-group">
+                <label>
+                  <MapPin size={14} /> Default Address
+                </label>
+                <input
+                  {...register("address")}
+                  className={errors.address ? "error" : ""}
+                />
+                {errors.address && (
+                  <span className="error-msg">{errors.address.message}</span>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Recent Activity */}
-          <div className="client_activity_card">
-            <div className="client_activity_header">
-              <Clock size={20} />
-              <h2 className="client_activity_title">Recent Activity</h2>
-            </div>
-            <div className="client_activity_list">
-              <div className="client_activity_item">
-                <div className="client_activity_dot client_activity_dot_green"></div>
-                <div>
-                  <p className="client_activity_text">
-                    Booking confirmed for Residential Cleaning
-                  </p>
-                  <span className="client_activity_time">2 days ago</span>
-                </div>
-              </div>
-              <div className="client_activity_item">
-                <div className="client_activity_dot client_activity_dot_blue"></div>
-                <div>
-                  <p className="client_activity_text">
-                    Order delivered: Handmade Ceramic Vase
-                  </p>
-                  <span className="client_activity_time">5 days ago</span>
-                </div>
-              </div>
-              <div className="client_activity_item">
-                <div className="client_activity_dot client_activity_dot_purple"></div>
-                <div>
-                  <p className="client_activity_text">
-                    Payment processed for order #MP-1235
-                  </p>
-                  <span className="client_activity_time">1 week ago</span>
-                </div>
-              </div>
+          <div className="form-card">
+            <h2>Additional Details</h2>
+            <div className="input-group full">
+              <label>Professional Bio / Notes</label>
+              <br />
+              <textarea
+                {...register("bio")}
+                placeholder="Write something about yourself..."
+                rows={4}
+              />
+              {errors.bio && (
+                <span className="error-msg">{errors.bio.message}</span>
+              )}
             </div>
           </div>
         </div>
-      </main>
-    </>
+
+        <div className="footer-actions">
+          <button
+            type="submit"
+            className="primary-save"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? (
+              "Updating..."
+            ) : (
+              <>
+                <Save size={18} /> Save Changes
+              </>
+            )}
+          </button>
+        </div>
+      </form>
+    </div>
   );
 };
 

@@ -2,26 +2,29 @@ import React from "react";
 import "./States.css";
 
 const States = () => {
-  const stats = [
-    { value: "10K+", label: "Happy Customers" },
-    { value: "500+", label: "Service Providers" },
-    { value: "50+", label: "Cities Covered" },
-    { value: "24/7", label: "Customer Support" },
-  ];
   return (
-    <>
-      <section className="stats-section">
-        <div className="stats-container">
-          {stats.map((stat) => (
-            <article key={stat.label} className="stat-card">
-              <h3 className="stat-value">{stat.value}</h3>
-
-              <h4 className="stat-label">{stat.label}</h4>
-            </article>
-          ))}
+    <section className="stats-section">
+      <div className="stats-container">
+        <div className="stats-grid">
+          <div className="stat-box">
+            <div className="stat-value">50k+</div>
+            <div className="stat-label">Verified Pros</div>
+          </div>
+          <div className="stat-box">
+            <div className="stat-value">120k+</div>
+            <div className="stat-label">Happy Homes</div>
+          </div>
+          <div className="stat-box">
+            <div className="stat-value">15k+</div>
+            <div className="stat-label">Market Orders</div>
+          </div>
+          <div className="stat-box">
+            <div className="stat-value">98%</div>
+            <div className="stat-label">Satisfaction</div>
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

@@ -1,529 +1,167 @@
-/* ClientProfile.css - CORRECTED VERSION */
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 900px;
 
-/* ✅ Main wrapper - TOP LEVEL pe hona chahiye */
-.client_profile_main {
-  flex: 1;
-  min-height: 100vh;
-  background: #f4f6f9;
-  padding: 2rem;
-  margin-left: 260px; /* Sidebar ke liye */
-
-  .client_profile_container {
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  /* Header Styles */
-  .client_profile_header {
-    margin-bottom: 2rem;
-
-    .client_profile_title {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-
-    .client_profile_subtitle {
-      color: #64748b;
-      font-size: 0.95rem;
-    }
-  }
-
-  /* Success Message */
-  .client_success_message {
+  .profile-header {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 1rem;
-    background: #d1fae5;
-    border-left: 3px solid #059669;
-    border-radius: 0.75rem;
-    margin-bottom: 1.5rem;
-    color: #065f46;
-    font-size: 0.875rem;
-    font-weight: 500;
-    animation: slideIn 0.3s ease;
+    gap: 24px;
+    margin-top: 0.5rem;
 
-    svg {
-      color: #059669;
-    }
-  }
+    .profile-avatar-container {
+      position: relative;
 
-  /* Profile Card */
-  .client_profile_card {
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-
-    .client_profile_avatar_section {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-      border-bottom: 1px solid #e5e7eb;
-      flex-wrap: wrap;
-
-      .client_avatar_wrapper {
-        position: relative;
-
-        .client_avatar {
-          width: 5rem;
-          height: 5rem;
-          background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          .client_avatar_text {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-          }
-        }
-
-        .client_avatar_edit_btn {
-          position: absolute;
-          bottom: 0;
-          right: 0;
-          width: 2rem;
-          height: 2rem;
-          background: #059669;
-          border: none;
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          transition: all 0.3s;
-          color: white;
-
-          &:hover {
-            transform: scale(1.1);
-            background: #047857;
-          }
-        }
-      }
-
-      .client_profile_info {
-        flex: 1;
-
-        .client_profile_name {
-          font-size: 1.25rem;
-          font-weight: 700;
-          color: #1e293b;
-          margin-bottom: 0.25rem;
-        }
-
-        .client_profile_email {
-          font-size: 0.875rem;
-          color: #64748b;
-          margin-bottom: 0.5rem;
-        }
-
-        .client_verified_badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.25rem;
-          padding: 0.25rem 0.5rem;
-          background: #d1fae5;
-          border-radius: 9999px;
-          font-size: 0.7rem;
-          color: #065f46;
-
-          svg {
-            width: 0.875rem;
-            height: 0.875rem;
-          }
-        }
-      }
-
-      .client_edit_btn {
+      .profile-avatar {
+        width: 96px;
+        height: 96px;
+        background: #10b981;
+        border-radius: 50%;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 1rem;
-        background: transparent;
-        border: 1px solid #cbd5e1;
-        border-radius: 0.5rem;
-        font-size: 0.75rem;
-        font-weight: 500;
-        color: #475569;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 800;
+        color: white;
+      }
+
+      .avatar-edit {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: #0f172a;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid white;
         cursor: pointer;
-        transition: all 0.3s;
+      }
+    }
 
-        &:hover {
-          border-color: #059669;
-          color: #059669;
-        }
+    .profile-intro {
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #0f172a;
+      }
+
+      .badge-verified {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #10b981;
+        font-weight: 700;
+        font-size: 0.875rem;
+        margin-top: 4px;
       }
     }
   }
 
-  /* Form Styles */
-  .client_form_grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-    padding: 1.5rem;
-
-    .client_form_group {
-      .client_form_label {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: #334155;
-        margin-bottom: 0.5rem;
-
-        svg {
-          color: #059669;
-        }
-      }
-
-      .client_form_input {
-        width: 100%;
-        padding: 0.625rem 1rem;
-        border: 1px solid #e5e7eb;
-        border-radius: 0.5rem;
-        font-size: 0.875rem;
-        color: #1e293b;
-        transition: all 0.3s;
-        background: white;
-
-        &:focus {
-          outline: none;
-          border-color: #059669;
-          box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
-        }
-
-        &:disabled {
-          background: #f8fafc;
-          color: #64748b;
-          cursor: not-allowed;
-        }
-      }
-    }
-
-    .client_form_group_full {
-      grid-column: span 2;
-
-      .client_form_label {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: #334155;
-        margin-bottom: 0.5rem;
-
-        svg {
-          color: #059669;
-        }
-      }
-
-      .client_form_textarea {
-        width: 100%;
-        padding: 0.625rem 1rem;
-        border: 1px solid #e5e7eb;
-        border-radius: 0.5rem;
-        font-size: 0.875rem;
-        color: #1e293b;
-        transition: all 0.3s;
-        resize: vertical;
-        font-family: inherit;
-
-        &:focus {
-          outline: none;
-          border-color: #059669;
-          box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
-        }
-
-        &:disabled {
-          background: #f8fafc;
-          color: #64748b;
-          cursor: not-allowed;
-        }
-      }
-    }
-  }
-
-  /* Form Actions */
-  .client_form_actions {
+  .profile-form-container {
     display: flex;
-    gap: 1rem;
-    padding: 0 1.5rem 1.5rem 1.5rem;
+    flex-direction: column;
+    gap: 24px;
 
-    .client_save_btn {
+    .form-sections {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.625rem 1.5rem;
-      background: #059669;
-      border: none;
-      border-radius: 0.5rem;
-      color: white;
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
+      flex-direction: column;
+      gap: 24px;
 
-      &:hover {
-        background: #047857;
-        transform: translateY(-2px);
-      }
-    }
+      .form-card {
+        background: white;
+        padding: 32px;
+        border-radius: 24px;
+        border: 1px solid #e2e8f0;
 
-    .client_cancel_btn {
-      padding: 0.625rem 1.5rem;
-      background: transparent;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.5rem;
-      color: #475569;
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
-
-      &:hover {
-        border-color: #dc2626;
-        color: #dc2626;
-      }
-    }
-  }
-
-  /* Statistics Card */
-  .client_stats_card {
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-
-    .client_stats_header {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid #f1f5f9;
-
-      svg {
-        color: #059669;
-      }
-
-      .client_stats_title {
-        font-size: 1rem;
-        font-weight: 600;
-        color: #1e293b;
-      }
-    }
-
-    .client_stats_grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-
-      .client_stat_item {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-
-        .client_stat_icon_wrapper {
-          width: 2.5rem;
-          height: 2.5rem;
-          background: #f3f4f6;
-          border-radius: 0.75rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          svg {
-            color: #059669;
-          }
-        }
-
-        .client_stat_label {
-          font-size: 0.7rem;
-          color: #64748b;
-          margin-bottom: 0.25rem;
-        }
-
-        .client_stat_value {
+        h2 {
           font-size: 1.125rem;
           font-weight: 700;
-          color: #1e293b;
+          margin-bottom: 24px;
+          color: #0f172a;
+        }
+
+        .input-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 24px;
+
+          @media (max-width: 639px) {
+            grid-template-columns: 1fr;
+          }
+
+          .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            label {
+              font-size: 0.85rem;
+              font-weight: 700;
+              color: #64748b;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+
+            input,
+            textarea {
+              padding: 12px 16px;
+              border-radius: 12px;
+              border: 1px solid #e2e8f0;
+              background: #f8fafc;
+              font-weight: 600;
+              color: #0f172a;
+              transition: all 0.2s;
+
+              &:focus {
+                outline: none;
+                border-color: #10b981;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+              }
+
+              &.error {
+                border-color: #ef4444;
+              }
+            }
+
+            .error-msg {
+              font-size: 0.75rem;
+              font-weight: 700;
+              color: #ef4444;
+            }
+          }
         }
       }
     }
-  }
 
-  /* Recent Activity Card */
-  .client_activity_card {
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    padding: 1.5rem;
-
-    .client_activity_header {
+    .footer-actions {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid #f1f5f9;
+      justify-content: flex-end;
 
-      svg {
-        color: #059669;
-      }
-
-      .client_activity_title {
-        font-size: 1rem;
-        font-weight: 600;
-        color: #1e293b;
-      }
-    }
-
-    .client_activity_list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-
-      .client_activity_item {
+      .primary-save {
+        background: #10b981;
+        color: white;
+        padding: 14px 32px;
+        border-radius: 12px;
+        font-weight: 800;
         display: flex;
-        gap: 0.75rem;
-        align-items: flex-start;
+        align-items: center;
+        gap: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
 
-        .client_activity_dot {
-          width: 0.5rem;
-          height: 0.5rem;
-          border-radius: 50%;
-          margin-top: 0.375rem;
-
-          &.client_activity_dot_green {
-            background: #059669;
-          }
-
-          &.client_activity_dot_blue {
-            background: #2563eb;
-          }
-
-          &.client_activity_dot_purple {
-            background: #7c3aed;
-          }
-        }
-
-        .client_activity_text {
-          font-size: 0.875rem;
-          color: #374151;
-          margin-bottom: 0.25rem;
-        }
-
-        .client_activity_time {
-          font-size: 0.7rem;
-          color: #94a3b8;
+        &:hover {
+          background: #059669;
+          transform: translateY(-2px);
         }
       }
     }
-  }
-}
-
-/* Animations */
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* ============================================ */
-/* MEDIA QUERIES */
-/* ============================================ */
-
-/* Tablet Devices */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .client_profile_main {
-    padding: 1.5rem;
-
-    .client_form_grid {
-      grid-template-columns: 1fr;
-
-      .client_form_group_full {
-        grid-column: span 1;
-      }
-    }
-
-    .client_stats_grid {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-  }
-}
-
-/* Mobile Devices */
-@media (max-width: 767px) {
-  .client_profile_main {
-    padding: 1rem;
-    margin-left: 0 !important;
-
-    .client_profile_header {
-      margin-bottom: 1rem;
-
-      .client_profile_title {
-        font-size: 1.5rem;
-      }
-    }
-
-    .client_profile_avatar_section {
-      flex-direction: column;
-      text-align: center;
-      gap: 1rem;
-    }
-
-    .client_form_grid {
-      grid-template-columns: 1fr;
-      padding: 1rem;
-
-      .client_form_group_full {
-        grid-column: span 1;
-      }
-    }
-
-    .client_form_actions {
-      flex-direction: column;
-      padding: 0 1rem 1rem 1rem;
-
-      button {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    .client_stats_grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .client_stat_item {
-      justify-content: center;
-      text-align: center;
-      flex-direction: column;
-    }
-  }
-}
-
-/* Desktop Devices */
-@media (min-width: 1024px) {
-  .client_profile_main {
-    margin-left: 24px;
   }
 }

@@ -1,482 +1,134 @@
-/* ClientBookings.css - CORRECTED VERSION */
-
-/* ✅ Main wrapper - Direct selector, no parent wrapper */
-.client_bookings_main {
-  flex: 1;
-  min-height: 100vh;
-  background: #f4f6f9;
-  padding: 2rem;
-  margin-left: 260px;
-
-  /* Header Styles */
-  .client_bookings_header {
-    margin-bottom: 2rem;
-
-    .client_bookings_title {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-
-    .client_bookings_subtitle {
-      color: #64748b;
-      font-size: 0.95rem;
-    }
-  }
-
-  /* Tabs Styles */
-  .client_bookings_tabs {
-    display: flex;
-    gap: 0.5rem;
-    border-bottom: 2px solid #e5e7eb;
-    margin-bottom: 1.5rem;
-
-    .client_tab_button {
-      padding: 0.75rem 1.5rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #64748b;
-      background: none;
-      border: none;
-      cursor: pointer;
-      transition: all 0.3s;
-      position: relative;
-
-      &:hover {
-        color: #1e293b;
-      }
-
-      &.active {
-        color: #059669;
-      }
-
-      &.active::after {
-        content: "";
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: #059669;
-      }
-    }
-  }
-
-  /* Bookings List */
-  .client_bookings_list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  /* Booking Card */
-  .client_booking_card {
-    background: white;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s;
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    }
-
-    .client_booking_header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-      gap: 1rem;
-
-      .client_booking_title_row {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        margin-bottom: 0.25rem;
-      }
-
-      .client_booking_title {
-        font-size: 1.125rem;
-        font-weight: 700;
-        color: #1e293b;
-      }
-
-      .client_booking_provider {
-        font-size: 0.875rem;
-        color: #64748b;
-      }
-
-      .client_booking_price {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #059669;
-      }
-
-      .client_booking_rating {
-        display: flex;
-        gap: 0.25rem;
-
-        .client_star {
-          width: 1rem;
-          height: 1rem;
-
-          &.filled {
-            fill: #fbbf24;
-            color: #fbbf24;
-          }
-
-          &.empty {
-            color: #d1d5db;
-          }
-        }
-      }
-    }
-
-    /* Booking Details Grid */
-    .client_booking_details {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-      padding: 1rem 0;
-      border-top: 1px solid #f1f5f9;
-      border-bottom: 1px solid #f1f5f9;
-
-      .client_booking_detail {
-        display: flex;
-        gap: 0.75rem;
-
-        .client_detail_icon {
-          width: 1.25rem;
-          height: 1.25rem;
-          color: #059669;
-          flex-shrink: 0;
-          margin-top: 0.125rem;
-        }
-
-        .client_detail_label {
-          font-size: 0.7rem;
-          color: #94a3b8;
-          margin-bottom: 0.25rem;
-        }
-
-        .client_detail_value {
-          font-size: 0.875rem;
-          font-weight: 500;
-          color: #1e293b;
-        }
-      }
-    }
-
-    /* Booking Actions */
-    .client_booking_actions {
-      display: flex;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-
-      button {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.625rem;
-        border-radius: 0.5rem;
-        font-size: 0.875rem;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.3s;
-      }
-
-      .client_btn_primary {
-        background: #059669;
-        border: none;
-        color: white;
-
-        &:hover {
-          background: #047857;
-          transform: translateY(-1px);
-        }
-      }
-
-      .client_btn_outline {
-        background: transparent;
-        border: 1px solid #cbd5e1;
-        color: #475569;
-
-        &:hover {
-          border-color: #059669;
-          color: #059669;
-        }
-      }
-
-      .client_btn_danger {
-        background: transparent;
-        border: 1px solid #fecaca;
-        color: #dc2626;
-
-        &:hover {
-          background: #fef2f2;
-          border-color: #dc2626;
-        }
-      }
-    }
-
-    /* Contact Buttons */
-    .client_booking_contact {
-      display: flex;
-      gap: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid #f1f5f9;
-
-      .client_contact_btn {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.5rem;
-        background: #f8fafc;
-        border: 1px solid #e5e7eb;
-        border-radius: 0.5rem;
-        font-size: 0.75rem;
-        font-weight: 500;
-        color: #475569;
-        cursor: pointer;
-        transition: all 0.3s;
-
-        &:hover {
-          background: #f1f5f9;
-          border-color: #059669;
-          color: #059669;
-        }
-      }
-    }
-
-    /* Completed Card Footer */
-    .client_booking_footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid #f1f5f9;
-
-      .client_booking_meta {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-
-        .client_booking_meta_item {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          font-size: 0.875rem;
-          color: #64748b;
-
-          .client_meta_icon {
-            width: 1rem;
-            height: 1rem;
-            color: #059669;
-          }
-
-          &.client_booking_amount {
-            font-weight: 700;
-            color: #059669;
-            font-size: 1rem;
-          }
-        }
-      }
-
-      .client_completed_actions {
-        display: flex;
-        gap: 0.75rem;
-
-        .client_btn_primary_small {
-          padding: 0.5rem 1rem;
-          background: #059669;
-          border: none;
-          border-radius: 0.5rem;
-          color: white;
-          font-size: 0.75rem;
-          font-weight: 500;
-          cursor: pointer;
-          transition: all 0.3s;
-
-          &:hover {
-            background: #047857;
-          }
-        }
-
-        .client_btn_outline_small {
-          padding: 0.5rem 1rem;
-          background: transparent;
-          border: 1px solid #cbd5e1;
-          border-radius: 0.5rem;
-          color: #475569;
-          font-size: 0.75rem;
-          font-weight: 500;
-          cursor: pointer;
-          transition: all 0.3s;
-
-          &:hover {
-            border-color: #059669;
-            color: #059669;
-          }
-        }
-      }
-    }
-  }
-
-  /* Status Badges */
-  .client_status_badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.7rem;
-    font-weight: 500;
-
-    &.client_status_confirmed {
-      background: #d1fae5;
-      color: #065f46;
-    }
-
-    &.client_status_pending {
-      background: #fed7aa;
-      color: #9a3412;
-    }
-  }
-
-  /* Empty State Styles */
-  .client_empty_state {
-    text-align: center;
-    padding: 3rem;
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-
-    .client_empty_icon {
-      margin-bottom: 1rem;
-      color: #cbd5e1;
-    }
-
-    .client_empty_title {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-
-    .client_empty_text {
-      font-size: 0.875rem;
-      color: #64748b;
-      margin-bottom: 1.5rem;
-    }
-
-    .client_empty_btn {
-      padding: 0.625rem 1.25rem;
-      background: #059669;
-      color: white;
-      border: none;
-      border-radius: 0.5rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s;
-
-      &:hover {
-        background: #047857;
-        transform: translateY(-1px);
-      }
-    }
-  }
-}
-
-/* ============================================ */
-/* MEDIA QUERIES - ✅ CORRECTED */
-/* ============================================ */
-
-/* Tablet Devices */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .client_bookings_main {  /* ✅ Changed from .client_bookings to .client_bookings_main */
-    padding: 1.5rem;
-
-    .client_booking_details {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .client_booking_actions {
-      flex-direction: column;
-    }
-  }
-}
-
-/* Mobile Devices */
-@media (max-width: 767px) {
-  .client_bookings_main {  /* ✅ Changed from .client_bookings to .client_bookings_main */
-    padding: 1rem;
-    margin-left: 0 !important;
-
-    .client_bookings_header {
-      margin-bottom: 1rem;
-
-      .client_bookings_title {
-        font-size: 1.5rem;
-      }
-    }
-
-    .client_tab_button {
-      padding: 0.5rem 1rem;
-      font-size: 0.75rem;
-    }
-
-    .client_booking_card {
-      padding: 1rem;
-    }
-
-    .client_booking_header {
-      flex-direction: column;
-    }
-
-    .client_booking_details {
+.bookings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  .bookings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+
+    @media (max-width: 639px) {
       grid-template-columns: 1fr;
-      gap: 0.75rem;
     }
 
-    .client_booking_actions {
+    .booking-card {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-    }
+      gap: 20px;
+      transition: all 0.2s;
 
-    .client_booking_contact {
-      flex-direction: column;
-    }
-
-    .client_booking_footer {
-      flex-direction: column;
-      align-items: stretch;
-
-      .client_booking_meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.05);
       }
 
-      .client_completed_actions {
-        flex-direction: column;
+      .card-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+
+          &.confirmed {
+            background: #10b981;
+          }
+          &.pending {
+            background: #f59e0b;
+          }
+        }
+
+        .status-label {
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: #64748b;
+          text-transform: uppercase;
+          flex: 1;
+        }
+
+        .menu-btn {
+          background: transparent;
+          border: none;
+          color: #94a3b8;
+          cursor: pointer;
+        }
+      }
+
+      .card-content {
+        h3 {
+          font-size: 1.25rem;
+          font-weight: 800;
+          color: #0f172a;
+        }
+
+        .provider-name {
+          color: #10b981;
+          font-weight: 700;
+          font-size: 0.875rem;
+          margin-top: 4px;
+        }
+
+        .booking-meta {
+          margin-top: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+
+          .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 600;
+          }
+        }
+      }
+
+      .card-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #f1f5f9;
+
+        .btn-manage,
+        .btn-chat {
+          padding: 10px;
+          border-radius: 10px;
+          font-weight: 700;
+          font-size: 0.875rem;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+
+        .btn-manage {
+          background: #0f172a;
+          color: white;
+          border: none;
+
+          &:hover {
+            background: #1e293b;
+          }
+        }
+
+        .btn-chat {
+          background: white;
+          color: #0f172a;
+          border: 1px solid #e2e8f0;
+
+          &:hover {
+            background: #f8fafc;
+          }
+        }
       }
     }
-  }
-}
-
-/* Desktop Devices */
-@media (min-width: 1024px) {
-  .client_bookings_main {  /* ✅ Changed from .client_bookings to .client_bookings_main */
-    margin-left: 24px;
   }
 }
