@@ -113,7 +113,7 @@ const Navbar = () => {
                 <Link to="/cvbuilder" className="dropdown-item">
                   <PenTool size={16} /> CV Builder
                 </Link>
-                <Link to="/training" className="dropdown-item">
+                <Link to="/interview-prep" className="dropdown-item">
                   <BookOpen size={16} /> Training
                 </Link>
                 <Link to="/blogs" className="dropdown-item">
@@ -234,7 +234,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     className="mobile-sub-link"
-                    to="/training"
+                    to="/interview-prep"
                     onClick={() => setMobileOpen(false)}
                   >
                     <BookOpen size={16} /> Training

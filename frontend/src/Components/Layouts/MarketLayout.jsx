@@ -10,6 +10,7 @@ import { SellerProfilePage } from "../../Pages/MarketplacePage/SellerProfilePage
 import { ProductDetailPage } from "../../Pages/MarketplacePage/ProductDetailPage/ProductDetailPage";
 import { CategoryProductsPage } from "../../Pages/MarketplacePage/CategoryProductsPage/CategoryProductsPage";
 import { CartProvider } from "../../Pages/Contexts/CartContext";
+import { SellerOrders } from "../../Pages/Dashboards/SellerPages/SellerOrdersPage/SellerOrders";
 
 const MarketLayout = () => {
   return (
@@ -39,6 +40,8 @@ const MarketLayout = () => {
               path="/marketplace/product/:id"
               element={<ProductDetailPage />}
             />
+
+            <Route path="/market/invoice" element={<SellerOrders />} />
           </Route>
         </Routes>
       </CartProvider>

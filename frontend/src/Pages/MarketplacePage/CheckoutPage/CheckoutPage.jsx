@@ -35,7 +35,7 @@ const checkoutSchema = z.object({
   deliveryWindow: z.enum(["anytime", "morning", "afternoon", "evening"]),
   isGift: z.boolean().default(false),
   giftMessage: z.string().max(200, "Message too long").optional(),
-  paymentMethod: z.enum(["cod", "card", "bank"]),
+  paymentMethod: z.enum(["cod"]),
   terms: z.literal(true, {
     errorMap: () => ({ message: "You must accept the terms" }),
   }),
@@ -112,7 +112,7 @@ const CheckoutPage = () => {
         <Package size={80} strokeWidth={1} />
         <h2>Your bag is empty</h2>
         <p>Add some artisanal treasures before checking out.</p>
-        <Link to="/marketplace" className="browse-link">
+        <Link to="/markethomepage" className="browse-link">
           Back to Marketplace
         </Link>
       </div>
@@ -395,28 +395,6 @@ const CheckoutPage = () => {
                       </div>
                       <div className="selection-indicator">
                         <CheckCircle2 size={16} />
-                      </div>
-                    </label>
-
-                    <label className={`payment-card inactive`}>
-                      <input type="radio" value="card" disabled />
-                      <div className="pay-icon">
-                        <CreditCard size={24} />
-                      </div>
-                      <div className="pay-info">
-                        <h3>Credit / Debit Card</h3>
-                        <p>Coming soon: Secure online transactions.</p>
-                      </div>
-                    </label>
-
-                    <label className={`payment-card inactive`}>
-                      <input type="radio" value="bank" disabled />
-                      <div className="pay-icon">
-                        <ShieldCheck size={24} />
-                      </div>
-                      <div className="pay-info">
-                        <h3>Direct Bank Transfer</h3>
-                        <p>Manual verification required.</p>
                       </div>
                     </label>
                   </div>

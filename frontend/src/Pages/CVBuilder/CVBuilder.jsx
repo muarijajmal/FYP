@@ -41,8 +41,6 @@ const cvSchema = z.object({
     z.object({
       title: z.string().min(2, "Title required"),
       company: z.string().min(2, "Company required"),
-      startDate: z.string().min(1, "Required"),
-      endDate: z.string(),
       description: z.string().min(10, "Describe your role briefly"),
     }),
   ),
@@ -130,9 +128,11 @@ const CVBuilder = () => {
   ];
 
   const handleSaveToBackend = async (data) => {
+    console.log("🟢 Form submitted! Data:", data);
     setIsSaving(true);
     try {
-      const response = await axios.post( `${backend_Url}/api/cv/create`, data);
+      console.log(data);
+      const response = await axios.post(`${backend_Url}/api/cv/create`, data);
       if (response.status === 200 || response.status === 201) {
         alert("CV saved to backend successfully!");
       }
@@ -293,8 +293,6 @@ const CVBuilder = () => {
                         appendExp({
                           title: "",
                           company: "",
-                          startDate: "",
-                          endDate: "",
                           description: "",
                         })
                       }
@@ -340,6 +338,7 @@ const CVBuilder = () => {
                         <textarea
                           {...register(`experience.${index}.description`)}
                           rows={2}
+                          placeholder="e.g. helper 5 years"
                         />
                       </div>
                     </div>
@@ -461,16 +460,23 @@ const CVBuilder = () => {
                       <Download size={20} /> Download PDF
                     </button>
                     <button
-                      type="submit"
+                      type="button"
                       className="btn-action secondary"
                       disabled={isSaving}
+                      onClick={() => {
+                        console.log("Button clicked!");
+                        console.log("Form Errors:", errors); // ← YEH ADD KARO
+                        console.log("Form Values:", watchAllFields);
+                        handleSubmit(handleSaveToBackend)();
+                        console.log("data save");
+                      }}
                     >
                       {isSaving ? (
                         <Loader2 className="animate-spin" />
                       ) : (
                         <Save size={20} />
                       )}
-                      Save to My Profile
+                      Create My Resume
                     </button>
                   </div>
                 </div>

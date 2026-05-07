@@ -1,6 +1,6 @@
-import { createCVSchema } from "../models/CVbuilderSchema.js";
 
 
+import {CV} from "../models/CVbuilderSchema.js"
 const createCV = async (req , res) => {
     try {
     const {
@@ -39,7 +39,7 @@ const createCV = async (req , res) => {
 
     // Check if CV already exists for this user (optional)
     if (userId) {
-      const existingCV = await createCVSchema.findOne({ 
+      const existingCV = await Cv.findOne({ 
         user: userId,
         'personalInfo.email': email 
       });
@@ -53,7 +53,7 @@ const createCV = async (req , res) => {
     }
 
     // Create new CV
-    const newCV = await createCVSchema.create({
+    const newCV = await CV.create({
       // Template
       templateId: templateId || 1,
 
@@ -112,7 +112,7 @@ const getUserCVs = async (req, res) => {
   try {
     const { userId } = req.params;
 
-    const cvs = await createCVSchema.find({ user: userId }).sort({ createdAt: -1 });
+    const cvs = await CV.find({ user: userId }).sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,
@@ -135,7 +135,7 @@ const getCVById = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const cv = await createCVSchema.findById(id);
+    const cv = await CV.findById(id);
 
     if (!cv) {
       return res.status(404).json({
@@ -146,7 +146,7 @@ const getCVById = async (req, res) => {
 
     // Increment view count
     cv.viewCount = (cv.viewCount || 0) + 1;
-    await createCVSchema.save();
+    await CV.save();
 
     res.status(200).json({
       success: true,
@@ -169,7 +169,7 @@ const updateCV = async (req, res) => {
     const { id } = req.params;
     const updateData = req.body;
 
-    const updatedCV = await createCVSchema.findByIdAndUpdate(
+    const updatedCV = await CV.findByIdAndUpdate(
       id,
       {
         ...updateData,
@@ -206,7 +206,7 @@ const deleteCV = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const deletedCV = await createCVSchema.findByIdAndDelete(id);
+    const deletedCV = await CV.findByIdAndDelete(id);
 
     if (!deletedCV) {
       return res.status(404).json({
@@ -235,7 +235,7 @@ const trackDownload = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const cv = await createCVSchema.findById(id);
+    const cv = await CV.findById(id);
 
     if (!cv) {
       return res.status(404).json({
@@ -245,7 +245,7 @@ const trackDownload = async (req, res) => {
     }
 
     cv.downloadCount = (cv.downloadCount || 0) + 1;
-    await createCVSchema.save();
+    await CV.save();
 
     res.status(200).json({
       success: true,

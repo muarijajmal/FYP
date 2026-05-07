@@ -15,7 +15,7 @@
 
     .header-badge {
       display: inline-block;
-      background: #1e3a8a;
+      background: #0f172a;
       color: #ffffff;
       padding: 6px 16px;
       border-radius: 50px;
@@ -73,13 +73,13 @@
 
           &:hover {
             background: #f8fafc;
-            color: #1e3a8a;
+            color: #0f172a;
           }
 
           &.active {
-            background: #eff6ff;
-            color: #1e3a8a;
-            box-shadow: inset 4px 0 0 #1e3a8a;
+            background: #0f172a;
+            color: white;
+            box-shadow: inset 4px 0 0 #10b981;
           }
         }
       }
@@ -91,7 +91,7 @@
 
         h2 {
           font-size: 2rem;
-          color: #1e3a8a;
+          color: #10b981;
           margin-bottom: 1.5rem;
           font-weight: 800;
         }
@@ -101,7 +101,7 @@
           color: #475569;
           margin-bottom: 2.5rem;
           font-weight: 600;
-          border-left: 4px solid #1e3a8a;
+          border-left: 4px solid #10b981;
           padding-left: 1rem;
         }
 
@@ -124,7 +124,7 @@
 
             h3 {
               font-size: 1.1rem;
-              color: #1e3a8a;
+              color: #0f172a;
               margin-bottom: 0.5rem;
               font-weight: 700;
             }

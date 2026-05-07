@@ -79,7 +79,7 @@ const HeroSection = () => {
           clickable: true,
           dynamicBullets: true,
         }}
-        navigation={true}
+        // navigation={true}
         modules={[Autoplay, Pagination, Navigation]}
         className="hero-swiper"
       >
