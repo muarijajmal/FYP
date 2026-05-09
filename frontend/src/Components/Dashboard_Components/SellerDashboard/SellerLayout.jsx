@@ -10,6 +10,7 @@ import { SellerDashboard } from "../../../Pages/Dashboards/SellerPages/SellerDas
 import { SellerSidebar } from "./SellerSidebar/SellerSidebar";
 import { SellerPayment } from "../../../Pages/Dashboards/SellerPages/SellerPaymentPage/SellerPayment";
 import { SellerProducts } from "../../../Pages/Dashboards/SellerPages/SellerProductsPage/SellerProducts";
+import { Chat } from "../../../Pages/Dashboards/EmployeePages/ChatPage/Chat";
 
 const SellerLayout = () => {
   const [activePage, setActivePage] = useState("dashboard");
@@ -19,7 +20,7 @@ const SellerLayout = () => {
       case "profile":
         return <SellerProfile />;
       case "sellerchat":
-        return <SellerChat />;
+        return <Chat />;
       case "rating":
         return <SellerRating />;
       case "orders":

@@ -405,6 +405,21 @@
       }
     }
   }
+  .seller_input_error {
+    border-color: #dc2626 !important;
+  }
+
+  .seller_error_message {
+    color: #dc2626;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  .seller_btn_save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 
 /* Animations */

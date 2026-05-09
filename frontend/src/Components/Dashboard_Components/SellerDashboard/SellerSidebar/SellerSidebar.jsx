@@ -41,12 +41,11 @@ const SellerSidebar = ({ setActivePage, activePage }) => {
           <div className="logo-icon">
             <Shield size={32} />
           </div>
-          <div className="logo-text">
+
             <h2>Seller Panel</h2>
-            <p onClick={() => navigate("/markethomepage")}>
-              Household Helping Services
-            </p>
-          </div>
+          <p onClick={() => navigate("/markethomepage")}>
+            Household Helping Services
+          </p>
         </div>
 
         <nav className="sidebar-menu">

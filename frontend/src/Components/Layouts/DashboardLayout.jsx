@@ -24,8 +24,8 @@ const DashboardLayout = () => {
     <>
       <Routes>
         <Route path="/client" element={<ClientDashboard />} />
-        <Route path="/employee/dashboard" element={<EmpLayout />} />
-        <Route path="/seller/dashboard" element={<SellerLayout />} />
+        <Route path="/employee" element={<EmpLayout />} />
+        <Route path="/seller" element={<SellerLayout />} />
         <Route path="/admin" element={<AdminLayout />} />
 
         {/* admin pages */}
