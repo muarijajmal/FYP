@@ -95,7 +95,7 @@
 .category-toolbar-section {
   background: white;
   border-bottom: 1px solid #e2e8f0;
-  position: sticky;
+  /* position: sticky; */
   top: 80px;
   z-index: 100;
   padding: 20px 0;

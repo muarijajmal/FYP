@@ -15,7 +15,7 @@ const App = () => {
       <JobLayout />
       <Services />
       <MarketLayout />
-      <DashboardLayout />
+      <DashboardLayout/>
     </>
   );
 };

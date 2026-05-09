@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "./JobHome.css";
-import { JobNavbar } from "../../Components/Jobportion/JobHomePage_Components/JobNavBar/JobNavbar";
 import { Footer } from "../../Components/Home_Components/Footer/Footer";
 import { JobHero } from "../../Components/Jobportion/JobHomePage_Components/JobHero/JobHero";
 import { TopCategory } from "../../Components/Jobportion/JobHomePage_Components/JobCategory/TopCategory";
@@ -17,29 +16,27 @@ import { PopularLocations } from "../../Components/Jobportion/JobHomePage_Compon
 import { JobAlertSubscription } from "../../Components/Jobportion/JobHomePage_Components/JobAlertSubscription/JobAlertSubscription";
 import { WhyWorkWithUs } from "../../Components/Jobportion/JobHomePage_Components/WhyWorkWithUs/WhyWorkWithUs";
 import { SafetyVerification } from "../../Components/Jobportion/JobHomePage_Components/SafetyVerification/SafetyVerification";
+import { Route, Routes } from "react-router-dom";
+import { MainLayout } from "../../Components/Layouts/Home/MainLayout";
 
 const JobHome = () => {
   return (
     <>
-      <div className="jobhome-container">
-        <JobNavbar />
-        <JobHero />
-        <JobFilterBar />
-        <FeaturedOpportunities />
-        <AllJobsSection />
-        <TopCategory />
-        <BecomeEmployee />
-        <TopCompanies />
-        <SalaryInsights />
-        <JobWorking />
-        <PopularLocations />
-        <JobAlertSubscription />
-        <WhyWorkWithUs />
-        <Testimonials />
-        <BlogPreview />
-        <SafetyVerification />
-        <Footer />
-      </div>
+      <JobHero />
+      <JobFilterBar />
+      <FeaturedOpportunities />
+      <AllJobsSection />
+      <TopCategory />
+      <BecomeEmployee />
+      <TopCompanies />
+      <SalaryInsights />
+      <JobWorking />
+      <PopularLocations />
+      <JobAlertSubscription />
+      <WhyWorkWithUs />
+      <Testimonials />
+      <BlogPreview />
+      <SafetyVerification />
     </>
   );
 };

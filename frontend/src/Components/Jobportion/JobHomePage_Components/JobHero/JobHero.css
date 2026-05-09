@@ -1,6 +1,6 @@
 .job-hero {
   position: relative;
-  min-height: 800px;
+  min-height: 600px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -32,7 +32,7 @@
   }
 
   .hero-container {
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
     width: 100%;
     padding: 0 2rem;
@@ -56,7 +56,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 2rem;
+      margin-bottom: 1rem;
     }
 
     .hero-title {
