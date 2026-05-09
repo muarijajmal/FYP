@@ -1,6 +1,5 @@
 // backend/models/subcomponents/SignupSchema.js
 import mongoose from "mongoose";
-
 // Define the signup schema based on your frontend validation
 const signupSchema = new mongoose.Schema(
   {

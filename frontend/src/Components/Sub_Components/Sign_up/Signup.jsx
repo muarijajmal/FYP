@@ -124,7 +124,7 @@ const Signup = () => {
             navigate("/seller/dashboard");
             break;
           case "client":
-            navigate("/client/dashboard");
+            navigate("/client");
             break;
           case "employee":
             navigate("/employee/dashboard");

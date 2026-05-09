@@ -27,7 +27,7 @@ const JobLayout = () => {
           <Route path="/dashboard/seller" element={<SellerLayout />} />
         </Route>
 
-        {/* <Route path="*" element={<Error404 />} /> */}
+        <Route path="*" element={<Error404 />} />
       </Routes>
     </>
   );

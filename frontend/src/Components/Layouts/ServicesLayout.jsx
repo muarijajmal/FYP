@@ -27,14 +27,10 @@ const Services = () => {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/services" element={<ServicesPage />} />
-
-           
            {/* cleaning routes */}
-
           <Route path="/cleaningpage" element={<CleaningPage />} />
           <Route path="/providerProfile" element={<ProviderProfile />} />
           <Route path="/cleaning-service" element={<CleaningServices />} />
-
           <Route path="/cleaning/service/:serviceId" element={<ServiceDetailPage />} />
           <Route
             path="/cleaning/category/:categoryId"
