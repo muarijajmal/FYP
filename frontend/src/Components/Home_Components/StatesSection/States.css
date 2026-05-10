@@ -1,5 +1,5 @@
 .stats-section {
-  padding: 80px 0;
+  padding: 40px 0;
   background-color: #10b981;
   color: #ffffff;
 
@@ -29,6 +29,7 @@
     }
 
     .stat-label {
+      color: #ffffff;
       text-transform: uppercase;
       font-size: 0.75rem;
       font-weight: 800;

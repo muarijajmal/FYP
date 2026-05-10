@@ -42,10 +42,8 @@ const SellerSidebar = ({ setActivePage, activePage }) => {
             <Shield size={32} />
           </div>
 
-            <h2>Seller Panel</h2>
-          <p onClick={() => navigate("/markethomepage")}>
-            Household Helping Services
-          </p>
+          <h2> EliteHome</h2>
+          <p onClick={() => navigate("/markethomepage")}>Seller Panel</p>
         </div>
 
         <nav className="sidebar-menu">

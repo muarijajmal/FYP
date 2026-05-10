@@ -11,8 +11,10 @@ import {
   AlertCircle,
 } from "lucide-react";
 import "./SellerDashboard.css";
+import { useNavigate } from "react-router-dom";
 
 const SellerDashboard = () => {
+  const navigate = useNavigate();
   const stats = [
     {
       label: "Total Sales",
@@ -93,10 +95,9 @@ const SellerDashboard = () => {
   ];
 
   // Placeholder functionality
-  const handleViewAllProducts = () =>
-    alert("View all products - Navigate to products page");
-  const handleViewAllOrders = () =>
-    alert("View all orders - Navigate to orders page");
+  const handleViewAllProducts = () => navigate("/sellerProducts");
+
+  const handleViewAllOrders = () => navigate("/sellerOrders");
   const handleViewProduct = (product) => alert(`View product: ${product.name}`);
   const handleEditProduct = (product) => alert(`Edit product: ${product.name}`);
   const handleDeleteProduct = (product) =>

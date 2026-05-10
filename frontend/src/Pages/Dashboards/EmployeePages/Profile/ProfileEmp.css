@@ -1,23 +1,14 @@
 .profile-page {
-  width: 100%;
+  max-width: 80%;
   background: #f4f6f9;
   min-height: 100vh;
   padding-bottom: 40px;
 
-  /* ================= Cover ================= */
-  .profile-cover {
-    height: 200px;
-    background: linear-gradient(135deg, #1e293b, #334155);
-    position: relative;
-    border-radius: 10px;
-  }
-
-  /* ================= Header ================= */
+   /* ================= Header ================= */
   .profile-header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: -75px;
     text-align: center;
     position: relative;
 
@@ -245,3 +236,43 @@
     }
   }
 }
+/* Error styles */
+.error-input {
+  border: 2px solid #ef4444 !important;
+  background-color: #fef2f2 !important;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+}
+
+/* Action buttons */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.cancel-btn {
+  background-color: #6b7280;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.cancel-btn:hover {
+  background-color: #4b5563;
+}
+
+.update-profile-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+

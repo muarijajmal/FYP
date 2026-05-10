@@ -1,76 +1,21 @@
 .employee-dashboard {
-  width: 100%;
+  max-width: 80%;
   background: #f4f6f9;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  padding: 20px;
-
-  .dashboard-topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-
-    .welcome-section {
-      h2 {
-        font-size: 1.5rem;
-        color: #1e293b;
-
-        span {
-          color: #2563eb;
-        }
-      }
-
-      p {
-        font-size: 14px;
-        color: #555;
-        margin-top: 5px;
-      }
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-
-      .notification-icon {
-        font-size: 22px;
-        cursor: pointer;
-        color: #555;
-        transition: color 0.3s;
-        display: flex;
-        align-items: center;
-
-        &:hover {
-          color: #2563eb;
-        }
-      }
-
-      .profile-pic {
-        img {
-          width: 40px;
-          height: 40px;
-          border-radius: 50%;
-          object-fit: cover;
-          border: 2px solid #e2e8f0;
-        }
-      }
-    }
-  }
-
+  min-height: 60vh;
+  
   .stats-section {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
+    background: none;
+    grid-template-columns: repeat(4, 1fr);
+    
 
     .stat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       background: white;
-      padding: 20px;
+      padding: 10px;
       border-radius: 10px;
       text-align: center;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
@@ -87,12 +32,8 @@
       .stat-icon-green,
       .stat-icon-purple,
       .stat-icon-orange {
-        width: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 10px 50px;
-        border-radius: 50%;
+      
+        border-radius: 5px;
       }
 
       .stat-icon-blue {
@@ -117,7 +58,6 @@
 
       h3 {
         font-size: 15px;
-        margin-bottom: 10px;
         color: #555;
         font-weight: 500;
       }
@@ -519,15 +459,15 @@
 }
 
 /* Media Queries */
-/* @media (max-width: 1200px) {
+@media (max-width: 768px) {
   .employee-dashboard {
     .stats-section {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .two-columns {
+    /* .two-columns {
       grid-template-columns: 1fr;
-    }
+    } */
 
     .today-schedule {
       .schedule-list {
@@ -539,25 +479,15 @@
       }
     }
   }
-} */
+}
 
 @media (max-width: 768px) {
   .employee-dashboard {
     padding: 15px;
     gap: 15px;
 
-    .dashboard-topbar {
-      flex-direction: column;
-      gap: 15px;
-      text-align: center;
-
-      .topbar-actions {
-        justify-content: center;
-      }
-    }
-
-    .stats-section {
-      grid-template-columns: 1fr;
+      .stats-section {
+      grid-template-columns: 1fr 1fr;
       gap: 15px;
     }
 

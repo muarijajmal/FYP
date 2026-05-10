@@ -21,40 +21,36 @@ const SellerOrders = () => {
   const orders = [
     {
       id: "#ORD-1234",
-      customer: "Sarah Johnson",
       product: "Handmade Ceramic Vase",
       quantity: 1,
-      amount: "$45.00",
+      amount: "PKR45.00",
       status: "Delivered",
       date: "Feb 28, 2026",
       address: "123 Oak Street, NY",
     },
     {
       id: "#ORD-1235",
-      customer: "Mike Chen",
       product: "Organic Honey Set",
       quantity: 2,
-      amount: "$56.00",
+      amount: "PKR56.00",
       status: "Processing",
       date: "March 1, 2026",
       address: "456 Maple Ave, LA",
     },
     {
       id: "#ORD-1236",
-      customer: "Emma Wilson",
       product: "Watercolor Art Print",
       quantity: 1,
-      amount: "$35.00",
+      amount: "PKR35.00",
       status: "Shipped",
       date: "Feb 29, 2026",
       address: "789 Pine Rd, Chicago",
     },
     {
       id: "#ORD-1237",
-      customer: "David Brown",
       product: "Natural Soap Collection",
       quantity: 3,
-      amount: "$66.00",
+      amount: "PKR66.00",
       status: "Pending",
       date: "March 1, 2026",
       address: "321 Elm St, Houston",
@@ -167,7 +163,7 @@ const SellerOrders = () => {
                   <thead>
                     <tr>
                       <th>Order ID</th>
-                      <th>Customer</th>
+                      <th>Location</th>
                       <th>Product</th>
                       <th>Quantity</th>
                       <th>Amount</th>
@@ -193,9 +189,6 @@ const SellerOrders = () => {
                           <td className="seller_order_id">{order.id}</td>
                           <td>
                             <div>
-                              <p className="seller_customer_name">
-                                {order.customer}
-                              </p>
                               <div className="seller_customer_address">
                                 <MapPin size={12} />
                                 <span>{order.address}</span>

@@ -38,7 +38,7 @@
   text-decoration: none;
 }
 
-.logo-box {
+.navbar-logo .logo-box {
   width: 44px;
   height: 44px;
   background: var(--navy);

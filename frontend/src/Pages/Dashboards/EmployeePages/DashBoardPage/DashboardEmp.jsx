@@ -15,6 +15,7 @@ import {
   Briefcase,
   MapPin,
   Award,
+  X,
 } from "lucide-react";
 import "./DashboardEmp.css";
 
@@ -103,33 +104,18 @@ const DashboardEmp = () => {
   return (
     <main className="employee-dashboard">
       {/* Top Bar */}
-      <header className="dashboard-topbar">
-        <div className="welcome-section">
-          <h2>
-            Welcome, <span>Muarij Ajmal</span>
-          </h2>
-          <p>Here is your daily overview</p>
-        </div>
-
-        <div className="topbar-actions">
-          <div className="notification-icon">
-            <Bell size={22} />
-          </div>
-          <div className="profile-pic">
-            <img src="/serviesphoto/male1.jpg" alt="profile" />
-          </div>
-        </div>
-      </header>
 
       {/* Stats Cards */}
       <section className="stats-section">
         {stats.map((stat) => (
           <div key={stat.label} className="stat-card">
-            <div className={`icon stat-icon-${stat.color}`}>
+            <div className={`stat-icon-${stat.color}`}>
               <stat.icon size={24} />
             </div>
-            <h3>{stat.label}</h3>
-            <div className="stat-number">{stat.value}</div>
+            <div>
+              <h3>{stat.label}</h3>
+              <div className="stat-number">{stat.value}</div>
+            </div>
           </div>
         ))}
       </section>

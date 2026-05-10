@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Globe,
   Award,
+  Home,
 } from "lucide-react";
 
 const Footer = () => {
@@ -21,8 +22,9 @@ const Footer = () => {
           {/* Brand Info */}
           <div className="brand-column">
             <div className="footer-logo">
-              <Sparkles size={32} className="text-emerald-500" />
-              <span>EliteHome</span>
+              <Home size={32} className="text-emerald-500" />
+              <span>Elite</span>
+              <span className="accent">Home</span>
             </div>
             <p className="brand-description">
               The premier national ecosystem for professional sanitation,

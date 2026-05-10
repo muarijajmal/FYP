@@ -36,12 +36,9 @@ const EmpLayout = () => {
 
   return (
     <>
-      <div className="emplayout-container">
-        <div className="emp-sidebar">
-          <EmpSideBar setActivePage={setActivePage} />
-        </div>
-        <div className="emp-content">{renderPage()}</div>
-      </div>
+      <EmpSideBar activePage={activePage} setActivePage={setActivePage}>
+        {renderPage()}
+      </EmpSideBar>
     </>
   );
 };

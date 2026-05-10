@@ -14,13 +14,14 @@ import { UserManagement } from "../../../../Pages/Dashboards/AdminPages/UserMana
 import { AdminSettings } from "../../../../Pages/Dashboards/AdminPages/AdminSettings";
 import { AdminLayout } from "../../AdminLayout/AdminLayout";
 import { act } from "react";
+import { AdminServices } from "../../../../Pages/Dashboards/AdminPages/AdminServices/AdminServices";
 
 const AdminDashboardSetup = () => {
   const [activePage, setActivePage] = useState("overview");
 
   const renderPage = () => {
     switch (activePage) {
-      case "services":
+      case "dashboard":
         return <AdminOverview />;
       case "maidhiring":
         return <MaidHiringManagement />;
@@ -44,6 +45,8 @@ const AdminDashboardSetup = () => {
         return <CandidateHiring />;
       case "users":
         return <UserManagement />;
+      case "services":
+        return <AdminServices />;
       case "settings":
         return <AdminSettings />;
 

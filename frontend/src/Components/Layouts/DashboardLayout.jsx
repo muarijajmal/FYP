@@ -18,22 +18,28 @@ import { CandidateHiring } from "../../Pages/Dashboards/AdminPages/CandidateHiri
 import { UserManagement } from "../../Pages/Dashboards/AdminPages/UserManagement";
 import { AdminSettings } from "../../Pages/Dashboards/AdminPages/AdminSettings";
 import { AdminDashboardSetup } from "../Dashboard_Components/AdminDashboard/AdminDashboardSetup/AdminDashboardSetup";
+import { SellerOrders } from "../../Pages/Dashboards/SellerPages/SellerOrdersPage/SellerOrders";
+import { SellerProducts } from "../../Pages/Dashboards/SellerPages/SellerProductsPage/SellerProducts";
 
 const DashboardLayout = () => {
   return (
     <>
       <Routes>
         <Route path="/client" element={<ClientDashboard />} />
+        
         <Route path="/employee" element={<EmpLayout />} />
+
+        {/* seller pages */}
         <Route path="/seller" element={<SellerLayout />} />
-        <Route path="/admin" element={<AdminLayout />} />
+        <Route path="/sellerOrders" element={<SellerOrders />} />
+        <Route path="/sellerProducts" element={<SellerProducts />} />
 
         {/* admin pages */}
+        <Route path="/admin" element={<AdminDashboardSetup />} />
         <Route path="/dashboard" element={<AdminOverview />} />
         <Route path="/maid-hiring" element={<MaidHiringManagement />} />
         <Route path="/jobsetup" element={<JobManagementAdmin />} />
         <Route path="/settings" element={<AdminSettings />} />
-        <Route path="/admin" element={<AdminDashboardSetup />} />
         <Route path="/users" element={<UserManagement />} />
         <Route path="/candidates" element={<CandidateHiring />} />
         <Route path="/payments" element={<Payments />} />
