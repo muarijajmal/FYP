@@ -20,6 +20,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import axios from "axios";
 import { backend_Url } from "../../../../Config";
+import { useAuth } from "../../../Pages/Contexts/AuthContext";
 
 // Zod validation schema
 const signupSchema = z
@@ -43,6 +44,7 @@ const signupSchema = z
 
 const Signup = () => {
   const navigate = useNavigate();
+  const { signup } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [resumeFile, setResumeFile] = useState(null);
@@ -112,30 +114,27 @@ const Signup = () => {
         // ...(data.role === "admin" && { secureCode: data.secureCode }),
       };
 
-      const res = await axios.post(`${backend_Url}/api/signup`, payload);
+      const user = await signup(payload);
 
-      console.log("data for backend", payload);
-
-      console.log("Signup Success:", res.data);
-
-      if (res.data.success) {
+      console.log("data for backend", user);
+      setTimeout(() => {
         switch (data.role) {
           case "seller":
-            navigate("/seller/dashboard");
+            navigate("/dashboard/seller");
             break;
           case "client":
-            navigate("/client");
+            navigate("/dashboard/client");
             break;
           case "employee":
-            navigate("/employee/dashboard");
+            navigate("/dashboard/employee");
             break;
           case "candidate":
-            navigate("/jobs");
+            navigate("/dashboard/jobs");
             break;
           default:
             navigate("/");
         }
-      }
+      }, 1000);
     } catch (error) {
       console.error("Signup Error:", error.response?.data || error.message);
     }

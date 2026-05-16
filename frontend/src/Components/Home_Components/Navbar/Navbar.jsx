@@ -19,8 +19,11 @@ import {
   ScrollText,
   Info,
   PhoneCall,
+  LogOut,
+  User,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../Pages/Contexts/AuthContext";
 // import { useCart } from "../../../Pages/Contexts/CartContext";
 
 const Navbar = () => {
@@ -30,9 +33,36 @@ const Navbar = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
+
+  // ✅ AuthContext se values lo
+  const { isAuthenticated, user, logout } = useAuth();
+
   // const { cartCount } = useCart();
 
   const isActive = (path) => location.pathname === path;
+
+  // ✅ Logout handler
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
+  // ✅ Dashboard path based on user role
+  const getDashboardPath = () => {
+    if (!user) return "/login";
+    switch (user.role) {
+      case "seller":
+        return "/dashboard/seller";
+      case "client":
+        return "/dashboard/client";
+      case "employee":
+        return "/dashboard/employee";
+      case "admin":
+        return "/dashboard/admin";
+      default:
+        return "/dashboard";
+    }
+  };
 
   return (
     <header className="navbar elite-nav">
@@ -56,14 +86,14 @@ const Navbar = () => {
           </Link>
           <Link
             className={`nav-link ${isActive("/jobs") ? "active" : ""}`}
-            to="/jobs"
+            to="/jobs/jobs"
           >
             <Briefcase size={16} />
             Jobs
           </Link>
           <Link
             className={`nav-link ${isActive("/marketplace") ? "active" : ""}`}
-            to="/markethomepage"
+            to="/market/markethomepage"
           >
             <ShoppingBag size={16} />
             Marketplace
@@ -77,7 +107,7 @@ const Navbar = () => {
           >
             <button
               className={`nav-link dropdown-trigger ${servicesOpen ? "open" : ""}`}
-              onClick={() => navigate("/services")}
+              onClick={() => navigate("/services/services")}
             >
               <BrushCleaning size={16} />
               Services{" "}
@@ -85,10 +115,10 @@ const Navbar = () => {
             </button>
             {servicesOpen && (
               <div className="dropdown-menu">
-                <Link to="/cleaningPage" className="dropdown-item">
+                <Link to="/services/cleaningPage" className="dropdown-item">
                   <BrushCleaning size={16} /> Cleaning Services
                 </Link>
-                <Link to="/fumigationPage" className="dropdown-item">
+                <Link to="/services/fumigationPage" className="dropdown-item">
                   <SprayCan size={16} /> Fumigation Services
                 </Link>
               </div>
@@ -110,41 +140,64 @@ const Navbar = () => {
             </button>
             {careerOpen && (
               <div className="dropdown-menu career-wide">
-                <Link to="/cvbuilder" className="dropdown-item">
+                <Link to="/pages/cvbuilder" className="dropdown-item">
                   <PenTool size={16} /> CV Builder
                 </Link>
-                <Link to="/interview-prep" className="dropdown-item">
+                <Link to="/pages/interview-prep" className="dropdown-item">
                   <BookOpen size={16} /> Training
                 </Link>
-                <Link to="/blogs" className="dropdown-item">
+                <Link to="/pages/blogs" className="dropdown-item">
                   <Newspaper size={16} /> Blog
                 </Link>
-                <Link to="/terms" className="dropdown-item">
+                <Link to="/pages/terms" className="dropdown-item">
                   <ScrollText size={16} /> Terms & Conditions
                 </Link>
-                <Link to="/about" className="dropdown-item">
+                <Link to="/pages/about" className="dropdown-item">
                   <Info size={16} /> About Us
                 </Link>
-                <Link to="/contact" className="dropdown-item">
+                <Link to="/pages/contact" className="dropdown-item">
                   <PhoneCall size={16} /> Contact Us
                 </Link>
               </div>
             )}
           </div>
 
-          {/* Auth Buttons */}
-          <div className="auth-actions">
-            <Link className="nav-cart-btn" to="/marketplace/cart">
-              <ShoppingCart size={20} />
-              {/* {cartCount > 0 && <span className="cart-badge">{cartCount}</span>} */}
-            </Link>
-            <Link className="nav-auth" to="/login">
-              Log In
-            </Link>
-            <Link className="nav-signup" to="/signup">
-              Sign Up
-            </Link>
-          </div>
+          {/* ✅ DYNAMIC AUTH BUTTONS - DESKTOP */}
+          {isAuthenticated ? (
+            // User logged in hai
+            <div className="auth-actions">
+              <Link className="nav-cart-btn" to="/market/marketplace/cart">
+                <ShoppingCart size={20} />
+                {/* {cartCount > 0 && <span className="cart-badge">{cartCount}</span>} */}
+              </Link>
+
+              {/* Dashboard Link */}
+              <Link className="nav-auth" to={getDashboardPath()}>
+                <User size={16} />
+                {user?.fullName?.split(" ")[0] || "Dashboard"}
+              </Link>
+
+              {/* Logout Button */}
+              <button className="nav-signup logout-btn" onClick={handleLogout}>
+                <LogOut size={16} />
+                Logout
+              </button>
+            </div>
+          ) : (
+            // User logged in nahi hai
+            <div className="auth-actions">
+              <Link className="nav-cart-btn" to="/market/marketplace/cart">
+                <ShoppingCart size={20} />
+                {/* {cartCount > 0 && <span className="cart-badge">{cartCount}</span>} */}
+              </Link>
+              <Link className="nav-auth" to="/login">
+                Log In
+              </Link>
+              <Link className="nav-signup" to="/signup">
+                Sign Up
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -156,7 +209,7 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* ✅ Mobile Menu (Updated) */}
       {mobileOpen && (
         <div className="mobile-overlay">
           <div className="mobile-menu">
@@ -169,14 +222,14 @@ const Navbar = () => {
             </Link>
             <Link
               className={`mobile-link ${isActive("/jobs") ? "active" : ""}`}
-              to="/jobs"
+              to="/jobs/jobs"
               onClick={() => setMobileOpen(false)}
             >
               <Briefcase size={20} /> Jobs
             </Link>
             <Link
               className={`mobile-link ${isActive("/marketplace") ? "active" : ""}`}
-              to="/markethomepage"
+              to="/market/markethomepage"
               onClick={() => setMobileOpen(false)}
             >
               <ShoppingBag size={20} /> Marketplace
@@ -198,14 +251,14 @@ const Navbar = () => {
                 <div className="mobile-dropdown">
                   <Link
                     className="mobile-sub-link"
-                    to="/cleaningPage"
+                    to="/services/cleaningPage"
                     onClick={() => setMobileOpen(false)}
                   >
                     <BrushCleaning size={16} /> Cleaning Services
                   </Link>
                   <Link
                     className="mobile-sub-link"
-                    to="/fumigationPage"
+                    to="/services/fumigationPage"
                     onClick={() => setMobileOpen(false)}
                   >
                     <SprayCan size={16} /> Fumigation Services
@@ -227,28 +280,28 @@ const Navbar = () => {
                 <div className="mobile-dropdown">
                   <Link
                     className="mobile-sub-link"
-                    to="/cvbuilder"
+                    to="/pages/cvbuilder"
                     onClick={() => setMobileOpen(false)}
                   >
                     <PenTool size={16} /> CV Builder
                   </Link>
                   <Link
                     className="mobile-sub-link"
-                    to="/interview-prep"
+                    to="/pages/interview-prep"
                     onClick={() => setMobileOpen(false)}
                   >
                     <BookOpen size={16} /> Training
                   </Link>
                   <Link
                     className="mobile-sub-link"
-                    to="/blogs"
+                    to="/pages/blogs"
                     onClick={() => setMobileOpen(false)}
                   >
                     <Newspaper size={16} /> Blog
                   </Link>
                   <Link
                     className="mobile-sub-link"
-                    to="/about"
+                    to="/pages/about"
                     onClick={() => setMobileOpen(false)}
                   >
                     <Info size={16} /> About Us
@@ -257,23 +310,44 @@ const Navbar = () => {
               )}
             </div>
 
-            {/* Auth Buttons */}
-            <div className="mobile-auth">
-              <Link
-                className="mobile-link login"
-                to="/login"
-                onClick={() => setMobileOpen(false)}
-              >
-                Log In
-              </Link>
-              <Link
-                className="mobile-link signup"
-                to="/signup"
-                onClick={() => setMobileOpen(false)}
-              >
-                Sign Up
-              </Link>
-            </div>
+            {/* ✅ DYNAMIC AUTH BUTTONS - MOBILE */}
+            {isAuthenticated ? (
+              <div className="mobile-auth">
+                <Link
+                  className="mobile-link"
+                  to={getDashboardPath()}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <User size={20} /> {user?.fullName || "Dashboard"}
+                </Link>
+                <button
+                  className="mobile-link logout"
+                  onClick={() => {
+                    handleLogout();
+                    setMobileOpen(false);
+                  }}
+                >
+                  <LogOut size={20} /> Logout
+                </button>
+              </div>
+            ) : (
+              <div className="mobile-auth">
+                <Link
+                  className="mobile-link login"
+                  to="/login"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Log In
+                </Link>
+                <Link
+                  className="mobile-link signup"
+                  to="/signup"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Sign Up
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}

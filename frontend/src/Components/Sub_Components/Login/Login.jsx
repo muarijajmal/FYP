@@ -8,6 +8,7 @@ import {
   Sparkles,
   ShieldCheck,
   ArrowRight,
+  Home,
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +16,7 @@ import { z } from "zod";
 import axios from "axios";
 import { backend_Url } from "../../../../Config";
 import { toast } from "react-toastify";
+import { useAuth } from "../../../Pages/Contexts/AuthContext";
 
 // Zod validation schema
 const loginSchema = z.object({
@@ -26,8 +28,9 @@ const loginSchema = z.object({
 
 const Login = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
-
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const {
     register,
     handleSubmit,
@@ -50,30 +53,40 @@ const Login = () => {
     { value: "seller", label: "Seller" },
     { value: "employee", label: "Employee" },
     { value: "candidate", label: "Candidate" },
+    { value: "admin", label: "Admin" },
   ];
 
   const onSubmit = async (data) => {
+    setIsSubmitting(true);
     try {
-      const res = await axios.post(`${backend_Url}/api/login`, data);
       console.log("data for backend", data);
 
-      if (res.data.success) {
-        switch (data.role) {
-          case "seller":
-            navigate("/seller/dashboard");
-            break;
-          case "client":
-            navigate("/client");
-            break;
-          case "employee":
-            navigate("/employee/dashboard");
-            break;
-          case "candidate":
-            navigate("/jobs");
-            break;
-          default:
-            navigate("/");
-        }
+      const user = await login({
+        email: data.email,
+        password: data.password,
+        role: data.role,
+      });
+
+      console.log("Login successful, user:", user);
+
+      switch (data.role) {
+        case "seller":
+          navigate("/dashboard/seller");
+          break;
+        case "client":
+          navigate("/dashboard/client");
+          break;
+        case "employee":
+          navigate("/dashboard/employee");
+          break;
+        case "candidate":
+          navigate("/jobs");
+          break;
+        case "admin":
+          navigate("/dashboard/admin");
+          break;
+        default:
+          navigate("/");
       }
     } catch (error) {
       toast.error(" Unauthorized login! Redirecting...", {
@@ -95,7 +108,7 @@ const Login = () => {
         <div className="visual-background"></div>
         <div className="visual-content">
           <header className="brand-intro">
-            <Sparkles size={48} className="text-emerald-400" />
+            <Home size={48} className="text-emerald-400" />
             <div className="logo-text-auth">
               <span>Elite</span>
               <span className="accent">Home</span>
@@ -137,7 +150,7 @@ const Login = () => {
       <section className="login-interface">
         <div className="login-container">
           <header className="interface-header">
-            <h2>Institutional Login</h2>
+            <h2>Login</h2>
             <p>Authenticated access for registered members</p>
           </header>
 
@@ -212,7 +225,11 @@ const Login = () => {
             </div>
 
             {/* SUBMIT */}
-            <button type="submit" className="login-action-btn">
+            <button
+              type="submit"
+              className="login-action-btn"
+              disabled={isSubmitting}
+            >
               <LogIn size={20} />
               Verify Credentials
             </button>
@@ -222,7 +239,7 @@ const Login = () => {
           <footer className="interface-footer">
             <p>
               New to the Network?
-              <Link to="/signup"> Initialize Membership</Link>
+              <Link to="/signup"> SignUp</Link>
             </p>
 
             <Link to="/" className="back-link">

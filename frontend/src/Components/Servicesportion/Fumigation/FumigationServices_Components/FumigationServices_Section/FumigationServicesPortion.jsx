@@ -11,7 +11,7 @@ const FumigationServicesPortion = () => {
       description: "Professional cockroach elimination and prevention services",
       price: "PKR 2,500",
       image: "cockroach",
-      detailPath: "/fumigation/cockroachcontrol",
+      detailPath: "/services/fumigation/cockroachcontrol",
     },
     {
       id: 2,
@@ -19,7 +19,7 @@ const FumigationServicesPortion = () => {
       description: "Effective ant colony elimination and barrier treatments",
       price: "PKR 2,000",
       image: "ants",
-      detailPath: "/fumigation/ant-control",
+      detailPath: "/services/fumigation/ant-control",
     },
     {
       id: 3,
@@ -27,7 +27,7 @@ const FumigationServicesPortion = () => {
       description: "Complete mosquito control for indoor and outdoor areas",
       price: "PKR 3,000",
       image: "mosquito",
-      detailPath: "/fumigation/mosquito-control",
+      detailPath: "/services/fumigation/mosquito-control",
     },
     {
       id: 4,
@@ -35,7 +35,7 @@ const FumigationServicesPortion = () => {
       description: "Safe and humane rodent removal and prevention",
       price: "PKR 4,000",
       image: "rodent",
-      detailPath: "/fumigation/rodentcontrol",
+      detailPath: "/services/fumigation/rodentcontrol",
     },
     {
       id: 5,
@@ -43,7 +43,7 @@ const FumigationServicesPortion = () => {
       description: "Advanced termite detection and elimination services",
       price: "PKR 5,500",
       image: "termites",
-      detailPath: "/fumigation/termitetreatment",
+      detailPath: "/services/fumigation/termitetreatment",
     },
     {
       id: 6,
@@ -51,7 +51,7 @@ const FumigationServicesPortion = () => {
       description: "Comprehensive bed bug extermination and prevention",
       price: "PKR 4,500",
       image: "bed-bugs",
-      detailPath: "/fumigation/bed-bug-treatment",
+      detailPath: "/services/fumigation/bed-bug-treatment",
     },
     {
       id: 7,
@@ -59,7 +59,7 @@ const FumigationServicesPortion = () => {
       description: "Safe bee and wasp nest removal by certified experts",
       price: "PKR 3,500",
       image: "bees",
-      detailPath: "/fumigation/bee-wasp-removal",
+      detailPath: "/services/fumigation/bee-wasp-removal",
     },
     {
       id: 8,
@@ -67,7 +67,7 @@ const FumigationServicesPortion = () => {
       description: "Large-scale fumigation for commercial properties",
       price: "PKR 15,000",
       image: "commercial",
-      detailPath: "/fumigation/commercial-fumigation",
+      detailPath: "/services/fumigation/commercial-fumigation",
     },
   ];
   return (
@@ -110,7 +110,7 @@ const FumigationServicesPortion = () => {
                     <Link to={service.detailPath} className="btn-details">
                       Protocol <ArrowRight size={14} />
                     </Link>
-                    <Link to="/fumigation/booking" className="btn-book">
+                    <Link to="/services/fumigation/booking" className="btn-book">
                       Book Now
                     </Link>
                   </div>

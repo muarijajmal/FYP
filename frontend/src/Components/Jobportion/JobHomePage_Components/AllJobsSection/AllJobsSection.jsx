@@ -90,7 +90,7 @@ const AllJobsSection = () => {
           ))}
         </div>
 
-        <div className="alljob-btn" onClick={() => navigate("/jobcategories")}>
+        <div className="alljob-btn" onClick={() => navigate("/jobs/jobcategories")}>
           <button>Checkout all jobs</button>
         </div>
       </div>

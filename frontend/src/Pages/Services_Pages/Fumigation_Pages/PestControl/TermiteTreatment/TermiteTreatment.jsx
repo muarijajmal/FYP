@@ -94,7 +94,7 @@ const TermiteTreatment = () => {
   const navigate = useNavigate()
 
   const handleBookService = () => {
-   navigate("/fumigation/booking")
+   navigate("/services/fumigation/booking")
   };
   return (
     <>

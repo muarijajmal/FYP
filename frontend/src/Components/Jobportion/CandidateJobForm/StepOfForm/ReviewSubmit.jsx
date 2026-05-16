@@ -26,7 +26,7 @@ const ReviewSubmit = ({ prevStep, loading }) => {
       </header>
 
       {/* PERSONAL INFORMATION */}
-      <article className="review-section">
+      <article className="review-grid">
         <h3>Personal Information</h3>
         <p>
           <strong>Full Name:</strong> {formData.fullName}

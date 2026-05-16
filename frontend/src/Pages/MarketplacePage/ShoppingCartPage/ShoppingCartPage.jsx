@@ -61,7 +61,7 @@ const ShoppingCartPage = () => {
     <div className="cart-page">
       <section className="cart-header">
         <div className="cart-container">
-          <Link to="/markethomepage" className="back-link">
+          <Link to="/market/markethomepage" className="back-link">
             <ArrowLeft size={18} />
             <span>Continue Shopping</span>
           </Link>
@@ -209,7 +209,7 @@ const ShoppingCartPage = () => {
                     </div>
                   )}
 
-                  <Link to="/marketplace/checkout" className="checkout-action">
+                  <Link to="/market/marketplace/checkout" className="checkout-action">
                     Proceed to Payment
                     <ArrowRight size={20} />
                   </Link>
@@ -236,7 +236,7 @@ const ShoppingCartPage = () => {
                 Explore our artisan collections and add masterpieces to your
                 cart.
               </p>
-              <Link to="/markethomepage" className="browse-link">
+              <Link to="/market/markethomepage" className="browse-link">
                 Start Hunting
               </Link>
             </div>

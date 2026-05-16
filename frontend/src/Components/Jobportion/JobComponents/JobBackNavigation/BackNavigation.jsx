@@ -8,7 +8,7 @@ const BackNavigation = () => {
 
   return (
     <div className="back-nav-container">
-      <button onClick={() => navigate("/jobs")} className="back-btn">
+      <button onClick={() => navigate("/jobs/jobs")} className="back-btn">
         <ChevronLeft size={20} />
         <span>Return to Jobs </span>
       </button>

@@ -169,8 +169,8 @@ const CleaningBookingFlow = () => {
     <main className="elite-booking-system">
       <div className="container">
         <header className="booking-status-bar">
-          <Link to="/cleaningPage" className="exit-btn">
-            <ArrowLeft size={16} /> Exit Protocol
+          <Link to="/services/cleaningPage" className="exit-btn">
+            <ArrowLeft size={16} /> Leave this process
           </Link>
           <div className="system-identity">
             <ShieldCheck size={20} className="text-emerald" />
@@ -494,8 +494,8 @@ const SuccessValidationStep = ({ watchAll, currentServicePrice }) => (
     <div className="success-icon">
       <CheckCircle size={60} />
     </div>
-    <h1>Protocol Synchronized</h1>
-    <p>Your environmental maintenance dossier has been verified.</p>
+    <h1>Booking Confirmed</h1>
+    <p>Your environmental maintenance  has been verified.</p>
     <div className="dossier-receipt">
       <div className="receipt-line">
         <span>Ref ID:</span>{" "}
@@ -522,8 +522,8 @@ const SuccessValidationStep = ({ watchAll, currentServicePrice }) => (
         </strong>
       </div>
     </div>
-    <Link to="/cleaningPage" className="return-home">
-      Back to Central Command
+    <Link to="/services/cleaningPage" className="return-home">
+      Back to Services
     </Link>
   </div>
 );

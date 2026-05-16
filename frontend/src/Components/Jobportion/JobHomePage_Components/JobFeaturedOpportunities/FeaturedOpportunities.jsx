@@ -69,7 +69,7 @@ const FeaturedOpportunities = () => {
             <p>Curated positions from certified EliteHome partners.</p>
           </div>
 
-          <Link to="/jobs/search" className="view-all-link">
+          <Link to="/jobs/jobs/search" className="view-all-link">
             Explore All Openings <ChevronRight size={18} />
           </Link>
         </header>

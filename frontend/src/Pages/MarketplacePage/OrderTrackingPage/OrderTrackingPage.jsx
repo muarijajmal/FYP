@@ -61,7 +61,7 @@ const OrderTrackingPage = () => {
     <div className="tracking-page">
       <section className="tracking-header">
         <div className="tracking-container">
-          <Link to="/markethomepage" className="back-link">
+          <Link to="/market/markethomepage" className="back-link">
             <Home size={18} />
             <span>Market Overview</span>
           </Link>
@@ -156,7 +156,7 @@ const OrderTrackingPage = () => {
           </div>
 
           <div className="tracking-footer">
-            <Link to="/markethomepage" className="shop-more">
+            <Link to="/market/markethomepage" className="shop-more">
               Continue Hunting for Treasures
             </Link>
           </div>

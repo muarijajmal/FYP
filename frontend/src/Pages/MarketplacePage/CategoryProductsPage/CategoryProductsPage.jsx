@@ -53,7 +53,7 @@ const CategoryProductsPage = () => {
     return (
       <div className="category-not-found">
         <h2>Category Not Found</h2>
-        <Link to="/markethomepage" className="back-btn">
+        <Link to="/market/markethomepage" className="back-btn">
           Return to Marketplace
         </Link>
       </div>
@@ -71,7 +71,7 @@ const CategoryProductsPage = () => {
       >
         <div className="category-container">
           <nav className="breadcrumb-nav">
-            <Link to="/markethomepage">Marketplace</Link>
+            <Link to="/market/markethomepage">Marketplace</Link>
             <ChevronRight size={14} />
             <span>{category.name}</span>
           </nav>

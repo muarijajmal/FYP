@@ -81,7 +81,7 @@ EmployeeRoutes.post("/createtransavtion", createTransaction);
 EmployeeRoutes.post("/withdrewal", requestWithdrawal);
 
 // ============ BANK DETAILS ROUTES ============
-EmployeeRoutes.get("/bankdetails", getBankDetails);
+EmployeeRoutes.post("/bankdetails", getBankDetails);
 EmployeeRoutes.put("/updatedetails", updateBankDetails);
 
 // ============ SUPPORT TICKETS ROUTES ============

@@ -112,7 +112,7 @@ const CheckoutPage = () => {
         <Package size={80} strokeWidth={1} />
         <h2>Your bag is empty</h2>
         <p>Add some artisanal treasures before checking out.</p>
-        <Link to="/markethomepage" className="browse-link">
+        <Link to="/market/markethomepage" className="browse-link">
           Back to Marketplace
         </Link>
       </div>
@@ -123,7 +123,7 @@ const CheckoutPage = () => {
     <div className="checkout-page">
       <section className="checkout-header">
         <div className="checkout-container">
-          <Link to="/marketplace/cart" className="back-link">
+          <Link to="/market/marketplace/cart" className="back-link">
             <ArrowLeft size={18} />
             <span>Return to Bag</span>
           </Link>

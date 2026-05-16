@@ -10,10 +10,15 @@
 
   /* Hero Section */
   .marketplace-hero {
+    /* background: url("../../../../public/serviesphoto/annie-spratt-kr_88BakygA-unsplash.jpg"); */
     background: #0f172a;
+    background-repeat: no-repeat;
+    background-size: cover;
+
     padding: 50px 0 120px;
     position: relative;
     overflow: hidden;
+
 
     /* &::before {
       content: "";

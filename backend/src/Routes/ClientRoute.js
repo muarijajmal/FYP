@@ -72,6 +72,4 @@ ClientRoutes.get("/support" , getSupportTickets)
 ClientRoutes.post("/create/ticket", createSupportTicket)
 ClientRoutes.put("/updateticket" , updateSupportTicket)
 
-
-
 export { ClientRoutes };

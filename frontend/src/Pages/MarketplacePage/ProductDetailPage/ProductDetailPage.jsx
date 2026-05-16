@@ -109,7 +109,7 @@ const ProductDetailPage = () => {
     return (
       <div className="product-not-found">
         <h2>Product Not Found</h2>
-        <Link to="/marketplace">Back to Marketplace</Link>
+        <Link to="/market/marketplace">Back to Marketplace</Link>
       </div>
     );
   }
@@ -119,7 +119,7 @@ const ProductDetailPage = () => {
       <section className="product-detail-header">
         <div className="product-detail-container">
           <div className="header-nav">
-            <Link to="/markethomepage" className="back-link">
+            <Link to="/market/markethomepage" className="back-link">
               <ArrowLeft size={18} />
               <span>Back to Marketplace</span>
             </Link>

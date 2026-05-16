@@ -21,7 +21,7 @@ export const ServiceDetailPage = () => {
     return (
       <div className="service-not-found">
         <h2>Service not found</h2>
-        <Link to="/cleaningPage">Back to all services</Link>
+        <Link to="/services/cleaningPage">Back to all services</Link>
       </div>
     );
   }
@@ -33,7 +33,7 @@ export const ServiceDetailPage = () => {
       {/* Top Banner */}
       <section className="detail-hero">
         <div className="container">
-          <Link to="/cleaning-service" className="back-link">
+          <Link to="/services/cleaning-service" className="back-link">
             <ArrowLeft size={18} /> Back to Services
           </Link>
 
@@ -65,7 +65,7 @@ export const ServiceDetailPage = () => {
                 <div className="p-value">Rs. {service.price}</div>
                 <button
                   className="book-cta-btn"
-                  onClick={() => navigate("/bookcleaning")}
+                  onClick={() => navigate("/services/bookcleaning")}
                 >
                   Book This Service Now
                 </button>

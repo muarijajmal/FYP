@@ -91,7 +91,7 @@ const ServicesOverview = () => {
                   <CheckCircle2 size={14} /> Specialized Surface Restoration
                 </li>
               </ul>
-              <Link to="/cleaningPage" className="explore-btn">
+              <Link to="/services/cleaningPage" className="explore-btn">
                 Initialize Cleaning <ArrowRight size={18} />
               </Link>
             </div>
@@ -128,7 +128,7 @@ const ServicesOverview = () => {
                   <CheckCircle2 size={14} /> Seasonal Infestation Prevention
                 </li>
               </ul>
-              <Link to="/fumigationPage" className="explore-btn emerald">
+              <Link to="/services/fumigationPage" className="explore-btn emerald">
                 Initialize Fumigation <ArrowRight size={18} />
               </Link>
             </div>
@@ -164,7 +164,7 @@ const ServicesOverview = () => {
                   <CheckCircle2 size={14} /> Monthly Tenure Engagements
                 </li>
               </ul>
-              <Link to="/maidbooking" className="explore-btn">
+              <Link to="/services/maidbooking" className="explore-btn">
                 Hire Personnel <ArrowRight size={18} />
               </Link>
             </div>
@@ -284,10 +284,10 @@ const ServiceCallToAction = () => {
             administration today.
           </p>
           <div className="cta-actions">
-            <Link to="/cleaningPage" className="cta-btn primary">
+            <Link to="/services/cleaningPage" className="cta-btn primary">
               Schedule Cleaning Session
             </Link>
-            <Link to="/fumigationPage" className="cta-btn secondary">
+            <Link to="/services/fumigationPage" className="cta-btn secondary">
               Protocol: Fumigation
             </Link>
           </div>

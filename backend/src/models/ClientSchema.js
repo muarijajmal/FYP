@@ -248,11 +248,7 @@ const notificationSchema = new mongoose.Schema(
 // Support Tickets Schema
 const supportTicketSchema = new mongoose.Schema(
   {
-    clientId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "ClientProfile",
-      required: true,
-    },
+    
     subject: {
       type: String,
       required: true,

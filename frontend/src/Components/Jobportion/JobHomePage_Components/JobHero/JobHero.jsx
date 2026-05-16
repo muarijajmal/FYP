@@ -23,7 +23,7 @@ const JobHero = () => {
           </div>
 
           <h1 className="hero-title">
-            Architect Your Career in
+            Build Your Career in
             <span className="text-highlight">  Molecular Excellence.</span>
           </h1>
 
@@ -33,15 +33,15 @@ const JobHero = () => {
           </p>
 
           <div className="hero-cta">
-            <Link to="/jobcategories" className="primary-cta">
+            <Link to="/jobs/jobcategories" className="primary-cta">
               Discover Openings
               <ArrowRight size={20} />
             </Link>
             <button
               className="secondary-cta"
-              onClick={() => navigate("/jobs/post")}
+              onClick={() => navigate("/jobs/jobs/post")}
             >
-              Talent Acquisition
+              Post Job
             </button>
           </div>
 

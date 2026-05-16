@@ -11,6 +11,7 @@ import { ProductDetailPage } from "../../Pages/MarketplacePage/ProductDetailPage
 import { CategoryProductsPage } from "../../Pages/MarketplacePage/CategoryProductsPage/CategoryProductsPage";
 import { CartProvider } from "../../Pages/Contexts/CartContext";
 import { SellerOrders } from "../../Pages/Dashboards/SellerPages/SellerOrdersPage/SellerOrders";
+import { ProtectedRoute } from "../ProtectedRoute";
 
 const MarketLayout = () => {
   return (
@@ -19,9 +20,30 @@ const MarketLayout = () => {
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/markethomepage" element={<MarketHomePage />} />
-            <Route path="/marketplace/cart" element={<ShoppingCartPage />} />
-            <Route path="/marketplace/checkout" element={<CheckoutPage />} />
-            <Route path="/marketplace/wishlist" element={<WishlistPage />} />
+            <Route
+              path="/marketplace/cart"
+              element={
+                <ProtectedRoute>
+                  <ShoppingCartPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/marketplace/checkout"
+              element={
+                <ProtectedRoute>
+                  <CheckoutPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/marketplace/wishlist"
+              element={
+                <ProtectedRoute>
+                  <WishlistPage />
+                </ProtectedRoute>
+              }
+            />
 
             <Route
               path="/marketplace/category/:categoryId"

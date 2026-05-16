@@ -136,6 +136,11 @@ const CVBuilder = () => {
       if (response.status === 200 || response.status === 201) {
         alert("CV saved to backend successfully!");
       }
+      
+      if(response.data.success){
+        
+        alert("CV saved to backend successfully!");
+      }
     } catch (error) {
       console.error("Save error:", error);
       alert("Failed to save CV. See console for details.");

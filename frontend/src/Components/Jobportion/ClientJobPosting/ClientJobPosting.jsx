@@ -133,7 +133,7 @@ const ClientJobPosting = () => {
     try {
       const res = await axios.post(`${backend_Url}/api/jobpost/create`, data);
       alert("Job Posted Successfully ✅");
-      navigate("/joblistings");
+      navigate("/jobs/joblistings");
     } catch (error) {
       console.error("Submission error:", error);
       alert("Failed to post job. Please try again.");

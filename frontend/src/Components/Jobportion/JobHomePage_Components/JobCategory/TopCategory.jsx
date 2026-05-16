@@ -58,14 +58,14 @@ const TopCategory = () => {
              <h2>High-Yield Categories</h2>
              <p>Focus your expertise in the most sought-after domains within the EliteHome ecosystem.</p>
           </div>
-          <button className="browse-all" onClick={() => navigate("/jobcategories")}>
+          <button className="browse-all" onClick={() => navigate("/jobs/jobcategories")}>
             Comprehensive View <ChevronRight size={16} />
           </button>
         </header>
 
         <div className="category-grid">
           {categories.map((cat) => (
-            <Link to={`/jobs/category/${cat.id}`} key={cat.id} className="category-card">
+            <Link to={`/jobs/jobs/category/${cat.id}`} key={cat.id} className="category-card">
               <div className="card-image">
                 <img src={cat.img} alt={cat.name} />
                 <div className="icon-overlay">{cat.icon}</div>

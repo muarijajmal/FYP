@@ -1,5 +1,21 @@
 // Import the Signup model
+import bcrypt from "bcryptjs";
 import { Signup } from "../models/SignupSchema.js";
+import jwt from "jsonwebtoken";
+
+const generateToken = (user) => {
+  return jwt.sign(
+    {
+      user: {
+        id: user._id,
+        role: user.role,
+      },
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: "1d" },
+  );
+};
+
 const createUser = async (req, res) => {
   try {
     const { fullName, email, password, storeName, role, skills } = req.body;
@@ -14,19 +30,37 @@ const createUser = async (req, res) => {
       });
     }
 
-    const savedUser = await Signup.create({
+    const salt = await bcrypt.genSalt(10)
+    const hashedPassword = await bcrypt.hash(password , salt)
+    console.log("password hashed successfully");
+
+    
+
+    const user = await Signup.create({
       fullName,
       email,
-      password,
+      password : hashedPassword,
       storeName,
       role,
       skills,
     });
 
+    const token = generateToken(user);
+    console.log("Token generated successfully");
+
     // Send success response
     res.status(201).json({
       success: true,
       message: "User created successfully",
+      token,
+      user: {
+        id: user._id,
+        email: user.email,
+        fullName: user.fullName,
+        role: user.role,
+        storeName: user.storeName || null,
+        skills: user.skills || null,
+      },
     });
   } catch (error) {
     // Send error response
@@ -40,9 +74,12 @@ const createUser = async (req, res) => {
 
 const loginUser = async (req, res) => {
   try {
-    const { email, password , role} = req.body;
+    const { email, password, role } = req.body;
+    console.log(req.body);
 
     const user = await Signup.findOne({ email });
+
+    console.log(user);
 
     if (!user) {
       return res.status(401).json({
@@ -51,24 +88,32 @@ const loginUser = async (req, res) => {
       });
     }
 
-    if (user.password !== password) {
+    // if (user.password !== password) {
+    //   return res.status(401).json({
+    //     success: false,
+    //     message: "password not found",
+    //   });
+    // }
+
+    const isPasswordMatch = await user.comparePassword(password);
+    if (!isPasswordMatch) {
       return res.status(401).json({
         success: false,
-        message: "password not found",
+        message: "Invalid password",
       });
     }
 
-  
+    const token = generateToken(user);
+    console.log("Token generated successfully");
+
     res.status(200).json({
       success: true,
       message: "Login successful",
-      data: {
+      token,
+      user: {
         id: user._id,
-        fullName: user.fullName,
         email: user.email,
         role: user.role,
-        storeName: user.storeName || null,
-        skills: user.skills || null,
       },
     });
   } catch (error) {
@@ -158,4 +203,44 @@ const deleteUser = async (req, res) => {
   }
 };
 
-export { createUser, loginUser, getAllUsers, updateUser, deleteUser };
+const verifyToken = async (req, res) => {
+  try {
+    // authMiddleware already token verify kar chuka hai
+    // req.user mein id available hai
+    const user = await Signup.findById(req.user.id).select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    res.json({
+      success: true,
+      user: {
+        id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        role: user.role,
+        storeName: user.storeName || null,
+        skills: user.skills || null,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Server Error",
+      error: error.message,
+    });
+  }
+};
+
+export {
+  createUser,
+  loginUser,
+  getAllUsers,
+  updateUser,
+  deleteUser,
+  verifyToken,
+};

@@ -74,7 +74,7 @@ const ClientDashboard = () => {
     <DashboardsLayout
       menuItems={menuItems}
       userRole="Verified Client"
-      userName="John Smith"
+      userName="Muarij Ajmal"
       activePage={activePage}
       setActivePage={setActivePage}
     >

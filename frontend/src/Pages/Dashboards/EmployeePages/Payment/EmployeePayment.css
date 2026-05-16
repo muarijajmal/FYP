@@ -2,10 +2,10 @@
 /* Nested CSS with complete styling including Bank Form */
 
 .employee-payment {
-  width: 100%;
-  max-width: 1400px;
+  max-width: 80%;
+  /* max-width: 1400px; */
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2rem 0;
   background: #f4f6f9;
   min-height: 100vh;
 
@@ -29,8 +29,8 @@
   /* Stats Cards Section */
   .employee_payment_stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
     margin-bottom: 2rem;
 
     .employee_stats_card {

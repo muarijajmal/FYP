@@ -644,7 +644,7 @@ const FumigationBooking = () => {
                 )}
                 <button
                   type="button"
-                  onClick={() => navigate("/fumigationPage")}
+                  onClick={() => navigate("/services/fumigationPage")}
                   className="btn-cancel"
                 >
                   Abort

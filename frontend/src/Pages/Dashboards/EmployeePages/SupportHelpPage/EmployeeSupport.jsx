@@ -1,6 +1,8 @@
-// EmployeeSupport.jsx
-import { useState } from "react";
-
+import React, { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import axios from "axios";
 import {
   ChevronDown,
   Send,
@@ -12,19 +14,32 @@ import {
   Shield,
   BookOpen,
   MessageCircle,
+  CheckCircle,
+  AlertCircle,
 } from "lucide-react";
 import "./EmployeeSupport.css";
+import { backend_Url } from "../../../../../Config";
+
+// Zod Schema for validation
+const supportTicketSchema = z.object({
+  subject: z
+    .string()
+    .min(5, "Subject must be at least 5 characters")
+    .max(100, "Subject is too long"),
+  message: z
+    .string()
+    .min(20, "Message must be at least 20 characters")
+    .max(1000, "Message is too long"),
+  category: z.string().optional(),
+});
 
 const EmployeeSupport = () => {
   const [openFaq, setOpenFaq] = useState(null);
-  const [formData, setFormData] = useState({
-    subject: "",
-    message: "",
-  });
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-
-  const faqs = [
+  const [error, setError] = useState("");
+  const [tickets, setTickets] = useState([]);
+  const [faqs, setFaqs] = useState([
     {
       id: 1,
       question: "How do I update my availability?",
@@ -55,30 +70,115 @@ const EmployeeSupport = () => {
       answer:
         "Provide excellent service, communicate clearly with clients, arrive on time, and go the extra mile. Consistency is key!",
     },
-  ];
+  ]);
 
   const quickLinks = [
-    { icon: BookOpen, label: "View Training Resources", link: "#" },
-    { icon: Shield, label: "Safety Guidelines", link: "#" },
-    { icon: FileText, label: "Terms of Service", link: "#" },
-    { icon: Shield, label: "Privacy Policy", link: "#" },
+    { icon: BookOpen, label: "View Training Resources", link: "/training" },
+    { icon: Shield, label: "Safety Guidelines", link: "/safety" },
+    { icon: FileText, label: "Terms of Service", link: "/terms" },
+    { icon: Shield, label: "Privacy Policy", link: "/privacy" },
   ];
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
+  // React Hook Form setup
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(supportTicketSchema),
+    defaultValues: {
+      subject: "",
+      message: "",
+      category: "general",
+    },
+  });
 
-    // Simulate API call
-    setTimeout(() => {
-      setSubmitted(true);
-      setFormData({ subject: "", message: "" });
+  // Fetch tickets on component mount
+  useEffect(() => {
+    fetchTickets();
+  }, []);
+
+  // Fetch support tickets from backend
+  const fetchTickets = async () => {
+    try {
+      const response = await axios.get(
+        `${backend_Url}/api/employee/support`,
+      );
+      if (response.data) {
+        setTickets(response.data);
+      }
+    } catch (error) {
+      console.error("Error fetching tickets:", error);
+    }
+  };
+
+  // Handle form submission
+  const onSubmit = async (data) => {
+    setIsLoading(true);
+    setError("");
+
+    try {
+      const ticketData = {
+        ...data,
+        status: "open",
+        date: new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }),
+      };
+
+      const response = await axios.post(
+        `${backend_Url}/api/employee/support`,
+        ticketData,
+      );
+
+      if (response.data.success) {
+        setSubmitted(true);
+        reset(); // Reset form
+        fetchTickets(); // Refresh tickets list
+
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          setSubmitted(false);
+        }, 5000);
+      }
+    } catch (error) {
+      console.error("Error submitting ticket:", error);
+      setError(
+        error.response?.data?.message ||
+          "Failed to submit ticket. Please try again.",
+      );
+
+      // Clear error after 5 seconds
+      setTimeout(() => {
+        setError("");
+      }, 5000);
+    } finally {
       setIsLoading(false);
-      setTimeout(() => setSubmitted(false), 5000);
-    }, 1500);
+    }
   };
 
   const handleQuickLinkClick = (link, label) => {
-    alert(`Functionality: Navigate to ${label}`);
+    // Navigate to different pages
+    window.open(link, "_blank");
+  };
+
+  // Get status badge color
+  const getStatusColor = (status) => {
+    switch (status?.toLowerCase()) {
+      case "open":
+        return "status-open";
+      case "in-progress":
+        return "status-progress";
+      case "resolved":
+        return "status-resolved";
+      case "closed":
+        return "status-closed";
+      default:
+        return "status-pending";
+    }
   };
 
   return (
@@ -101,8 +201,6 @@ const EmployeeSupport = () => {
             If you are facing an urgent issue during a job or feel unsafe,
             immediately contact the admin.
           </p>
-
-          {/* Direct Call Button */}
           <a href="tel:+923001234567" className="emergency-btn">
             Call Admin Now
           </a>
@@ -111,7 +209,6 @@ const EmployeeSupport = () => {
         {/* Contact Support */}
         <section className="contact-support">
           <h3>📞 Contact Support (Non-Emergency)</h3>
-
           <ul>
             <li>
               <strong>Email:</strong> support@homeservice.com
@@ -124,6 +221,34 @@ const EmployeeSupport = () => {
             </li>
           </ul>
         </section>
+
+        {/* Recent Tickets Section */}
+        {tickets.length > 0 && (
+          <section className="recent-tickets">
+            <div className="tickets-header">
+              <h3>📝 Your Recent Tickets</h3>
+            </div>
+            <div className="tickets-list">
+              {tickets.slice(0, 3).map((ticket) => (
+                <div key={ticket._id} className="ticket-item">
+                  <div className="ticket-info">
+                    <span className="ticket-id">
+                      {ticket.ticketId || ticket._id.slice(-6)}
+                    </span>
+                    <span className="ticket-subject">{ticket.subject}</span>
+                  </div>
+                  <div className="ticket-status">
+                    <span
+                      className={`status-badge ${getStatusColor(ticket.status)}`}
+                    >
+                      {ticket.status || "Open"}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="employee_support_grid">
           {/* FAQ Section */}
@@ -195,43 +320,85 @@ const EmployeeSupport = () => {
                 <h2 className="employee_card_title">Contact Support</h2>
               </div>
 
+              {/* Success Message */}
               {submitted && (
                 <div className="employee_success_message">
-                  <div className="employee_success_icon">✓</div>
+                  <CheckCircle size={20} />
                   <div>
-                    <strong>Ticket Submitted!</strong>
+                    <strong>Ticket Submitted Successfully!</strong>
                     <p>We'll respond within 24 hours.</p>
                   </div>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="employee_support_form">
+              {/* Error Message */}
+              {error && (
+                <div className="employee_error_message">
+                  <AlertCircle size={20} />
+                  <div>
+                    <strong>Error!</strong>
+                    <p>{error}</p>
+                  </div>
+                </div>
+              )}
+
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="employee_support_form"
+              >
                 <div className="employee_form_group">
-                  <label className="employee_form_label">Subject</label>
-                  <input
-                    type="text"
-                    value={formData.subject}
-                    onChange={(e) =>
-                      setFormData({ ...formData, subject: e.target.value })
-                    }
-                    className="employee_form_input"
-                    placeholder="What do you need help with?"
-                    required
-                  />
+                  <label className="employee_form_label">
+                    Category <span className="required">*</span>
+                  </label>
+                  <select
+                    {...register("category")}
+                    className={`employee_form_select ${
+                      errors.category ? "error-input" : ""
+                    }`}
+                  >
+                    <option value="general">General Inquiry</option>
+                    <option value="payment">Payment Issue</option>
+                    <option value="technical">Technical Support</option>
+                    <option value="account">Account Issues</option>
+                    <option value="job">Job Related</option>
+                  </select>
+                  {errors.category && (
+                    <span className="error-msg">{errors.category.message}</span>
+                  )}
                 </div>
 
                 <div className="employee_form_group">
-                  <label className="employee_form_label">Message</label>
-                  <textarea
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    rows={5}
-                    className="employee_form_textarea"
-                    placeholder="Describe your issue or question in detail..."
-                    required
+                  <label className="employee_form_label">
+                    Subject <span className="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    {...register("subject")}
+                    className={`employee_form_input ${
+                      errors.subject ? "error-input" : ""
+                    }`}
+                    placeholder="What do you need help with?"
                   />
+                  {errors.subject && (
+                    <span className="error-msg">{errors.subject.message}</span>
+                  )}
+                </div>
+
+                <div className="employee_form_group">
+                  <label className="employee_form_label">
+                    Message <span className="required">*</span>
+                  </label>
+                  <textarea
+                    {...register("message")}
+                    rows={5}
+                    className={`employee_form_textarea ${
+                      errors.message ? "error-input" : ""
+                    }`}
+                    placeholder="Describe your issue or question in detail..."
+                  />
+                  {errors.message && (
+                    <span className="error-msg">{errors.message.message}</span>
+                  )}
                 </div>
 
                 <button

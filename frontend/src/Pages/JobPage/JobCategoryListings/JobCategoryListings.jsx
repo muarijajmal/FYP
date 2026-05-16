@@ -66,7 +66,7 @@ const JobCategoryListings = () => {
       <section className="job_listings_header">
         <div className="job_listings_header_container">
           <button
-            onClick={() => navigate("/jobcategories")}
+            onClick={() => navigate("/jobs/jobcategories")}
             className="job_listings_back_btn"
           >
             <ChevronLeft size={16} />
@@ -125,7 +125,7 @@ const JobCategoryListings = () => {
                 {filteredJobs.map((job) => (
                   <div
                     key={job.id}
-                    onClick={() => navigate(`/job-detail/${job.id}`)}
+                    onClick={() => navigate(`/jobs/job-detail/${job.id}`)}
                     className={`job_listings_card ${selectedJob === job.id ? "active" : ""}`}
                   >
                     <div className="job_listings_card_header">
@@ -221,7 +221,7 @@ const JobCategoryListings = () => {
                     </div>
 
                     <button
-                      onClick={() => navigate(`/jobs/${selectedJobData.id}`)}
+                      onClick={() => navigate(`/jobs/jobs/${selectedJobData.id}`)}
                       className="job_listings_apply_now_btn"
                     >
                       View Full Details
@@ -243,7 +243,7 @@ const JobCategoryListings = () => {
               <h3>No match found</h3>
               <p>We couldn't find any jobs matching your criteria.</p>
               <button
-                onClick={() => navigate("/jobcategories")}
+                onClick={() => navigate("/jobs/jobcategories")}
                 className="job_listings_empty_btn"
               >
                 Go Back

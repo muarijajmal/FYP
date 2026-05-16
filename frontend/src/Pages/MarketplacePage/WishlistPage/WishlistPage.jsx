@@ -92,11 +92,11 @@ const WishlistPage = () => {
         <section className="wishlist-header">
           <div className="wishlist-header-container">
             <div className="wishlist-header-content">
-              <Link to="/markethomepage" className="back-link">
+              <Link to="/market/markethomepage" className="back-link">
                 <ArrowLeft className="back-icon" />
                 Back to Marketplace
               </Link>
-              <Link to="/marketplace/cart" className="cart-link">
+              <Link to="/market/marketplace/cart" className="cart-link">
                 <ShoppingCart className="cart-link-icon" />
                 Cart ({cart.length})
               </Link>
@@ -154,7 +154,7 @@ const WishlistPage = () => {
                 <p className="empty-wishlist-message">
                   Start adding products you love to your wishlist
                 </p>
-                <Link to="/markethomepage" className="browse-btn">
+                <Link to="/market/markethomepage" className="browse-btn">
                   Browse Products
                 </Link>
               </div>

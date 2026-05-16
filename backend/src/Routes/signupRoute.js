@@ -5,14 +5,17 @@ import {
   getAllUsers,
   loginUser,
   updateUser,
+  verifyToken,
 } from "../Controllers/SignupController.js";
+import { authMiddleware } from "../Middleware/auth.js";
 
 const userRoutes = express.Router();
 
 userRoutes.post("/signup", createUser);
 userRoutes.post("/login", loginUser);
-userRoutes.get("/users", getAllUsers);
-userRoutes.put("/upadte", updateUser);
-userRoutes.delete("/delete", deleteUser);
+userRoutes.get("/users", authMiddleware, getAllUsers);
+userRoutes.put("/upadte", authMiddleware, updateUser);
+userRoutes.delete("/delete", authMiddleware, deleteUser);
+userRoutes.get("/verify", authMiddleware, verifyToken);
 
 export { userRoutes };

@@ -93,7 +93,7 @@ const ContactForm = () => {
   return (
     <div className="elite-contact-form-card">
       <div className="card-header">
-        <h3>Institutional Inquiry</h3>
+        <h3>Platefrom Inquiry</h3>
         <p>Direct communication with our administration</p>
       </div>
 

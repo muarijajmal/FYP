@@ -186,7 +186,7 @@ const MaidBookingFlow = () => {
     <main className="elite-booking-system maid-flow">
       <div className="container">
         <header className="booking-status-bar">
-          <Link to="/services" className="exit-btn">
+          <Link to="/services/services" className="exit-btn">
             <ArrowLeft size={16} /> Exit Module
           </Link>
           <div className="system-identity">
@@ -538,7 +538,7 @@ const FinalValidationReceipt = ({ watchAll, currentPrice }) => (
         <span>Commences:</span> <strong>{watchAll.startDate}</strong>
       </div>
     </div>
-    <Link to="/services" className="return-home">
+    <Link to="/services/services" className="return-home">
       Return to Central Services
     </Link>
   </div>

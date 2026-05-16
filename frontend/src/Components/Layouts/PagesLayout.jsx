@@ -8,6 +8,7 @@ import { MainLayout } from "./Home/MainLayout";
 import { ContactForm } from "../Sub_Components/ContactForm/ContactForm";
 import { InterviewTraining } from "../../Pages/InterviewPrep/InterviewTraining";
 import { BlogModule } from "../../Pages/BlogPage/Blog";
+import { ProtectedRoute } from "../ProtectedRoute";
 
 const PagesLayout = () => {
   return (
@@ -18,9 +19,16 @@ const PagesLayout = () => {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contactpage />} />
           <Route path="/form" element={<ContactForm />} />
-          <Route path="/cvbuilder" element={<CVBuilder />} />
           <Route path="/interview-prep" element={<InterviewTraining />} />
           <Route path="/blogs" element={<BlogModule />} />
+          <Route
+            path="/cvbuilder"
+            element={
+              <ProtectedRoute>
+                <CVBuilder />
+              </ProtectedRoute>
+            }
+          />
         </Route>
       </Routes>
     </>

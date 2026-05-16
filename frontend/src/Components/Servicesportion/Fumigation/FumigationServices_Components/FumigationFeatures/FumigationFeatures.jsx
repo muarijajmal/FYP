@@ -75,7 +75,7 @@ const FumigationFeatures = () => {
                   </li>
                 ))}
               </ul>
-              <button className="unit-trigger" onClick={()=> navigate("/fumigation/booking")}>
+              <button className="unit-trigger" onClick={()=> navigate("/services/fumigation/booking")}>
                 Deploy Unit <Zap size={14} />
               </button>
             </div>

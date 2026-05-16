@@ -34,7 +34,7 @@ const FumigationHero = () => {
           </p>
 
           <div className="hero-actions animate-up delay-3">
-            <Link to="/fumigation/booking" className="btn-book-now">
+            <Link to="/services/fumigation/booking" className="btn-book-now">
               Book Service Now <Phone size={18} />
             </Link>
             <div className="trust-pills">

@@ -95,7 +95,7 @@ const CockroachControl = () => {
   };
 
   const handleBookService = () => {
-    navigate("/fumigation/booking");
+    navigate("/services/fumigation/booking");
     alert("Happy booking");
   };
   return (
@@ -104,7 +104,7 @@ const CockroachControl = () => {
         {/* Hero Section */}
         <section className="cockroach_hero">
           <div className="cockroach_hero_container">
-            <Link to="/fumigationPage" className="cockroach_back_btn">
+            <Link to="/services/fumigationPage" className="cockroach_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>

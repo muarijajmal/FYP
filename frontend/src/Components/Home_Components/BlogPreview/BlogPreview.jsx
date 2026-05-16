@@ -14,7 +14,7 @@ const BlogPreview = () => {
               growth.
             </p>
           </div>
-          <Link to="/blogs" className="view-all-btn">
+          <Link to="/pages/blogs" className="view-all-btn">
             Explore All Articles
           </Link>
         </div>
@@ -50,7 +50,7 @@ const BlogPreview = () => {
               <div className="blog-body">
                 <h3 className="blog-card-title">{post.title}</h3>
                 <p className="blog-card-excerpt">{post.excerpt}</p>
-                <Link to="/blogs" className="read-more">
+                <Link to="/pages/blogs" className="read-more">
                   Read Article
                 </Link>
               </div>

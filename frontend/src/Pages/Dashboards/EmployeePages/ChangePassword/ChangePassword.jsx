@@ -26,11 +26,16 @@ const ChangePassword = () => {
   });
 
   const onSubmit = async (data) => {
-    // BACKEND INTEGRATION POINT
-    console.log("Updating Password:", data);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    alert("Password updated successfully!");
-    return;
+  try {
+      // BACKEND INTEGRATION POINT
+      
+      console.log("Updating Password:", data);
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      alert("Password updated successfully!");
+      return;
+  } catch (error) {
+    
+  }
   };
 
   return (

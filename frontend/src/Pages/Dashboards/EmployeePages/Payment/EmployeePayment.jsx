@@ -1,4 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import axios from "axios";
 import {
   DollarSign,
   TrendingUp,
@@ -8,100 +12,282 @@ import {
   CreditCard,
   History,
   AlertCircle,
+  CheckCircle,
+  X,
 } from "lucide-react";
 import "./EmployeePayment.css";
+import { backend_Url } from "../../../../../Config";
+
+// Zod Schema for Bank Details Validation
+const bankDetailsSchema = z.object({
+  name: z.string().min(3, "Account holder name is required"),
+  bankName: z.string().min(2, "Bank name is required"),
+  branchCode: z.string().min(4, "Valid branch code is required"),
+  accountType: z.enum(["Savings", "Current", "Business"], {
+    errorMap: () => ({ message: "Please select account type" }),
+  }),
+  cnic: z
+    .string()
+    .min(13, "CNIC must be at least 13 characters")
+    .max(15, "Invalid CNIC format"),
+  expiry: z.string().min(1, "Expiry date is required"),
+  cardNumber: z
+    .string()
+    .min(15, "Card number must be at least 15 digits")
+    .max(19, "Invalid card number"),
+});
+
+// Zod Schema for Withdrawal Validation
+const withdrawalSchema = z.object({
+  amount: z
+    .number()
+    .min(10, "Minimum withdrawal amount is $10")
+    .max(10000, "Maximum withdrawal amount is $10,000"),
+});
 
 const EmployeePayment = () => {
   const [withdrawAmount, setWithdrawAmount] = useState("");
-
-  const earnings = {
-    total: 3900,
-    thisMonth: 1200,
-    pending: 350,
-    available: 3550,
-  };
-
-  const transactions = [
-    {
-      id: 1,
-      date: "March 1, 2026",
-      description: "Residential Cleaning - Sarah Johnson",
-      amount: 120,
-      status: "Completed",
-    },
-    {
-      id: 2,
-      date: "Feb 28, 2026",
-      description: "Office Cleaning - Tech Corp",
-      amount: 150,
-      status: "Completed",
-    },
-    {
-      id: 3,
-      date: "Feb 27, 2026",
-      description: "Deep Cleaning - Mike Chen",
-      amount: 250,
-      status: "Completed",
-    },
-    {
-      id: 4,
-      date: "Feb 25, 2026",
-      description: "Residential Cleaning - Emma Wilson",
-      amount: 120,
-      status: "Completed",
-    },
-    {
-      id: 5,
-      date: "Feb 24, 2026",
-      description: "Office Cleaning - Business Plaza",
-      amount: 150,
-      status: "Pending",
-    },
-  ];
-
-  // Placeholder functionality
-  const handleWithdrawRequest = () => {
-    if (!withdrawAmount || withdrawAmount <= 0) {
-      alert("Please enter a valid amount to withdraw.");
-    } else if (withdrawAmount > earnings.available) {
-      alert(`Amount exceeds available balance of $${earnings.available}`);
-    } else {
-      alert(`Withdrawal request of $${withdrawAmount} submitted successfully!`);
-      setWithdrawAmount("");
-    }
-  };
-
-  const handleExportTransactions = () => {
-    alert(
-      "Functionality: Export transactions - This would download transaction history as CSV/PDF.",
-    );
-  };
-
-  const handleViewStatement = () => {
-    alert(
-      "Functionality: View statement - This would show detailed earnings statement.",
-    );
-  };
+  const [earnings, setEarnings] = useState({
+    total: 0,
+    thisMonth: 0,
+    pending: 0,
+    available: 0,
+  });
+  const [transactions, setTransactions] = useState([]);
   const [bankDetails, setBankDetails] = useState({
     name: "",
     bankName: "",
     branchCode: "",
-    accountType: "",
+    accountType: "Savings",
     cnic: "",
     expiry: "",
     cardNumber: "",
   });
+  const [loading, setLoading] = useState(false);
+  const [withdrawLoading, setWithdrawLoading] = useState(false);
+  const [bankLoading, setBankLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isEditingBank, setIsEditingBank] = useState(false);
 
-  const handleChange = (e) => {
-    setBankDetails({
-      ...bankDetails,
-      [e.target.name]: e.target.value,
-    });
+  // React Hook Form for Bank Details
+  const {
+    register: registerBank,
+    handleSubmit: handleBankSubmit,
+    setValue: setBankValue,
+    reset: resetBank,
+    formState: { errors: bankErrors },
+  } = useForm({
+    resolver: zodResolver(bankDetailsSchema),
+    defaultValues: bankDetails,
+  });
+
+  // Fetch payment data on component mount
+  useEffect(() => {
+    fetchPaymentData();
+    fetchTransactions();
+    fetchBankDetails();
+  }, []);
+
+  // Fetch payment/earnings data
+  const fetchPaymentData = async () => {
+    try {
+      const response = await axios.get(`${backend_Url}/api/employee/payment
+`);
+      if (response.data) {
+        setEarnings(response.data);
+      }
+    } catch (error) {
+      console.error("Error fetching payment data:", error);
+      setErrorMessage("Failed to load payment data");
+      setTimeout(() => setErrorMessage(""), 3000);
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert("Bank Details Updated Successfully!");
+  // Fetch transactions
+  const fetchTransactions = async () => {
+    try {
+      const response = await axios.get(
+        `${backend_Url}/api/employee/transaction
+`,
+      );
+      if (response.data) {
+        setTransactions(response.data);
+      }
+    } catch (error) {
+      console.error("Error fetching transactions:", error);
+    }
+  };
+
+  // Fetch bank details
+  const fetchBankDetails = async () => {
+    try {
+      const response = await axios.get(
+        `${backend_Url}/api/employee/bankdetails`,
+      );
+      if (response.data) {
+        setBankDetails(response.data);
+        // Set form values
+        Object.keys(response.data).forEach((key) => {
+          setBankValue(key, response.data[key]);
+        });
+        setIsEditingBank(false);
+      }
+    } catch (error) {
+      console.error("Error fetching bank details:", error);
+      setIsEditingBank(true); // Show form if no bank details exist
+    }
+  };
+
+  // Handle withdrawal request
+  const handleWithdrawRequest = async () => {
+    // Validate amount
+    if (!withdrawAmount || withdrawAmount <= 0) {
+      setErrorMessage("Please enter a valid amount to withdraw.");
+      setTimeout(() => setErrorMessage(""), 3000);
+      return;
+    }
+
+    if (withdrawAmount > earnings.available) {
+      setErrorMessage(
+        `Amount exceeds available balance of $${earnings.available}`,
+      );
+      setTimeout(() => setErrorMessage(""), 3000);
+      return;
+    }
+
+    if (withdrawAmount < 10) {
+      setErrorMessage("Minimum withdrawal amount is $10");
+      setTimeout(() => setErrorMessage(""), 3000);
+      return;
+    }
+
+    setWithdrawLoading(true);
+    setErrorMessage("");
+
+    try {
+      const response = await axios.post(
+       `${backend_Url}/api/employee/withdreawl`,
+        {
+          amount: parseFloat(withdrawAmount),
+        },
+      );
+
+      if (response.data.success) {
+        setSuccessMessage(response.data.message);
+        setWithdrawAmount("");
+        fetchPaymentData(); // Refresh earnings
+        fetchTransactions(); // Refresh transactions
+
+        setTimeout(() => {
+          setSuccessMessage("");
+        }, 5000);
+      }
+    } catch (error) {
+      console.error("Error requesting withdrawal:", error);
+      setErrorMessage(
+        error.response?.data?.message || "Failed to process withdrawal",
+      );
+      setTimeout(() => setErrorMessage(""), 5000);
+    } finally {
+      setWithdrawLoading(false);
+    }
+  };
+
+  // Handle bank details update
+  const onBankSubmit = async (data) => {
+    setBankLoading(true);
+    setErrorMessage("");
+    setSuccessMessage("");
+
+    try {
+
+
+
+      const response = await axios.post(
+       `${backend_Url}/api/employee/bankdetails`,
+        data,
+      );
+
+      if (response.data.success) {
+        setBankDetails(data);
+        setSuccessMessage("Bank details updated successfully!");
+        setIsEditingBank(false);
+
+        setTimeout(() => {
+          setSuccessMessage("");
+        }, 3000);
+      }
+    } catch (error) {
+      console.error("Error updating bank details:", error);
+      setErrorMessage(
+        error.response?.data?.message || "Failed to update bank details",
+      );
+      setTimeout(() => setErrorMessage(""), 5000);
+    } finally {
+      setBankLoading(false);
+    }
+  };
+
+  // Handle export transactions
+  const handleExportTransactions = async () => {
+    try {
+      const response = await axios.get(
+        `${backend_Url}/api/employee/transaction`,
+        {
+          responseType: "blob",
+        },
+      );
+
+      // Create download link
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute(
+        "download",
+        `transactions_${new Date().toISOString().split("T")[0]}.csv`,
+      );
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setSuccessMessage("Transactions exported successfully!");
+      setTimeout(() => setSuccessMessage(""), 3000);
+    } catch (error) {
+      console.error("Error exporting transactions:", error);
+      setErrorMessage("Failed to export transactions");
+      setTimeout(() => setErrorMessage(""), 3000);
+    }
+  };
+
+  // Handle view statement
+  const handleViewStatement = () => {
+    window.open(
+      "http://localhost:5000/api/employee/payment/statement",
+      "_blank",
+    );
+  };
+
+  // Format currency
+  const formatCurrency = (amount) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+    }).format(amount);
+  };
+
+  // Get status badge class
+  const getStatusClass = (status) => {
+    switch (status?.toLowerCase()) {
+      case "completed":
+        return "employee_status_completed";
+      case "pending":
+        return "employee_status_pending";
+      case "failed":
+        return "employee_status_failed";
+      default:
+        return "";
+    }
   };
 
   return (
@@ -114,6 +300,31 @@ const EmployeePayment = () => {
           </p>
         </header>
 
+        {/* Success Message */}
+        {successMessage && (
+          <div className="employee_success_alert">
+            <CheckCircle size={18} />
+            <span>{successMessage}</span>
+            <button
+              onClick={() => setSuccessMessage("")}
+              className="close_alert"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        )}
+
+        {/* Error Message */}
+        {errorMessage && (
+          <div className="employee_error_alert">
+            <AlertCircle size={18} />
+            <span>{errorMessage}</span>
+            <button onClick={() => setErrorMessage("")} className="close_alert">
+              <X size={16} />
+            </button>
+          </div>
+        )}
+
         {/* Earnings Summary Cards */}
         <section className="employee_payment_stats">
           <div className="employee_stats_card">
@@ -123,7 +334,7 @@ const EmployeePayment = () => {
                 <DollarSign className="employee_stats_icon employee_stats_icon_green" />
               </div>
               <p className="employee_stats_value employee_stats_value_green">
-                ${earnings.total}
+                {formatCurrency(earnings.total)}
               </p>
             </div>
           </div>
@@ -135,7 +346,7 @@ const EmployeePayment = () => {
                 <TrendingUp className="employee_stats_icon employee_stats_icon_blue" />
               </div>
               <p className="employee_stats_value employee_stats_value_blue">
-                ${earnings.thisMonth}
+                {formatCurrency(earnings.thisMonth)}
               </p>
             </div>
           </div>
@@ -147,7 +358,7 @@ const EmployeePayment = () => {
                 <AlertCircle className="employee_stats_icon employee_stats_icon_orange" />
               </div>
               <p className="employee_stats_value employee_stats_value_orange">
-                ${earnings.pending}
+                {formatCurrency(earnings.pending)}
               </p>
             </div>
           </div>
@@ -159,7 +370,7 @@ const EmployeePayment = () => {
                 <Wallet className="employee_stats_icon employee_stats_icon_purple" />
               </div>
               <p className="employee_stats_value employee_stats_value_purple">
-                ${earnings.available}
+                {formatCurrency(earnings.available)}
               </p>
             </div>
           </div>
@@ -176,6 +387,7 @@ const EmployeePayment = () => {
               <button
                 onClick={handleViewStatement}
                 className="employee_btn_outline_small"
+                disabled={loading}
               >
                 View Statement
               </button>
@@ -195,18 +407,24 @@ const EmployeePayment = () => {
                       onChange={(e) => setWithdrawAmount(e.target.value)}
                       className="employee_input"
                       max={earnings.available}
+                      min="10"
                       step="10"
+                      disabled={withdrawLoading}
                     />
                   </div>
                   <p className="employee_input_hint">
-                    Available balance: <strong>${earnings.available}</strong>
+                    Available balance:{" "}
+                    <strong>{formatCurrency(earnings.available)}</strong>
+                    <br />
+                    <small>Minimum withdrawal: $10 | Maximum: $10,000</small>
                   </p>
                 </div>
                 <button
                   onClick={handleWithdrawRequest}
                   className="employee_btn_primary_large"
+                  disabled={withdrawLoading}
                 >
-                  Request Withdrawal
+                  {withdrawLoading ? "Processing..." : "Request Withdrawal"}
                 </button>
               </div>
               <div className="employee_withdraw_info">
@@ -233,6 +451,7 @@ const EmployeePayment = () => {
               <button
                 onClick={handleExportTransactions}
                 className="employee_btn_outline"
+                disabled={transactions.length === 0}
               >
                 <Download size={16} />
                 Export
@@ -249,34 +468,43 @@ const EmployeePayment = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {transactions.map((transaction) => (
-                    <tr key={transaction.id}>
-                      <td className="employee_table_date">
-                        {transaction.date}
-                      </td>
-                      <td className="employee_table_description">
-                        {transaction.description}
-                      </td>
-                      <td className="employee_table_amount">
-                        ${transaction.amount}
-                      </td>
-                      <td>
-                        <span
-                          className={`employee_status_badge employee_status_${transaction.status.toLowerCase()}`}
-                        >
-                          {transaction.status}
-                        </span>
+                  {transactions.length === 0 ? (
+                    <tr>
+                      <td colSpan="4" className="employee_empty_cell">
+                        <div className="employee_empty_state">
+                          <History size={48} />
+                          <p>No transactions found</p>
+                        </div>
                       </td>
                     </tr>
-                  ))}
+                  ) : (
+                    transactions.map((transaction) => (
+                      <tr key={transaction._id || transaction.id}>
+                        <td className="employee_table_date">
+                          {transaction.date}
+                        </td>
+                        <td className="employee_table_description">
+                          {transaction.description}
+                        </td>
+                        <td
+                          className={`employee_table_amount ${transaction.amount < 0 ? "negative" : "positive"}`}
+                        >
+                          {transaction.amount < 0 ? "-" : ""}
+                          {formatCurrency(Math.abs(transaction.amount))}
+                        </td>
+                        <td>
+                          <span
+                            className={`employee_status_badge ${getStatusClass(transaction.status)}`}
+                          >
+                            {transaction.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
-            {transactions.length === 0 && (
-              <div className="employee_empty_state">
-                <p>No transactions found</p>
-              </div>
-            )}
           </div>
         </section>
 
@@ -291,7 +519,11 @@ const EmployeePayment = () => {
             </div>
             <div className="employee_footer_stat">
               <span className="employee_footer_label">Average per Job</span>
-              <span className="employee_footer_value">$86.67</span>
+              <span className="employee_footer_value">
+                {earnings.total > 0 && earnings.total / 45 > 0
+                  ? formatCurrency(earnings.total / 45)
+                  : "$86.67"}
+              </span>
             </div>
             <div className="employee_footer_stat">
               <span className="employee_footer_label">Highest Earning</span>
@@ -306,70 +538,168 @@ const EmployeePayment = () => {
 
         {/* Bank Update Form */}
         <section className="bank-form-section">
-          <h3>Update Bank Details</h3>
+          <div className="bank-form-header">
+            <h3>Bank Details</h3>
+            {!isEditingBank && bankDetails.name && (
+              <button
+                onClick={() => setIsEditingBank(true)}
+                className="edit-bank-btn"
+              >
+                Edit Details
+              </button>
+            )}
+          </div>
 
-          <form onSubmit={handleSubmit}>
-            <div className="form-grid">
-              <input
-                type="text"
-                name="name"
-                placeholder="Account Holder Name"
-                value={bankDetails.name}
-                onChange={handleChange}
-              />
+          {isEditingBank ? (
+            <form onSubmit={handleBankSubmit(onBankSubmit)}>
+              <div className="form-grid">
+                <div className="form-field">
+                  <input
+                    type="text"
+                    {...registerBank("name")}
+                    placeholder="Account Holder Name"
+                    className={bankErrors.name ? "error-input" : ""}
+                  />
+                  {bankErrors.name && (
+                    <span className="error-msg">{bankErrors.name.message}</span>
+                  )}
+                </div>
 
-              <input
-                type="text"
-                name="bankName"
-                placeholder="Bank Name"
-                value={bankDetails.bankName}
-                onChange={handleChange}
-              />
+                <div className="form-field">
+                  <input
+                    type="text"
+                    {...registerBank("bankName")}
+                    placeholder="Bank Name"
+                    className={bankErrors.bankName ? "error-input" : ""}
+                  />
+                  {bankErrors.bankName && (
+                    <span className="error-msg">
+                      {bankErrors.bankName.message}
+                    </span>
+                  )}
+                </div>
 
-              <input
-                type="text"
-                name="branchCode"
-                placeholder="Branch Code"
-                value={bankDetails.branchCode}
-                onChange={handleChange}
-              />
+                <div className="form-field">
+                  <input
+                    type="text"
+                    {...registerBank("branchCode")}
+                    placeholder="Branch Code"
+                    className={bankErrors.branchCode ? "error-input" : ""}
+                  />
+                  {bankErrors.branchCode && (
+                    <span className="error-msg">
+                      {bankErrors.branchCode.message}
+                    </span>
+                  )}
+                </div>
 
-              <input
-                type="text"
-                name="accountType"
-                placeholder="Account Type"
-                value={bankDetails.accountType}
-                onChange={handleChange}
-              />
+                <div className="form-field">
+                  <select
+                    {...registerBank("accountType")}
+                    className={bankErrors.accountType ? "error-input" : ""}
+                  >
+                    <option value="Savings">Savings Account</option>
+                    <option value="Current">Current Account</option>
+                    <option value="Business">Business Account</option>
+                  </select>
+                  {bankErrors.accountType && (
+                    <span className="error-msg">
+                      {bankErrors.accountType.message}
+                    </span>
+                  )}
+                </div>
 
-              <input
-                type="text"
-                name="cnic"
-                placeholder="CNIC"
-                value={bankDetails.cnic}
-                onChange={handleChange}
-              />
+                <div className="form-field">
+                  <input
+                    type="text"
+                    {...registerBank("cnic")}
+                    placeholder="CNIC"
+                    className={bankErrors.cnic ? "error-input" : ""}
+                  />
+                  {bankErrors.cnic && (
+                    <span className="error-msg">{bankErrors.cnic.message}</span>
+                  )}
+                </div>
 
-              <input
-                type="date"
-                name="expiry"
-                value={bankDetails.expiry}
-                onChange={handleChange}
-              />
+                <div className="form-field">
+                  <input
+                    type="month"
+                    {...registerBank("expiry")}
+                    className={bankErrors.expiry ? "error-input" : ""}
+                  />
+                  {bankErrors.expiry && (
+                    <span className="error-msg">
+                      {bankErrors.expiry.message}
+                    </span>
+                  )}
+                </div>
 
-              <input
-                type="text"
-                name="cardNumber"
-                placeholder="Card Number"
-                value={bankDetails.cardNumber}
-                onChange={handleChange}
-              />
+                <div className="form-field">
+                  <input
+                    type="text"
+                    {...registerBank("cardNumber")}
+                    placeholder="Card Number"
+                    className={bankErrors.cardNumber ? "error-input" : ""}
+                  />
+                  {bankErrors.cardNumber && (
+                    <span className="error-msg">
+                      {bankErrors.cardNumber.message}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="form-actions">
+                <button
+                  type="submit"
+                  className="update-btn"
+                  disabled={bankLoading}
+                >
+                  {bankLoading ? "Saving..." : "Save Details"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsEditingBank(false)}
+                  className="cancel-btn"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="bank-details-view">
+              {bankDetails.name ? (
+                <div className="bank-info-grid">
+                  <div className="bank-info-item">
+                    <label>Account Holder:</label>
+                    <span>{bankDetails.name}</span>
+                  </div>
+                  <div className="bank-info-item">
+                    <label>Bank Name:</label>
+                    <span>{bankDetails.bankName}</span>
+                  </div>
+                  <div className="bank-info-item">
+                    <label>Branch Code:</label>
+                    <span>{bankDetails.branchCode}</span>
+                  </div>
+                  <div className="bank-info-item">
+                    <label>Account Type:</label>
+                    <span>{bankDetails.accountType}</span>
+                  </div>
+                  <div className="bank-info-item">
+                    <label>Card Number:</label>
+                    <span>
+                      **** **** **** {bankDetails.cardNumber?.slice(-4)}
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <p className="no-bank-details">
+                  No bank details found. Please add your bank information.
+                </p>
+              )}
             </div>
-
-            <button type="submit" className="update-btn">
-              Update Details
-            </button>
-          </form>
+          )}
         </section>
       </main>
     </>

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import axios from "axios";
 import "./ProfileEmp.css";
+import { backend_Url } from "../../../../../Config";
 
 // Zod Schema for validation
 const profileEmpSchema = z.object({
@@ -101,10 +102,14 @@ const ProfileEmp = () => {
       if (imageFile) {
         formData.append("profileImage", imageFile);
       }
+      console.log(formData);
+      
+      // const res = await axios.post(`${backend_Url}/api/employee/create` , formData)
+
 
       // API Call - Update Profile
       const response = await axios.put(
-        "http://localhost:5000/api/employee/profile",
+        `${backend_Url}/api/employee/profile`,
         formData,
         {
           headers: {
@@ -135,7 +140,7 @@ const ProfileEmp = () => {
     const fetchProfile = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/employee/profile",
+          `${backend_Url}/api/employee/profile`,
         );
         if (response.data) {
           setProfile(response.data);

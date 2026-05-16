@@ -15,7 +15,7 @@ const slides = [
       "Your comprehensive ecosystem for a modern, professional, and well-managed household. Excellence in every corner.",
     image:
       "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=1600",
-    link: "/about",
+    link: "/pages/about",
     linkText: "Learn More",
     category: "INTRODUCTION",
   },
@@ -26,7 +26,7 @@ const slides = [
       "From deep cleaning to specialized maintenance, our certified professionals ensure your home stays pristine.",
     image:
       "https://images.unsplash.com/photo-1581578731548-c64695ce6958?auto=format&fit=crop&q=80&w=1600",
-    link: "/services",
+    link: "/services/services",
     linkText: "Book a Service",
     category: "SERVICES",
   },
@@ -37,7 +37,7 @@ const slides = [
       "Discover high-end job placements in the domestic sector. Connect with distinguished households seeking your expertise.",
     image:
       "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=1600",
-    link: "/jobs",
+    link: "/jobs/jobs",
     linkText: "Find Jobs",
     category: "CAREERS",
   },
@@ -48,7 +48,7 @@ const slides = [
       "Shop artisanal products and boutique essentials specially selected for the EliteHome lifestyle.",
     image:
       "https://images.unsplash.com/photo-1511317551221-df69d598d41c?auto=format&fit=crop&q=80&w=1600",
-    link: "/marketplace",
+    link: "market/markethomepage",
     linkText: "Go to Shop",
     category: "BOUTIQUE",
   },
@@ -59,7 +59,7 @@ const slides = [
       "Stand out with our professional CV builder and world-class training modules designed for domestic professionals.",
     image:
       "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=1600",
-    link: "/cv-builder",
+    link: "/pages/cvbuilder",
     linkText: "Build My CV",
     category: "EDUCATION",
   },

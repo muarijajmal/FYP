@@ -98,7 +98,7 @@ const Contactpage = () => {
                 <span className="pre-span">Direct Access</span>
                 <h2>Contact Protocols</h2>
                 <p>
-                  Maintain institutional communication through our verified
+                  Maintain communication through our verified
                   channels for secure service management.
                 </p>
               </header>

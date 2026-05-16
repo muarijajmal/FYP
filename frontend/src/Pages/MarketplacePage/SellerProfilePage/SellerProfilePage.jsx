@@ -131,7 +131,7 @@ const SellerProfilePage = () => {
         {/* Back Button */}
         <section className="profile-header">
           <div className="profile-header-container">
-            <Link to="/markethomepage" className="back-link">
+            <Link to="/market/markethomepage" className="back-link">
               <ArrowLeft className="back-icon" />
               Back to Marketplace
             </Link>

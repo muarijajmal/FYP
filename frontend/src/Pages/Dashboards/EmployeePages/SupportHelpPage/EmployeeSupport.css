@@ -492,6 +492,177 @@
   }
 }
 
+/* Error and Success Styles */
+.error-input {
+  border: 2px solid #ef4444 !important;
+  background-color: #fef2f2 !important;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+}
+
+.employee_success_message {
+  background-color: #d1fae5;
+  border: 1px solid #10b981;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #065f46;
+}
+
+.employee_error_message {
+  background-color: #fee2e2;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #991b1b;
+}
+
+.required {
+  color: #ef4444;
+}
+
+/* Recent Tickets Section */
+.recent-tickets {
+  margin-bottom: 24px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tickets-header {
+  margin-bottom: 16px;
+}
+
+.tickets-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.ticket-item:hover {
+  background-color: #f3f4f6;
+}
+
+.ticket-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ticket-id {
+  font-family: monospace;
+  font-size: 12px;
+  color: #6b7280;
+  background-color: #e5e7eb;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.ticket-subject {
+  font-size: 14px;
+  color: #374151;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-open {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-progress {
+  background-color: #fed7aa;
+  color: #92400e;
+}
+
+.status-resolved {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-closed {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+/* Form Select Styles */
+.employee_form_select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  background-color: white;
+}
+
+.employee_form_select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  /* ring: 2px solid #3b82f6; */
+}
+
+.employee_form_select.error-input {
+  border-color: #ef4444;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.employee_spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffffff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-right: 8px;
+}
+
+.employee_submit_btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 /* Animations */
 @keyframes pulse {
   0%,
@@ -525,7 +696,7 @@
 /* ============================================ */
 
 /* Tablet Devices */
-@media (min-width: 768px)  {
+@media (min-width: 768px) {
   .employee_support {
     .emergency-section,
     .contact-support {

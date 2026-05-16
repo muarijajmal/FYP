@@ -36,9 +36,18 @@ const AboutHero = () => (
           <span className="accent">Household Excellence</span>
         </h1>
         <p>
-          EliteHome Academy isn't just a platform; it's a global ecosystem
-          dedicated to elevating the service industry through rigorous training,
-          curated marketplaces, and professional placements.
+          EliteHome isn't just a platform; it's a complete digital platform
+          designed to make everyday life easier for people in Faisalabad. We
+          connect customers with trusted service providers for maid services,
+          home cleaning, and pest control – all in one place. But we don't stop
+          there. We also provide a marketplace where home-based entrepreneurs
+          can sell their homemade products, and a job section where skilled
+          workers can find employment and build professional CVs. Our goal is
+          simple: to create a safe, transparent, and reliable ecosystem where
+          customers find quality services, and workers find dignified
+          opportunities. Built with modern technology and a focus on community
+          needs, we are here to transform the way households access essential
+          services.
         </p>
       </div>
       <div className="hero-visual">
@@ -235,7 +244,7 @@ const CallToAction = () => (
           <Link to="/signup" className="btn primary">
             Start Your Journey <ArrowRight size={18} />
           </Link>
-          <Link to="/contact" className="btn secondary">
+          <Link to="/pages/contact" className="btn secondary">
             Consult with Experts
           </Link>
         </div>

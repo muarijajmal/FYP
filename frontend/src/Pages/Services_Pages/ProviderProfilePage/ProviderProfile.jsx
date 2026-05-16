@@ -94,7 +94,7 @@ const ProviderProfile = () => {
       <div className="container">
         {/* Navigation Bar */}
         <nav className="profile-navigation">
-          <Link to="/cleaningPage" className="back-button">
+          <Link to="/services/cleaningPage" className="back-button">
             <ArrowLeft size={18} />
             <span>Return to Operators</span>
           </Link>
@@ -162,7 +162,7 @@ const ProviderProfile = () => {
 
               <div className="action-hub">
                 <Link
-                  to={`/maidbooking?provider=${provider.id}`}
+                  to={`/services/maidbooking?provider=${provider.id}`}
                   className="btn-primary"
                 >
                   Initialize Booking Protocol

@@ -53,16 +53,16 @@ const Footer = () => {
               <h4>Services</h4>
               <ul>
                 <li>
-                  <Link to="/cleaningPage">Cleaning Services</Link>
+                  <Link to="/services/cleaningPage">Cleaning Services</Link>
                 </li>
                 <li>
-                  <Link to="/fumigationPage">Fumigation Services</Link>
+                  <Link to="/services/fumigationPage">Fumigation Services</Link>
                 </li>
                 <li>
-                  <Link to="/maidbooking">Maid Solutions</Link>
+                  <Link to="/services/maidbooking">Maid Solutions</Link>
                 </li>
                 <li>
-                  <Link to="/providerProfile">Elite Providers</Link>
+                  <Link to="/services/providerProfile">Elite Providers</Link>
                 </li>
               </ul>
             </div>
@@ -71,16 +71,13 @@ const Footer = () => {
               <h4>Career Node</h4>
               <ul>
                 <li>
-                  <Link to="/jobs">Job Board</Link>
+                  <Link to="/jobs/jobs">Job Board</Link>
                 </li>
                 <li>
-                  <Link to="/cv-builder">CV Credentialing</Link>
+                  <Link to="/pages/cvbuilder">CV Credentialing</Link>
                 </li>
                 <li>
-                  <Link to="/training">Mastery Path</Link>
-                </li>
-                <li>
-                  <Link to="/interview-prep">Protocol Prep</Link>
+                  <Link to="/pages/interview-prep">Protocol Prep</Link>
                 </li>
               </ul>
             </div>
@@ -89,16 +86,16 @@ const Footer = () => {
               <h4>Company</h4>
               <ul>
                 <li>
-                  <Link to="/about">About Nexus</Link>
+                  <Link to="/pages/about">About EliteHome</Link>
                 </li>
                 <li>
-                  <Link to="/blog">Intel Feed</Link>
+                  <Link to="/pages/blogs">Intel Feed</Link>
                 </li>
                 <li>
-                  <Link to="/contact">Support Center</Link>
+                  <Link to="/pages/contact">Support Center</Link>
                 </li>
                 <li>
-                  <Link to="/marketplace">Marketplace</Link>
+                  <Link to="/market/markethomepage">Marketplace</Link>
                 </li>
               </ul>
             </div>
@@ -107,16 +104,16 @@ const Footer = () => {
               <h4>Governance</h4>
               <ul>
                 <li>
-                  <Link to="/terms">Terms & Protocols</Link>
+                  <Link to="/pages/terms">Terms & Protocols</Link>
                 </li>
                 <li>
-                  <Link to="/privacy">Privacy Shield</Link>
+                  <Link to="/pages/privacy">Privacy Shield</Link>
                 </li>
                 <li>
-                  <Link to="/security">Security Architecture</Link>
+                  <Link to="/pages/security">Security Architecture</Link>
                 </li>
                 <li>
-                  <Link to="/compliance">Compliance</Link>
+                  <Link to="/pages/compliance">Compliance</Link>
                 </li>
               </ul>
             </div>

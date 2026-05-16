@@ -90,10 +90,10 @@ const FeaturedJobCard = ({ job }) => {
           <span>Active {job.posted}</span>
         </div>
         <div className="links">
-          <Link to={`/jobs/${job.id}`} className="details-link">
+          <Link to={`/jobs/jobs/${job.id}`} className="details-link">
             View Details
           </Link>
-          <Link to={`/jobs/apply/${job.id}`} className="apply-btn">
+          <Link to={`/jobs/jobs/apply/${job.id}`} className="apply-btn">
             Apply Now <ArrowUpRight size={14} />
           </Link>
         </div>

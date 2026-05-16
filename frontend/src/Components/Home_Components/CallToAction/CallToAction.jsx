@@ -19,7 +19,7 @@ const CallToAction = () => {
               <Link to="/signup" className="cta-btn active">
                 Get Started Now
               </Link>
-              <Link to="/contact" className="cta-btn">
+              <Link to="/pages/contact" className="cta-btn">
                 Contact Sales
               </Link>
             </div>

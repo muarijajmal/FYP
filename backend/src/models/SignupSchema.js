@@ -1,5 +1,6 @@
 // backend/models/subcomponents/SignupSchema.js
 import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
 // Define the signup schema based on your frontend validation
 const signupSchema = new mongoose.Schema(
   {
@@ -39,6 +40,10 @@ const signupSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+signupSchema.methods.comparePassword = async function (enteredPassword) {
+  return await bcrypt.compare(enteredPassword, this.password);
+};
 
 // Create and export the model
 const Signup = mongoose.model("Signup", signupSchema);

@@ -57,7 +57,7 @@ const CleaningHero = () => {
 
   const onSearch = (data) => {
     console.log("Search Protocol Initiated:", data);
-    navigate("/cleaning-service");
+    navigate("/services/cleaning-service");
   };
 
   return (
@@ -182,7 +182,7 @@ const CleaningCategories = () => {
           {categories.map((cat) => (
             <Link
               key={cat.id}
-              to={`/cleaning/category/${cat.id}`}
+              to={`/services/cleaning/category/${cat.id}`}
               className="cat-card"
             >
               <div className="cat-icon">{cat.icon}</div>
@@ -200,7 +200,7 @@ const CleaningCategories = () => {
         <button
           type="button"
           className="search-btn"
-          onClick={() => navigate("/cleaning-service")}
+          onClick={() => navigate("/services/cleaning-service")}
         >
          All Available Services<ArrowRight size={18} />
         </button>
@@ -334,10 +334,10 @@ const TopProviders = () => {
                         <span className="lab">/hr</span>
                       </div>
                       <div className="p-actions">
-                        <Link to="/providerProfile" className="btn-sec">
+                        <Link to="/services/providerProfile" className="btn-sec">
                           Profile
                         </Link>
-                        <Link to="/maidbooking" className="btn-pri">
+                        <Link to="/services/maidbooking" className="btn-pri">
                           Book
                         </Link>
                       </div>

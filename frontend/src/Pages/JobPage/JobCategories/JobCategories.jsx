@@ -254,7 +254,7 @@ const JobCategories = () => {
 
                   <div className="card-footer">
                     <button
-                      onClick={() => navigate("/joblistings")}
+                      onClick={() => navigate("/jobs/joblistings")}
                       className="view-jobs-btn"
                     >
                       <span>View Jobs</span>
@@ -286,7 +286,7 @@ const JobCategories = () => {
             <p>
               Go to our jobs board and apply for your favorite positions now.
             </p>
-            <button onClick={() => navigate("/jobs")} className="cta-action">
+            <button onClick={() => navigate("/jobs/jobs")} className="cta-action">
               Explore Jobs Feed
             </button>
           </div>

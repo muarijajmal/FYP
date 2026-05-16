@@ -37,7 +37,7 @@ const CleaningServices = () => {
   return (
     <>
       <main className="cleaning-services-main">
-        <Link to="/cleaningPage" className="back-link">
+        <Link to="/services/cleaningPage" className="back-link">
           <ArrowLeft size={18} /> Back to Cleaning OverView
         </Link>
 
@@ -100,7 +100,7 @@ const CleaningServices = () => {
                       Our support team is available 24/7 if you need help
                       choosing a service.
                     </p>
-                    <Link to="/contact">Contact Support</Link>
+                    <Link to="/pages/contact">Contact Support</Link>
                   </div>
                 </div>
               </aside>
@@ -127,7 +127,7 @@ const CleaningServices = () => {
 
                         <div className="card-footer">
                           <Link
-                            to={`/cleaning/service/${service.id}`}
+                            to={`/services/cleaning/service/${service.id}`}
                             className="view-detail-btn"
                           >
                             View Details <ArrowRight size={16} />

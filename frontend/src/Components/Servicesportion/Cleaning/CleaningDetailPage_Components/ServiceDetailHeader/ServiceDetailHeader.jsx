@@ -150,7 +150,7 @@ const ServiceDetailHeader = () => {
         {/* Back Navigation */}
         <nav className="service-nav">
           <div className="container">
-            <Link to="/cleaningPage" className="back-link">
+            <Link to="/services/cleaningPage" className="back-link">
               <ArrowLeft />
               Back to Services
             </Link>

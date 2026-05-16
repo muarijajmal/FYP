@@ -21,7 +21,7 @@ const FumigationCTA = () => {
               absolute.
             </p>
             <div className="cta-buttons">
-              <Link to="/fumigation/booking" className="btn-primary">
+              <Link to="/services/fumigation/booking" className="btn-primary">
                 Book Execution Now <Zap size={18} />
               </Link>
               <a href="tel:+92000000000" className="btn-outline">

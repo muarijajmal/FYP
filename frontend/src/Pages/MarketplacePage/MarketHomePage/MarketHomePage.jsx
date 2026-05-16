@@ -139,17 +139,18 @@ const MarketHomePage = () => {
   return (
     <div className="marketplace-page">
       {/* Hero Section */}
+     
       <section className="marketplace-hero">
         <div className="market-container">
           <div className="hero-flex">
             <div className="hero-text animate-up">
               <span className="elite-badge">Elite Home Marketplace</span>
               <h1>
-                HomePro <span className="text-emerald">Boutique</span> Store
+                EliteHome <span className="text-emerald">Boutique</span> Store
               </h1>
               <p>
-                Discover hand-curated treasures from Pakistan's most refined
-                artisan studios and independent creators.
+                Buy unique products from trusted local vendors and independent
+                creators across Pakistan..
               </p>
 
               {/* Advanced Search with React Hook Form & Zod */}
@@ -224,7 +225,7 @@ const MarketHomePage = () => {
                     </p>
                   </div>
                 </div>
-                <Link to="/marketplace?filter=featured" className="elite-link">
+                <Link to="/market/marketplace?filter=featured" className="elite-link">
                   View Collection <ArrowRight size={16} />
                 </Link>
               </header>
@@ -418,7 +419,7 @@ const MarketHomePage = () => {
 
       {/* Floating Tactical Cart */}
       {cart.length > 0 && (
-        <Link to="/marketplace/cart" className="tactical-cart animate-up">
+        <Link to="/market/marketplace/cart" className="tactical-cart animate-up">
           <ShoppingBag size={20} />
           <div className="cart-stack">
             <span className="count">{cart.length} ITEMS</span>

@@ -58,7 +58,7 @@ const FumigationPricing = () => {
 
   const handleContinueToBooking = () => {
     if (selectedPackage) {
-      navigate("/fumigation/booking", {
+      navigate("/services/fumigation/booking", {
         state: {
           selectedPackage: {
             packageName: selectedPackage.name,

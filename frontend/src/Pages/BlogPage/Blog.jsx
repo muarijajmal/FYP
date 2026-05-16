@@ -257,7 +257,7 @@ const BlogModule = () => {
     <div className="blog-listing">
       <header className="blog-hero">
         <div className="container">
-          <div className="hero-badge">Elite Academy Knowledge</div>
+          <div className="hero-badge">EliteHome Knowledge</div>
           <h1>The Knowledge Hub</h1>
           <p>
             Expert insights, technical protocols, and professional guidance for

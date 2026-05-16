@@ -20,6 +20,7 @@ import { ServiceDetailPage } from "../../Pages/Services_Pages/CleaningServicesDe
 import { ServiceDetailHeader } from "../Servicesportion/Cleaning/CleaningDetailPage_Components/ServiceDetailHeader/ServiceDetailHeader";
 import { CleaningServices } from "../../Pages/Services_Pages/CleaningServicesPage/CleaningServices";
 import { MaidBookingFlow } from "../../Pages/Services_Pages/MaidBookingFlow/MaidBookingFlow";
+import { ProtectedRoute } from "../ProtectedRoute";
 
 const Services = () => {
   return (
@@ -27,22 +28,46 @@ const Services = () => {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/services" element={<ServicesPage />} />
-           {/* cleaning routes */}
+          {/* cleaning routes */}
           <Route path="/cleaningpage" element={<CleaningPage />} />
           <Route path="/providerProfile" element={<ProviderProfile />} />
           <Route path="/cleaning-service" element={<CleaningServices />} />
-          <Route path="/cleaning/service/:serviceId" element={<ServiceDetailPage />} />
+          <Route
+            path="/cleaning/service/:serviceId"
+            element={<ServiceDetailPage />}
+          />
           <Route
             path="/cleaning/category/:categoryId"
             element={<ServiceDetailHeader />}
           />
-          <Route path="/bookcleaning" element={<CleaningBookingFlow />} />
-          <Route path="/maidbooking" element={<MaidBookingFlow />} />
+          <Route
+            path="/bookcleaning"
+            element={
+              <ProtectedRoute>
+                <CleaningBookingFlow />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/maidbooking"
+            element={
+              <ProtectedRoute>
+                <MaidBookingFlow />
+              </ProtectedRoute>
+            }
+          />
 
-         {/* fumigation routes */}
+          {/* fumigation routes */}
 
           <Route path="/fumigationpage" element={<FumigationServices />} />
-          <Route path="/fumigation/booking" element={<FumigationBooking />} />
+          <Route
+            path="/fumigation/booking"
+            element={
+              <ProtectedRoute>
+                <FumigationBooking />
+              </ProtectedRoute>
+            }
+          />
         </Route>
         <Route
           path="/fumigation/cockroachcontrol"
