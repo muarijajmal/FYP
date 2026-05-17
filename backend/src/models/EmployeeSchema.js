@@ -3,6 +3,12 @@ import mongoose from "mongoose";
 // Employee Profile Schema
 const employeeProfileSchema = new mongoose.Schema(
   {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Signup",
+      required: true,
+      unique: true,
+    },
     fullName: {
       type: String,
       required: [true, "Full name is required"],
@@ -17,7 +23,6 @@ const employeeProfileSchema = new mongoose.Schema(
     cnic: {
       type: String,
       required: [true, "CNIC is required"],
-      unique: true,
     },
     address: {
       type: String,
@@ -53,7 +58,7 @@ const employeeProfileSchema = new mongoose.Schema(
       type: String,
       required: [true, "Charges are required"],
     },
-    skill: {
+    skills: {
       type: [String],
       default: [],
     },
@@ -62,6 +67,12 @@ const employeeProfileSchema = new mongoose.Schema(
       enum: ["available", "busy", "offline"],
       default: "available",
     },
+    // Stats (computed from jobs)
+    completedJobs: { type: Number, default: 0 },
+    totalEarnings: { type: Number, default: 0 },
+    // Rating (computed from reviews)
+    rating: { type: Number, default: 0 },
+    totalReviews: { type: Number, default: 0 },
   },
   {
     timestamps: true,
@@ -136,7 +147,7 @@ const reviewSchema = new mongoose.Schema(
 // Job Schema
 const jobSchema = new mongoose.Schema(
   {
-    employeeId: {
+    employee: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "EmployeeProfile",
       required: true,
@@ -246,7 +257,7 @@ const transactionSchema = new mongoose.Schema(
 );
 
 // Bank Details Schema
-const bankDetailsSchema = new mongoose.Schema(
+const walletDetailsSchema = new mongoose.Schema(
   {
     employeeId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -254,19 +265,16 @@ const bankDetailsSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    name: {
+    walletType: {
+      type: String,
+      enum: ["jazzcash", "easypaisa"],
+      required: true,
+    },
+    accountName: {
       type: String,
       required: true,
     },
-    bankName: {
-      type: String,
-      required: true,
-    },
-    branchCode: {
-      type: String,
-      required: true,
-    },
-    accountType: {
+    phoneNumber: {
       type: String,
       required: true,
     },
@@ -274,48 +282,10 @@ const bankDetailsSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    expiry: {
-      type: String,
-      required: true,
-    },
-    cardNumber: {
-      type: String,
-      required: true,
-    },
   },
-  {
-    timestamps: true,
-  },
+  { timestamps: true },
 );
 
-
-
-
-// Chat Message Schema (Employee side)
-const employeeChatSchema = new mongoose.Schema(
-  {
-    employeeId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "EmployeeProfile",
-      required: true,
-    },
-    messages: [
-      {
-        id: Number,
-        text: String,
-        sender: {
-          type: String,
-          enum: ["admin", "employee"],
-        },
-        time: String,
-        timestamp: Date,
-      },
-    ],
-  },
-  {
-    timestamps: true,
-  },
-);
 
 // Create all models
 const EmployeeProfile = mongoose.model(
@@ -325,10 +295,10 @@ const EmployeeProfile = mongoose.model(
 const EmployeeRating = mongoose.model("EmployeeRating", employeeRatingSchema);
 const Review = mongoose.model("Review", reviewSchema);
 const Job = mongoose.model("Job", jobSchema);
+const WalletDetails = mongoose.model("WalletDetails", walletDetailsSchema);
 const Payment = mongoose.model("Payment", paymentSchema);
 const Transaction = mongoose.model("Transaction", transactionSchema);
-const BankDetails = mongoose.model("BankDetails", bankDetailsSchema);
-const EmployeeChat = mongoose.model("EmployeeChat", employeeChatSchema);
+
 
 export {
   EmployeeProfile,
@@ -337,6 +307,6 @@ export {
   Job,
   Payment,
   Transaction,
-  BankDetails,
-  EmployeeChat,
+ 
+  WalletDetails,
 };

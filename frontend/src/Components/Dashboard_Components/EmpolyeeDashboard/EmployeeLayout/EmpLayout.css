@@ -1,16 +1,21 @@
 .emplayout-container {
-  width: 100%;
+  min-height: 100vh;
   display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
 
   .emp-sidebar {
-    width: 20%;
+    /* width:  20%; */
     height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
   }
 
   .emp-content {
-    width: 80%;
+    /* width: 80%; */
     padding: 20px;
-    margin: 0 20px;
+    margin: 0 0 0 250px;
     background-color: #f4f6f9;
     height: 100vh;
   }

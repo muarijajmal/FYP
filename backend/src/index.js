@@ -9,6 +9,7 @@ import { connectDB } from "../src/Config/db.js";
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use("/uploads", express.static("uploads"));
 
 // import routes
 import { userRoutes } from "./Routes/signupRoute.js";
@@ -24,6 +25,7 @@ import { cleaningBookingRoutes } from "./Routes/CleaningBookingRoute.js";
 import { maidBookingRoutes } from "./Routes/MaidBookingRoute.js";
 import { ClientRoutes } from "./Routes/ClientRoute.js";
 import { EmployeeRoutes } from "./Routes/EmployeeRoute.js";
+import { ChatRoutes } from "./Routes/ChatRoute.js";
 
 //connect MOnGODB
 connectDB();
@@ -42,6 +44,7 @@ app.use("/api/cleaningbooking", cleaningBookingRoutes);
 app.use("/api/maidbooking", maidBookingRoutes);
 app.use("/api/client", ClientRoutes);
 app.use("/api/employee", EmployeeRoutes);
+app.use("/api/chat", ChatRoutes);
 
 const port = 5000;
 app.listen(port, () => {

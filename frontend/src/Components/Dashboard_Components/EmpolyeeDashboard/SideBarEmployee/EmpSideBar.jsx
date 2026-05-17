@@ -70,7 +70,7 @@ const EmpSideBar = ({ setActivePage, activePage, children }) => {
             </div>
 
             <div className="sidebar-title">
-              <h2 onClick={() => navigate("/jobs")}>EliteHome</h2>
+              <h2 onClick={() => navigate("/jobs/jobs")}>EliteHome</h2>
               <p>Employee Panel</p>
             </div>
 

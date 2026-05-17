@@ -4,7 +4,7 @@ import {
   addToCart,
   cancelBooking,
   clearAllNotifications,
-  clearChat,
+ 
   createBooking,
   createNotification,
   createOrder,
@@ -12,7 +12,7 @@ import {
   createSupportTicket,
   getBookings,
   getCart,
-  getChatMessages,
+ 
   getNotifications,
   getOrders,
   getProfile,
@@ -21,7 +21,7 @@ import {
   markNotificationAsRead,
   removeFromCart,
   removeSavedItem,
-  sendMessage,
+
   updateBooking,
   updateCart,
   updateOrderStatus,
@@ -51,10 +51,6 @@ ClientRoutes.post("/createbooking", createBooking);
 ClientRoutes.put("booking/:id", updateBooking);
 ClientRoutes.delete("/booking/delete", cancelBooking);
 
-// ============ CHAT ROUTES ============
-ClientRoutes.get("/chat/messages", getChatMessages);
-ClientRoutes.post("/chat/send", sendMessage);
-ClientRoutes.delete("/chat/clear", clearChat);
 
 // ============ SAVED ITEMS ROUTES ============
 ClientRoutes.get("/saveditem" , getSavedItems )

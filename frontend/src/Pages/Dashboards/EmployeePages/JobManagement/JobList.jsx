@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Calendar,
   MapPin,
@@ -6,345 +6,304 @@ import {
   DollarSign,
   X,
   Phone,
-  MessageCircle,
   CheckCircle,
   AlertCircle,
+  Star,
 } from "lucide-react";
+import axios from "axios";
+import { backend_Url } from "../../../../../Config";
+import { toast } from "react-toastify";
 import "./JobList.css";
 
 const JobList = () => {
+  // ✅ STEP 1: Real data states
   const [activeTab, setActiveTab] = useState("active");
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [selectedJob, setSelectedJob] = useState(null);
+  const [updating, setUpdating] = useState(false);
 
-  const activeJobs = [
-    {
-      id: 1,
-      title: "Residential Cleaning",
-      client: "Sarah Johnson",
-      date: "March 2, 2026",
-      time: "10:00 AM - 2:00 PM",
-      location: "123 Oak Street, New York, NY",
-      payment: 120,
-      status: "Confirmed",
-      description:
-        "General house cleaning including kitchen, bathrooms, and living areas.",
-    },
-    {
-      id: 2,
-      title: "Office Cleaning",
-      client: "Tech Corp",
-      date: "March 3, 2026",
-      time: "6:00 PM - 9:00 PM",
-      location: "456 Business Plaza, New York, NY",
-      payment: 150,
-      status: "Confirmed",
-      description: "Evening office cleaning for tech company workspace.",
-    },
-    {
-      id: 3,
-      title: "Deep Cleaning",
-      client: "Mike Chen",
-      date: "March 5, 2026",
-      time: "9:00 AM - 5:00 PM",
-      location: "789 Maple Ave, New York, NY",
-      payment: 250,
-      status: "Pending",
-      description:
-        "Comprehensive deep cleaning of entire house including carpets.",
-    },
-  ];
+  const getToken = () => localStorage.getItem("token");
 
-  const completedJobs = [
-    {
-      id: 4,
-      title: "Residential Cleaning",
-      client: "Emma Wilson",
-      date: "March 1, 2026",
-      time: "2:00 PM - 5:00 PM",
-      location: "321 Pine Street, New York, NY",
-      payment: 120,
-      status: "Completed",
-      rating: 5,
-    },
-    {
-      id: 5,
-      title: "Office Cleaning",
-      client: "Business Plaza",
-      date: "Feb 28, 2026",
-      time: "7:00 PM - 10:00 PM",
-      location: "654 Corporate Drive, New York, NY",
-      payment: 150,
-      status: "Completed",
-      rating: 5,
-    },
-    {
-      id: 6,
-      title: "Deep Cleaning",
-      client: "Lisa Anderson",
-      date: "Feb 25, 2026",
-      time: "10:00 AM - 6:00 PM",
-      location: "987 Cedar Lane, New York, NY",
-      payment: 250,
-      status: "Completed",
-      rating: 4,
-    },
-  ];
+  // ✅ STEP 2: Fetch jobs when tab changes
+  useEffect(() => {
+    fetchJobs();
+  }, [activeTab]); // ← Tab change par refetch
 
-  const displayJobs = activeTab === "active" ? activeJobs : completedJobs;
+  const fetchJobs = async () => {
+    setLoading(true);
+    try {
+      const token = getToken();
+      if (!token) {
+        setError("Please login first");
+        setLoading(false);
+        return;
+      }
 
-  // Placeholder functionality
-  const handleViewDetails = (job) => {
-    setSelectedJob(job);
+      // ✅ STEP 3: API call with status filter
+      const res = await axios.get(`${backend_Url}/api/employee/jobs`, {
+        params: { status: activeTab }, // ?status=active or ?status=completed
+        headers: { "x-auth-token": token },
+      });
+
+      if (res.data.success) {
+        setJobs(res.data.data);
+      }
+    } catch (error) {
+      console.error("Jobs fetch error:", error);
+      setError("Failed to load jobs");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleRequestChange = () => {
-    alert(
-      "Functionality: Request Change - This would open a form to request job changes.",
-    );
+  // ✅ STEP 4: Mark job as complete (REAL backend call)
+  const handleMarkComplete = async (job) => {
+    if (!window.confirm(`Mark "${job.title}" as completed?`)) return;
+
+    setUpdating(true);
+    try {
+      const token = getToken();
+      const res = await axios.put(
+        `${backend_Url}/api/employee/jobs/${job._id}/status`,
+        { status: "Completed" },
+        { headers: { "x-auth-token": token } },
+      );
+
+      if (res.data.success) {
+        toast.success("Job marked as completed!");
+        fetchJobs(); // Refresh list
+        setSelectedJob(null); // Close modal
+      }
+    } catch (error) {
+      console.error("Update job error:", error);
+      toast.error("Failed to update job status");
+    } finally {
+      setUpdating(false);
+    }
   };
 
-  const handleContactClient = (client) => {
-    alert(
-      `Functionality: Contact Client - This would open chat with ${client}`,
-    );
+  // ✅ STEP 5: Star display
+  const renderStars = (rating) => {
+    return [...Array(5)].map((_, i) => (
+      <Star
+        key={i}
+        size={16}
+        className={i < rating ? "star-filled" : "star-empty"}
+        fill={i < rating ? "#f59e0b" : "none"}
+        color={i < rating ? "#f59e0b" : "#d1d5db"}
+      />
+    ));
   };
 
-  const handleMarkComplete = (job) => {
-    alert(
-      `Functionality: Mark "${job.title}" as complete - This would update job status.`,
-    );
-  };
+  // ===== LOADING STATE =====
+  // if (loading) {
+  //   return (
+  //     <div className="employee_jobs">
+  //       <main className="employee_jobs_main">
+  //         <div className="loading-container">
+  //           <h2>Loading jobs...</h2>
+  //         </div>
+  //       </main>
+  //     </div>
+  //   );
+  // }
 
-  const handleCloseModal = () => {
-    setSelectedJob(null);
-  };
+  // ===== ERROR STATE =====
+  // if (error) {
+  //   return (
+  //     <div className="employee_jobs">
+  //       <main className="employee_jobs_main">
+  //         <div className="error-container">
+  //           <h2>⚠️ {error}</h2>
+  //           <button onClick={fetchJobs} className="retry-btn">
+  //             Retry
+  //           </button>
+  //         </div>
+  //       </main>
+  //     </div>
+  //   );
+  // }
+
+  // ✅ Active/Completed counts from REAL data
+  const activeCount = jobs.filter((j) => j.status !== "Completed").length;
+  const completedCount = jobs.filter((j) => j.status === "Completed").length;
+
   return (
-    <>
-      <div className="employee_jobs">
-        <main className="employee_jobs_main">
-          <header className="employee_jobs_header">
-            <h1 className="employee_jobs_title">Job Management</h1>
-            <p className="employee_jobs_subtitle">
-              Manage your active and completed jobs
-            </p>
-          </header>
+    <div className="employee_jobs">
+      <main className="employee_jobs_main">
+        <header className="employee_jobs_header">
+          <h1 className="employee_jobs_title">Job Management</h1>
+          <p className="employee_jobs_subtitle">
+            Manage your active and completed jobs
+          </p>
+        </header>
 
-          {/* Tabs Section */}
-          <section className="employee_jobs_tabs_section">
-            <div className="employee_card">
-              <div className="employee_tabs">
-                <button
-                  onClick={() => setActiveTab("active")}
-                  className={`employee_tab_button ${
-                    activeTab === "active" ? "employee_tab_active" : ""
-                  }`}
-                >
-                  <CheckCircle size={18} />
-                  Active Jobs ({activeJobs.length})
-                </button>
-                <button
-                  onClick={() => setActiveTab("completed")}
-                  className={`employee_tab_button ${
-                    activeTab === "completed" ? "employee_tab_active" : ""
-                  }`}
-                >
-                  <AlertCircle size={18} />
-                  Completed Jobs ({completedJobs.length})
-                </button>
-              </div>
-
-              {/* Job List */}
-              <div className="employee_jobs_list">
-                {displayJobs.length === 0 ? (
-                  <div className="employee_empty_state">
-                    <p>No jobs found</p>
-                  </div>
-                ) : (
-                  <div className="employee_jobs_grid">
-                    {displayJobs.map((job) => (
-                      <article key={job.id} className="employee_job_card">
-                        <div className="employee_job_header">
-                          <div>
-                            <h3 className="employee_job_title">{job.title}</h3>
-                            <p className="employee_job_client">
-                              Client: {job.client}
-                            </p>
-                          </div>
-                          <div className="employee_job_badges">
-                            <span
-                              className={`employee_status_badge employee_status_${job.status.toLowerCase()}`}
-                            >
-                              {job.status}
-                            </span>
-                            <span className="employee_payment_badge">
-                              ${job.payment}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="employee_job_details">
-                          <div className="employee_job_detail">
-                            <Calendar className="employee_detail_icon" />
-                            <span>{job.date}</span>
-                          </div>
-                          <div className="employee_job_detail">
-                            <Clock className="employee_detail_icon" />
-                            <span>{job.time}</span>
-                          </div>
-                          <div className="employee_job_detail">
-                            <MapPin className="employee_detail_icon" />
-                            <span>{job.location}</span>
-                          </div>
-                          <div className="employee_job_detail">
-                            <DollarSign className="employee_detail_icon" />
-                            <span>${job.payment}</span>
-                          </div>
-                        </div>
-
-                        {activeTab === "completed" && job.rating && (
-                          <div className="employee_job_rating">
-                            <span className="employee_rating_label">
-                              Your Rating:{" "}
-                            </span>
-                            <div className="employee_stars">
-                              {[...Array(5)].map((_, i) => (
-                                <span
-                                  key={i}
-                                  className={`employee_star ${i < job.rating ? "employee_star_filled" : ""}`}
-                                >
-                                  ★
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="employee_job_actions">
-                          <button
-                            onClick={() => handleViewDetails(job)}
-                            className="employee_btn employee_btn_primary"
-                          >
-                            View Details
-                          </button>
-                          {activeTab === "active" && (
-                            <button
-                              onClick={() => handleMarkComplete(job)}
-                              className="employee_btn employee_btn_success"
-                            >
-                              Mark Complete
-                            </button>
-                          )}
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
-              </div>
+        {/* Tabs Section */}
+        <section className="employee_jobs_tabs_section">
+          <div className="employee_card">
+            <div className="employee_tabs">
+              <button
+                onClick={() => setActiveTab("active")}
+                className={`employee_tab_button ${activeTab === "active" ? "employee_tab_active" : ""}`}
+              >
+                <CheckCircle size={18} />
+                Active Jobs ({activeTab === "active" ? jobs.length : 0})
+              </button>
+              <button
+                onClick={() => setActiveTab("completed")}
+                className={`employee_tab_button ${activeTab === "completed" ? "employee_tab_active" : ""}`}
+              >
+                <AlertCircle size={18} />
+                Completed Jobs ({activeTab === "completed" ? jobs.length : 0})
+              </button>
             </div>
-          </section>
-        </main>
 
-        {/* Job Details Modal */}
-        {selectedJob && (
-          <div className="employee_modal_overlay" onClick={handleCloseModal}>
-            <div
-              className="employee_modal"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="employee_modal_header">
-                <h2 className="employee_modal_title">{selectedJob.title}</h2>
-                <button
-                  onClick={handleCloseModal}
-                  className="employee_modal_close"
-                >
-                  <X size={24} />
-                </button>
-              </div>
-
-              <div className="employee_modal_body">
-                <div className="employee_info_group">
-                  <label className="employee_info_label">Client</label>
-                  <p className="employee_info_value">{selectedJob.client}</p>
+            {/* Job List */}
+            <div className="employee_jobs_list">
+              {jobs.length === 0 ? (
+                <div className="employee_empty_state">
+                  <p>No {activeTab} jobs found</p>
                 </div>
+              ) : (
+                <div className="employee_jobs_grid">
+                  {jobs.map((job) => (
+                    <article key={job._id} className="employee_job_card">
+                      <div className="employee_job_header">
+                        <div>
+                          <h3 className="employee_job_title">{job.title}</h3>
+                          <p className="employee_job_client">
+                            Client: {job.client}
+                          </p>
+                        </div>
+                        <div className="employee_job_badges">
+                          <span
+                            className={`employee_status_badge employee_status_${job.status.toLowerCase()}`}
+                          >
+                            {job.status}
+                          </span>
+                          <span className="employee_payment_badge">
+                            ${job.payment}
+                          </span>
+                        </div>
+                      </div>
 
-                <div className="employee_info_group">
-                  <label className="employee_info_label">Date & Time</label>
-                  <p className="employee_info_value">
-                    {selectedJob.date} • {selectedJob.time}
-                  </p>
-                </div>
+                      <div className="employee_job_details">
+                        <div className="employee_job_detail">
+                          <Calendar size={14} />
+                          <span>{job.date}</span>
+                        </div>
+                        <div className="employee_job_detail">
+                          <Clock size={14} />
+                          <span>{job.time}</span>
+                        </div>
+                        <div className="employee_job_detail">
+                          <MapPin size={14} />
+                          <span>{job.location}</span>
+                        </div>
+                        <div className="employee_job_detail">
+                          <DollarSign size={14} />
+                          <span>${job.payment}</span>
+                        </div>
+                      </div>
 
-                <div className="employee_info_group">
-                  <label className="employee_info_label">Location</label>
-                  <p className="employee_info_value">{selectedJob.location}</p>
-                </div>
+                      {job.status === "Completed" && job.rating && (
+                        <div className="employee_job_rating">
+                          <span>Rating: </span>
+                          {renderStars(job.rating)}
+                        </div>
+                      )}
 
-                <div className="employee_info_group">
-                  <label className="employee_info_label">Payment</label>
-                  <p className="employee_info_value employee_payment_highlight">
-                    ${selectedJob.payment}
-                  </p>
-                </div>
-
-                {selectedJob.description && (
-                  <div className="employee_info_group">
-                    <label className="employee_info_label">Description</label>
-                    <p className="employee_info_value">
-                      {selectedJob.description}
-                    </p>
-                  </div>
-                )}
-
-                <div className="employee_info_group">
-                  <label className="employee_info_label">Status</label>
-                  <span
-                    className={`employee_status_badge employee_status_${selectedJob.status.toLowerCase()}`}
-                  >
-                    {selectedJob.status}
-                  </span>
-                </div>
-
-                {activeTab === "active" && (
-                  <div className="employee_modal_actions">
-                    <button
-                      onClick={handleRequestChange}
-                      className="employee_btn employee_btn_outline"
-                    >
-                      Request Change
-                    </button>
-                    <button
-                      onClick={() => handleContactClient(selectedJob.client)}
-                      className="employee_btn employee_btn_primary"
-                    >
-                      <Phone size={16} />
-                      Contact Client
-                    </button>
-                  </div>
-                )}
-
-                {activeTab === "completed" && selectedJob.rating && (
-                  <div className="employee_info_group">
-                    <label className="employee_info_label">
-                      Rating Received
-                    </label>
-                    <div className="employee_stars_large">
-                      {[...Array(5)].map((_, i) => (
-                        <span
-                          key={i}
-                          className={`employee_star_large ${i < selectedJob.rating ? "employee_star_filled" : ""}`}
+                      <div className="employee_job_actions">
+                        <button
+                          onClick={() => setSelectedJob(job)}
+                          className="employee_btn employee_btn_primary"
                         >
-                          ★
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+                          View Details
+                        </button>
+                        {job.status !== "Completed" && (
+                          <button
+                            onClick={() => handleMarkComplete(job)}
+                            className="employee_btn employee_btn_success"
+                            disabled={updating}
+                          >
+                            {updating ? "Updating..." : "Mark Complete"}
+                          </button>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-        )}
-      </div>
-    </>
+        </section>
+      </main>
+
+      {/* Job Details Modal (same as before but with real data) */}
+      {selectedJob && (
+        <div
+          className="employee_modal_overlay"
+          onClick={() => setSelectedJob(null)}
+        >
+          <div className="employee_modal" onClick={(e) => e.stopPropagation()}>
+            <div className="employee_modal_header">
+              <h2>{selectedJob.title}</h2>
+              <button onClick={() => setSelectedJob(null)}>
+                <X size={24} />
+              </button>
+            </div>
+            <div className="employee_modal_body">
+              <div className="employee_info_group">
+                <label>Client</label>
+                <p>{selectedJob.client}</p>
+              </div>
+              <div className="employee_info_group">
+                <label>Date & Time</label>
+                <p>
+                  {selectedJob.date} • {selectedJob.time}
+                </p>
+              </div>
+              <div className="employee_info_group">
+                <label>Location</label>
+                <p>{selectedJob.location}</p>
+              </div>
+              <div className="employee_info_group">
+                <label>Payment</label>
+                <p className="employee_payment_highlight">
+                  ${selectedJob.payment}
+                </p>
+              </div>
+              {selectedJob.description && (
+                <div className="employee_info_group">
+                  <label>Description</label>
+                  <p>{selectedJob.description}</p>
+                </div>
+              )}
+              <div className="employee_info_group">
+                <label>Status</label>
+                <span
+                  className={`employee_status_badge employee_status_${selectedJob.status.toLowerCase()}`}
+                >
+                  {selectedJob.status}
+                </span>
+              </div>
+              {selectedJob.status !== "Completed" && (
+                <button
+                  onClick={() => handleMarkComplete(selectedJob)}
+                  className="employee_btn employee_btn_success"
+                  style={{ marginTop: "16px", width: "100%" }}
+                  disabled={updating}
+                >
+                  {updating ? "Updating..." : "Mark as Completed"}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 

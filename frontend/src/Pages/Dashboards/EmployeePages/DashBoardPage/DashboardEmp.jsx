@@ -1,118 +1,161 @@
-// DashboardEmp.jsx
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   Clock,
   DollarSign,
   CheckCircle,
   Star,
   Calendar,
-  TrendingUp,
-  Bell,
-  User,
-  ThumbsUp,
-  Clock as ClockIcon,
-  Repeat,
   Briefcase,
   MapPin,
+  User,
+  TrendingUp,
   Award,
-  X,
+  ThumbsUp,
+  Repeat,
+  Clock as ClockIcon,
+  Bell,
 } from "lucide-react";
+import axios from "axios";
+import { backend_Url } from "../../../../../Config";
 import "./DashboardEmp.css";
+import { useNavigate } from "react-router-dom";
 
 const DashboardEmp = () => {
-  const stats = [
-    { label: "Hours Worked", value: "156", icon: Clock, color: "blue" },
+  const [dashboardData, setDashboardData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const getToken = () => localStorage.getItem("token");
+
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
+
+  const fetchDashboardData = async () => {
+    setLoading(true);
+    try {
+      const token = getToken();
+      if (!token) {
+        setError("Please login first");
+        setLoading(false);
+        return;
+      }
+
+      const res = await axios.get(`${backend_Url}/api/employee/dashboard`, {
+        headers: { "x-auth-token": token },
+      });
+
+      if (res.data.success) {
+        setDashboardData(res.data.data);
+      }
+    } catch (error) {
+      console.error("Dashboard fetch error:", error);
+      if (error.response?.status === 404) {
+        setError("Profile not found. Please create your profile first.");
+      } else {
+        setError("Failed to load dashboard data");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // ===== LOADING STATE =====
+  // if (loading) {
+  //   return (
+  //     <main className="employee-dashboard">
+  //       <div className="loading-container">
+  //         <h2>Loading dashboard...</h2>
+  //       </div>
+  //     </main>
+  //   );
+  // }
+
+  // ===== ERROR STATE =====
+  // if (error) {
+  //   return (
+  //     <main className="employee-dashboard">
+  //       <div className="error-container">
+  //         <h2>⚠️ {error}</h2>
+  //         <button onClick={fetchDashboardData} className="retry-btn">
+  //           Retry
+  //         </button>
+  //       </div>
+  //     </main>
+  //   );
+  // }
+
+  // ===== DESTRUCTURE REAL DATA =====
+  const {
+    profile,
+    stats,
+    todaySchedule,
+    upcomingJobs,
+    recentActivity,
+    performanceMetrics,
+  } = dashboardData || {};
+  const {
+    activeJobs = 0,
+    completedJobs = 0,
+    totalEarnings = 0,
+    rating = 0,
+    totalReviews = 0,
+    hoursWorked = 0,
+  } = stats || {};
+
+  // ===== STATS CARDS (Real Data) =====
+  const statsCards = [
+    { label: "Hours Worked", value: hoursWorked, icon: Clock, color: "blue" },
     {
       label: "Total Earnings",
-      value: "$3,900",
+      value: `${totalEarnings}PKR`,
       icon: DollarSign,
       color: "green",
     },
     {
       label: "Completed Jobs",
-      value: "45",
+      value: completedJobs,
       icon: CheckCircle,
       color: "purple",
     },
-    { label: "Rating", value: "4.9", icon: Star, color: "orange" },
+    { label: "Rating", value: rating.toFixed(1), icon: Star, color: "orange" },
   ];
 
-  const upcomingJobs = [
-    {
-      id: 1,
-      title: "Residential Cleaning",
-      client: "Sarah Johnson",
-      date: "March 2, 2026",
-      time: "10:00 AM - 2:00 PM",
-      location: "123 Oak Street, NY",
-      payment: "$120",
-    },
-    {
-      id: 2,
-      title: "Office Cleaning",
-      client: "Tech Corp",
-      date: "March 3, 2026",
-      time: "6:00 PM - 9:00 PM",
-      location: "456 Business Plaza, NY",
-      payment: "$150",
-    },
-    {
-      id: 3,
-      title: "Deep Cleaning",
-      client: "Mike Chen",
-      date: "March 5, 2026",
-      time: "9:00 AM - 5:00 PM",
-      location: "789 Maple Ave, NY",
-      payment: "$250",
-    },
-  ];
-
-  const performanceMetrics = [
-    { label: "Customer Satisfaction", value: 98, color: "green" },
-    { label: "On-Time Performance", value: 96, color: "blue" },
-    { label: "Quality Score", value: 94, color: "purple" },
-  ];
-
-  const todaySchedule = [
-    {
-      time: "10:00 AM",
-      service: "Residential Cleaning",
-      client: "Sarah Johnson",
-      location: "123 Oak Street, NY",
-    },
-    {
-      time: "02:00 PM",
-      service: "Office Cleaning",
-      client: "Tech Corp",
-      location: "456 Business Plaza, NY",
-    },
-  ];
-
-  // Placeholder functionality
-  const handleViewDetails = (jobTitle) => {
-    alert(
-      `Functionality: View details for "${jobTitle}" - This would show full job details.`,
-    );
-  };
-
-  const handleStartJob = (service) => {
-    alert(
-      `Functionality: Start job for "${service}" - This would begin the job tracking.`,
-    );
-  };
+  const navigate = useNavigate();
 
   return (
     <main className="employee-dashboard">
-      {/* Top Bar */}
+      {/* ===== WELCOME BAR ===== */}
+      <section className="welcome-bar">
+        <div className="welcome-info">
+          <h2>Welcome back, {profile?.fullName || "Employee"}! 👋</h2>
+          <p>
+            {new Date().toLocaleDateString("en-US", {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+            })}
+          </p>
+        </div>
+        <div className="welcome-status">
+          <span className={`status-badge ${profile?.status || "available"}`}>
+            {profile?.status === "available"
+              ? "🟢 Available"
+              : profile?.status === "busy"
+                ? "🟡 Busy"
+                : "🔴 Offline"}
+          </span>
+        </div>
+      </section>
 
-      {/* Stats Cards */}
+      {/* ===== STATS CARDS ===== */}
       <section className="stats-section">
-        {stats.map((stat) => (
+        {statsCards.map((stat) => (
           <div key={stat.label} className="stat-card">
-            <div className={`stat-icon-${stat.color}`}>
+            <div className={`stat-icon stat-icon-${stat.color}`}>
               <stat.icon size={24} />
             </div>
-            <div>
+            <div className="stat-info">
               <h3>{stat.label}</h3>
               <div className="stat-number">{stat.value}</div>
             </div>
@@ -120,120 +163,132 @@ const DashboardEmp = () => {
         ))}
       </section>
 
-      {/* Today's Schedule */}
+      {/* ===== TODAY'S SCHEDULE ===== */}
       <section className="today-schedule">
         <h3>
           <Calendar size={18} /> Today's Schedule
         </h3>
-        <div className="schedule-list">
-          {todaySchedule.map((item, index) => (
-            <div key={index} className="schedule-item">
-              <div className="schedule-details">
-                <div className="schedule-time">
-                  <Clock size={14} />
-                  <span>{item.time}</span>
+        {todaySchedule && todaySchedule.length > 0 ? (
+          <div className="schedule-list">
+            {todaySchedule.map((item, index) => (
+              <div key={item._id || index} className="schedule-item">
+                <div className="schedule-details">
+                  <div className="schedule-time">
+                    <Clock size={14} />
+                    <span>{item.time}</span>
+                  </div>
+                  <div className="schedule-service">
+                    <Briefcase size={14} />
+                    <span>{item.title}</span>
+                  </div>
+                  <div className="schedule-client">
+                    <User size={14} />
+                    <span>{item.client}</span>
+                  </div>
+                  <div className="schedule-location">
+                    <MapPin size={14} />
+                    <span>{item.location}</span>
+                  </div>
                 </div>
-                <div className="schedule-service">
-                  <Briefcase size={14} />
-                  <span>{item.service}</span>
-                </div>
-                <div className="schedule-client">
-                  <User size={14} />
-                  <span>{item.client}</span>
-                </div>
-                <div className="schedule-location">
-                  <MapPin size={14} />
-                  <span>{item.location}</span>
-                </div>
+                <button
+                  className="start-btn"
+                  onClick={() => alert(`Starting: ${item.title}`)}
+                >
+                  Start Job
+                </button>
               </div>
-              <button
-                className="start-btn"
-                onClick={() => handleStartJob(item.service)}
-              >
-                Start Job
-              </button>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="no-data-msg">No jobs scheduled for today</p>
+        )}
       </section>
 
-      {/* Two Column Layout */}
+      {/* ===== TWO COLUMN LAYOUT ===== */}
       <div className="two-columns">
-        {/* Upcoming Services */}
+        {/* ===== UPCOMING SERVICES ===== */}
         <section className="upcoming-services">
           <h3>
             <Briefcase size={18} /> Upcoming Services
           </h3>
-          <ul className="service-list">
-            {upcomingJobs.map((job) => (
-              <li key={job.id}>
-                <div className="service-info">
-                  <span className="service-title">{job.title}</span>
-                  <span className="service-date">{job.date}</span>
-                </div>
-                <div className="service-payment">{job.payment}</div>
-              </li>
-            ))}
-          </ul>
+          {upcomingJobs && upcomingJobs.length > 0 ? (
+            <ul className="service-list">
+              {upcomingJobs.map((job) => (
+                <li key={job._id}>
+                  <div className="service-info">
+                    <span className="service-title">{job.title}</span>
+                    <span className="service-date">{job.date}</span>
+                  </div>
+                  <div className="service-payment">${job.payment}</div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="no-data-msg">No upcoming services</p>
+          )}
           <button
             className="view-all-btn"
-            onClick={() => alert("View all upcoming services")}
+            onClick={() => navigate("/jobs/jobs")}
           >
             View All Services
           </button>
         </section>
 
-        {/* Performance Summary */}
+        {/* ===== PERFORMANCE SUMMARY ===== */}
         <section className="performance-summary">
           <h3>
             <Award size={18} /> Performance Summary
           </h3>
+
           <div className="performance-stats">
             <div className="performance-item">
               <div className="performance-icon">
-                <Star size={16} className="star-icon" />
+                <Star size={16} />
               </div>
               <div className="performance-info">
                 <span className="performance-label">Average Rating</span>
-                <span className="performance-value">4.6 / 5.0</span>
+                <span className="performance-value">
+                  {rating.toFixed(1)} / 5.0
+                </span>
               </div>
             </div>
             <div className="performance-item">
               <div className="performance-icon">
-                <ThumbsUp size={16} className="thumbs-icon" />
+                <ThumbsUp size={16} />
               </div>
               <div className="performance-info">
-                <span className="performance-label">On-Time Arrival</span>
-                <span className="performance-value">90%</span>
+                <span className="performance-label">Total Reviews</span>
+                <span className="performance-value">{totalReviews}</span>
               </div>
             </div>
             <div className="performance-item">
               <div className="performance-icon">
-                <Repeat size={16} className="repeat-icon" />
+                <Repeat size={16} />
               </div>
               <div className="performance-info">
-                <span className="performance-label">Repeat Customers</span>
-                <span className="performance-value">80%</span>
+                <span className="performance-label">Completed Jobs</span>
+                <span className="performance-value">{completedJobs}</span>
               </div>
             </div>
           </div>
 
           {/* Progress Metrics */}
           <div className="metrics-progress">
-            {performanceMetrics.map((metric) => (
-              <div key={metric.label} className="metric-progress-item">
-                <div className="metric-progress-header">
-                  <span className="metric-progress-label">{metric.label}</span>
-                  <span className="metric-progress-value">{metric.value}%</span>
+            {performanceMetrics &&
+              performanceMetrics.map((metric) => (
+                <div key={metric.label} className="metric-progress-item">
+                  <div className="metric-progress-header">
+                    <span>{metric.label}</span>
+                    <span>{metric.value}%</span>
+                  </div>
+                  <div className="progress-bar-track">
+                    <div
+                      className={`progress-bar-fill progress-bar-fill-${metric.color || "blue"}`}
+                      style={{ width: `${metric.value}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="progress-bar-track">
-                  <div
-                    className={`progress-bar-fill progress-bar-fill-${metric.color}`}
-                    style={{ width: `${metric.value}%` }}
-                  ></div>
-                </div>
-              </div>
-            ))}
+              ))}
           </div>
 
           {/* Monthly Stats */}
@@ -245,65 +300,47 @@ const DashboardEmp = () => {
             <div className="monthly-stats-grid">
               <div className="monthly-stat">
                 <span className="monthly-label">Jobs Completed</span>
-                <span className="monthly-number">12</span>
+                <span className="monthly-number">{completedJobs}</span>
               </div>
               <div className="monthly-stat">
                 <span className="monthly-label">Hours Worked</span>
-                <span className="monthly-number">48</span>
+                <span className="monthly-number">{hoursWorked}</span>
               </div>
               <div className="monthly-stat">
                 <span className="monthly-label">Earnings</span>
-                <span className="monthly-number earnings">$1,200</span>
+                <span className="monthly-number earnings">
+                  ${totalEarnings}
+                </span>
               </div>
             </div>
           </div>
         </section>
       </div>
 
-      {/* Recent Activity Section */}
+      {/* ===== RECENT ACTIVITY ===== */}
       <section className="recent-activity">
         <h3>
           <ClockIcon size={18} /> Recent Activity
         </h3>
-        <div className="activity-list">
-          <div className="activity-item">
-            <div className="activity-dot activity-dot-green"></div>
-            <div className="activity-content">
-              <p>
-                <strong>Job completed</strong> - Residential Cleaning for Sarah
-                Johnson
-              </p>
-              <time>2 hours ago</time>
-            </div>
+        {recentActivity && recentActivity.length > 0 ? (
+          <div className="activity-list">
+            {recentActivity.map((activity, index) => (
+              <div key={index} className="activity-item">
+                <div
+                  className={`activity-dot activity-dot-${activity.color || "green"}`}
+                />
+                <div className="activity-content">
+                  <p>
+                    <strong>{activity.title}</strong> - {activity.description}
+                  </p>
+                  <time>{activity.time}</time>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="activity-item">
-            <div className="activity-dot activity-dot-blue"></div>
-            <div className="activity-content">
-              <p>
-                <strong>New job assigned</strong> - Office Cleaning at Tech Corp
-              </p>
-              <time>5 hours ago</time>
-            </div>
-          </div>
-          <div className="activity-item">
-            <div className="activity-dot activity-dot-purple"></div>
-            <div className="activity-content">
-              <p>
-                <strong>Payment received</strong> - $250 for Deep Cleaning
-              </p>
-              <time>1 day ago</time>
-            </div>
-          </div>
-          <div className="activity-item">
-            <div className="activity-dot activity-dot-orange"></div>
-            <div className="activity-content">
-              <p>
-                <strong>New review</strong> - 5 stars from Mike Chen
-              </p>
-              <time>2 days ago</time>
-            </div>
-          </div>
-        </div>
+        ) : (
+          <p className="no-data-msg">No recent activity</p>
+        )}
       </section>
     </main>
   );

@@ -135,45 +135,6 @@ const bookingSchema = new mongoose.Schema(
   },
 );
 
-// Messages Schema (Chat)
-const messageSchema = new mongoose.Schema({
-  chatId: {
-    type: String,
-    required: true,
-  },
-  text: {
-    type: String,
-    required: true,
-  },
-  sender: {
-    type: String,
-    enum: ["admin", "employee"],
-    required: true,
-  },
-  time: {
-    type: String,
-    required: true,
-  },
-  timestamp: {
-    type: Date,
-    default: Date.now,
-  },
-});
-
-const chatSchema = new mongoose.Schema(
-  {
-    clientId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "ClientProfile",
-      required: true,
-    },
-    messages: [messageSchema],
-  },
-  {
-    timestamps: true,
-  },
-);
-
 // Saved Items Schema
 const savedItemSchema = new mongoose.Schema({
   id: {
@@ -248,7 +209,6 @@ const notificationSchema = new mongoose.Schema(
 // Support Tickets Schema
 const supportTicketSchema = new mongoose.Schema(
   {
-    
     subject: {
       type: String,
       required: true,
@@ -328,7 +288,7 @@ const ClientProfile = mongoose.model("ClientProfile", clientProfileSchema);
 const ClientCart = mongoose.model("ClientCart", clientCartSchema);
 const Orders = mongoose.model("Order", orderSchema);
 const Booking = mongoose.model("Booking", bookingSchema);
-const Chat = mongoose.model("Chat", chatSchema);
+
 const ClientSavedItems = mongoose.model(
   "ClientSavedItems",
   clientSavedItemsSchema,
@@ -342,7 +302,6 @@ export {
   ClientCart,
   Orders,
   Booking,
-  Chat,
   ClientSavedItems,
   Notification,
   SupportTicket,

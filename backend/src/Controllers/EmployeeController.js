@@ -1,340 +1,313 @@
 import { SupportTicket } from "../models/ClientSchema.js";
 import {
-  BankDetails,
-  EmployeeChat,
+
+ 
   EmployeeProfile,
   EmployeeRating,
   Job,
   Payment,
   Review,
   Transaction,
+  WalletDetails,
 } from "../models/EmployeeSchema.js";
 
 // Get employee profile
 const getProfile = async (req, res) => {
   try {
-    let profile = await EmployeeProfile.findOne();
+    console.log("Get profile for user:", req.user.id);
+    const profile = await EmployeeProfile.findOne({ user: req.user.email });
+
+    console.log("Profile found:", profile ? "YES" : "NO");
+
     if (!profile) {
-      // Create default profile if not exists
-      profile = await EmployeeProfile.create({
-        fullName: "Ahmed Ali",
-        dob: "15 June 1995",
-        cnic: "35202-1234567-8",
-        address: "Lahore, Pakistan",
-        phone: "+92 300 1234567",
-        email: "ahmed@email.com",
-        emergency: "+92 311 7654321",
-        bio: "Professional Home Cleaner",
-        category: "House Cleaning",
-        experience: "5 Years",
-        area: "Lahore",
-        charges: "2500",
-        skill: [
-          "Deep Cleaning",
-          "Kitchen Cleaning",
-          "Bathroom Cleaning",
-          "Floor Polishing",
-          "Window Cleaning",
-        ],
+      return res.status(404).json({
+        success: false,
+        message: "Profile not found. Please create your profile first.",
       });
     }
-    res.status(200).json(profile);
+    res.status(200).json({
+      success: true,
+      data: profile,
+    });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Get profile error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
+  }
+};
+
+const createProfile = async (req, res) => {
+  try {
+    // Check if profile already exists
+    const existingProfile = await EmployeeProfile.findOne({
+      user: req.user.email,
+    });
+    if (existingProfile) {
+      return res.status(400).json({
+        success: false,
+        message: "Profile already exists. Use update instead.",
+      });
+    }
+
+    // Parse skills if sent as JSON string
+    let skills = req.body.skills;
+    if (typeof skills === "string") {
+      try {
+        skills = JSON.parse(skills);
+      } catch (e) {
+        skills = [skills];
+      }
+    }
+
+    const profile = await EmployeeProfile.create({
+      user: req.user.id,
+      fullName: req.body.fullName,
+      dob: req.body.dob,
+      cnic: req.body.cnic,
+      address: req.body.address,
+      phone: req.body.phone,
+      email: req.body.email,
+      emergency: req.body.emergency,
+      bio: req.body.bio,
+      category: req.body.category,
+      experience: req.body.experience,
+      area: req.body.area,
+      charges: req.body.charges,
+      skills: skills || [],
+      profileImage: req.file ? `/uploads/${req.file.filename}` : undefined,
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "Profile created successfully",
+      data: profile,
+    });
+  } catch (error) {
+    console.error("Create profile error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
 // Update employee profile (with image)
 const updateProfile = async (req, res) => {
   try {
-    let profile = await EmployeeProfile.findOne();
+    const updateData = { ...req.body };
+
+    // Parse skills if sent as JSON string
+    if (updateData.skills && typeof updateData.skills === "string") {
+      try {
+        updateData.skills = JSON.parse(updateData.skills);
+      } catch (e) {
+        updateData.skills = [updateData.skills];
+      }
+    }
+
+    // Handle image upload
+    if (req.file) {
+      updateData.profileImage = `/uploads/${req.file.filename}`;
+    }
+
+    const profile = await EmployeeProfile.findOneAndReplace(
+      { user: req.user.email },
+      updateData,
+      { new: true, runValidators: true },
+    );
 
     if (!profile) {
-      profile = new EmployeeProfile(req.body);
+      return res.status(404).json({
+        success: false,
+        message: "Profile not found. Create profile first.",
+      });
     }
-
-    // Update text fields
-    Object.keys(req.body).forEach((key) => {
-      if (key !== "profileImage" && key !== "skill") {
-        profile[key] = req.body[key];
-      }
-    });
-
-    // Update skills if provided
-    if (req.body.skill) {
-      profile.skill = JSON.parse(req.body.skill);
-    }
-
-    // Handle image upload if file exists
-    if (req.file) {
-      profile.profileImage = `/uploads/${req.file.filename}`;
-    }
-
-    await profile.save();
 
     res.status(200).json({
       success: true,
-      profile,
       message: "Profile updated successfully",
+      data: profile,
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-};
-
-// Create new employee profile
-const createProfile = async (req, res) => {
-  try {
-    const existingEmployee = await EmployeeProfile.findOne({
-      email: req.body.email,
+    console.error("Update profile error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
     });
-    if (existingEmployee) {
-      return res
-        .status(400)
-        .json({ message: "Employee with this email already exists" });
-    }
-
-    const newEmployee = await EmployeeProfile.create(req.body);
-    res.status(201).json({
-      success: true,
-      data: newEmployee,
-      message: "Employee profile created successfully",
-    });
-  } catch (error) {
-    res.status(400).json({ message: error.message });
   }
 };
 
 // ============ RATING & REVIEWS CONTROLLERS ============
 
-// Get employee rating
-const getRating = async (req, res) => {
+const getEmployeeRating = async (req, res) => {
   try {
-    let rating = await EmployeeRating.findOne();
-    if (!rating) {
-      rating = await EmployeeRating.create({
-        average: 4.9,
-        total: 156,
-        breakdown: [
-          { stars: 5, count: 132, percentage: 85 },
-          { stars: 4, count: 18, percentage: 12 },
-          { stars: 3, count: 4, percentage: 2 },
-          { stars: 2, count: 1, percentage: 1 },
-          { stars: 1, count: 1, percentage: 0 },
-        ],
+    // ✅ STEP 1: Logged in user ki ID lo
+    // KYUN? Har employee ki apni rating hoti hai
+    const userId = req.user.id;
+
+    // ✅ STEP 2: Profile dhundho
+    const profile = await EmployeeProfile.findOne({ user: userId });
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: "Profile not found",
       });
     }
-    res.status(200).json(rating);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
 
-// Get all reviews
-const getReviews = async (req, res) => {
-  try {
-    let reviews = await Review.find();
-    if (reviews.length === 0) {
-      // Create default reviews
-      reviews = await Review.create([
-        {
-          customer: "Sarah Johnson",
-          rating: 5,
-          date: "March 1, 2026",
-          comment:
-            "Excellent service! Very thorough and professional. My home looks amazing!",
-          service: "Residential Cleaning",
-        },
-        {
-          customer: "Mike Chen",
-          rating: 5,
-          date: "Feb 28, 2026",
-          comment:
-            "Great job on the deep cleaning. Attention to detail was outstanding.",
-          service: "Deep Cleaning",
-        },
-        {
-          customer: "Emma Wilson",
-          rating: 5,
-          date: "Feb 25, 2026",
-          comment:
-            "Always reliable and does a fantastic job. Highly recommend!",
-          service: "Residential Cleaning",
-        },
-        {
-          customer: "Tech Corp",
-          rating: 4,
-          date: "Feb 22, 2026",
-          comment: "Good work overall. Office was clean and well-maintained.",
-          service: "Office Cleaning",
-        },
-        {
-          customer: "Lisa Anderson",
-          rating: 5,
-          date: "Feb 20, 2026",
-          comment: "Professional and efficient. Will definitely book again!",
-          service: "Residential Cleaning",
-        },
-      ]);
-    }
-    res.status(200).json(reviews);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+    // ✅ STEP 3: Is employee ke reviews dhundho
+    // KYUN? Reviews employeeId se link hain
+    const reviews = await Review.find({ employeeId: profile._id }).sort({
+      createdAt: -1,
+    }); // Newest first
 
-// Create new review
-const createReview = async (req, res) => {
-  try {
-    const newReview = await Review.create(req.body);
-    res.status(201).json({
+    // ✅ STEP 4: Rating calculate karo
+    // KYUN? Real reviews se average nikalna hai
+    const totalReviews = reviews.length;
+    const averageRating =
+      totalReviews > 0
+        ? (
+            reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviews
+          ).toFixed(1)
+        : 0;
+
+    // ✅ STEP 5: Breakdown calculate karo (5-star, 4-star, etc.)
+    // KYUN? Rating bar graph dikhana hai
+    const breakdown = [5, 4, 3, 2, 1].map((stars) => {
+      const count = reviews.filter((r) => r.rating === stars).length;
+      return {
+        stars,
+        count,
+        percentage:
+          totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0,
+      };
+    });
+
+    // ✅ STEP 6: Response bhejo
+    res.status(200).json({
       success: true,
-      data: newReview,
-      message: "Review added successfully",
+      data: {
+        average: Number(averageRating),
+        total: totalReviews,
+        breakdown,
+        reviews,
+      },
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Get rating error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
 // ============ JOB CONTROLLERS ============
 
 // Get all jobs
-const getJobs = async (req, res) => {
+const getMyJobs = async (req, res) => {
   try {
-    let jobs = await Job.find();
-    if (jobs.length === 0) {
-      // Create default active jobs
-      const activeJobs = await Job.create([
-        {
-          title: "Residential Cleaning",
-          client: "Sarah Johnson",
-          date: "March 2, 2026",
-          time: "10:00 AM - 2:00 PM",
-          location: "123 Oak Street, New York, NY",
-          payment: 120,
-          status: "Confirmed",
-          description:
-            "General house cleaning including kitchen, bathrooms, and living areas.",
-        },
-        {
-          title: "Office Cleaning",
-          client: "Tech Corp",
-          date: "March 3, 2026",
-          time: "6:00 PM - 9:00 PM",
-          location: "456 Business Plaza, New York, NY",
-          payment: 150,
-          status: "Confirmed",
-          description: "Evening office cleaning for tech company workspace.",
-        },
-        {
-          title: "Deep Cleaning",
-          client: "Mike Chen",
-          date: "March 5, 2026",
-          time: "9:00 AM - 5:00 PM",
-          location: "789 Maple Ave, New York, NY",
-          payment: 250,
-          status: "Pending",
-          description:
-            "Comprehensive deep cleaning of entire house including carpets.",
-        },
-      ]);
+    // ✅ STEP 1: Get logged in user ID
+    // KYUN? Har employee ke apne jobs hain
+    const userId = req.user.id;
 
-      // Create default completed jobs
-      const completedJobs = await Job.create([
-        {
-          title: "Residential Cleaning",
-          client: "Emma Wilson",
-          date: "March 1, 2026",
-          time: "2:00 PM - 5:00 PM",
-          location: "321 Pine Street, New York, NY",
-          payment: 120,
-          status: "Completed",
-          rating: 5,
-        },
-        {
-          title: "Office Cleaning",
-          client: "Business Plaza",
-          date: "Feb 28, 2026",
-          time: "7:00 PM - 10:00 PM",
-          location: "654 Corporate Drive, New York, NY",
-          payment: 150,
-          status: "Completed",
-          rating: 5,
-        },
-        {
-          title: "Deep Cleaning",
-          client: "Lisa Anderson",
-          date: "Feb 25, 2026",
-          time: "10:00 AM - 6:00 PM",
-          location: "987 Cedar Lane, New York, NY",
-          payment: 250,
-          status: "Completed",
-          rating: 4,
-        },
-      ]);
-
-      jobs = [...activeJobs, ...completedJobs];
+    // ✅ STEP 2: Find profile
+    const profile = await EmployeeProfile.findOne({ user: userId });
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: "Profile not found",
+      });
     }
-    res.status(200).json(jobs);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
 
-// Get active jobs
-const getActiveJobs = async (req, res) => {
-  try {
-    const jobs = await Job.find({ status: { $in: ["Pending", "Confirmed"] } });
-    res.status(200).json(jobs);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+    // ✅ STEP 3: Query parameter se filter
+    // KYUN? Frontend active/completed tab ke hisaab se filter karega
+    const { status } = req.query;
 
-// Get completed jobs
-const getCompletedJobs = async (req, res) => {
-  try {
-    const jobs = await Job.find({ status: "Completed" });
-    res.status(200).json(jobs);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+    let filter = { employee: profile._id };
 
-// Create new job
-const createJob = async (req, res) => {
-  try {
-    const newJob = await Job.create(req.body);
-    res.status(201).json({
+    if (status === "active") {
+      // Active = Pending + Confirmed
+      filter.status = { $in: ["Pending", "Confirmed"] };
+    } else if (status === "completed") {
+      filter.status = "Completed";
+    }
+    // Agar no status → sab jobs bhejo
+
+    // ✅ STEP 4: Fetch jobs from database
+    const jobs = await Job.find(filter).sort({ date: -1, createdAt: -1 });
+
+    res.status(200).json({
       success: true,
-      data: newJob,
-      message: "Job created successfully",
+      count: jobs.length,
+      data: jobs,
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Get my jobs error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
 // Update job status
-const updateJobStatus = async (req, res) => {
+const updateMyJobStatus = async (req, res) => {
   try {
-    const { id } = req.params;
+    const userId = req.user.id;
+    const { jobId } = req.params;
     const { status } = req.body;
 
-    const job = await Job.findByIdAndUpdate(id, { status }, { new: true });
+    // ✅ Check if job belongs to this employee
+    const profile = await EmployeeProfile.findOne({ user: userId });
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: "Profile not found",
+      });
+    }
+
+    const job = await Job.findOneAndUpdate(
+      { _id: jobId, employee: profile._id }, // ✅ Sirf apni job update kar sakta
+      { status },
+      { new: true },
+    );
 
     if (!job) {
-      return res.status(404).json({ message: "Job not found" });
+      return res.status(404).json({
+        success: false,
+        message: "Job not found",
+      });
+    }
+
+    // ✅ If completed, update profile stats
+    if (status === "Completed") {
+      await EmployeeProfile.findByIdAndUpdate(profile._id, {
+        $inc: {
+          completedJobs: 1,
+          totalEarnings: job.payment || 0,
+        },
+      });
     }
 
     res.status(200).json({
       success: true,
+      message: `Job marked as ${status}`,
       data: job,
-      message: "Job status updated successfully",
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Update job status error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
@@ -361,19 +334,6 @@ const completeJob = async (req, res) => {
     });
   } catch (error) {
     res.status(400).json({ message: error.message });
-  }
-};
-
-// Get single job details
-const getJobById = async (req, res) => {
-  try {
-    const job = await Job.findById(req.params.id);
-    if (!job) {
-      return res.status(404).json({ message: "Job not found" });
-    }
-    res.status(200).json(job);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
   }
 };
 
@@ -493,41 +453,76 @@ const requestWithdrawal = async (req, res) => {
 
 // ============ BANK DETAILS CONTROLLERS ============
 
-// Get bank details
-const getBankDetails = async (req, res) => {
+const getWalletDetails = async (req, res) => {
   try {
-    const bankDetails = await BankDetails.findOne();
-    if (!bankDetails) {
-      return res.status(404).json({ message: "Bank details not found" });
+    // ✅ Har employee ka apna wallet
+    const profile = await EmployeeProfile.findOne({ user: req.user.id });
+    if (!profile) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Profile not found" });
     }
-    res.status(200).json(bankDetails);
+
+    const wallet = await WalletDetails.findOne({ employeeId: profile._id });
+
+    if (!wallet) {
+      return res.status(404).json({
+        success: false,
+        message: "Wallet details not found",
+      });
+    }
+
+    res.status(200).json({ success: true, data: wallet });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-// Update bank details
-const updateBankDetails = async (req, res) => {
+// =============================================
+// CREATE/UPDATE WALLET DETAILS
+// =============================================
+const updateWalletDetails = async (req, res) => {
   try {
-    let bankDetails = await BankDetails.findOne();
+    const profile = await EmployeeProfile.findOne({ user: req.user.id });
+    if (!profile) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Profile not found" });
+    }
 
-    if (!bankDetails) {
-      bankDetails = await BankDetails.create(req.body);
+    const { walletType, accountName, phoneNumber, cnic } = req.body;
+
+    // ✅ Find existing or create new
+    let wallet = await WalletDetails.findOne({ employeeId: profile._id });
+
+    if (wallet) {
+      // Update existing
+      wallet.walletType = walletType || wallet.walletType;
+      wallet.accountName = accountName || wallet.accountName;
+      wallet.phoneNumber = phoneNumber || wallet.phoneNumber;
+      wallet.cnic = cnic || wallet.cnic;
+      await wallet.save();
     } else {
-      Object.assign(bankDetails, req.body);
-      await bankDetails.save();
+      // Create new
+      wallet = await WalletDetails.create({
+        employeeId: profile._id,
+        walletType,
+        accountName,
+        phoneNumber,
+        cnic,
+      });
     }
 
     res.status(200).json({
       success: true,
-      data: bankDetails,
-      message: "Bank details updated successfully",
+      message: "Wallet details saved successfully",
+      data: wallet,
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Update wallet error:", error);
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
-
 // ============ SUPPORT TICKET CONTROLLERS ============
 
 // Get support tickets
@@ -576,146 +571,125 @@ const updateSupportTicket = async (req, res) => {
   }
 };
 
-// ============ CHAT CONTROLLERS ============
-
-// Get chat messages
-const getChatMessages = async (req, res) => {
-  try {
-    let chat = await EmployeeChat.findOne();
-    if (!chat) {
-      chat = await EmployeeChat.create({
-        messages: [
-          {
-            id: 1,
-            text: "Hello Ahmed, please update your availability status.",
-            sender: "admin",
-            time: "09:30 AM",
-            timestamp: new Date(),
-          },
-          {
-            id: 2,
-            text: "Yes sir, I have updated it.",
-            sender: "employee",
-            time: "09:32 AM",
-            timestamp: new Date(),
-          },
-        ],
-      });
-    }
-    res.status(200).json(chat.messages);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
-// Send message
-const sendMessage = async (req, res) => {
-  try {
-    const { text, sender, time } = req.body;
-
-    let chat = await EmployeeChat.findOne();
-
-    if (!chat) {
-      chat = new EmployeeChat({ messages: [] });
-    }
-
-    const newMessage = {
-      id: Date.now(),
-      text,
-      sender,
-      time,
-      timestamp: new Date(),
-    };
-
-    chat.messages.push(newMessage);
-    await chat.save();
-
-    res.status(201).json(newMessage);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-};
-
-// Clear chat
-const clearChat = async (req, res) => {
-  try {
-    let chat = await EmployeeChat.findOne();
-    if (!chat) {
-      chat = new EmployeeChat({ messages: [] });
-    }
-
-    chat.messages = [];
-    await chat.save();
-
-    res.status(200).json({ message: "Chat cleared successfully" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
 
 // ============ DASHBOARD STATS ============
 
 // Get dashboard stats
 const getDashboardStats = async (req, res) => {
   try {
-    const profile = await EmployeeProfile.findOne();
-    const jobs = await Job.find();
-    const payments = await Payment.findOne();
-    const reviews = await Review.find();
+    const userId = req.user.id;
+    console.log("Dashboard for user:", userId);
 
-    const activeJobs = jobs.filter((job) => job.status !== "Completed").length;
-    const completedJobs = jobs.filter(
-      (job) => job.status === "Completed",
-    ).length;
+    // Find profile
+    const profile = await EmployeeProfile.findOne({ user: userId });
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: "Profile not found",
+      });
+    }
 
-    const stats = {
-      profile,
-      activeJobs,
-      completedJobs,
-      totalEarnings: payments?.total || 0,
-      averageRating: 4.8,
-      totalReviews: reviews.length,
-    };
+    // Find all jobs for this employee
+    const allJobs = await Job.find({ employee: profile._id }).sort({
+      date: -1,
+    });
 
-    res.status(200).json(stats);
+    // ✅ TODAY'S SCHEDULE - Aaj ki date ki jobs
+    const today = new Date().toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+    const todaySchedule = allJobs.filter((job) => job.date === today);
+
+    // ✅ UPCOMING JOBS - Future jobs (Pending/Confirmed)
+    const upcomingJobs = allJobs
+      .filter((job) => job.status === "Pending" || job.status === "Confirmed")
+      .slice(0, 5);
+
+    // ✅ STATS
+    const completedJobs = allJobs.filter((job) => job.status === "Completed");
+    const activeJobs = allJobs.filter(
+      (job) => job.status === "Pending" || job.status === "Confirmed",
+    );
+    const totalEarnings = completedJobs.reduce(
+      (sum, job) => sum + (job.payment || 0),
+      0,
+    );
+    const hoursWorked = completedJobs.length * 3;
+
+    // ✅ PERFORMANCE METRICS
+    const performanceMetrics = [
+      {
+        label: "Customer Satisfaction",
+        value: Math.round((profile.rating / 5) * 100) || 0,
+        color: "green",
+      },
+      { label: "On-Time Performance", value: 96, color: "blue" },
+      { label: "Quality Score", value: 94, color: "purple" },
+    ];
+
+    // ✅ RECENT ACTIVITY
+    const recentJobs = allJobs.slice(0, 5);
+    const recentActivity = recentJobs.map((job) => ({
+      title: job.status === "Completed" ? "Job completed" : "New job assigned",
+      description: `${job.title} for ${job.client}`,
+      time: job.status === "Completed" ? job.date : job.createdAt,
+      color: job.status === "Completed" ? "green" : "blue",
+    }));
+
+    res.status(200).json({
+      success: true,
+      data: {
+        profile,
+        stats: {
+          activeJobs: activeJobs.length,
+          completedJobs: completedJobs.length,
+          totalEarnings,
+          rating: profile.rating || 0,
+          totalReviews: profile.totalReviews || 0,
+          hoursWorked,
+        },
+        todaySchedule,
+        upcomingJobs,
+        performanceMetrics,
+        recentActivity,
+      },
+    });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Dashboard stats error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
-
 export {
   //profile
   getProfile,
   updateProfile,
   createProfile,
   //rating and reviews
-  getRating,
-  getReviews,
-  createReview,
+  getEmployeeRating,
   //jobs
-  getJobs,
-  getActiveJobs,
-  getCompletedJobs,
-  createJob,
-  updateJobStatus,
+  getMyJobs,
+  updateMyJobStatus,
   completeJob,
-  getJobById,
+
   //payment
   getPayment,
   getTransactions,
   createTransaction,
   requestWithdrawal,
   //bank details
-  getBankDetails,
-  updateBankDetails,
+  getWalletDetails,
+  updateWalletDetails,
   //support
   getSupportTickets,
   createSupportTicket,
   updateSupportTicket,
-  //chat
-  getChatMessages,
-  sendMessage,
-  clearChat,
+
   //stats
   getDashboardStats,
 };

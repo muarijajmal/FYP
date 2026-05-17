@@ -5,6 +5,7 @@ import * as z from "zod";
 import axios from "axios";
 import "./ProfileEmp.css";
 import { backend_Url } from "../../../../../Config";
+import { toast } from "react-toastify";
 
 // Zod Schema for validation
 const profileEmpSchema = z.object({
@@ -34,34 +35,33 @@ const profileEmpSchema = z.object({
   charges: z.string().min(1, "Charges are required"),
 });
 
+const EMPTY_PROFILE = {
+  fullName: "",
+  dob: "",
+  profileImage: "serviesphoto/male1.jpg",
+  cnic: "",
+  address: "",
+  phone: "",
+  email: "",
+  emergency: "",
+  bio: "",
+  category: "",
+  experience: "",
+  area: "",
+  charges: "",
+  skills: [],
+  status: "available",
+};
 const ProfileEmp = () => {
-  const [profile, setProfile] = useState({
-    fullName: "Ahmed Ali",
-    dob: "15 June 1995",
-    profileImage: "/serviesphoto/male1.jpg",
-    cnic: "35202-1234567-8",
-    address: "Lahore, Pakistan",
-    phone: "+92 300 1234567",
-    email: "ahmed@email.com",
-    emergency: "+92 311 7654321",
-    bio: "Professional Home Cleaner",
-    category: "House Cleaning",
-    experience: "5 Years",
-    area: "Lahore",
-    charges: "2500",
-    skill: [
-      "Deep Cleaning",
-      "Kitchen Cleaning",
-      "Bathroom Cleaning",
-      "Floor Polishing",
-      "Window Cleaning",
-    ],
-  });
-
+  const [profile, setProfile] = useState(EMPTY_PROFILE);
   const [edit, setEdit] = useState(false);
   const [newSkill, setNewSkill] = useState("");
   const [loading, setLoading] = useState(false);
   const [imageFile, setImageFile] = useState(null);
+  const [profileExists, setProfileExists] = useState(false);
+
+  const [fetching, setFetching] = useState(true);
+  const getToken = () => localStorage.getItem("token");
 
   // React Hook Form setup
   const {
@@ -72,87 +72,126 @@ const ProfileEmp = () => {
     reset,
   } = useForm({
     resolver: zodResolver(profileEmpSchema),
-    defaultValues: profile,
+    defaultValues: EMPTY_PROFILE,
   });
 
   // Set form values when profile changes
   useEffect(() => {
-    reset(profile);
-  }, [profile, reset]);
+    fetchProfile();
+  }, []);
+
+  const fetchProfile = async () => {
+    setFetching(true);
+    try {
+      const token = getToken();
+      if (!token) {
+        toast.error("Please login first");
+        return;
+      }
+
+      const response = await axios.get(`${backend_Url}/api/employee/profile`, {
+        headers: { "x-auth-token": token },
+      });
+
+      if (response.data.success) {
+        const data = response.data.data;
+        setProfile(data);
+        reset(data);
+        setProfileExists(true);
+      }
+    } catch (error) {
+      if (error.response?.status === 404) {
+        // Profile doesn't exist - show create form
+        setProfileExists(false);
+        setProfile(EMPTY_PROFILE);
+        reset(EMPTY_PROFILE);
+        setEdit(true); // ✅ Auto-enable edit mode for new profile
+      } else {
+        console.error("Error fetching profile:", error);
+        toast.error("Failed to load profile");
+      }
+    } finally {
+      setFetching(false);
+    }
+  };
 
   // Handle form submission
   const onSubmit = async (data) => {
     setLoading(true);
 
     try {
+      const token = getToken();
+      if (!token) {
+        toast.error("Please login first");
+        return;
+      }
+
       // Create FormData for image upload
       const formData = new FormData();
 
       // Append all text fields
       Object.keys(data).forEach((key) => {
-        if (key !== "skill") {
-          formData.append(key, data[key]);
-        }
+        formData.append(key, data[key]);
       });
 
-      // Append skills array
-      formData.append("skill", JSON.stringify(profile.skill));
+      // Append skills as JSON string
+      formData.append("skills", JSON.stringify(profile.skills));
 
       // Append image if changed
       if (imageFile) {
         formData.append("profileImage", imageFile);
       }
-      console.log(formData);
-      
-      // const res = await axios.post(`${backend_Url}/api/employee/create` , formData)
 
+      let response;
 
-      // API Call - Update Profile
-      const response = await axios.put(
-        `${backend_Url}/api/employee/profile`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
+      // ✅ Check if profile exists
+      if (profileExists) {
+        // UPDATE existing profile
+        response = await axios.put(
+          `${backend_Url}/api/employee/profile`,
+          formData,
+          {
+            headers: {
+              "x-auth-token": token,
+              "Content-Type": "multipart/form-data",
+            },
           },
-        },
-      );
+        );
+      } else {
+        // CREATE new profile
+        response = await axios.post(
+          `${backend_Url}/api/employee/profile`,
+          formData,
+          {
+            headers: {
+              "x-auth-token": token,
+              "Content-Type": "multipart/form-data",
+            },
+          },
+        );
+      }
 
       if (response.data.success) {
-        setProfile({
-          ...profile,
-          ...data,
-          profileImage: response.data.profileImage || profile.profileImage,
-        });
+        const updatedProfile = response.data.data;
+        setProfile(updatedProfile);
+        reset(updatedProfile);
+        setProfileExists(true);
         setEdit(false);
-        alert("Profile updated successfully!");
+        setImageFile(null);
+        toast.success(
+          profileExists
+            ? "Profile updated successfully!"
+            : "Profile created successfully!",
+        );
       }
     } catch (error) {
-      console.error("Error updating profile:", error);
-      alert(error.response?.data?.message || "Error updating profile");
+      console.error("Error saving profile:", error);
+      const errorMsg = error.response?.data?.message || "Error saving profile";
+      toast.error(errorMsg);
     } finally {
       setLoading(false);
     }
   };
-
-  // Fetch profile data on component mount
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const response = await axios.get(
-          `${backend_Url}/api/employee/profile`,
-        );
-        if (response.data) {
-          setProfile(response.data);
-          reset(response.data);
-        }
-      } catch (error) {
-        console.error("Error fetching profile:", error);
-      }
-    };
-
-    fetchProfile();
-  }, []);
 
   // Handle form field changes
   const handleChange = (e) => {
@@ -195,17 +234,17 @@ const ProfileEmp = () => {
 
     setProfile({
       ...profile,
-      skill: [...profile.skill, newSkill.trim()],
+      skills: [...profile.skills, newSkill.trim()],
     });
     setNewSkill("");
   };
 
   // Handle remove skill
   const handleRemoveSkill = (index) => {
-    const updatedSkills = profile.skill.filter((_, i) => i !== index);
+    const updatedSkills = profile.skills.filter((_, i) => i !== index);
     setProfile({
       ...profile,
-      skill: updatedSkills,
+      skills: updatedSkills,
     });
   };
 
@@ -226,7 +265,7 @@ const ProfileEmp = () => {
         <section className="profile-header">
           <div className="profile-image-wrapper">
             <img
-              src={profile.profileImage}
+              src={profile.profileImage || "serviesphoto/male1.jpg"}
               alt="Employee"
               className="profile-image"
             />
@@ -467,7 +506,7 @@ const ProfileEmp = () => {
               <h3>Services Offered</h3>
 
               <div className="skills-container">
-                {profile.skill.map((skill, index) => (
+                {profile.skills.map((skill, index) => (
                   <div key={index} className="skill-item">
                     <span className="skill-badge">{skill}</span>
                     {edit && (

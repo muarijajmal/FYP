@@ -1,5 +1,4 @@
 import {
-  Chat,
   ClientCart,
   ClientProfile,
   ClientSavedItems,
@@ -208,62 +207,6 @@ const updateBooking = async (req, res) => {
   }
 };
 
-const getChatMessages = async (req, res) => {
-  try {
-    let chat = await Chat.findOne();
-
-    if (!chat) {
-      chat = new Chat({ messages: [] });
-      await chat.save();
-    }
-
-    res.status(200).json(chat.messages);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
-const sendMessage = async (req, res) => {
-  try {
-    const { text, sender, time } = req.body;
-
-    let chat = await Chat.findOne();
-
-    if (!chat) {
-      chat = await Chat.create({ messages: [] });
-    }
-
-    const newMessage = {
-      text,
-      sender,
-      time,
-      timestamp: new Date(),
-    };
-
-    chat.messages.push(newMessage);
-
-    res.status(201).json(newMessage);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-};
-
-const clearChat = async (req, res) => {
-  try {
-    let chat = await Chat.findOne();
-
-    if (!chat) {
-      chat = await Chat.create({ messages: [] });
-    }
-
-    chat.messages = [];
-
-    res.status(200).json({ message: "Chat cleared successfully" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
 // ============ SAVED ITEMS CONTROLLERS ============
 const getSavedItems = async (req, res) => {
   try {
@@ -440,11 +383,6 @@ export {
   createBooking,
   cancelBooking,
   updateBooking,
-
-  //chat
-  getChatMessages,
-  sendMessage,
-  clearChat,
 
   //saves items
   getSavedItems,

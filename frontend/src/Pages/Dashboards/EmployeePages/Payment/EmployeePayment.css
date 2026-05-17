@@ -2,11 +2,10 @@
 /* Nested CSS with complete styling including Bank Form */
 
 .employee-payment {
-  max-width: 80%;
-  /* max-width: 1400px; */
-  margin: 0 auto;
-  padding: 2rem 0;
-  background: #f4f6f9;
+  width: 100%;
+ 
+
+   background: #f4f6f9;
   min-height: 100vh;
 
   /* Header Styles */
@@ -29,7 +28,7 @@
   /* Stats Cards Section */
   .employee_payment_stats {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
     margin-bottom: 2rem;
 
@@ -685,5 +684,398 @@
   .employee-payment {
     max-width: 1400px;
     margin: 0 auto;
+  }
+}
+
+/* ============================================ */
+/* WALLET SECTION - MAIN CONTAINER */
+/* ============================================ */
+.wallet-section {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-top: 24px;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f0f0f0;
+}
+
+/* ============================================ */
+/* WALLET HEADER */
+/* ============================================ */
+.wallet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f5f5f5;
+}
+
+.wallet-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.edit-btn,
+.add-wallet-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.edit-btn {
+  background: #f0f4ff;
+  color: #4f46e5;
+}
+
+.edit-btn:hover {
+  background: #e0e7ff;
+  transform: translateY(-1px);
+}
+
+.add-wallet-btn {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  padding: 12px 24px;
+  font-size: 1rem;
+  margin-top: 16px;
+}
+
+.add-wallet-btn:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+/* ============================================ */
+/* FORM GRID */
+/* ============================================ */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 2px;
+}
+
+.form-field input,
+.form-field select {
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  background: #fafafa;
+  transition: all 0.2s ease;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #4f46e5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+}
+
+.form-field input::placeholder {
+  color: #b0b7c3;
+}
+
+/* ============================================ */
+/* WALLET TYPE SELECTOR */
+/* ============================================ */
+.wallet-type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.wallet-option {
+  position: relative;
+  cursor: pointer;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.wallet-option:hover {
+  border-color: #c7d2fe;
+  background: #f5f7ff;
+}
+
+.wallet-option.active {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.wallet-option input[type="radio"] {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 20px;
+  height: 20px;
+  accent-color: #4f46e5;
+  cursor: pointer;
+}
+
+.wallet-option-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wallet-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.wallet-desc {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* ============================================ */
+/* ERROR MESSAGES */
+/* ============================================ */
+.error-input {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+.error-input:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.error-msg {
+  font-size: 0.8rem;
+  color: #ef4444;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ============================================ */
+/* FORM ACTIONS */
+/* ============================================ */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.save-btn {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  padding: 12px 28px;
+  background: #f3f4f6;
+  color: #374151;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+/* ============================================ */
+/* WALLET VIEW (NON-EDIT MODE) */
+/* ============================================ */
+.wallet-view {
+  padding: 8px 0;
+}
+
+.wallet-info-card {
+  background: linear-gradient(135deg, #f8fafc, #f0f4ff);
+  border: 1px solid #e0e7ff;
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.wallet-info-card:hover {
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.08);
+}
+
+.wallet-type-badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.wallet-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.wallet-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+}
+
+.wallet-info-item label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.wallet-info-item span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+/* ============================================ */
+/* NO WALLET STATE */
+/* ============================================ */
+.no-wallet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  background: #fafafa;
+  border: 2px dashed #e5e7eb;
+  border-radius: 16px;
+}
+
+.no-wallet svg {
+  color: #b0b7c3;
+  margin-bottom: 16px;
+}
+
+.no-wallet p {
+  font-size: 1.1rem;
+  color: #6b7280;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/* ============================================ */
+/* RESPONSIVE */
+/* ============================================ */
+@media (max-width: 768px) {
+  .wallet-section {
+    padding: 20px 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .wallet-type-selector {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wallet-info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .save-btn,
+  .cancel-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .wallet-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .wallet-option {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wallet-section {
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+
+  .wallet-info-card {
+    padding: 16px;
+  }
+
+  .no-wallet {
+    padding: 32px 16px;
   }
 }

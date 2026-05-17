@@ -1,5 +1,6 @@
 import express from "express";
 import {
+  changePassword,
   createUser,
   deleteUser,
   getAllUsers,
@@ -17,5 +18,6 @@ userRoutes.get("/users", authMiddleware, getAllUsers);
 userRoutes.put("/upadte", authMiddleware, updateUser);
 userRoutes.delete("/delete", authMiddleware, deleteUser);
 userRoutes.get("/verify", authMiddleware, verifyToken);
+userRoutes.put("/change-password", authMiddleware, changePassword);
 
 export { userRoutes };

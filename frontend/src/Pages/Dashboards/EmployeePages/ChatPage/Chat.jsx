@@ -1,125 +1,92 @@
-// Chat.jsx
 import React, { useState, useRef, useEffect } from "react";
-import { Send, User, Shield, Smile, Paperclip, MoreVertical } from "lucide-react";
+import { Send } from "lucide-react";
+import axios from "axios";
+
+import { toast } from "react-toastify";
 import "./Chat.css";
+import { backend_Url } from "../../../../../Config";
 
 const Chat = () => {
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      text: "Hello Ahmed, please update your availability status.",
-      sender: "admin",
-      time: "09:30 AM",
-      timestamp: new Date().setHours(9, 30),
-    },
-    {
-      id: 2,
-      text: "Yes sir, I have updated it.",
-      sender: "employee",
-      time: "09:32 AM",
-      timestamp: new Date().setHours(9, 32),
-    },
-  ]);
-
+  const [messages, setMessages] = useState([]);
   const [inputMessage, setInputMessage] = useState("");
-  const [isAdminTyping, setIsAdminTyping] = useState(false);
-  const [adminResponses] = useState([
-    "Great! Thank you for updating.",
-    "I'll assign you a new task shortly.",
-    "Please check your schedule for tomorrow.",
-    "Your performance this month is excellent!",
-    "Don't forget to mark your attendance.",
-    "Let me know if you need any help.",
-    "I've reviewed your completed jobs. Well done!",
-    "Please submit your weekly report by Friday.",
-  ]);
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
 
   const messagesEndRef = useRef(null);
-  const [responseIndex, setResponseIndex] = useState(0);
+  const pollingRef = useRef(null);
 
-  // Auto-scroll to bottom when new message arrives
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  const getToken = () => localStorage.getItem("token");
+
+  // ✅ STEP 1: Fetch messages
+  const fetchMessages = async () => {
+    try {
+      const token = getToken();
+      if (!token) return;
+
+      const res = await axios.get(`${backend_Url}/api/chat`, {
+        headers: { "x-auth-token": token },
+      });
+
+      if (res.data.success) {
+        setMessages(res.data.data || []);
+      }
+    } catch (error) {
+      console.error("Fetch error:", error.response?.status);
+    } finally {
+      setLoading(false);
+    }
   };
 
+  // ✅ Initial fetch
   useEffect(() => {
-    scrollToBottom();
+    fetchMessages();
+  }, []);
+
+  // ✅ Poll every 5 seconds for admin replies
+  useEffect(() => {
+    pollingRef.current = setInterval(fetchMessages, 5000);
+    return () => clearInterval(pollingRef.current);
+  }, []);
+
+  // ✅ Auto-scroll
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // Format time
-  const getFormattedTime = () => {
-    const now = new Date();
-    let hours = now.getHours();
-    const minutes = now.getMinutes();
-    const ampm = hours >= 12 ? "PM" : "AM";
-    hours = hours % 12;
-    hours = hours ? hours : 12;
-    const minutesStr = minutes < 10 ? "0" + minutes : minutes;
-    return `${hours}:${minutesStr} ${ampm}`;
-  };
+  // ✅ Send message
+  const handleSendMessage = async () => {
+    if (!inputMessage.trim() || sending) return;
 
-  // Simulate admin response
-  const simulateAdminResponse = (employeeMessage) => {
-    setIsAdminTyping(true);
+    const messageText = inputMessage.trim();
+    setInputMessage("");
+    setSending(true);
 
-    // Random delay between 1-3 seconds to simulate typing
-    const typingDelay = Math.random() * 2000 + 1000;
-
-    setTimeout(() => {
-      // Generate admin response based on employee message or use predefined responses
-      let adminReply = "";
-
-      if (employeeMessage.toLowerCase().includes("hello") || employeeMessage.toLowerCase().includes("hi")) {
-        adminReply = "Hello! How can I help you today?";
-      } else if (employeeMessage.toLowerCase().includes("thank")) {
-        adminReply = "You're welcome! Keep up the good work.";
-      } else if (employeeMessage.toLowerCase().includes("problem") || employeeMessage.toLowerCase().includes("issue")) {
-        adminReply = "I understand. Let me look into this for you.";
-      } else if (employeeMessage.toLowerCase().includes("schedule")) {
-        adminReply = "You can view your complete schedule in the dashboard.";
-      } else if (employeeMessage.toLowerCase().includes("payment") || employeeMessage.toLowerCase().includes("salary")) {
-        adminReply = "Your payment details are available in the earnings section.";
-      } else {
-        // Use predefined responses cyclically
-        adminReply = adminResponses[responseIndex % adminResponses.length];
-        setResponseIndex(prev => prev + 1);
+    try {
+      const token = getToken();
+      if (!token) {
+        toast.error("Please login first");
+        return;
       }
 
-      const newAdminMessage = {
-        id: Date.now() + 1,
-        text: adminReply,
-        sender: "admin",
-        time: getFormattedTime(),
-        timestamp: new Date().getTime(),
-      };
+      const res = await axios.post(
+        `${backend_Url}/api/chat`,
+        { text: messageText },
+        { headers: { "x-auth-token": token } },
+      );
 
-      setMessages((prev) => [...prev, newAdminMessage]);
-      setIsAdminTyping(false);
-    }, typingDelay);
+      if (res.data.success) {
+        // Refresh messages to get the new one
+        await fetchMessages();
+      }
+    } catch (error) {
+      console.error("Send error:", error);
+      toast.error("Failed to send message");
+      setInputMessage(messageText);
+    } finally {
+      setSending(false);
+    }
   };
 
-  // Handle sending message
-  const handleSendMessage = () => {
-    if (!inputMessage.trim()) return;
-
-    // Create new employee message
-    const newEmployeeMessage = {
-      id: Date.now(),
-      text: inputMessage.trim(),
-      sender: "employee",
-      time: getFormattedTime(),
-      timestamp: new Date().getTime(),
-    };
-
-    // Add employee message
-    setMessages((prev) => [...prev, newEmployeeMessage]);
-    setInputMessage("");
-
-    // Simulate admin response
-    simulateAdminResponse(inputMessage.trim());
-  };
-
-  // Handle Enter key press
   const handleKeyPress = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -127,12 +94,13 @@ const Chat = () => {
     }
   };
 
-  // Clear chat history (functionality)
-  const handleClearChat = () => {
-    if (window.confirm("Are you sure you want to clear chat history?")) {
-      setMessages([]);
-    }
-  };
+  if (loading) {
+    return (
+      <main className="chat-page">
+        <div className="loading-chat">Loading messages...</div>
+      </main>
+    );
+  }
 
   return (
     <main className="chat-page">
@@ -153,14 +121,9 @@ const Chat = () => {
               <span className="status online">Online</span>
             </div>
           </div>
-          <div className="header-actions">
-            <button className="header-btn" onClick={handleClearChat} title="Clear chat">
-              <MoreVertical size={20} />
-            </button>
-          </div>
         </header>
 
-        {/* Messages Area */}
+        {/* Messages */}
         <section className="chat-messages">
           {messages.length === 0 ? (
             <div className="no-messages">
@@ -169,61 +132,39 @@ const Chat = () => {
               <span>Start a conversation with admin</span>
             </div>
           ) : (
-            <>
-              {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={`message ${message.sender}`}
-                >
-                  <div className="message-bubble">
-                    <p>{message.text}</p>
-                    <span className="time">{message.time}</span>
-                  </div>
+            messages.map((msg, index) => (
+              <div
+                key={msg._id || `msg-${index}`}
+                className={`message ${msg.sender === "admin" ? "admin" : "user"}`}
+              >
+                <div className="message-bubble">
+                  <p>{msg.text}</p>
+                  <span className="time">{msg.time}</span>
                 </div>
-              ))}
-              
-              {/* Typing Indicator */}
-              {isAdminTyping && (
-                <div className="message admin typing">
-                  <div className="message-bubble">
-                    <div className="typing-indicator">
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </div>
-                  </div>
-                </div>
-              )}
-              
-              <div ref={messagesEndRef} />
-            </>
+              </div>
+            ))
           )}
+          <div ref={messagesEndRef} />
         </section>
 
-        {/* Message Input */}
+        {/* Input */}
         <footer className="chat-input">
           <div className="input-wrapper">
-            {/* <button className="attach-btn" title="Attach file">
-              <Paperclip size={20} />
-            </button> */}
             <input
               type="text"
-              placeholder="Type your message to admin..."
+              placeholder="Type your message..."
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               onKeyPress={handleKeyPress}
-              disabled={isAdminTyping}
+              disabled={sending}
             />
-            {/* <button className="emoji-btn" title="Add emoji">
-              <Smile size={20} />
-            </button> */}
-            <button 
-              className={`send-btn ${!inputMessage.trim() || isAdminTyping ? "disabled" : ""}`}
+            <button
+              className={`send-btn ${!inputMessage.trim() || sending ? "disabled" : ""}`}
               onClick={handleSendMessage}
-              disabled={!inputMessage.trim() || isAdminTyping}
+              disabled={!inputMessage.trim() || sending}
             >
               <Send size={20} />
-              <span>Send</span>
+              <span>{sending ? "..." : "Send"}</span>
             </button>
           </div>
         </footer>

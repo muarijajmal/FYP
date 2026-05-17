@@ -14,27 +14,26 @@ import {
   AlertCircle,
   CheckCircle,
   X,
+  Smartphone
 } from "lucide-react";
 import "./EmployeePayment.css";
 import { backend_Url } from "../../../../../Config";
 
 // Zod Schema for Bank Details Validation
-const bankDetailsSchema = z.object({
-  name: z.string().min(3, "Account holder name is required"),
-  bankName: z.string().min(2, "Bank name is required"),
-  branchCode: z.string().min(4, "Valid branch code is required"),
-  accountType: z.enum(["Savings", "Current", "Business"], {
-    errorMap: () => ({ message: "Please select account type" }),
+const walletSchema = z.object({
+  walletType: z.enum(["jazzcash", "easypaisa"], {
+    errorMap: () => ({ message: "Please select wallet type" }),
   }),
+  accountName: z.string().min(3, "Account holder name is required"),
+  phoneNumber: z
+    .string()
+    .min(11, "Valid phone number is required (03XXXXXXXXX)")
+    .max(11, "Phone number should be 11 digits")
+    .regex(/^03/, "Phone should start with 03"),
   cnic: z
     .string()
     .min(13, "CNIC must be at least 13 characters")
     .max(15, "Invalid CNIC format"),
-  expiry: z.string().min(1, "Expiry date is required"),
-  cardNumber: z
-    .string()
-    .min(15, "Card number must be at least 15 digits")
-    .max(19, "Invalid card number"),
 });
 
 // Zod Schema for Withdrawal Validation
@@ -54,39 +53,36 @@ const EmployeePayment = () => {
     available: 0,
   });
   const [transactions, setTransactions] = useState([]);
-  const [bankDetails, setBankDetails] = useState({
-    name: "",
-    bankName: "",
-    branchCode: "",
-    accountType: "Savings",
+  const [walletDetails, setWalletDetails] = useState({
+    walletType: "jazzcash",
+    accountName: "",
+    phoneNumber: "",
     cnic: "",
-    expiry: "",
-    cardNumber: "",
   });
   const [loading, setLoading] = useState(false);
   const [withdrawLoading, setWithdrawLoading] = useState(false);
-  const [bankLoading, setBankLoading] = useState(false);
+  const [walletLoading, setWalletLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [isEditingBank, setIsEditingBank] = useState(false);
+  const [isEditingWallet, setIsEditingWallet] = useState(false);
 
-  // React Hook Form for Bank Details
+  // React Hook Form for wallet Details
   const {
-    register: registerBank,
-    handleSubmit: handleBankSubmit,
-    setValue: setBankValue,
-    reset: resetBank,
-    formState: { errors: bankErrors },
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors },
   } = useForm({
-    resolver: zodResolver(bankDetailsSchema),
-    defaultValues: bankDetails,
+    resolver: zodResolver(walletSchema),
+    defaultValues: walletDetails,
   });
 
   // Fetch payment data on component mount
   useEffect(() => {
     fetchPaymentData();
     fetchTransactions();
-    fetchBankDetails();
+    fetchWalletDetails();
   }, []);
 
   // Fetch payment/earnings data
@@ -120,22 +116,21 @@ const EmployeePayment = () => {
   };
 
   // Fetch bank details
-  const fetchBankDetails = async () => {
+  const fetchWalletDetails = async () => {
     try {
-      const response = await axios.get(
-        `${backend_Url}/api/employee/bankdetails`,
-      );
-      if (response.data) {
-        setBankDetails(response.data);
-        // Set form values
-        Object.keys(response.data).forEach((key) => {
-          setBankValue(key, response.data[key]);
-        });
-        setIsEditingBank(false);
+      const token = localStorage.getItem("token");
+      const response = await axios.get(`${backend_Url}/api/employee/wallet`, {
+        headers: { "x-auth-token": token },
+      });
+      if (response.data.success) {
+        setWalletDetails(response.data.data);
+        reset(response.data.data);
+        setIsEditingWallet(false);
       }
     } catch (error) {
-      console.error("Error fetching bank details:", error);
-      setIsEditingBank(true); // Show form if no bank details exist
+      if (error.response?.status === 404) {
+        setIsEditingWallet(true);
+      }
     }
   };
 
@@ -167,7 +162,7 @@ const EmployeePayment = () => {
 
     try {
       const response = await axios.post(
-       `${backend_Url}/api/employee/withdreawl`,
+        `${backend_Url}/api/employee/withdreawl`,
         {
           amount: parseFloat(withdrawAmount),
         },
@@ -195,37 +190,30 @@ const EmployeePayment = () => {
   };
 
   // Handle bank details update
-  const onBankSubmit = async (data) => {
-    setBankLoading(true);
-    setErrorMessage("");
-    setSuccessMessage("");
-
+  const onWalletSubmit = async (data) => {
+    setWalletLoading(true);
     try {
-
-
-
-      const response = await axios.post(
-       `${backend_Url}/api/employee/bankdetails`,
+      const token = localStorage.getItem("token");
+      const response = await axios.put(
+        `${backend_Url}/api/employee/wallet`,
         data,
+        { headers: { "x-auth-token": token } },
       );
 
       if (response.data.success) {
-        setBankDetails(data);
-        setSuccessMessage("Bank details updated successfully!");
-        setIsEditingBank(false);
-
-        setTimeout(() => {
-          setSuccessMessage("");
-        }, 3000);
+        setWalletDetails(response.data.data);
+        reset(response.data.data);
+        setSuccessMessage("Wallet details saved successfully!");
+        setIsEditingWallet(false);
+        setTimeout(() => setSuccessMessage(""), 3000);
       }
     } catch (error) {
-      console.error("Error updating bank details:", error);
       setErrorMessage(
-        error.response?.data?.message || "Failed to update bank details",
+        error.response?.data?.message || "Failed to save wallet details",
       );
-      setTimeout(() => setErrorMessage(""), 5000);
+      setTimeout(() => setErrorMessage(""), 3000);
     } finally {
-      setBankLoading(false);
+      setWalletLoading(false);
     }
   };
 
@@ -537,114 +525,125 @@ const EmployeePayment = () => {
         </section>
 
         {/* Bank Update Form */}
-        <section className="bank-form-section">
-          <div className="bank-form-header">
-            <h3>Bank Details</h3>
-            {!isEditingBank && bankDetails.name && (
+        <section className="wallet-section">
+          <div className="wallet-header">
+            <h3>
+              <Smartphone size={20} /> Payment Wallet
+            </h3>
+            {!isEditingWallet && walletDetails.accountName && (
               <button
-                onClick={() => setIsEditingBank(true)}
-                className="edit-bank-btn"
+                onClick={() => setIsEditingWallet(true)}
+                className="edit-btn"
               >
-                Edit Details
+                Edit Wallet
               </button>
             )}
           </div>
 
-          {isEditingBank ? (
-            <form onSubmit={handleBankSubmit(onBankSubmit)}>
+          {isEditingWallet ? (
+            <form onSubmit={handleSubmit(onWalletSubmit)}>
               <div className="form-grid">
-                <div className="form-field">
-                  <input
-                    type="text"
-                    {...registerBank("name")}
-                    placeholder="Account Holder Name"
-                    className={bankErrors.name ? "error-input" : ""}
-                  />
-                  {bankErrors.name && (
-                    <span className="error-msg">{bankErrors.name.message}</span>
-                  )}
-                </div>
-
-                <div className="form-field">
-                  <input
-                    type="text"
-                    {...registerBank("bankName")}
-                    placeholder="Bank Name"
-                    className={bankErrors.bankName ? "error-input" : ""}
-                  />
-                  {bankErrors.bankName && (
+                {/* Wallet Type Selection */}
+                <div className="form-field full-width">
+                  <label>Select Wallet Type</label>
+                  <div className="wallet-type-selector">
+                    <label
+                      className={`wallet-option ${walletDetails.walletType === "jazzcash" ? "active" : ""}`}
+                    >
+                      <input
+                        type="radio"
+                        value="jazzcash"
+                        {...register("walletType")}
+                        onChange={(e) => {
+                          register("walletType").onChange(e);
+                          setWalletDetails((prev) => ({
+                            ...prev,
+                            walletType: e.target.value,
+                          }));
+                        }}
+                      />
+                      <div className="wallet-option-content">
+                        <span className="wallet-name">JazzCash</span>
+                        <span className="wallet-desc">
+                          Mobilink Microfinance Bank
+                        </span>
+                      </div>
+                    </label>
+                    <label
+                      className={`wallet-option ${walletDetails.walletType === "easypaisa" ? "active" : ""}`}
+                    >
+                      <input
+                        type="radio"
+                        value="easypaisa"
+                        {...register("walletType")}
+                        onChange={(e) => {
+                          register("walletType").onChange(e);
+                          setWalletDetails((prev) => ({
+                            ...prev,
+                            walletType: e.target.value,
+                          }));
+                        }}
+                      />
+                      <div className="wallet-option-content">
+                        <span className="wallet-name">Easypaisa</span>
+                        <span className="wallet-desc">
+                          Telenor Microfinance Bank
+                        </span>
+                      </div>
+                    </label>
+                  </div>
+                  {errors.walletType && (
                     <span className="error-msg">
-                      {bankErrors.bankName.message}
+                      {errors.walletType.message}
                     </span>
                   )}
                 </div>
 
+                {/* Account Name */}
                 <div className="form-field">
+                  <label>Account Holder Name</label>
                   <input
                     type="text"
-                    {...registerBank("branchCode")}
-                    placeholder="Branch Code"
-                    className={bankErrors.branchCode ? "error-input" : ""}
+                    {...register("accountName")}
+                    placeholder="Same as CNIC name"
+                    className={errors.accountName ? "error-input" : ""}
                   />
-                  {bankErrors.branchCode && (
+                  {errors.accountName && (
                     <span className="error-msg">
-                      {bankErrors.branchCode.message}
+                      {errors.accountName.message}
                     </span>
                   )}
                 </div>
 
+                {/* Phone Number */}
                 <div className="form-field">
-                  <select
-                    {...registerBank("accountType")}
-                    className={bankErrors.accountType ? "error-input" : ""}
-                  >
-                    <option value="Savings">Savings Account</option>
-                    <option value="Current">Current Account</option>
-                    <option value="Business">Business Account</option>
-                  </select>
-                  {bankErrors.accountType && (
-                    <span className="error-msg">
-                      {bankErrors.accountType.message}
-                    </span>
-                  )}
-                </div>
-
-                <div className="form-field">
+                  <label>Phone Number (03XXXXXXXXX)</label>
                   <input
                     type="text"
-                    {...registerBank("cnic")}
-                    placeholder="CNIC"
-                    className={bankErrors.cnic ? "error-input" : ""}
+                    {...register("phoneNumber")}
+                    placeholder="03XXXXXXXXX"
+                    maxLength={11}
+                    className={errors.phoneNumber ? "error-input" : ""}
                   />
-                  {bankErrors.cnic && (
-                    <span className="error-msg">{bankErrors.cnic.message}</span>
-                  )}
-                </div>
-
-                <div className="form-field">
-                  <input
-                    type="month"
-                    {...registerBank("expiry")}
-                    className={bankErrors.expiry ? "error-input" : ""}
-                  />
-                  {bankErrors.expiry && (
+                  {errors.phoneNumber && (
                     <span className="error-msg">
-                      {bankErrors.expiry.message}
+                      {errors.phoneNumber.message}
                     </span>
                   )}
                 </div>
 
+                {/* CNIC */}
                 <div className="form-field">
+                  <label>CNIC Number</label>
                   <input
                     type="text"
-                    {...registerBank("cardNumber")}
-                    placeholder="Card Number"
-                    className={bankErrors.cardNumber ? "error-input" : ""}
+                    {...register("cnic")}
+                    placeholder="XXXXX-XXXXXXX-X"
+                    maxLength={15}
+                    className={errors.cnic ? "error-input" : ""}
                   />
-                  {bankErrors.cardNumber && (
-                    <span className="error-msg">
-                      {bankErrors.cardNumber.message}
-                    </span>
+                  {errors.cnic && (
+                    <span className="error-msg">{errors.cnic.message}</span>
                   )}
                 </div>
               </div>
@@ -652,51 +651,57 @@ const EmployeePayment = () => {
               <div className="form-actions">
                 <button
                   type="submit"
-                  className="update-btn"
-                  disabled={bankLoading}
+                  className="save-btn"
+                  disabled={walletLoading}
                 >
-                  {bankLoading ? "Saving..." : "Save Details"}
+                  {walletLoading ? "Saving..." : "Save Wallet Details"}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setIsEditingBank(false)}
-                  className="cancel-btn"
-                >
-                  Cancel
-                </button>
+                {walletDetails.accountName && (
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingWallet(false)}
+                    className="cancel-btn"
+                  >
+                    Cancel
+                  </button>
+                )}
               </div>
             </form>
           ) : (
-            <div className="bank-details-view">
-              {bankDetails.name ? (
-                <div className="bank-info-grid">
-                  <div className="bank-info-item">
-                    <label>Account Holder:</label>
-                    <span>{bankDetails.name}</span>
+            <div className="wallet-view">
+              {walletDetails.accountName ? (
+                <div className="wallet-info-card">
+                  <div className="wallet-type-badge">
+                    {walletDetails.walletType === "jazzcash"
+                      ? "🟡 JazzCash"
+                      : "🟢 Easypaisa"}
                   </div>
-                  <div className="bank-info-item">
-                    <label>Bank Name:</label>
-                    <span>{bankDetails.bankName}</span>
-                  </div>
-                  <div className="bank-info-item">
-                    <label>Branch Code:</label>
-                    <span>{bankDetails.branchCode}</span>
-                  </div>
-                  <div className="bank-info-item">
-                    <label>Account Type:</label>
-                    <span>{bankDetails.accountType}</span>
-                  </div>
-                  <div className="bank-info-item">
-                    <label>Card Number:</label>
-                    <span>
-                      **** **** **** {bankDetails.cardNumber?.slice(-4)}
-                    </span>
+                  <div className="wallet-info-grid">
+                    <div className="wallet-info-item">
+                      <label>Account Holder:</label>
+                      <span>{walletDetails.accountName}</span>
+                    </div>
+                    <div className="wallet-info-item">
+                      <label>Phone Number:</label>
+                      <span>{walletDetails.phoneNumber}</span>
+                    </div>
+                    <div className="wallet-info-item">
+                      <label>CNIC:</label>
+                      <span>{walletDetails.cnic}</span>
+                    </div>
                   </div>
                 </div>
               ) : (
-                <p className="no-bank-details">
-                  No bank details found. Please add your bank information.
-                </p>
+                <div className="no-wallet">
+                  <Smartphone size={48} />
+                  <p>No wallet linked</p>
+                  <button
+                    onClick={() => setIsEditingWallet(true)}
+                    className="add-wallet-btn"
+                  >
+                    Add JazzCash / Easypaisa
+                  </button>
+                </div>
               )}
             </div>
           )}

@@ -30,16 +30,14 @@ const createUser = async (req, res) => {
       });
     }
 
-    const salt = await bcrypt.genSalt(10)
-    const hashedPassword = await bcrypt.hash(password , salt)
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
     console.log("password hashed successfully");
-
-    
 
     const user = await Signup.create({
       fullName,
       email,
-      password : hashedPassword,
+      password: hashedPassword,
       storeName,
       role,
       skills,
@@ -236,6 +234,79 @@ const verifyToken = async (req, res) => {
   }
 };
 
+const changePassword = async (req, res) => {
+  try {
+    // ✅ STEP 1: User ID JWT se lo
+    // KYUN? Pata chalega kaun password change kar raha
+    const userId = req.user.id;
+
+    const { currentPassword, newPassword } = req.body;
+
+    // ✅ STEP 2: Validation
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({
+        success: false,
+        message: "Current password and new password are required",
+      });
+    }
+
+    if (newPassword.length < 4) {
+      return res.status(400).json({
+        success: false,
+        message: "New password must be at least 4 characters",
+      });
+    }
+
+    // ✅ STEP 3: User find karo
+    const user = await Signup.findById(userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    // ✅ STEP 4: Current password verify karo
+    // KYUN? Pehle confirm karo ki user current password janta hai
+    const isMatch = await user.comparePassword(currentPassword);
+    if (!isMatch) {
+      return res.status(400).json({
+        success: false,
+        message: "Current password is incorrect",
+      });
+    }
+
+    // ✅ STEP 5: New password same to nahi?
+    const isSamePassword = await user.comparePassword(newPassword);
+    if (isSamePassword) {
+      return res.status(400).json({
+        success: false,
+        message: "New password must be different from current password",
+      });
+    }
+
+    // ✅ STEP 6: Hash new password aur save karo
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(newPassword, salt);
+    await user.save();
+
+    console.log(`Password changed for user: ${user.email}`);
+
+    // ✅ STEP 7: Success response
+    res.status(200).json({
+      success: true,
+      message: "Password changed successfully!",
+    });
+  } catch (error) {
+    console.error("Change password error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
+  }
+};
+
 export {
   createUser,
   loginUser,
@@ -243,4 +314,5 @@ export {
   updateUser,
   deleteUser,
   verifyToken,
+  changePassword,
 };

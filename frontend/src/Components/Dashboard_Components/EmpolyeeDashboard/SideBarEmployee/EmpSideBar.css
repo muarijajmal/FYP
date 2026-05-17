@@ -322,7 +322,7 @@
   }
 }
 
-.dashboard-content-viewport {
+/* .dashboard-content-viewport {
   padding: 32px;
   flex: 1;
   overflow-y: auto;
@@ -331,4 +331,4 @@
   @media (max-width: 1023px) {
     padding: 24px 16px;
   }
-}
+} */
