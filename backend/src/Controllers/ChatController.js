@@ -120,6 +120,8 @@ const sendMessage = async (req, res) => {
 // =============================================
 const getAllChats = async (req, res) => {
   try {
+     console.log("🔍 ADMIN GET ALL CHATS - User:", req.user?.id);
+    console.log("🔍 ADMIN GET ALL CHATS - Role:", req.user?.role);
     // ✅ Only admin can see all chats
     if (req.user.role !== "admin") {
       return res.status(403).json({ success: false, message: "Access denied" });

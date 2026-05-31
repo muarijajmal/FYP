@@ -25,7 +25,7 @@ const slides = [
     description:
       "From deep cleaning to specialized maintenance, our certified professionals ensure your home stays pristine.",
     image:
-      "https://images.unsplash.com/photo-1581578731548-c64695ce6958?auto=format&fit=crop&q=80&w=1600",
+      "/serviesphoto/cleaning.avif",
     link: "/services/services",
     linkText: "Book a Service",
     category: "SERVICES",
@@ -47,7 +47,7 @@ const slides = [
     description:
       "Shop artisanal products and boutique essentials specially selected for the EliteHome lifestyle.",
     image:
-      "https://images.unsplash.com/photo-1511317551221-df69d598d41c?auto=format&fit=crop&q=80&w=1600",
+      "/serviesphoto/market.jpg",
     link: "market/markethomepage",
     linkText: "Go to Shop",
     category: "BOUTIQUE",

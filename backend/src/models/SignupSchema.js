@@ -6,7 +6,7 @@ const signupSchema = new mongoose.Schema(
   {
     role: {
       type: String,
-      enum: ["client", "seller", "employee", "candidate"],
+      enum: ["client", "seller", "employee", "candidate" , "admin"],
       default: "client",
     },
     fullName: {

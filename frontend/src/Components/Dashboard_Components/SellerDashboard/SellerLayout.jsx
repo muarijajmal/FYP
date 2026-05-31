@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import "../EmpolyeeDashboard/EmployeeLayout/EmpLayout.css"
 import { ChangePassword } from "../../../Pages/Dashboards/EmployeePages/ChangePassword/ChangePassword";
 import { SellerSupport } from "../../../Pages/Dashboards/SellerPages/SellerSupport/SellerSupport";
-import { SellerChat } from "../../../Pages/Dashboards/SellerPages/SellerChatPage/SellerChat";
 import { SellerProfile } from "../../../Pages/Dashboards/SellerPages/SellerProfilePage/SellerProfile";
 import { SellerRating } from "../../../Pages/Dashboards/SellerPages/SellerRatingPage/SellerRating";
 import { SellerOrders } from "../../../Pages/Dashboards/SellerPages/SellerOrdersPage/SellerOrders";

@@ -20,7 +20,7 @@ import { useAuth } from "../../../Pages/Contexts/AuthContext";
 
 // Zod validation schema
 const loginSchema = z.object({
-  role: z.enum(["client", "seller", "employee", "candidate"]),
+  role: z.enum(["client", "seller", "employee", "candidate" , "admin"]),
   email: z.string().email("Please enter a valid email address"),
   password: z.string().min(1, "Password is required"),
   rememberMe: z.boolean().optional(),

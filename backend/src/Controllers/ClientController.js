@@ -10,37 +10,113 @@ import {
 // ============ PROFILE CONTROLLERS ============
 const getProfile = async (req, res) => {
   try {
-    const profile = await ClientProfile.findOne();
-    if (!profile) {
-      return res.status(404).json({ message: "Profile not found" });
-    }
-    res.status(200).json(profile);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+    console.log("get profile fro user:", req.user.id);
 
-const updateProfile = async (req, res) => {
-  try {
-    const profile = await ClientProfile.findOneAndUpdate({}, req.body, {
-      new: true,
-      runValidators: true,
-    });
+    const profile = await ClientProfile.findOne({ user: req.user.email });
+
+    console.log("Profile found:", profile ? "YES" : "NO");
+
     if (!profile) {
-      return res.status(404).json({ message: "Profile not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Profile not found" });
     }
-    res.status(200).json(profile);
+    res.status(200).json({ data: profile });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Get profile error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
 const createProfile = async (req, res) => {
   try {
-    const newProfile = await ClientProfile.create(req.body);
-    res.status(201).json(newProfile);
+    console.log("Request body:", req.user);
+    console.log("req.body:", req.body);
+    console.log("req.file:", req.file);
+    console.log("req.user:", req.user);
+    const existingProfile = await ClientProfile.findOne({
+      user: req.user.email,
+    });
+    if (existingProfile) {
+      return res.status(400).json({
+        success: false,
+        message: "Profile already exists. Use update instead.",
+      });
+    }
+
+    const profileData = {
+      fullName: req.body.fullName,
+      address: req.body.address,
+      phone: req.body.phone,
+      email: req.body.email,
+      bio: req.body.bio,
+    };
+    if (req.file) {
+      profileData.profileImage = `/uploads/${req.file.filename}`;
+      console.log("Saving image path:", profileData.profileImage);
+    }
+
+    const profile = await ClientProfile.create(profileData);
+
+    res.status(201).json({
+      success: true,
+      message: "Profile created successfully",
+      data: profile,
+    });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Create profile error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
+  }
+};
+
+const updateProfile = async (req, res) => {
+  try {
+    console.log("=== UPDATE PROFILE ===");
+    console.log("req.body:", req.body);
+    console.log("req.file:", req.file);
+    const updateData = {
+      fullName: req.body.fullName,
+      phone: req.body.phone,
+      address: req.body.address,
+      bio: req.body.bio,
+    };
+    if (req.file) {
+      updateData.profileImage = `/uploads/${req.file.filename}`;
+    }
+
+    const profile = await ClientProfile.findOneAndUpdate(
+      { user: req.user.email },
+      updateData,
+      { new: true, runValidators: true },
+    );
+
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: "Profile not found. Create profile first.",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Profile updated successfully",
+      data: profile,
+    });
+  } catch (error) {
+    console.error("Update profile error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
@@ -153,8 +229,12 @@ const updateOrderStatus = async (req, res) => {
 // ============ BOOKINGS CONTROLLERS ============
 const getBookings = async (req, res) => {
   try {
-    const bookings = await Booking.find();
-    res.status(200).json(bookings);
+    const clientId = req.user.email;
+
+    const bookings = await Booking.find({
+      email: clientEmail,
+    });
+    res.status(200).json({ data: bookings });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -162,9 +242,18 @@ const getBookings = async (req, res) => {
 
 const createBooking = async (req, res) => {
   try {
-    const booking = await Booking.create(req.body);
+    const bookingData = {
+      date: req.body.date,
+      time: req.body.time,
+      location: req.body.location,
+      email: req.body.email,
+      service: req.body.service,
+      provider: req.body.provider,
+    };
 
-    res.status(201).json(booking);
+    const booking = await Booking.create(bookingData);
+
+    res.status(201).json({ data: booking });
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
@@ -174,7 +263,8 @@ const cancelBooking = async (req, res) => {
   try {
     const { id } = req.params;
     const booking = await Booking.findByIdAndUpdate(
-      id,
+      { _id: id },
+      {clientId: req.user.id},
       { status: "Cancelled" },
       { new: true },
     );
@@ -183,7 +273,7 @@ const cancelBooking = async (req, res) => {
       return res.status(404).json({ message: "Booking not found" });
     }
 
-    res.status(200).json(booking);
+    res.status(200).json({ data: booking });
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
@@ -201,7 +291,7 @@ const updateBooking = async (req, res) => {
       return res.status(404).json({ message: "Booking not found" });
     }
 
-    res.status(200).json(booking);
+    res.status(200).json({ data: booking });
   } catch (error) {
     res.status(400).json({ message: error.message });
   }

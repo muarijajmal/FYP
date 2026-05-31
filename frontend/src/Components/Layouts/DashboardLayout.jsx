@@ -20,13 +20,14 @@ import { AdminSettings } from "../../Pages/Dashboards/AdminPages/AdminSettings";
 import { AdminDashboardSetup } from "../Dashboard_Components/AdminDashboard/AdminDashboardSetup/AdminDashboardSetup";
 import { SellerOrders } from "../../Pages/Dashboards/SellerPages/SellerOrdersPage/SellerOrders";
 import { SellerProducts } from "../../Pages/Dashboards/SellerPages/SellerProductsPage/SellerProducts";
+import { AdminChat } from "../../Pages/Dashboards/AdminPages/AdminChatPage/AdminChat";
 
 const DashboardLayout = () => {
   return (
     <>
       <Routes>
         <Route path="/client" element={<ClientDashboard />} />
-        
+
         <Route path="/employee" element={<EmpLayout />} />
 
         {/* seller pages */}
@@ -36,6 +37,7 @@ const DashboardLayout = () => {
 
         {/* admin pages */}
         <Route path="/admin" element={<AdminDashboardSetup />} />
+        <Route path="/chat" element={<AdminChat />} />
         <Route path="/dashboard" element={<AdminOverview />} />
         <Route path="/maid-hiring" element={<MaidHiringManagement />} />
         <Route path="/jobsetup" element={<JobManagementAdmin />} />

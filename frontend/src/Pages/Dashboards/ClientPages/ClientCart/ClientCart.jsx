@@ -1,8 +1,10 @@
 import React from "react";
 import { ShoppingCart, Trash2, Plus, Minus, ArrowRight } from "lucide-react";
 import "./ClientCart.css";
+import { useNavigate } from "react-router-dom";
 
 const ClientCart = ({ cart, setCart, setActivePage }) => {
+  const navigate = useNavigate();
   const updateQuantity = (id, delta) => {
     setCart(cart.map(item => {
       if (item.id === id) {
@@ -89,7 +91,7 @@ const ClientCart = ({ cart, setCart, setActivePage }) => {
                 <span>Total</span>
                 <span>${calculateTotal()}</span>
               </div>
-              <button className="checkout-btn" onClick={() => alert("Proceeding to checkout...")}>
+              <button className="checkout-btn" onClick={() => navigate("/market/marketplace/checkout")}>
                 Checkout Now
                 <ArrowRight size={18} />
               </button>

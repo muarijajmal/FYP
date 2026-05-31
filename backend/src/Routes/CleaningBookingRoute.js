@@ -18,7 +18,7 @@ cleaningBookingRoutes.get("/providers", getProviders);
 
 // User routes (require authentication)
 cleaningBookingRoutes.post("/create", createBooking);
-cleaningBookingRoutes.get("/my-bookings", getMyBookings);
+cleaningBookingRoutes.get("/mybookings", getMyBookings);
 cleaningBookingRoutes.get("/:ref", getBookingByRef);
 cleaningBookingRoutes.put("/cancel/:id", cancelBooking);
 

@@ -63,7 +63,7 @@ const ServicesOverview = () => {
           <article className="service-card cleaning">
             <div className="card-image">
               <img
-                src="https://images.unsplash.com/photo-1581578731548-c64695cc6958?auto=format&fit=crop&q=80&w=800"
+                src="/serviesphoto/cleaningimage.jpg"
                 alt="Cleaning Services"
               />
               <div className="overlay-icon">
@@ -101,7 +101,7 @@ const ServicesOverview = () => {
           <article className="service-card fumigation">
             <div className="card-image">
               <img
-                src="https://images.unsplash.com/photo-1624968840284-3ee8b8c445d1?auto=format&fit=crop&q=80&w=800"
+                src="/serviesphoto/fumigation.avif"
                 alt="Fumigation Services"
               />
               <div className="overlay-icon">
@@ -128,7 +128,10 @@ const ServicesOverview = () => {
                   <CheckCircle2 size={14} /> Seasonal Infestation Prevention
                 </li>
               </ul>
-              <Link to="/services/fumigationPage" className="explore-btn emerald">
+              <Link
+                to="/services/fumigationPage"
+                className="explore-btn emerald"
+              >
                 Initialize Fumigation <ArrowRight size={18} />
               </Link>
             </div>

@@ -18,6 +18,7 @@ const navItems = [
   { section: "Content & Finance" },
   { id: "blog", label: "Blog", icon: "✏️" },
   { id: "notifications", label: "Notifications", icon: "🔔" },
+  { id: "messages", label: "Messages", icon: "💬" },
   { id: "payments", label: "Payments", icon: "💳" },
   { id: "commission", label: "Commission", icon: "💰" },
   { section: "System" },

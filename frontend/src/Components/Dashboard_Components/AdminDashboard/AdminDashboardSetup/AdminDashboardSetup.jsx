@@ -15,6 +15,7 @@ import { AdminSettings } from "../../../../Pages/Dashboards/AdminPages/AdminSett
 import { AdminLayout } from "../../AdminLayout/AdminLayout";
 import { act } from "react";
 import { AdminServices } from "../../../../Pages/Dashboards/AdminPages/AdminServices/AdminServices";
+import { AdminChat } from "../../../../Pages/Dashboards/AdminPages/AdminChatPage/AdminChat";
 
 const AdminDashboardSetup = () => {
   const [activePage, setActivePage] = useState("overview");
@@ -41,6 +42,8 @@ const AdminDashboardSetup = () => {
         return <Payments />;
       case "commission":
         return <Commission />;
+      case "messages":
+        return <AdminChat />;
       case "candidates":
         return <CandidateHiring />;
       case "users":

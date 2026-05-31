@@ -92,8 +92,8 @@ const DashboardsLayout = ({
 
             <div className="nav-user-profile">
               <div className="user-meta hidden sm:block">
-                <p className="u-name">{userName}</p>
-                <p className="u-role">{userRole}</p>
+                <p className="u-name">{userName || "User"}</p>
+                <p className="u-role">{userRole || "User"}</p>
               </div>
               <div className="u-avatar">
                 {userName ? userName.charAt(0) : "U"}

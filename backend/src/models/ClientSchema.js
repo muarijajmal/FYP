@@ -8,6 +8,7 @@ const clientProfileSchema = new mongoose.Schema(
     phone: { type: String },
     address: { type: String, default: "" },
     bio: { type: String },
+    profileImage: { type: String, default: "" },
   },
   {
     timestamps: true,

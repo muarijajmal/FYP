@@ -25,7 +25,7 @@ import { useAuth } from "../../../Pages/Contexts/AuthContext";
 // Zod validation schema
 const signupSchema = z
   .object({
-    role: z.enum(["client", "seller", "employee", "candidate"]),
+    role: z.enum(["client", "seller", "employee", "candidate" ]),
     fullName: z
       .string()
       .min(2, "Full name must be at least 2 characters")

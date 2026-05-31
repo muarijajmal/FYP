@@ -5,11 +5,12 @@ dotenv.config();
 import cors from "cors";
 import { connectDB } from "../src/Config/db.js";
 
+const uploadsPath = "C:/Users/o/OneDrive/Desktop/FYP/backend/uploads";
 //
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use("/uploads", express.static("uploads"));
+app.use("/uploads", express.static(uploadsPath));
 
 // import routes
 import { userRoutes } from "./Routes/signupRoute.js";
@@ -26,6 +27,8 @@ import { maidBookingRoutes } from "./Routes/MaidBookingRoute.js";
 import { ClientRoutes } from "./Routes/ClientRoute.js";
 import { EmployeeRoutes } from "./Routes/EmployeeRoute.js";
 import { ChatRoutes } from "./Routes/ChatRoute.js";
+import { fileURLToPath } from "url";
+import path from "path";
 
 //connect MOnGODB
 connectDB();

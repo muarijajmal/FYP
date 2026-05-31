@@ -1,34 +1,64 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Calendar, MapPin, Clock, MoreVertical, Trash2 } from "lucide-react";
 import "./ClientBookings.css";
+import axios from "axios";
+import { backend_Url } from "../../../../../Config";
+import { useNavigate } from "react-router-dom";
 
 const ClientBookings = ({ setActivePage }) => {
-  const [bookings, setBookings] = useState([
-    { 
-      id: 1, 
-      service: "Standard Cleaning", 
-      provider: "Sparkle Pro Services",
-      date: "Oct 28, 2023",
-      time: "10:00 AM - 2:00 PM",
-      location: "123 Elite St, NY",
-      status: "Confirmed"
-    },
-    { 
-      id: 2, 
-      service: "Pest Control", 
-      provider: "SafeHome Fumigation",
-      date: "Nov 02, 2023",
-      time: "9:00 AM - 11:00 AM",
-      location: "123 Elite St, NY",
-      status: "Pending"
-    }
-  ]);
+  const [bookings, setBookings] = useState([]);
+  const [fetch, setFetch] = useState(false);
 
-  const handleCancel = (id) => {
+  const navigate = useNavigate();
+
+  const getToken = () => localStorage.getItem("token");
+
+  const handleCancel = async (id) => {
+    const res = await axios.put(
+      `${backend_Url}/api/cleaningbooking/cancel/${id}`,
+      {
+        headers: {
+          "x-auth-token": getToken(),
+        },
+      },
+    );
     if (confirm("Are you sure you want to cancel this booking?")) {
-      setBookings(bookings.filter(b => b.id !== id));
+      setBookings(bookings.filter((b) => b._id !== id));
     }
   };
+
+  const FetchBookings = async () => {
+    setFetch(true);
+    try {
+      const token = getToken();
+      if (!token) {
+        console.error("login first");
+        return;
+      }
+      const res = await axios.get(
+        `${backend_Url}/api/cleaningbooking/mybookings`,
+        {
+          headers: {
+            "x-auth-token": token,
+          },
+        },
+      );
+
+      console.log(res.data);
+
+      if (res.data.success) {
+        setBookings(res.data.data);
+      } else {
+        setBookings([]);
+      }
+    } catch (error) {
+      console.error("Error fetching bookings:", error);
+    }
+  };
+
+  useEffect(() => {
+    FetchBookings();
+  }, []);
 
   return (
     <div className="bookings-page">
@@ -41,20 +71,28 @@ const ClientBookings = ({ setActivePage }) => {
         {bookings.length === 0 ? (
           <div className="empty-state">No active bookings found.</div>
         ) : (
-          bookings.map(booking => (
-            <div key={booking.id} className="booking-card">
+          bookings.map((booking) => (
+            <div key={booking._id} className="booking-card">
               <div className="card-top">
-                <div className={`status-dot ${booking.status.toLowerCase()}`}></div>
+                <div
+                  className={`status-dot ${booking.status.toLowerCase()}`}
+                ></div>
                 <span className="status-label">{booking.status}</span>
-                <button className="menu-btn" onClick={() => handleCancel(booking.id)}>
-                  <Trash2 size={18} className="text-red-400 hover:text-red-500" />
+                <button
+                  className="menu-btn"
+                  onClick={() => handleCancel(booking._id)}
+                >
+                  <Trash2
+                    size={18}
+                    className="text-red-400 hover:text-red-500"
+                  />
                 </button>
               </div>
-              
+
               <div className="card-content">
                 <h3>{booking.service}</h3>
                 <p className="provider-name">{booking.provider}</p>
-                
+
                 <div className="booking-meta">
                   <div className="meta-row">
                     <Calendar size={16} />
@@ -66,14 +104,24 @@ const ClientBookings = ({ setActivePage }) => {
                   </div>
                   <div className="meta-row">
                     <MapPin size={16} />
-                    <span>{booking.location}</span>
+                    <span>{booking.colony + ", " + booking.houseNumber}</span>
                   </div>
                 </div>
               </div>
 
               <div className="card-footer">
-                <button className="btn-manage" onClick={() => alert("Redirecting to rescheduling...")}>Manage Booking</button>
-                <button className="btn-chat" onClick={() => setActivePage("chat")}>Chat Provider</button>
+                <button
+                  className="btn-manage"
+                  onClick={() => navigate("/services/cleaningpage")}
+                >
+                  Manage Booking
+                </button>
+                <button
+                  className="btn-chat"
+                  onClick={() => setActivePage("chat")}
+                >
+                  Chat Provider
+                </button>
               </div>
             </div>
           ))
@@ -83,4 +131,4 @@ const ClientBookings = ({ setActivePage }) => {
   );
 };
 
-export  {ClientBookings};
+export { ClientBookings };
