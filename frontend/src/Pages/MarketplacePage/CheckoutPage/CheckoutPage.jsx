@@ -21,6 +21,8 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../../contexts/CartContext";
 import "./CheckoutPage.css";
+import axios from "axios";
+import { backend_Url } from "../../../../Config";
 
 // Zod Schema for Checkout Validation
 const checkoutSchema = z.object({
@@ -31,7 +33,7 @@ const checkoutSchema = z.object({
   email: z.string().email("Invalid email address").optional().or(z.literal("")),
   address: z.string().min(10, "Address is too short"),
   city: z.string().min(1, "Please select a city"),
-  postalCode: z.string().min(5, "Postal code must be 5 digits").max(5),
+  postalCode: z.string().min(4, "Postal code must be 4 digits").max(4),
   deliveryWindow: z.enum(["anytime", "morning", "afternoon", "evening"]),
   isGift: z.boolean().default(false),
   giftMessage: z.string().max(200, "Message too long").optional(),
@@ -45,6 +47,7 @@ const CheckoutPage = () => {
   const navigate = useNavigate();
   const { cart, cartTotal, clearCart } = useCart();
   const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const {
     register,
@@ -62,6 +65,8 @@ const CheckoutPage = () => {
       city: "",
     },
   });
+
+  const getToken = () => localStorage.getItem("token");
 
   const isGift = watch("isGift");
   const subtotal = cartTotal;
@@ -96,16 +101,75 @@ const CheckoutPage = () => {
     window.scrollTo(0, 0);
   };
 
-  const onFinalSubmit = (data) => {
-    console.log("Order Placed:", data, "Items:", cart);
-    // In a real app, send to backend here
-    clearCart();
-    navigate(
-      "/marketplace/order-tracking/ELITE-" +
-        Math.random().toString(36).substr(2, 9).toUpperCase(),
-    );
-  };
+  const onFinalSubmit = async (data) => {
+    setIsSubmitting(true);
+    try {
+      const token = getToken();
+      if (!token) {
+        alert("Please log in to place your order.");
+        navigate("/login");
+        return;
+      }
 
+      // Generate unique order ID
+      const orderId =
+        "ORD-" +
+        Date.now() +
+        "-" +
+        Math.random().toString(36).substr(2, 6).toUpperCase();
+
+      const orderData = {
+        orderId: orderId,
+        fullName: data.fullName,
+        phone: data.phone,
+        email: data.email || "",
+        address: data.address,
+        city: data.city,
+        postalCode: data.postalCode,
+        deliveryWindow: data.deliveryWindow,
+        isGift: data.isGift,
+        giftMessage: data.giftMessage || "",
+        paymentMethod: data.paymentMethod,
+        items: cart.map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+          image: item.image,
+        })),
+        subtotal: subtotal,
+        deliveryCharges: deliveryCharges,
+        total: total,
+        status: "Processing",
+      };
+
+      console.log("Sending order data:", orderData);
+      console.log("Order Placed:", data, "Items:", cart);
+      const res = await axios.post(
+        `${backend_Url}/api/client/orders`,
+        orderData,
+        {
+          headers: {
+            "x-auth-token": token,
+          },
+        },
+      );
+      clearCart();
+      navigate("/dashboard/client");
+
+      if (res.data && res.data.success) {
+        clearCart();
+        alert(`Order placed successfully! Order ID: ${orderId}`);
+      } else {
+        alert("Failed to place order. Please try again.");
+      }
+    } catch (error) {
+      console.error("Order submission error:", error);
+      const errorMsg =
+        error.response?.data?.message || error.message || "Error placing order";
+      alert(errorMsg);
+    }
+  };
   if (cart.length === 0 && step !== 4) {
     return (
       <div className="empty-checkout">
@@ -235,15 +299,15 @@ const CheckoutPage = () => {
                         {...register("city")}
                         className={errors.city ? "error" : ""}
                       >
-                        <option value="">Select city...</option>
-                        <option value="Lahore">Lahore</option>
-                        <option value="Karachi">Karachi</option>
-                        <option value="Islamabad">Islamabad</option>
-                        <option value="Rawalpindi">Rawalpindi</option>
-                        <option value="Faisalabad">Faisalabad</option>
-                        <option value="Multan">Multan</option>
-                        <option value="Peshawar">Peshawar</option>
-                        <option value="Quetta">Quetta</option>
+                        <option value="">Select Area...</option>
+                        <option value="FourSeason">Four Season</option>
+                        <option value="SaghalCity">Saghal City</option>
+                        <option value="CancelView">Cancel View</option>
+                        <option value="Dasoha">Dasoha</option>
+                        <option value="Jahnagir">Jahnagir Kalan</option>
+                        <option value="Allied">Allied Housing</option>
+                        <option value="Valancia">Valancia Garden</option>
+                        <option value="ByPass">By Pass</option>
                       </select>
                       {errors.city && (
                         <p className="field-err">{errors.city.message}</p>

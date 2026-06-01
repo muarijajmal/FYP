@@ -142,6 +142,32 @@
           }
         }
       }
+      /* ClientSavedItems.css mein ye add karo */
+
+      .provider-service {
+        font-size: 0.75rem;
+        color: #10b981;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+
+      .rating-count {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        margin-left: 4px;
+      }
+
+      .provider-location {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.75rem;
+        color: #64748b;
+        background: #f8fafc;
+        padding: 6px 10px;
+        border-radius: 8px;
+        width: fit-content;
+      }
     }
   }
 }

@@ -42,10 +42,14 @@ const JobList = () => {
       }
 
       // ✅ STEP 3: API call with status filter
-      const res = await axios.get(`${backend_Url}/api/employee/jobs`, {
-        params: { status: activeTab }, // ?status=active or ?status=completed
-        headers: { "x-auth-token": token },
-      });
+      const res = await axios.get(
+        `${backend_Url}/api/jobapplication/myapplications`,
+        {
+          params: { status: activeTab }, // ?status=active or ?status=completed
+          headers: { "x-auth-token": token },
+        },
+      );
+      console.log("Fetched jobs:", res.data); // Debug log
 
       if (res.data.success) {
         setJobs(res.data.data);
@@ -96,35 +100,6 @@ const JobList = () => {
       />
     ));
   };
-
-  // ===== LOADING STATE =====
-  // if (loading) {
-  //   return (
-  //     <div className="employee_jobs">
-  //       <main className="employee_jobs_main">
-  //         <div className="loading-container">
-  //           <h2>Loading jobs...</h2>
-  //         </div>
-  //       </main>
-  //     </div>
-  //   );
-  // }
-
-  // ===== ERROR STATE =====
-  // if (error) {
-  //   return (
-  //     <div className="employee_jobs">
-  //       <main className="employee_jobs_main">
-  //         <div className="error-container">
-  //           <h2>⚠️ {error}</h2>
-  //           <button onClick={fetchJobs} className="retry-btn">
-  //             Retry
-  //           </button>
-  //         </div>
-  //       </main>
-  //     </div>
-  //   );
-  // }
 
   // ✅ Active/Completed counts from REAL data
   const activeCount = jobs.filter((j) => j.status !== "Completed").length;

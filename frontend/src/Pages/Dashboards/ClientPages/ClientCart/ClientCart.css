@@ -234,6 +234,79 @@
           }
         }
       }
+      /* ClientCart.css mein ye add karo */
+
+      .booking-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.7rem;
+        color: #64748b;
+        background: #f8fafc;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+
+      .status-pending {
+        background: #fef3c7;
+        color: #d97706;
+      }
+
+      .status-confirmed {
+        background: #dbeafe;
+        color: #2563eb;
+      }
+
+      .status-completed {
+        background: #d1fae5;
+        color: #059669;
+      }
+
+      .status-cancelled {
+        background: #fee2e2;
+        color: #dc2626;
+      }
+
+      .loading-container {
+        text-align: center;
+        padding: 50px;
+        font-size: 1.2rem;
+        color: #64748b;
+      }
+
+      .item-details {
+        flex: 1;
+      }
+
+      .item-details h3 {
+        font-weight: 700;
+        font-size: 1rem;
+        color: #0f172a;
+      }
+
+      .item-price-unit {
+        color: #64748b;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-top: 2px;
+      }
     }
   }
 }

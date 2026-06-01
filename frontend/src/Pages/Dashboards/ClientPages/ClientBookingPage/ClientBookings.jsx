@@ -114,13 +114,13 @@ const ClientBookings = ({ setActivePage }) => {
                   className="btn-manage"
                   onClick={() => navigate("/services/cleaningpage")}
                 >
-                  Manage Booking
+                  More Booking
                 </button>
                 <button
                   className="btn-chat"
                   onClick={() => setActivePage("chat")}
                 >
-                  Chat Provider
+                  Talk to Company 
                 </button>
               </div>
             </div>

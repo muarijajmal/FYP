@@ -18,7 +18,7 @@ const employeeProfileSchema = new mongoose.Schema(
     },
     profileImage: {
       type: String,
-      default: "/serviesphoto/male1.jpg",
+      default: "",
     },
     cnic: {
       type: String,

@@ -27,63 +27,39 @@ const DashboardEmp = () => {
 
   const getToken = () => localStorage.getItem("token");
 
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
+  // useEffect(() => {
+  //   fetchDashboardData();
+  // }, []);
 
-  const fetchDashboardData = async () => {
-    setLoading(true);
-    try {
-      const token = getToken();
-      if (!token) {
-        setError("Please login first");
-        setLoading(false);
-        return;
-      }
+  // const fetchDashboardData = async () => {
+  //   setLoading(true);
+  //   try {
+  //     const token = getToken();
+  //     if (!token) {
+  //       setError("Please login first");
+  //       setLoading(false);
+  //       return;
+  //     }
 
-      const res = await axios.get(`${backend_Url}/api/employee/dashboard`, {
-        headers: { "x-auth-token": token },
-      });
+  //     const res = await axios.get(`${backend_Url}/api/employee`, {
+  //       headers: { "x-auth-token": token },
+  //     });
 
-      if (res.data.success) {
-        setDashboardData(res.data.data);
-      }
-    } catch (error) {
-      console.error("Dashboard fetch error:", error);
-      if (error.response?.status === 404) {
-        setError("Profile not found. Please create your profile first.");
-      } else {
-        setError("Failed to load dashboard data");
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+  //     if (res.data.success) {
+  //       setDashboardData(res.data.data);
+  //     }
+  //   } catch (error) {
+  //     console.error("Dashboard fetch error:", error);
+  //     if (error.response?.status === 404) {
+  //       setError("Profile not found. Please create your profile first.");
+  //     } else {
+  //       setError("Failed to load dashboard data");
+  //     }
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
-  // ===== LOADING STATE =====
-  // if (loading) {
-  //   return (
-  //     <main className="employee-dashboard">
-  //       <div className="loading-container">
-  //         <h2>Loading dashboard...</h2>
-  //       </div>
-  //     </main>
-  //   );
-  // }
-
-  // ===== ERROR STATE =====
-  // if (error) {
-  //   return (
-  //     <main className="employee-dashboard">
-  //       <div className="error-container">
-  //         <h2>⚠️ {error}</h2>
-  //         <button onClick={fetchDashboardData} className="retry-btn">
-  //           Retry
-  //         </button>
-  //       </div>
-  //     </main>
-  //   );
-  // }
 
   // ===== DESTRUCTURE REAL DATA =====
   const {

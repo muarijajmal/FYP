@@ -57,9 +57,11 @@ const clientCartSchema = new mongoose.Schema(
 
 // Orders Schema
 const orderItemSchema = new mongoose.Schema({
-  name: String,
-  price: String,
-  quantity: Number,
+  id: { type: String, required: true },
+  name: { type: String, required: true },
+  price: { type: Number, required: true },
+  quantity: { type: Number, required: true, min: 1 },
+  image: { type: String },
 });
 
 const orderSchema = new mongoose.Schema(
@@ -74,21 +76,36 @@ const orderSchema = new mongoose.Schema(
       ref: "ClientProfile",
       required: true,
     },
-    date: {
+    // Customer Info
+    fullName: { type: String, required: true },
+    phone: { type: String, required: true },
+    email: { type: String },
+    address: { type: String, required: true },
+    city: { type: String, required: true },
+    postalCode: { type: String },
+    deliveryWindow: {
       type: String,
-      required: true,
+      enum: ["anytime", "morning", "afternoon", "evening"],
+      default: "anytime",
     },
-    items: {
-      type: Number,
-      required: true,
-    },
-    total: {
-      type: String,
-      required: true,
-    },
+
+    // Gift Options
+    isGift: { type: Boolean, default: false },
+    giftMessage: { type: String, default: "" },
+
+    // Payment & Pricing
+    paymentMethod: { type: String, enum: ["cod"], default: "cod" },
+    subtotal: { type: Number, required: true },
+    deliveryCharges: { type: Number, default: 0 },
+    total: { type: Number, required: true },
+
+    // Order Items
+    items: [orderItemSchema],
+
+    // Status
     status: {
       type: String,
-      enum: ["Processing", "Shipped", "Delivered"],
+      enum: ["Processing", "Shipped", "Delivered", "Cancelled"],
       default: "Processing",
     },
   },

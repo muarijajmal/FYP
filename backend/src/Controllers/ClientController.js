@@ -190,22 +190,100 @@ const removeFromCart = async (req, res) => {
   }
 };
 
+
+
 // ============ ORDERS CONTROLLERS ============
+
 const getOrders = async (req, res) => {
   try {
-    const orders = await Orders.find();
-    res.status(200).json(orders);
+    // ✅ Fix: req.user.id se clientId lo
+    const clientId = req.user?.id;
+
+    if (!clientId) {
+      return res.status(401).json({
+        success: false,
+        message: "User not authenticated",
+      });
+    }
+
+    const orders = await Orders.find({ clientId }).sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      data: orders,
+    });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Get orders error:", error);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
   }
 };
 
 const createOrder = async (req, res) => {
   try {
-    const order = await Orders.create(req.body);
-    res.status(201).json(order);
+    console.log("Creating order with data:", req.body);
+
+    // ✅ Fix: clientId auto-add karo
+    const clientId = req.user?.id;
+
+    if (!clientId) {
+      return res.status(401).json({
+        success: false,
+        message: "User not authenticated",
+      });
+    }
+
+    // ✅ Fix: Items array sahi se map karo
+    const items =
+      req.body.items?.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: Number(item.price),
+        quantity: Number(item.quantity),
+        image: item.image || "",
+      })) || [];
+
+    // ✅ Fix: Date auto-add karo
+    const orderData = {
+      orderId: req.body.orderId || `ORD-${Date.now()}`,
+      clientId: clientId,
+      fullName: req.body.fullName,
+      phone: req.body.phone,
+      email: req.body.email || "",
+      address: req.body.address,
+      city: req.body.city,
+      postalCode: req.body.postalCode,
+      deliveryWindow: req.body.deliveryWindow || "anytime",
+      isGift: req.body.isGift || false,
+      giftMessage: req.body.giftMessage || "",
+      paymentMethod: req.body.paymentMethod || "cod",
+      subtotal: Number(req.body.subtotal),
+      deliveryCharges: Number(req.body.deliveryCharges) || 0,
+      total: Number(req.body.total),
+      items: items,
+      status: "Processing",
+      date: new Date().toLocaleDateString(),
+    };
+
+    console.log("Processed order data:", orderData);
+
+    const order = await Orders.create(orderData);
+
+    console.log("Order created:", order);
+
+    res.status(201).json({
+      success: true,
+      message: "Order created successfully",
+      data: order,
+    });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Create order error:", error);
+    res.status(400).json({
+      success: false,
+      message: error.message,
+    });
   }
 };
 
@@ -214,15 +292,31 @@ const updateOrderStatus = async (req, res) => {
     const { id } = req.params;
     const { status } = req.body;
 
-    const order = await Orders.findByIdAndUpdate(id, { status }, { new: true });
+    const clientId = req.user?.id;
+
+    const order = await Orders.findOneAndUpdate(
+      { _id: id, clientId: clientId },
+      { status },
+      { new: true },
+    );
 
     if (!order) {
-      return res.status(404).json({ message: "Order not found" });
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
     }
 
-    res.status(200).json(order);
+    res.status(200).json({
+      success: true,
+      data: order,
+    });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Update order error:", error);
+    res.status(400).json({
+      success: false,
+      message: error.message,
+    });
   }
 };
 
@@ -264,7 +358,7 @@ const cancelBooking = async (req, res) => {
     const { id } = req.params;
     const booking = await Booking.findByIdAndUpdate(
       { _id: id },
-      {clientId: req.user.id},
+      { clientId: req.user.id },
       { status: "Cancelled" },
       { new: true },
     );

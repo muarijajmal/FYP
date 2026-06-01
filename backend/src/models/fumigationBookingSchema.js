@@ -3,6 +3,12 @@ import mongoose from "mongoose";
 
 const fumigationBookingSchema = new mongoose.Schema(
   {
+     clientId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "ClientProfile",
+      default: null,
+    },
+
     // Service Information
     serviceType: {
       type: String,

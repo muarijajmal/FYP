@@ -46,16 +46,17 @@
     }
 
     .sidebar-header {
-      padding: 20px 24px;
+      padding: 10px 0;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       flex-shrink: 0;
 
       .sidebar-logo {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 12px;
+        justify-content: center;
 
         .logo-icon {
           background: #10b981;
@@ -71,7 +72,6 @@
         .logo-text {
           font-weight: 800;
           font-size: 1.15rem;
-          letter-spacing: -0.025em;
           color: #0f172a;
         }
       }

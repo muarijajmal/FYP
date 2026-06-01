@@ -60,7 +60,7 @@ const createProfile = async (req, res) => {
       }
     }
 
-    const profile = await EmployeeProfile.create({
+    const profileData = {
       user: req.user.id,
       fullName: req.body.fullName,
       dob: req.body.dob,
@@ -75,8 +75,13 @@ const createProfile = async (req, res) => {
       area: req.body.area,
       charges: req.body.charges,
       skills: skills || [],
-      profileImage: req.file ? `/uploads/${req.file.filename}` : undefined,
-    });
+    };
+    if (req.file) {
+      profileData.profileImage = `/uploads/${req.file.filename}`;
+      console.log("Profile image uploaded:", profileData.profileImage);
+    }
+
+    const profile = await EmployeeProfile.create(profileData);
 
     res.status(201).json({
       success: true,
@@ -568,7 +573,6 @@ const updateSupportTicket = async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 };
-
 
 // ============ DASHBOARD STATS ============
 

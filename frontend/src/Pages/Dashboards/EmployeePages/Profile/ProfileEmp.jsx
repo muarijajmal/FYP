@@ -110,8 +110,6 @@ const ProfileEmp = () => {
         console.error("Error fetching profile:", error);
         toast.error("Failed to load profile");
       }
-    } finally {
-      setFetching(false);
     }
   };
 
@@ -191,16 +189,6 @@ const ProfileEmp = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  // Handle form field changes
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setProfile({
-      ...profile,
-      [name]: value,
-    });
-    setValue(name, value);
   };
 
   // Handle image upload
@@ -302,9 +290,7 @@ const ProfileEmp = () => {
                   <div>
                     <input
                       type="text"
-                      name="fullName"
-                      value={profile.fullName}
-                      onChange={handleChange}
+                      {...register("fullName")}
                       className={errors.fullName ? "error-input" : ""}
                     />
                     {errors.fullName && (
@@ -324,9 +310,7 @@ const ProfileEmp = () => {
                   <div>
                     <input
                       type="text"
-                      name="dob"
-                      value={profile.dob}
-                      onChange={handleChange}
+                      {...register("dob")}
                       className={errors.dob ? "error-input" : ""}
                     />
                     {errors.dob && (
@@ -344,9 +328,7 @@ const ProfileEmp = () => {
                   <div>
                     <input
                       type="text"
-                      name="cnic"
-                      value={profile.cnic}
-                      onChange={handleChange}
+                      {...register("cnic")}
                       className={errors.cnic ? "error-input" : ""}
                     />
                     {errors.cnic && (
@@ -364,9 +346,7 @@ const ProfileEmp = () => {
                   <div>
                     <input
                       type="text"
-                      name="address"
-                      value={profile.address}
-                      onChange={handleChange}
+                      {...register("address")}
                       className={errors.address ? "error-input" : ""}
                     />
                     {errors.address && (
@@ -392,9 +372,7 @@ const ProfileEmp = () => {
                     <div>
                       <input
                         type={item === "email" ? "email" : "text"}
-                        name={item}
-                        value={profile[item]}
-                        onChange={handleChange}
+                        {...register(item)}
                         className={errors[item] ? "error-input" : ""}
                       />
                       {errors[item] && (
@@ -420,9 +398,7 @@ const ProfileEmp = () => {
                   <div>
                     <input
                       type="text"
-                      name="category"
-                      value={profile.category}
-                      onChange={handleChange}
+                      {...register("category")}
                       className={errors.category ? "error-input" : ""}
                     />
                     {errors.category && (
@@ -442,9 +418,7 @@ const ProfileEmp = () => {
                   <div>
                     <input
                       type="text"
-                      name="area"
-                      value={profile.area}
-                      onChange={handleChange}
+                      {...register("area")}
                       className={errors.area ? "error-input" : ""}
                     />
                     {errors.area && (
@@ -462,9 +436,7 @@ const ProfileEmp = () => {
                   <div>
                     <input
                       type="text"
-                      name="experience"
-                      value={profile.experience}
-                      onChange={handleChange}
+                      {...register("experience")}
                       className={errors.experience ? "error-input" : ""}
                     />
                     {errors.experience && (
@@ -484,9 +456,7 @@ const ProfileEmp = () => {
                   <div>
                     <input
                       type="text"
-                      name="charges"
-                      value={profile.charges}
-                      onChange={handleChange}
+                      {...register("charges")}
                       className={errors.charges ? "error-input" : ""}
                     />
                     {errors.charges && (
@@ -527,8 +497,7 @@ const ProfileEmp = () => {
                   <input
                     type="text"
                     placeholder="Add new skill"
-                    value={newSkill}
-                    onChange={(e) => setNewSkill(e.target.value)}
+                    {...register("newSkill")}
                   />
                   <button type="button" onClick={handleAddSkill}>
                     Add

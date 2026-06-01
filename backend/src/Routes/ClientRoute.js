@@ -32,8 +32,8 @@ import { fileURLToPath } from "url";
 
 const ClientRoutes = express.Router();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// const __filename = fileURLToPath(import.meta.url);
+// const __dirname = path.dirname(__filename);
 
 // ✅ Destination sahi set karo
 const storage = multer.diskStorage({

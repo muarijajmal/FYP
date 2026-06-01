@@ -6,7 +6,6 @@ import {
   createProfile,
   createSupportTicket,
   createTransaction,
-
   getDashboardStats,
   getEmployeeRating,
   getMyJobs,
@@ -16,7 +15,6 @@ import {
   getTransactions,
   getWalletDetails,
   requestWithdrawal,
-
   updateMyJobStatus,
   updateProfile,
   updateSupportTicket,
@@ -29,7 +27,7 @@ const EmployeeRoutes = express.Router();
 // Configure multer for file upload
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "uploads/");
+    cb(null, "C:/Users/o/OneDrive/Desktop/FYP/backend/uploads");
   },
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
@@ -40,13 +38,6 @@ const storage = multer.diskStorage({
 const upload = multer({
   storage: storage,
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
-  fileFilter: (req, file, cb) => {
-    if (file.mimetype.startsWith("image/")) {
-      cb(null, true);
-    } else {
-      cb(new Error("Only images are allowed"));
-    }
-  },
 });
 
 EmployeeRoutes.use(authMiddleware);
@@ -67,8 +58,8 @@ EmployeeRoutes.put("/complete", completeJob);
 // ============ PAYMENT ROUTES ============
 EmployeeRoutes.get("/payment", getPayment);
 EmployeeRoutes.get("/transaction", getTransactions);
-EmployeeRoutes.post("/createtransavtion", createTransaction);
-EmployeeRoutes.post("/withdrewal", requestWithdrawal);
+EmployeeRoutes.post("/createtransaction", createTransaction);
+EmployeeRoutes.post("/withdrawal", requestWithdrawal);
 
 // ============ BANK DETAILS ROUTES ============
 EmployeeRoutes.get("/wallet", getWalletDetails);
