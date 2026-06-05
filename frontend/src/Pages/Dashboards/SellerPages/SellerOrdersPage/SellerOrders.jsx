@@ -19,54 +19,54 @@ const SellerOrders = () => {
   const [selectedOrder, setSelectedOrder] = useState(null);
 
   const orders = [
-    {
-      id: "#ORD-1234",
-      product: "Handmade Ceramic Vase",
-      quantity: 1,
-      amount: "PKR45.00",
-      status: "Delivered",
-      date: "Feb 28, 2026",
-      address: "123 Oak Street, NY",
-    },
-    {
-      id: "#ORD-1235",
-      product: "Organic Honey Set",
-      quantity: 2,
-      amount: "PKR56.00",
-      status: "Processing",
-      date: "March 1, 2026",
-      address: "456 Maple Ave, LA",
-    },
-    {
-      id: "#ORD-1236",
-      product: "Watercolor Art Print",
-      quantity: 1,
-      amount: "PKR35.00",
-      status: "Shipped",
-      date: "Feb 29, 2026",
-      address: "789 Pine Rd, Chicago",
-    },
-    {
-      id: "#ORD-1237",
-      product: "Natural Soap Collection",
-      quantity: 3,
-      amount: "PKR66.00",
-      status: "Pending",
-      date: "March 1, 2026",
-      address: "321 Elm St, Houston",
-    },
+    // {
+    //   id: "#ORD-1234",
+    //   product: "Handmade Ceramic Vase",
+    //   quantity: 1,
+    //   amount: "PKR45.00",
+    //   status: "Delivered",
+    //   date: "Feb 28, 2026",
+    //   address: "123 Oak Street, NY",
+    // },
+    // {
+    //   id: "#ORD-1235",
+    //   product: "Organic Honey Set",
+    //   quantity: 2,
+    //   amount: "PKR56.00",
+    //   status: "Processing",
+    //   date: "March 1, 2026",
+    //   address: "456 Maple Ave, LA",
+    // },
+    // {
+    //   id: "#ORD-1236",
+    //   product: "Watercolor Art Print",
+    //   quantity: 1,
+    //   amount: "PKR35.00",
+    //   status: "Shipped",
+    //   date: "Feb 29, 2026",
+    //   address: "789 Pine Rd, Chicago",
+    // },
+    // {
+    //   id: "#ORD-1237",
+    //   product: "Natural Soap Collection",
+    //   quantity: 3,
+    //   amount: "PKR66.00",
+    //   status: "Pending",
+    //   date: "March 1, 2026",
+    //   address: "321 Elm St, Houston",
+    // },
   ];
 
   const stats = [
     {
       label: "Total Orders",
-      value: "248",
+      value: "0",
       icon: ShoppingCart,
       color: "purple",
     },
-    { label: "Pending", value: "12", icon: Clock, color: "yellow" },
-    { label: "Processing", value: "8", icon: Package, color: "blue" },
-    { label: "Delivered", value: "228", icon: CheckCircle, color: "green" },
+    { label: "Pending", value: "0", icon: Clock, color: "yellow" },
+    { label: "Processing", value: "0", icon: Package, color: "blue" },
+    { label: "Delivered", value: "0", icon: CheckCircle, color: "green" },
   ];
 
   const getStatusColor = (status) => {

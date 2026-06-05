@@ -50,7 +50,7 @@ const SellerDashboard = () => {
     {
       id: 1,
       name: "Handmade Ceramic Vase",
-      price: "$45.00",
+      price: "PKR45.00",
       stock: 12,
       status: "Active",
     },
@@ -64,7 +64,7 @@ const SellerDashboard = () => {
     // {
     //   id: 3,
     //   name: "Watercolor Art Print",
-    //   price: "$35.00",
+    //   price: "PKR35.00",
     //   stock: 0,
     //   status: "Out of Stock",
     // },
@@ -75,21 +75,21 @@ const SellerDashboard = () => {
       id: "#ORD-1234",
       customer: "Sarah Johnson",
       product: "Ceramic Vase",
-      amount: "$45.00",
+      amount: "PKR45.00",
       status: "Delivered",
     },
     {
       id: "#ORD-1235",
       customer: "Mike Chen",
       product: "Honey Set",
-      amount: "$28.00",
+      amount: "PKR28.00",
       status: "Processing",
     },
     {
       id: "#ORD-1236",
       customer: "Emma Wilson",
       product: "Art Print",
-      amount: "$35.00",
+      amount: "PKR35.00",
       status: "Shipped",
     },
   ];

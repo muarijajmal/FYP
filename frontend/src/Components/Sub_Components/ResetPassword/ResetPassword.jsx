@@ -6,6 +6,7 @@ import { useParams, useNavigate } from "react-router-dom";
 // import axios from "axios";
 // import toast from "react-hot-toast";
 import "./ResetPassword.css";
+import { backend_Url } from "../../../../Config";
 
 const resetPasswordSchema = z
   .object({
@@ -39,25 +40,25 @@ const ResetPassword = () => {
 
   const password = watch("password");
 
-  // const onSubmit = async (data) => {
-  //   setIsLoading(true);
-  //   try {
-  //     const response = await axios.post("http://localhost:5000/api/signup/", {
-  //       password: data.password,
-  //     });
+  const onSubmit = async (data) => {
+    setIsLoading(true);
+    try {
+      const response = await axios.post(`${backend_Url}/api/changepassword`, {
+        password: data.password,
+      });
 
-  //     if (response.data.success) {
-  //       toast.success("Password reset successful! Please login");
-  //       setTimeout(() => navigate("/login"), 2000);
-  //     }
-  //   } catch (error) {
-  //     const message =
-  //       error.response?.data?.message || "Failed to reset password";
-  //     toast.error(message);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
+      if (response.data.success) {
+        toast.success("Password reset successful! Please login");
+        setTimeout(() => navigate("/login"), 2000);
+      }
+    } catch (error) {
+      const message =
+        error.response?.data?.message || "Failed to reset password";
+      toast.error(message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="reset-password-container">

@@ -14,7 +14,9 @@ import {
 // Get seller profile
 const getProfile = async (req, res) => {
   try {
-    let profile = await SellerProfile.findOne();
+    console.log("get profile fro user:", req.user.id);
+
+    let profile = await SellerProfile.findOne({ user: req.user.email });
     if (!profile) {
       return res.status(404).json({ message: "Seller profile not found" });
     }
@@ -27,6 +29,10 @@ const getProfile = async (req, res) => {
 // Create seller profile
 const createProfile = async (req, res) => {
   try {
+    console.log("Request body:", req.user);
+    console.log("req.body:", req.body);
+
+    console.log("req.user:", req.user);
     const existingSeller = await SellerProfile.findOne({
       email: req.body.email,
     });
@@ -74,6 +80,9 @@ const createProfile = async (req, res) => {
 // Update seller profile
 const updateProfile = async (req, res) => {
   try {
+    console.log("=== UPDATE PROFILE ===");
+    console.log("req.body:", req.body);
+    console.log("req.file:", req.file);
     let profile = await SellerProfile.findOne();
 
     if (!profile) {

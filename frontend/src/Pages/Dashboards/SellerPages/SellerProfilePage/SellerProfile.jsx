@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import "./SellerProfile.css";
+import { backend_Url } from "../../../../../Config";
 
 // Zod Schema for validation
 const sellerProfileSchema = z.object({
@@ -42,16 +43,7 @@ const sellerProfileSchema = z.object({
 });
 
 const SellerProfile = () => {
-  const [formData, setFormData] = useState({
-    storeName: "Sarah's Handmade Crafts",
-    email: "sarah@crafts.com",
-    phone: "+1 (555) 987-6543",
-    businessAddress: "456 Market Street, New York, NY",
-    description:
-      "Specializing in handmade ceramic pottery and home decor items. Each piece is carefully crafted with attention to detail.",
-    category: "Home Decor",
-    taxId: "12-3456789",
-  });
+  const [formData, setFormData] = useState({});
 
   const [saved, setSaved] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -77,6 +69,8 @@ const SellerProfile = () => {
     defaultValues: formData,
   });
 
+  const getToken = () => localStorage.getItem("token");
+
   // Set form values when formData changes
   useEffect(() => {
     reset(formData);
@@ -86,9 +80,11 @@ const SellerProfile = () => {
   useEffect(() => {
     const fetchSellerProfile = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/seller/profile",
-        );
+        const token = getToken();
+
+        const response = await axios.get(`${backend_Url}/api/seller/profile`, {
+          headers: { "x-auth-token": token },
+        });
         if (response.data) {
           setFormData(response.data);
           reset(response.data);
@@ -102,7 +98,7 @@ const SellerProfile = () => {
         if (error.response?.status === 404) {
           try {
             const createResponse = await axios.post(
-              "http://localhost:5000/api/seller/profile",
+              `${backend_Url}/api/seller/profile`,
               formData,
             );
             if (createResponse.data.success) {
@@ -123,9 +119,7 @@ const SellerProfile = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/seller/stats",
-        );
+        const response = await axios.get(`${backend_Url}/api/seller/profile`);
         if (response.data) {
           setStats(response.data);
         }
@@ -157,7 +151,7 @@ const SellerProfile = () => {
 
       // API Call - Update Profile
       const response = await axios.put(
-        "http://localhost:5000/api/seller/profile",
+        `${backend_Url}/api/seller/profile`,
         formDataToSend,
         {
           headers: {

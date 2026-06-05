@@ -17,75 +17,75 @@ const SellerPayment = () => {
   const [withdrawAmount, setWithdrawAmount] = useState("");
 
   const revenue = {
-    total: 12450,
-    thisMonth: 3200,
-    pending: 850,
-    available: 11600,
+    total: 0,
+    thisMonth: 0,
+    pending: 0,
+    available: 0,
   };
 
   const transactions = [
-    {
-      id: 1,
-      date: "March 1, 2026",
-      description: "Order #1234 - Ceramic Vase",
-      amount: 45,
-      status: "Completed",
-    },
-    {
-      id: 2,
-      date: "Feb 28, 2026",
-      description: "Order #1233 - Pottery Set",
-      amount: 89,
-      status: "Completed",
-    },
-    {
-      id: 3,
-      date: "Feb 27, 2026",
-      description: "Order #1232 - Wall Art",
-      amount: 125,
-      status: "Completed",
-    },
-    {
-      id: 4,
-      date: "Feb 25, 2026",
-      description: "Order #1231 - Home Decor Bundle",
-      amount: 210,
-      status: "Pending",
-    },
-    {
-      id: 5,
-      date: "Feb 24, 2026",
-      description: "Order #1230 - Handmade Plate",
-      amount: 35,
-      status: "Completed",
-    },
+    // {
+    //   id: 1,
+    //   date: "March 1, 2026",
+    //   description: "Order #1234 - Ceramic Vase",
+    //   amount: 45,
+    //   status: "Completed",
+    // },
+    // {
+    //   id: 2,
+    //   date: "Feb 28, 2026",
+    //   description: "Order #1233 - Pottery Set",
+    //   amount: 89,
+    //   status: "Completed",
+    // },
+    // {
+    //   id: 3,
+    //   date: "Feb 27, 2026",
+    //   description: "Order #1232 - Wall Art",
+    //   amount: 125,
+    //   status: "Completed",
+    // },
+    // {
+    //   id: 4,
+    //   date: "Feb 25, 2026",
+    //   description: "Order #1231 - Home Decor Bundle",
+    //   amount: 210,
+    //   status: "Pending",
+    // },
+    // {
+    //   id: 5,
+    //   date: "Feb 24, 2026",
+    //   description: "Order #1230 - Handmade Plate",
+    //   amount: 35,
+    //   status: "Completed",
+    // },
   ];
 
   const earningsStats = [
     {
       label: "Total Revenue",
-      value: `$${revenue.total}`,
+      value: `PKR${revenue.total}`,
       icon: DollarSign,
       color: "purple",
       subText: "Lifetime earnings",
     },
     {
       label: "This Month",
-      value: `$${revenue.thisMonth}`,
+      value: `PKR${revenue.thisMonth}`,
       icon: TrendingUp,
       color: "blue",
       subText: "February 2026",
     },
     {
       label: "Pending",
-      value: `$${revenue.pending}`,
+      value: `PKR${revenue.pending}`,
       icon: Clock,
       color: "orange",
       subText: "Awaiting clearance",
     },
     {
       label: "Available",
-      value: `$${revenue.available}`,
+      value: `PKR${revenue.available}`,
       icon: Wallet,
       color: "green",
       subText: "Ready to withdraw",
@@ -97,9 +97,9 @@ const SellerPayment = () => {
     if (!withdrawAmount || withdrawAmount <= 0) {
       alert("Please enter a valid amount to withdraw.");
     } else if (withdrawAmount > revenue.available) {
-      alert(`Amount exceeds available balance of $${revenue.available}`);
+      alert(`Amount exceeds available balance of PKR${revenue.available}`);
     } else {
-      alert(`Withdrawal request of $${withdrawAmount} submitted successfully!`);
+      alert(`Withdrawal request of PKR${withdrawAmount} submitted successfully!`);
       setWithdrawAmount("");
     }
   };
@@ -164,7 +164,7 @@ const SellerPayment = () => {
                       Amount to Withdraw
                     </label>
                     <div className="seller_input_wrapper">
-                      <span className="seller_input_currency">$</span>
+                      <span className="seller_input_currency">PKR</span>
                       <input
                         type="number"
                         placeholder="0.00"
@@ -263,15 +263,15 @@ const SellerPayment = () => {
                 <span className="seller_footer_label">
                   Total Orders Processed
                 </span>
-                <span className="seller_footer_value">156</span>
+                <span className="seller_footer_value">0</span>
               </div>
               <div className="seller_footer_item">
                 <span className="seller_footer_label">Average Order Value</span>
-                <span className="seller_footer_value">$79.80</span>
+                <span className="seller_footer_value">PKR0</span>
               </div>
               <div className="seller_footer_item">
                 <span className="seller_footer_label">Highest Earning</span>
-                <span className="seller_footer_value">$450</span>
+                <span className="seller_footer_value">PKR 0</span>
               </div>
               <div className="seller_footer_item">
                 <span className="seller_footer_label">Next Payout</span>

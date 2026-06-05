@@ -35,42 +35,42 @@ const SellerProducts = () => {
   const [editingProduct, setEditingProduct] = useState(null);
 
   const [products, setProducts] = useState([
-    {
-      id: 1,
-      name: "Handmade Ceramic Vase",
-      category: "Home Decor",
-      price: "$45.00",
-      stock: 12,
-      status: "Active",
-      sales: 45,
-    },
-    {
-      id: 2,
-      name: "Organic Honey Jar Set",
-      category: "Food",
-      price: "$28.00",
-      stock: 25,
-      status: "Active",
-      sales: 67,
-    },
-    {
-      id: 3,
-      name: "Watercolor Art Print",
-      category: "Art",
-      price: "$35.00",
-      stock: 8,
-      status: "Active",
-      sales: 23,
-    },
-    {
-      id: 4,
-      name: "Natural Soap Collection",
-      category: "Beauty",
-      price: "$22.00",
-      stock: 0,
-      status: "Out of Stock",
-      sales: 89,
-    },
+    // {
+    //   id: 1,
+    //   name: "Handmade Ceramic Vase",
+    //   category: "Home Decor",
+    //   price: "$45.00",
+    //   stock: 12,
+    //   status: "Active",
+    //   sales: 45,
+    // },
+    // {
+    //   id: 2,
+    //   name: "Organic Honey Jar Set",
+    //   category: "Food",
+    //   price: "$28.00",
+    //   stock: 25,
+    //   status: "Active",
+    //   sales: 67,
+    // },
+    // {
+    //   id: 3,
+    //   name: "Watercolor Art Print",
+    //   category: "Art",
+    //   price: "$35.00",
+    //   stock: 8,
+    //   status: "Active",
+    //   sales: 23,
+    // },
+    // {
+    //   id: 4,
+    //   name: "Natural Soap Collection",
+    //   category: "Beauty",
+    //   price: "$22.00",
+    //   stock: 0,
+    //   status: "Out of Stock",
+    //   sales: 89,
+    // },
   ]);
 
   // Initialize react-hook-form with Zod resolver

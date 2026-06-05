@@ -11,50 +11,50 @@ import {
 import "./SellerRating.css";
 
 const SellerRating = () => {
-  const overallRating = { average: 4.8, total: 89 };
+  const overallRating = { average: 0, total: 0 };
   const [filter, setFilter] = useState("all");
 
   const reviews = [
-    {
-      id: 1,
-      customer: "Emily Johnson",
-      rating: 5,
-      date: "March 1, 2026",
-      comment: "Beautiful ceramic vase! Exactly as described. Fast shipping.",
-      product: "Ceramic Vase",
-    },
-    {
-      id: 2,
-      customer: "Mike Brown",
-      rating: 5,
-      date: "Feb 28, 2026",
-      comment: "Love this pottery set. High quality craftsmanship.",
-      product: "Pottery Set",
-    },
-    {
-      id: 3,
-      customer: "Sarah Wilson",
-      rating: 4,
-      date: "Feb 25, 2026",
-      comment: "Great product, slightly smaller than expected but still nice.",
-      product: "Wall Art",
-    },
-    {
-      id: 4,
-      customer: "David Chen",
-      rating: 5,
-      date: "Feb 22, 2026",
-      comment: "Excellent seller! Item arrived well-packaged.",
-      product: "Home Decor Bundle",
-    },
+    // {
+    //   id: 1,
+    //   customer: "Emily Johnson",
+    //   rating: 5,
+    //   date: "March 1, 2026",
+    //   comment: "Beautiful ceramic vase! Exactly as described. Fast shipping.",
+    //   product: "Ceramic Vase",
+    // },
+    // {
+    //   id: 2,
+    //   customer: "Mike Brown",
+    //   rating: 5,
+    //   date: "Feb 28, 2026",
+    //   comment: "Love this pottery set. High quality craftsmanship.",
+    //   product: "Pottery Set",
+    // },
+    // {
+    //   id: 3,
+    //   customer: "Sarah Wilson",
+    //   rating: 4,
+    //   date: "Feb 25, 2026",
+    //   comment: "Great product, slightly smaller than expected but still nice.",
+    //   product: "Wall Art",
+    // },
+    // {
+    //   id: 4,
+    //   customer: "David Chen",
+    //   rating: 5,
+    //   date: "Feb 22, 2026",
+    //   comment: "Excellent seller! Item arrived well-packaged.",
+    //   product: "Home Decor Bundle",
+    // },
   ];
 
   const ratingBreakdown = [
-    { stars: 5, count: 72, percentage: 81 },
-    { stars: 4, count: 12, percentage: 13 },
-    { stars: 3, count: 3, percentage: 3 },
-    { stars: 2, count: 1, percentage: 1 },
-    { stars: 1, count: 1, percentage: 2 },
+    { stars: 0, count: 0, percentage: 0 },
+    { stars: 0, count: 0, percentage: 0 },
+    { stars: 0, count: 0, percentage: 0 },
+    { stars: 0, count: 0, percentage: 0 },
+    { stars: 0, count: 0, percentage: 0 },
   ];
 
   const filteredReviews =
@@ -271,7 +271,7 @@ const SellerRating = () => {
             <div className="seller_footer_card">
               <div className="seller_footer_stat">
                 <span className="seller_footer_label">Total Products Sold</span>
-                <span className="seller_footer_value">1,245</span>
+                <span className="seller_footer_value">0</span>
               </div>
               <div className="seller_footer_stat">
                 <span className="seller_footer_label">5-Star Reviews</span>
@@ -281,11 +281,11 @@ const SellerRating = () => {
               </div>
               <div className="seller_footer_stat">
                 <span className="seller_footer_label">Response Rate</span>
-                <span className="seller_footer_value">94%</span>
+                <span className="seller_footer_value">1%</span>
               </div>
               <div className="seller_footer_stat">
                 <span className="seller_footer_label">Avg. Response Time</span>
-                <span className="seller_footer_value">2.5 hrs</span>
+                <span className="seller_footer_value">0 hrs</span>
               </div>
             </div>
           </div>

@@ -15,6 +15,7 @@ import {
   getProducts,
   getProfile,
   getReviews,
+  getSellerStats,
   getSupportTickets,
   getTransactions,
   requestWithdrawal,

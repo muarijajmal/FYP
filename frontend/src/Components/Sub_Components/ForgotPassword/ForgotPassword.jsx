@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-// import axios from "axios";
-// import toast from "react-hot-toast";
+import axios from "axios";
+
 import "./ForgotPassword.css";
 import { backend_Url } from "../../../../Config";
+import { toast } from "react-toastify";
 
 // Zod validation schema
 const forgotPasswordSchema = z.object({
@@ -28,26 +29,26 @@ const ForgotPassword = () => {
     resolver: zodResolver(forgotPasswordSchema),
   });
 
-  // const onSubmit = async (data) => {
-  //   setIsLoading(true);
-  //   try {
-  //     const response = await axios.post(
-  //       `${backend_Url}/api/auth/forgot-password`,
-  //       data,
-  //     );
+  const onSubmit = async (data) => {
+    setIsLoading(true);
+    try {
+      const response = await axios.post(
+        `${backend_Url}/api/forgotpassword`,
+        data,
+      );
 
-  //     if (response.data.success) {
-  //       setIsEmailSent(true);
-  //       toast.success(response.data.message);
-  //       reset();
-  //     }
-  //   } catch (error) {
-  //     const message = error.response?.data?.message || "Something went wrong";
-  //     toast.error(message);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
+      if (response.data.success) {
+        setIsEmailSent(true);
+        toast.success(response.data.message);
+        reset();
+      }
+    } catch (error) {
+      const message = error.response?.data?.message || "Something went wrong";
+      toast.error(message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="forgot-password-container">

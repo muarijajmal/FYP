@@ -43,6 +43,6 @@ userRoutes.get("/users", authMiddleware, getAllUsers);
 userRoutes.put("/update", authMiddleware, updateUser);
 userRoutes.delete("/delete", authMiddleware, deleteUser);
 userRoutes.get("/verify", authMiddleware, verifyToken);
-userRoutes.put("/change-password", authMiddleware, changePassword);
+userRoutes.put("/changepassword", authMiddleware, changePassword);
 
 export { userRoutes };
