@@ -1,88 +1,88 @@
 import React, { useState } from "react";
 
 const Commission = () => {
-  const initialCommissions = [
-    {
-      id: 1,
-      agent: "Tariq Mehmood",
-      type: "Referral",
-      source: "Maid Hiring #204",
-      amount: 1500,
-      rate: "10%",
-      status: "pending",
-      earned: "May 8, 2024",
-    },
-    {
-      id: 2,
-      agent: "Amna Butt",
-      type: "Service Fee",
-      source: "Job Placement #105",
-      amount: 2200,
-      rate: "8%",
-      status: "paid",
-      earned: "May 7, 2024",
-    },
-    {
-      id: 3,
-      agent: "Kamran Malik",
-      type: "Referral",
-      source: "Training Enrollment #89",
-      amount: 750,
-      rate: "5%",
-      status: "paid",
-      earned: "May 6, 2024",
-    },
-    {
-      id: 4,
-      agent: "Sobia Akhtar",
-      type: "Service Fee",
-      source: "Cook Booking #312",
-      amount: 3200,
-      rate: "8%",
-      status: "pending",
-      earned: "May 6, 2024",
-    },
-    {
-      id: 5,
-      agent: "Bilal Haider",
-      type: "Marketplace",
-      source: "Product Sale #67",
-      amount: 900,
-      rate: "12%",
-      status: "paid",
-      earned: "May 5, 2024",
-    },
-    {
-      id: 6,
-      agent: "Tariq Mehmood",
-      type: "Referral",
-      source: "User Signup Bonus #44",
-      amount: 500,
-      rate: "flat",
-      status: "paid",
-      earned: "May 4, 2024",
-    },
-    {
-      id: 7,
-      agent: "Nadia Farooq",
-      type: "Service Fee",
-      source: "Driver Booking #201",
-      amount: 1800,
-      rate: "8%",
-      status: "pending",
-      earned: "May 3, 2024",
-    },
-    {
-      id: 8,
-      agent: "Raza Ali",
-      type: "Marketplace",
-      source: "Product Sale #58",
-      amount: 650,
-      rate: "12%",
-      status: "paid",
-      earned: "May 2, 2024",
-    },
-  ];
+  // const initialCommissions = [
+  //   {
+  //     id: 1,
+  //     agent: "Tariq Mehmood",
+  //     type: "Referral",
+  //     source: "Maid Hiring #204",
+  //     amount: 1500,
+  //     rate: "10%",
+  //     status: "pending",
+  //     earned: "May 8, 2024",
+  //   },
+  //   {
+  //     id: 2,
+  //     agent: "Amna Butt",
+  //     type: "Service Fee",
+  //     source: "Job Placement #105",
+  //     amount: 2200,
+  //     rate: "8%",
+  //     status: "paid",
+  //     earned: "May 7, 2024",
+  //   },
+  //   {
+  //     id: 3,
+  //     agent: "Kamran Malik",
+  //     type: "Referral",
+  //     source: "Training Enrollment #89",
+  //     amount: 750,
+  //     rate: "5%",
+  //     status: "paid",
+  //     earned: "May 6, 2024",
+  //   },
+  //   {
+  //     id: 4,
+  //     agent: "Sobia Akhtar",
+  //     type: "Service Fee",
+  //     source: "Cook Booking #312",
+  //     amount: 3200,
+  //     rate: "8%",
+  //     status: "pending",
+  //     earned: "May 6, 2024",
+  //   },
+  //   {
+  //     id: 5,
+  //     agent: "Bilal Haider",
+  //     type: "Marketplace",
+  //     source: "Product Sale #67",
+  //     amount: 900,
+  //     rate: "12%",
+  //     status: "paid",
+  //     earned: "May 5, 2024",
+  //   },
+  //   {
+  //     id: 6,
+  //     agent: "Tariq Mehmood",
+  //     type: "Referral",
+  //     source: "User Signup Bonus #44",
+  //     amount: 500,
+  //     rate: "flat",
+  //     status: "paid",
+  //     earned: "May 4, 2024",
+  //   },
+  //   {
+  //     id: 7,
+  //     agent: "Nadia Farooq",
+  //     type: "Service Fee",
+  //     source: "Driver Booking #201",
+  //     amount: 1800,
+  //     rate: "8%",
+  //     status: "pending",
+  //     earned: "May 3, 2024",
+  //   },
+  //   {
+  //     id: 8,
+  //     agent: "Raza Ali",
+  //     type: "Marketplace",
+  //     source: "Product Sale #58",
+  //     amount: 650,
+  //     rate: "12%",
+  //     status: "paid",
+  //     earned: "May 2, 2024",
+  //   },
+  // ];
 
   const commissionRules = [
     {
@@ -114,7 +114,7 @@ const Commission = () => {
 
   const statusColors = { pending: "warning", paid: "success" };
 
-  const [commissions, setCommissions] = useState(initialCommissions);
+  const [commissions, setCommissions] = useState([]);
   const [statusFilter, setStatusFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [showRules, setShowRules] = useState(false);

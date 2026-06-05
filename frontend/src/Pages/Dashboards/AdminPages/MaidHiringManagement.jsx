@@ -1,110 +1,121 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import React, { useState } from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
+import { backend_Url } from "../../../../Config";
 
 const MaidSchema = z.object({
   name: z.string().min(3, "Full name must be at least 3 characters"),
   age: z.union([
-    z.string().regex(/^\d+$/, "Age must be a number").refine(v => +v >= 18 && +v <= 65, "Age must be between 18 and 65"),
-    z.number().min(18, "Age must be at least 18").max(65, "Age must be at most 65"),
+    z
+      .string()
+      .regex(/^\d+$/, "Age must be a number")
+      .refine((v) => +v >= 18 && +v <= 65, "Age must be between 18 and 65"),
+    z
+      .number()
+      .min(18, "Age must be at least 18")
+      .max(65, "Age must be at most 65"),
   ]),
   city: z.string().min(1, "City is required"),
   phone: z
     .string()
-    .regex(/^(03\d{2}-?\d{7}|03\d{9})$/, "Enter a valid Pakistani phone number (e.g. 0300-1234567)")
+    .regex(
+      /^(03\d{2}-?\d{7}|03\d{9})$/,
+      "Enter a valid Pakistani phone number (e.g. 0300-1234567)",
+    )
     .or(z.string().min(1, "Phone is required")),
   experience: z.string().min(1, "Experience is required"),
   status: z.enum(["pending", "verified", "suspended"]),
 });
 
 const MaidHiringManagement = () => {
-  const initialMaids = [
-    {
-      id: 1,
-      name: "Fatima Bibi",
-      age: "35",
-      city: "Lahore",
-      skills: ["Cleaning", "Cooking"],
-      experience: "5 yrs",
-      status: "verified",
-      rating: 4.8,
-      phone: "0300-1234567",
-      joined: "Jan 2024",
-    },
-    {
-      id: 2,
-      name: "Zainab Khatoon",
-      age: "28",
-      city: "Karachi",
-      skills: ["Babysitting", "Cleaning"],
-      experience: "3 yrs",
-      status: "pending",
-      rating: 4.5,
-      phone: "0312-9876543",
-      joined: "Feb 2024",
-    },
-    {
-      id: 3,
-      name: "Rubina Parveen",
-      age: "42",
-      city: "Islamabad",
-      skills: ["Cooking", "Ironing"],
-      experience: "10 yrs",
-      status: "verified",
-      rating: 4.9,
-      phone: "0321-4567890",
-      joined: "Nov 2023",
-    },
-    {
-      id: 4,
-      name: "Amna Shaheen",
-      age: "31",
-      city: "Faisalabad",
-      skills: ["Cleaning"],
-      experience: "2 yrs",
-      status: "suspended",
-      rating: 3.8,
-      phone: "0333-1112233",
-      joined: "Mar 2024",
-    },
-    {
-      id: 5,
-      name: "Nasreen Akhtar",
-      age: "38",
-      city: "Rawalpindi",
-      skills: ["Cooking", "Childcare"],
-      experience: "7 yrs",
-      status: "verified",
-      rating: 4.7,
-      phone: "0345-6789012",
-      joined: "Dec 2023",
-    },
-    {
-      id: 6,
-      name: "Shaista Begum",
-      age: "45",
-      city: "Peshawar",
-      skills: ["Cleaning", "Ironing", "Cooking"],
-      experience: "12 yrs",
-      status: "verified",
-      rating: 4.6,
-      phone: "0307-8901234",
-      joined: "Oct 2023",
-    },
-    {
-      id: 7,
-      name: "Maria Aslam",
-      age: "25",
-      city: "Multan",
-      skills: ["Babysitting"],
-      experience: "1 yr",
-      status: "pending",
-      rating: 0,
-      phone: "0315-5678901",
-      joined: "May 2024",
-    },
-  ];
+  // const initialMaids = [
+  //   {
+  //     id: 1,
+  //     name: "Fatima Bibi",
+  //     age: "35",
+  //     city: "Lahore",
+  //     skills: ["Cleaning", "Cooking"],
+  //     experience: "5 yrs",
+  //     status: "verified",
+  //     rating: 4.8,
+  //     phone: "0300-1234567",
+  //     joined: "Jan 2024",
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Zainab Khatoon",
+  //     age: "28",
+  //     city: "Karachi",
+  //     skills: ["Babysitting", "Cleaning"],
+  //     experience: "3 yrs",
+  //     status: "pending",
+  //     rating: 4.5,
+  //     phone: "0312-9876543",
+  //     joined: "Feb 2024",
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Rubina Parveen",
+  //     age: "42",
+  //     city: "Islamabad",
+  //     skills: ["Cooking", "Ironing"],
+  //     experience: "10 yrs",
+  //     status: "verified",
+  //     rating: 4.9,
+  //     phone: "0321-4567890",
+  //     joined: "Nov 2023",
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Amna Shaheen",
+  //     age: "31",
+  //     city: "Faisalabad",
+  //     skills: ["Cleaning"],
+  //     experience: "2 yrs",
+  //     status: "suspended",
+  //     rating: 3.8,
+  //     phone: "0333-1112233",
+  //     joined: "Mar 2024",
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "Nasreen Akhtar",
+  //     age: "38",
+  //     city: "Rawalpindi",
+  //     skills: ["Cooking", "Childcare"],
+  //     experience: "7 yrs",
+  //     status: "verified",
+  //     rating: 4.7,
+  //     phone: "0345-6789012",
+  //     joined: "Dec 2023",
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Shaista Begum",
+  //     age: "45",
+  //     city: "Peshawar",
+  //     skills: ["Cleaning", "Ironing", "Cooking"],
+  //     experience: "12 yrs",
+  //     status: "verified",
+  //     rating: 4.6,
+  //     phone: "0307-8901234",
+  //     joined: "Oct 2023",
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "Maria Aslam",
+  //     age: "25",
+  //     city: "Multan",
+  //     skills: ["Babysitting"],
+  //     experience: "1 yr",
+  //     status: "pending",
+  //     rating: 0,
+  //     phone: "0315-5678901",
+  //     joined: "May 2024",
+  //   },
+  // ];
 
   const cities = [
     "All",
@@ -125,18 +136,19 @@ const MaidHiringManagement = () => {
   const defaults = {
     name: "",
     age: "",
-    city: "Lahore",
+    city: "",
     phone: "",
     experience: "",
     status: "pending",
   };
-  const [maids, setMaids] = useState(initialMaids);
+  const [maids, setMaids] = useState([]);
   const [search, setSearch] = useState("");
   const [cityFilter, setCityFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
   const [editItem, setEditItem] = useState(null);
 
+  const getToken = () => localStorage.getItem("token");
   const {
     register,
     handleSubmit,
@@ -146,13 +158,38 @@ const MaidHiringManagement = () => {
     resolver: zodResolver(MaidSchema),
     defaultValues: defaults,
   });
+  const fetchMaids = async () => {
+    try {
+      const token = getToken();
+      if (!token) throw new errors("no auth found");
+      const res = await axios.get(`${backend_Url}/api/employee/allmaid`, {
+        headers: {
+          "x-auth-token": token,
+        },
+      });
 
-  const filtered = maids.filter((m) => {
-    const matchSearch = m.name.toLowerCase().includes(search.toLowerCase());
-    const matchCity = cityFilter === "All" || m.city === cityFilter;
-    const matchStatus = statusFilter === "All" || m.status === statusFilter;
-    return matchSearch && matchCity && matchStatus;
-  });
+      console.log("Fetched maids:", res.data);
+      if (res.data.success) {
+        setMaids(res.data.data);
+      } else {
+        console.error("Failed to fetch users:", res.data.message);
+        setMaids([]);
+      }
+    } catch (error) {
+      console.error("Error fetching users:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchMaids();
+  }, []);
+
+  // const filtered = maids.filter((m) => {
+  //   const matchSearch = m.name.toLowerCase().includes(search.toLowerCase());
+  //   const matchCity = cityFilter === "All" || m.city === cityFilter;
+  //   const matchStatus = statusFilter === "All" || m.status === statusFilter;
+  //   return matchSearch && matchCity && matchStatus;
+  // });
 
   const openAdd = () => {
     setEditItem(null);
@@ -304,7 +341,7 @@ const MaidHiringManagement = () => {
               color: "var(--text-muted)",
             }}
           >
-            {filtered.length} records
+            {maids.length} records
           </span>
         </div>
         <table className="data-table">
@@ -321,25 +358,25 @@ const MaidHiringManagement = () => {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((m) => (
+            {maids.map((m) => (
               <tr key={m.id}>
                 <td>
                   <div
                     style={{ display: "flex", alignItems: "center", gap: 8 }}
                   >
                     <div className="avatar" style={{ background: "#06b6d4" }}>
-                      {m.name[0]}
+                      {m.fullName.charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <div style={{ fontWeight: 600 }}>{m.name}</div>
+                      <div style={{ fontWeight: 600 }}>{m.fullName}</div>
                       <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
                         {m.phone}
                       </div>
                     </div>
                   </div>
                 </td>
-                <td>{m.age}</td>
-                <td>{m.city}</td>
+                <td>{m.dob}</td>
+                <td>{m.address}</td>
                 <td>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                     {m.skills.map((sk, i) => (
@@ -406,7 +443,7 @@ const MaidHiringManagement = () => {
         </table>
         <div className="pagination">
           <span>
-            Showing {filtered.length} of {maids.length} maids
+            Showing {maids.length} of {maids.length} maids
           </span>
           <div className="pagination-pages">
             <button className="page-btn active">1</button>

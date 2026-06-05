@@ -8,81 +8,83 @@ const FumigationServicesPortion = () => {
     {
       id: 1,
       name: "Cockroach Control",
-      description: "Professional cockroach elimination and prevention services",
+      description: "Get rid of cockroaches completely from your home.",
       price: "PKR 2,500",
-      image: "cockroach",
+      image: "/imges/cockroach.avif",
       detailPath: "/services/fumigation/cockroachcontrol",
     },
     {
       id: 2,
       name: "Ant Control",
-      description: "Effective ant colony elimination and barrier treatments",
+      description: "Remove ant colonies and stop them from coming back.",
       price: "PKR 2,000",
-      image: "ants",
+      image: "/imges/ants.avif",
       detailPath: "/services/fumigation/ant-control",
     },
     {
       id: 3,
       name: "Mosquito Control",
-      description: "Complete mosquito control for indoor and outdoor areas",
+      description: "Kill mosquitoes inside and outside your home.",
       price: "PKR 3,000",
-      image: "mosquito",
+      image: "/imges/mosquito.avif",
       detailPath: "/services/fumigation/mosquito-control",
     },
     {
       id: 4,
       name: "Rodent Control",
-      description: "Safe and humane rodent removal and prevention",
+      description: "Safe removal of rats and mice from your property.",
       price: "PKR 4,000",
-      image: "rodent",
+      image: "/imges/Rodent.avif",
       detailPath: "/services/fumigation/rodentcontrol",
     },
     {
       id: 5,
       name: "Termite Treatment",
-      description: "Advanced termite detection and elimination services",
+      description: "Protect your furniture and home from termite damage.",
       price: "PKR 5,500",
-      image: "termites",
+      image: "/imges/Termite.avif",
       detailPath: "/services/fumigation/termitetreatment",
     },
     {
       id: 6,
       name: "Bed Bug Treatment",
-      description: "Comprehensive bed bug extermination and prevention",
+      description: "Remove bed bugs from mattresses and furniture completely.",
       price: "PKR 4,500",
-      image: "bed-bugs",
+      image: "/imges/Bed Bug.avif",
       detailPath: "/services/fumigation/bed-bug-treatment",
     },
     {
       id: 7,
       name: "Bee / Wasp Removal",
-      description: "Safe bee and wasp nest removal by certified experts",
+      description: "Safe removal of bee and wasp nests by experts.",
       price: "PKR 3,500",
-      image: "bees",
+      image: "/imges/Bee.avif",
       detailPath: "/services/fumigation/bee-wasp-removal",
     },
     {
       id: 8,
       name: "Commercial Fumigation",
-      description: "Large-scale fumigation for commercial properties",
+      description:
+        "Large-scale pest control for offices, factories, and shops.",
       price: "PKR 15,000",
-      image: "commercial",
+      image: "/imges/Commercial.avif",
       detailPath: "/services/fumigation/commercial-fumigation",
     },
   ];
+
   return (
     <>
       <section className="fumigation-service-list">
         <div className="container">
           <header className="section-header animate-up">
-            <span className="sub-tag">Specific Protocols</span>
+            <span className="sub-tag">Our Pest Control Services</span>
             <h2 className="section-title">
-              Specialized <span className="text-emerald">Eradication</span>{" "}
-              Units
+              Complete <span className="text-emerald">Pest Control</span>
+              Solutions
             </h2>
             <p className="section-subtitle">
-              Targeted molecular solutions engineered for specific biological
-              threats.
+              We remove all types of pests from your home and office. Fast,
+              safe, and effective.
             </p>
           </header>
 
@@ -108,9 +110,12 @@ const FumigationServicesPortion = () => {
 
                   <div className="card-actions">
                     <Link to={service.detailPath} className="btn-details">
-                      Protocol <ArrowRight size={14} />
+                      View Details <ArrowRight size={14} />
                     </Link>
-                    <Link to="/services/fumigation/booking" className="btn-book">
+                    <Link
+                      to="/services/fumigation/booking"
+                      className="btn-book"
+                    >
                       Book Now
                     </Link>
                   </div>

@@ -10,8 +10,8 @@ const JobHero = () => {
       <div className="hero-background">
         <div className="overlay-gradient" />
         <img
-          src="https://images.unsplash.com/photo-1627669915725-d0c8a0002fce?auto=format&fit=crop&q=80&w=1920"
-          alt="Elite Cleaning Professional"
+          src="/imges/jobbg.avif"
+          alt="Professional Cleaning Services"
         />
       </div>
 
@@ -19,29 +19,29 @@ const JobHero = () => {
         <div className="hero-content">
           <div className="badge animate-fade">
             <Sparkles size={14} />
-            <span>Premier Cleaning Network</span>
+            <span>Find Your Dream Job</span>
           </div>
 
           <h1 className="hero-title">
-            Build Your Career in
-            <span className="text-highlight">  Molecular Excellence.</span>
+            Build Your Career with
+            <span className="text-highlight">  EliteHome</span>
           </h1>
 
           <p className="hero-description">
-            Connect with distinguished households and commercial entities
-            seeking the gold standard in professional sanitation and management.
+            Find jobs with good families and companies. We connect skilled workers with 
+            trusted employers who need your help.
           </p>
 
           <div className="hero-cta">
             <Link to="/jobs/jobcategories" className="primary-cta">
-              Discover Openings
+              Browse Jobs
               <ArrowRight size={20} />
             </Link>
             <button
               className="secondary-cta"
               onClick={() => navigate("/jobs/jobs/post")}
             >
-              Post Job
+              Post a Job
             </button>
           </div>
 
@@ -52,11 +52,11 @@ const JobHero = () => {
             </div>
             <div className="stat-item">
               <CheckCircle2 size={16} />
-              <span>72h Selection Cycle</span>
+              <span>Quick Hiring</span>
             </div>
             <div className="stat-item">
               <CheckCircle2 size={16} />
-              <span>Premium Compensation</span>
+              <span>Good Salary</span>
             </div>
           </div>
         </div>

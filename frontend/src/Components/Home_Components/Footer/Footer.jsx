@@ -27,9 +27,9 @@ const Footer = () => {
               <span className="accent">Home</span>
             </div>
             <p className="brand-description">
-              The premier national ecosystem for professional sanitation,
-              bespoke estate management, and elite employment protocols.
-              Engineering excellence for the modern household.
+              Your trusted platform for home cleaning services, jobs, and
+              handmade products. We help you find the best workers and services
+              for your home.
             </p>
             <div className="social-links">
               <a href="#" className="social-item">
@@ -50,34 +50,36 @@ const Footer = () => {
           {/* Quick Links Grid */}
           <div className="links-grid">
             <div className="link-group">
-              <h4>Services</h4>
+              <h4>Our Services</h4>
               <ul>
                 <li>
-                  <Link to="/services/cleaningPage">Cleaning Services</Link>
+                  <Link to="/services/cleaningPage">Home Cleaning</Link>
                 </li>
                 <li>
-                  <Link to="/services/fumigationPage">Fumigation Services</Link>
+                  <Link to="/services/fumigationPage">Pest Control</Link>
                 </li>
                 <li>
-                  <Link to="/services/maidbooking">Maid Solutions</Link>
+                  <Link to="/services/maidbooking">Maid Services</Link>
                 </li>
                 <li>
-                  <Link to="/services/providerProfile">Elite Providers</Link>
+                  <Link to="/services/providerProfile">
+                    Our Service Providers
+                  </Link>
                 </li>
               </ul>
             </div>
 
             <div className="link-group">
-              <h4>Career Node</h4>
+              <h4>Jobs & Career</h4>
               <ul>
                 <li>
-                  <Link to="/jobs/jobs">Job Board</Link>
+                  <Link to="/jobs/jobs">Find Jobs</Link>
                 </li>
                 <li>
-                  <Link to="/pages/cvbuilder">CV Credentialing</Link>
+                  <Link to="/pages/cvbuilder">Build Your CV</Link>
                 </li>
                 <li>
-                  <Link to="/pages/interview-prep">Protocol Prep</Link>
+                  <Link to="/pages/interview-prep">Interview Tips</Link>
                 </li>
               </ul>
             </div>
@@ -86,13 +88,13 @@ const Footer = () => {
               <h4>Company</h4>
               <ul>
                 <li>
-                  <Link to="/pages/about">About EliteHome</Link>
+                  <Link to="/pages/about">About Us</Link>
                 </li>
                 <li>
-                  <Link to="/pages/blogs">Intel Feed</Link>
+                  <Link to="/pages/blogs">Blogs & Tips</Link>
                 </li>
                 <li>
-                  <Link to="/pages/contact">Support Center</Link>
+                  <Link to="/pages/contact">Contact Support</Link>
                 </li>
                 <li>
                   <Link to="/market/markethomepage">Marketplace</Link>
@@ -101,16 +103,16 @@ const Footer = () => {
             </div>
 
             <div className="link-group">
-              <h4>Governance</h4>
+              <h4>Legal</h4>
               <ul>
                 <li>
-                  <Link to="/pages/terms">Terms & Protocols</Link>
+                  <Link to="/pages/terms">Terms & Conditions</Link>
                 </li>
                 <li>
-                  <Link to="/pages/privacy">Privacy Shield</Link>
+                  <Link to="/pages/privacy">Privacy Policy</Link>
                 </li>
                 <li>
-                  <Link to="/pages/security">Security Architecture</Link>
+                  <Link to="/pages/security">Security</Link>
                 </li>
                 <li>
                   <Link to="/pages/compliance">Compliance</Link>
@@ -121,14 +123,13 @@ const Footer = () => {
 
           {/* Newsletter / CTA */}
           <div className="newsletter-column">
-            <h4>Global Intelligence</h4>
+            <h4>Stay Updated</h4>
             <p>
-              Establish frequency for quarterly state reports and niche luxury
-              insights.
+              Get the latest updates, tips, and offers directly in your inbox.
             </p>
             <form className="footer-newsletter">
               <div className="input-box">
-                <input type="email" placeholder="email@nexus.com" />
+                <input type="email" placeholder="your email address" />
                 <button type="submit">
                   <Send size={16} />
                 </button>
@@ -137,15 +138,15 @@ const Footer = () => {
             <div className="trust-badges">
               <div className="trust-item">
                 <ShieldCheck size={14} />
-                <span>Encrypted</span>
+                <span>Secure & Safe</span>
               </div>
               <div className="trust-item">
                 <Globe size={14} />
-                <span>National</span>
+                <span>Pakistan Wide</span>
               </div>
               <div className="trust-item">
                 <Award size={14} />
-                <span>Certified</span>
+                <span>Trusted Service</span>
               </div>
             </div>
           </div>
@@ -153,14 +154,14 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <div className="bottom-meta">
-            <p>© 2026 EliteHome Core. All Rights Reserved.</p>
+            <p>© 2026 EliteHome. All rights reserved.</p>
             <span className="operational-status">
               <span className="status-dot"></span>
-              Operational Status: Optimal
+              Status: Active & Running
             </span>
           </div>
           <p className="philosophy-tag">
-            Elevating the Art of Clean through Architectural Integrity.
+            Making homes clean, jobs easy, and shopping simple.
           </p>
         </div>
       </div>

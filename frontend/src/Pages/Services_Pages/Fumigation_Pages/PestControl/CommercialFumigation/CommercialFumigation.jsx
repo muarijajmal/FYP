@@ -101,7 +101,7 @@ const CommercialFumigation = () => {
         {/* Hero Section */}
         <section className="commercial_hero">
           <div className="commercial_hero_container">
-            <Link to="/fumigationPage" className="commercial_back_btn">
+            <Link to="/services/fumigationpage" className="commercial_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>

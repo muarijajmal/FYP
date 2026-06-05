@@ -37,18 +37,17 @@ const CleaningServices = () => {
   return (
     <>
       <main className="cleaning-services-main">
-        <Link to="/services/cleaningPage" className="back-link">
-          <ArrowLeft size={18} /> Back to Cleaning OverView
-        </Link>
-
         {/* Search Header */}
         <section className="services-hero">
           <div className="container">
+            <Link to="/services/cleaningPage" className="back-link">
+              <ArrowLeft size={18} /> Back to Cleaning OverView
+            </Link>
             <div className="content-wrap">
               <span className="mini-badge">Professional Cleaning Services</span>
               <h1>
-                Find the right{" "}
-                <span className="text-emerald">Cleaning Service</span> for you
+                Find the right
+                <span className="text-emerald"> Cleaning Service</span> for you
               </h1>
               <p>
                 From deep home cleaning to office hygiene, we have expert

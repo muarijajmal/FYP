@@ -77,12 +77,15 @@ const getAllJobs = async (req, res) => {
 
     res.status(200).json({
       success: true,
+      count: jobs.length,
       data: jobs,
     });
   } catch (error) {
+    console.error("Error getting users:", error);
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Internal server error",
+      error: error.message,
     });
   }
 };

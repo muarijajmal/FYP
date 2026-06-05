@@ -9,45 +9,45 @@ const AllJobsSection = () => {
   const allJobs = [
     {
       id: 4,
-      title: "Deep Cleaning Protocols Technician",
+      title: "Deep Cleaning Technician",
       company: "Pro Clean Faisalabad",
-      location: "Faisalabad, Punjab",
-      salary: "PKR 45k - 60k",
+      location: "Samamdari Road, Four Season",
+      salary: "PKR 45,000 - 60,000",
       type: "Full-time",
-      posted: "2d ago",
+      posted: "2 days ago",
       applicants: 12,
       positions: 3,
     },
     {
       id: 5,
-      title: "Executive Office Sanitarian",
+      title: "Office Cleaner",
       company: "City Office Cleaners",
-      location: "Lahore, Punjab",
-      salary: "PKR 2,200 / day",
+      location: "Samamdari Road, Allied Housing",
+      salary: "PKR 2,200 per day",
       type: "Shift",
-      posted: "3d ago",
+      posted: "3 days ago",
       applicants: 26,
       positions: 5,
     },
     {
       id: 6,
-      title: "Hospitality Housekeeping Lead",
+      title: "Hotel Housekeeping Supervisor",
       company: "Royal Hotels Pakistan",
-      location: "Islamabad, Capital",
-      salary: "PKR 40k - 55k",
+      location: "Samamdari Road, Sehgal City",
+      salary: "PKR 40,000 - 55,000",
       type: "Full-time",
-      posted: "1w ago",
+      posted: "1 week ago",
       applicants: 31,
       positions: 6,
     },
     {
       id: 7,
-      title: "High-Altitude Glazing Specialist",
+      title: "Window Cleaning Specialist",
       company: "ClearView Services",
-      location: "Karachi, Sindh",
-      salary: "PKR 50k - 65k",
+      location: "Samamdari Road, Canal View",
+      salary: "PKR 50,000 - 65,000",
       type: "Full-time",
-      posted: "4d ago",
+      posted: "4 days ago",
       applicants: 9,
       positions: 2,
     },
@@ -76,9 +76,9 @@ const AllJobsSection = () => {
             <div className="sort-box">
               <SlidersHorizontal size={14} />
               <select>
-                <option>Chronological</option>
-                <option>Premium Yield</option>
-                <option>Matching Logic</option>
+                <option>Newest First</option>
+                <option>Highest Salary</option>
+                <option>Best Match</option>
               </select>
             </div>
           </div>
@@ -90,7 +90,10 @@ const AllJobsSection = () => {
           ))}
         </div>
 
-        <div className="alljob-btn" onClick={() => navigate("/jobs/jobcategories")}>
+        <div
+          className="alljob-btn"
+          onClick={() => navigate("/jobs/jobcategories")}
+        >
           <button>Checkout all jobs</button>
         </div>
       </div>

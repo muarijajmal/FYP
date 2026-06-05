@@ -8,15 +8,15 @@
   --white: #ffffff;
 
   display: flex;
-  height: 100vh;
-  overflow: hidden;
+
+  width: 100%;
   background: var(--white);
   font-family: "Plus Jakarta Sans", sans-serif;
 
   /* Left Side: Visual Showcase */
   .signup-showcase {
     width: 45%;
-    background-image: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1600");
+    background-image: url("../../../../public/imges/signup.avif");
     background-size: cover;
     background-position: center;
     position: relative;
@@ -162,7 +162,7 @@
 
       .role-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 10px;
 
         .role-item {

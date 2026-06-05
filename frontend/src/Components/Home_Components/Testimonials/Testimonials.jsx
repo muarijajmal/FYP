@@ -4,24 +4,24 @@ import "./Testimonials.css";
 const testimonials = [
   {
     id: 1,
-    name: "Jonathan Wick",
-    role: "Estate Manager",
-    text: "EliteHome has streamlined our entire household operation. From finding qualified staff to booking deep cleaning services, it's all in one place.",
-    avatar: "https://i.pravatar.cc/150?u=1",
+    name: "Zahra bibi",
+    role: "Property Manager",
+    text: "EliteHome made managing our home so much easier. We find good workers and book cleaning services all in one place.",
+    avatar: "/imges/avatar.avif",
   },
   {
     id: 2,
-    name: "Serena Williams",
+    name: "Sara Ali",
     role: "Homeowner",
-    text: "The marketplace is a treasure trove of artisan goods. I love supporting small businesses while getting the best quality for my home.",
-    avatar: "https://i.pravatar.cc/150?u=2",
+    text: "I love shopping on EliteHome. I find amazing homemade products and also help local small businesses grow.",
+    avatar: "/imges/avatar1.avif",
   },
   {
     id: 3,
-    name: "Markus Aurelius",
-    role: "Housekeeping Pro",
-    text: "Thanks to the CV builder and training modules, I was able to secure a placement at a top-tier estate. This platform truly empowers professionals.",
-    avatar: "https://i.pravatar.cc/150?u=3",
+    name: "Noor Ahmad",
+    role: "Housekeeping Professional",
+    text: "The CV builder and training helped me get a great job. This platform really helps workers grow and find good opportunities.",
+    avatar: "/imges/avatar2.avif",
   },
 ];
 

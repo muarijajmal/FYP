@@ -61,8 +61,8 @@ export const ServiceDetailPage = () => {
               </div>
 
               <div className="price-card-hero">
-                <div className="p-label">Starting from</div>
-                <div className="p-value">Rs. {service.price}</div>
+                {/* <div className="p-label">Starting from</div>
+                <div className="p-value">Rs. {service.price}</div> */}
                 <button
                   className="book-cta-btn"
                   onClick={() => navigate("/services/bookcleaning")}

@@ -101,7 +101,20 @@ const createProfile = async (req, res) => {
 // Update employee profile (with image)
 const updateProfile = async (req, res) => {
   try {
-    const updateData = { ...req.body };
+    const updateData = {
+      fullName: req.body.fullName,
+      dob: req.body.dob,
+      cnic: req.body.cnic,
+      address: req.body.address,
+      phone: req.body.phone,
+      email: req.body.email,
+      emergency: req.body.emergency,
+      bio: req.body.bio,
+      category: req.body.category,
+      experience: req.body.experience,
+      area: req.body.area,
+      charges: req.body.charges,
+    };
 
     // Parse skills if sent as JSON string
     if (updateData.skills && typeof updateData.skills === "string") {
@@ -667,6 +680,25 @@ const getDashboardStats = async (req, res) => {
     });
   }
 };
+
+const getAllMaid = async (req , res) => {
+  try {
+    const maids = await EmployeeProfile.find().sort({ createdAt: -1 });
+    
+    res.status(200).json({
+      success: true,
+      count: maids.length,
+      data: maids,
+    });
+  } catch (error) {
+    console.error("Error getting users:", error);
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
+  }
+};
 export {
   //profile
   getProfile,
@@ -694,4 +726,7 @@ export {
 
   //stats
   getDashboardStats,
+
+  //all maids
+  getAllMaid,
 };

@@ -503,23 +503,23 @@ const EmployeePayment = () => {
               <span className="employee_footer_label">
                 Total Jobs Completed
               </span>
-              <span className="employee_footer_value">45</span>
+              <span className="employee_footer_value">0</span>
             </div>
             <div className="employee_footer_stat">
               <span className="employee_footer_label">Average per Job</span>
               <span className="employee_footer_value">
                 {earnings.total > 0 && earnings.total / 45 > 0
                   ? formatCurrency(earnings.total / 45)
-                  : "$86.67"}
+                  : "PKR 0"}
               </span>
             </div>
             <div className="employee_footer_stat">
               <span className="employee_footer_label">Highest Earning</span>
-              <span className="employee_footer_value">$250</span>
+              <span className="employee_footer_value">PKR 0</span>
             </div>
             <div className="employee_footer_stat">
               <span className="employee_footer_label">Next Payout</span>
-              <span className="employee_footer_value">March 15, 2026</span>
+              <span className="employee_footer_value">Not Defined</span>
             </div>
           </div>
         </section>

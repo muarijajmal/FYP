@@ -11,11 +11,11 @@ const FumigationPricing = () => {
     {
       name: "Basic Package",
       price: "PKR 3,500",
-      description: "Perfect for small apartments and single-room treatments",
+      description: "Perfect for small apartments or a single room.",
       serviceType: "Cockroach Control",
       features: [
-        "Single pest treatment",
-        "Basic inspection",
+        "One pest type treatment",
+        "Basic home inspection",
         "1 follow-up visit",
         "30-day warranty",
       ],
@@ -23,31 +23,29 @@ const FumigationPricing = () => {
     {
       name: "Standard Package",
       price: "PKR 8,500",
-      description:
-        "Ideal for medium-sized homes and comprehensive pest control",
+      description: "Best for medium-sized homes and complete pest control.",
       serviceType: "Termite Treatment",
       features: [
         "Multiple pest treatment",
-        "Detailed inspection",
+        "Detailed home inspection",
         "2 follow-up visits",
         "90-day warranty",
-        "Prevention guidance",
+        "Prevention tips",
       ],
       popular: true,
     },
     {
       name: "Premium Package",
       price: "PKR 15,000",
-      description:
-        "Complete solution for large properties and commercial spaces",
+      description: "Complete solution for large homes and offices.",
       serviceType: "Commercial Fumigation",
       features: [
         "All pest types covered",
         "Complete property inspection",
         "3 follow-up visits",
         "180-day warranty",
-        "Prevention guidance",
-        "Priority scheduling",
+        "Prevention tips",
+        "Priority service",
       ],
     },
   ];
@@ -76,10 +74,10 @@ const FumigationPricing = () => {
     <section className="pricing-section">
       <div className="container">
         <header className="pricing-header animate-up">
-          <span className="badge">Flexible Pricing</span>
-          <h2 className="pricing-title">Flexible <span className="text-emerald">Pricing</span> Packages</h2>
+          <span className="badge">Affordable Prices</span>
+          <h2 className="pricing-title">Choose Your <span className="text-emerald">Pest Control</span> Package</h2>
           <p className="pricing-subtitle">
-            Choose the perfect plan for your needs. Professional protection within your budget.
+            Pick the plan that works for you. Professional service at fair prices.
           </p>
         </header>
 
@@ -98,7 +96,7 @@ const FumigationPricing = () => {
               >
                 {pkg.popular && (
                   <div className="popular-badge">
-                    <ShieldCheck size={14} /> Most Popular
+                    <ShieldCheck size={14} /> Best Value
                   </div>
                 )}
 
@@ -126,7 +124,7 @@ const FumigationPricing = () => {
                   <button
                     className={`choose-btn ${isSelected ? "selected" : ""}`}
                   >
-                    {isSelected ? "✓ Selected" : "Select Plan"}
+                    {isSelected ? "✓ Selected" : "Select This Plan"}
                   </button>
                 </div>
               </div>

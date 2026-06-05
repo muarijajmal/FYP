@@ -68,10 +68,10 @@ const JobFilterBar = () => {
             <MapPin className="prefix-icon" size={18} />
             <select {...register("location")}>
               <option value="">All Regions</option>
-              <option value="Lahore">Lahore</option>
-              <option value="Karachi">Karachi</option>
-              <option value="Islamabad">Islamabad</option>
-              <option value="Faisalabad">Faisalabad</option>
+              <option value="Lahore">Four Season</option>
+              <option value="Karachi">Allied Housing</option>
+              <option value="Islamabad">Sehgal City</option>
+              <option value="Faisalabad">Jahangir Klan</option>
             </select>
           </div>
 
@@ -130,9 +130,7 @@ const JobFilterBar = () => {
         >
           <div className="panel-grid">
             <div className="filter-group">
-              <label>
-                <DollarSign size={14} /> Compensation Expectation (PKR)
-              </label>
+              <label>Compensation Expectation (PKR)</label>
               <div className="range-inputs">
                 <input
                   type="number"
@@ -154,9 +152,9 @@ const JobFilterBar = () => {
               </label>
               <select {...register("experience")}>
                 <option value="">Any Experience</option>
-                <option value="entry">Artisan / Entry</option>
-                <option value="mid">Senior Professional</option>
-                <option value="senior">Management / Lead</option>
+                <option value="entry">Beginner / Entry Level</option>
+                <option value="mid">Experienced / Senior</option>
+                <option value="senior">Supervisor / Manager</option>
               </select>
             </div>
 
@@ -165,7 +163,7 @@ const JobFilterBar = () => {
                 <Calendar size={14} /> Publish Date
               </label>
               <select {...register("postedDate")}>
-                <option value="">Evergreen</option>
+                <option value="">Any Time</option>
                 <option value="24h">Last 24 Hours</option>
                 <option value="7d">Last 7 Days</option>
                 <option value="30d">Last 30 Days</option>

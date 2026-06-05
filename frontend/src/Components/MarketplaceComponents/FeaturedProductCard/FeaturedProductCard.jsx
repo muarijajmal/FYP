@@ -15,7 +15,7 @@ const FeaturedProductCard = ({
   return (
     <article className="elite-featured-card shadow-lg animate-up">
       <Link
-        to={`/marketplace/product/${product.id}`}
+        to={`/market/marketplace/product/${product.id}`}
         className="featured-image-link"
       >
         <div className="featured-image-container">
@@ -56,7 +56,7 @@ const FeaturedProductCard = ({
         </div>
 
         <Link
-          to={`/marketplace/product/${product.id}`}
+          to={`/market/marketplace/product/${product.id}`}
           className="featured-name-link"
         >
           <h2 className="featured-name">{product.name}</h2>

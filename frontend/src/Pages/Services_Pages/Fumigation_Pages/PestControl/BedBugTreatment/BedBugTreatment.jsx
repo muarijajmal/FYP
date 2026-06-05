@@ -103,7 +103,7 @@ const BedBugTreatment = () => {
         {/* Hero Section */}
         <section className="bedbug_hero">
           <div className="bedbug_hero_container">
-            <Link to="/fumigationPage" className="bedbug_back_btn">
+            <Link to="/services/fumigationpage" className="bedbug_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>

@@ -12,53 +12,49 @@ const slides = [
     id: 1,
     title: "Welcome to EliteHome",
     description:
-      "Your comprehensive ecosystem for a modern, professional, and well-managed household. Excellence in every corner.",
-    image:
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=1600",
+      "Your one-stop platform for all household services. We help you find trusted help for your home - easy, safe, and professional.",
+    image: "/imges/slider1.avif",
     link: "/pages/about",
     linkText: "Learn More",
     category: "INTRODUCTION",
   },
   {
     id: 2,
-    title: "Premium Home Services",
+    title: "Home Cleaning & More",
     description:
-      "From deep cleaning to specialized maintenance, our certified professionals ensure your home stays pristine.",
-    image:
-      "/serviesphoto/cleaning.avif",
+      "Need deep cleaning, pest control, or maid service? Our verified professionals are ready to help you.",
+    image: "/serviesphoto/cleaning.avif",
     link: "/services/services",
     linkText: "Book a Service",
     category: "SERVICES",
   },
   {
     id: 3,
-    title: "Elite Career Opportunities",
+    title: "Shop Homemade Products",
     description:
-      "Discover high-end job placements in the domestic sector. Connect with distinguished households seeking your expertise.",
-    image:
-      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=1600",
-    link: "/jobs/jobs",
-    linkText: "Find Jobs",
-    category: "CAREERS",
-  },
-  {
-    id: 4,
-    title: "Curated Marketplace",
-    description:
-      "Shop artisanal products and boutique essentials specially selected for the EliteHome lifestyle.",
-    image:
-      "/serviesphoto/market.jpg",
+      "Buy homemade pickles, baked goods, crafts and more. Support local home-based sellers.",
+    image: "/serviesphoto/market.jpg",
     link: "market/markethomepage",
     linkText: "Go to Shop",
     category: "BOUTIQUE",
   },
   {
-    id: 5,
-    title: "Professional CV & Training",
+    id: 4,
+    title: "Find Jobs & Grow Your Career",
     description:
-      "Stand out with our professional CV builder and world-class training modules designed for domestic professionals.",
-    image:
-      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=1600",
+      "Looking for work? Find job opportunities with good families and companies. Build your future with us.",
+    image: "/imges/slider3.avif",
+    link: "/jobs/jobs",
+    linkText: "Find Jobs",
+    category: "CAREERS",
+  },
+
+  {
+    id: 5,
+    title: "Build Your CV & Get Training",
+    description:
+      "Create a professional CV easily and learn new skills with our free training courses.",
+    image: "/imges/slider5.avif",
     link: "/pages/cvbuilder",
     linkText: "Build My CV",
     category: "EDUCATION",

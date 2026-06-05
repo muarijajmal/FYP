@@ -20,8 +20,38 @@ import { useAuth } from "../../../Pages/Contexts/AuthContext";
 
 // Zod validation schema
 const loginSchema = z.object({
-  role: z.enum(["client", "seller", "employee", "candidate" , "admin"]),
-  email: z.string().email("Please enter a valid email address"),
+  role: z.enum(["client", "seller", "employee", "candidate", "admin"]),
+  email: z
+    .string()
+    .email("Please enter a valid email address")
+    .refine(
+      (email) => {
+        const allowedDomains = [
+          "gmail.com",
+          "yahoo.com",
+          "hotmail.com",
+          "outlook.com",
+          "icloud.com",
+          "aol.com",
+          "protonmail.com",
+          "zoho.com",
+          "mail.com",
+          "yandex.com",
+          "gmx.com",
+          "live.com",
+          "msn.com",
+          "me.com",
+          "mac.com",
+          "inbox.com",
+        ];
+        const domain = email.split("@")[1];
+        return allowedDomains.includes(domain);
+      },
+      {
+        message:
+          "Please use a valid email provider (Gmail, Yahoo, Outlook, etc.)",
+      },
+    ),
   password: z.string().min(1, "Password is required"),
   rememberMe: z.boolean().optional(),
 });

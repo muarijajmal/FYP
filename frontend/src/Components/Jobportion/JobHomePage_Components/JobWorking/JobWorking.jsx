@@ -6,18 +6,18 @@ const JobWorking = () => {
   const steps = [
     {
       icon: <User size={28} />,
-      title: "Identity Verification",
-      desc: "Complete your elite profile with background-checked credentials.",
+      title: "Create Your Profile",
+      desc: "Sign up and tell us about your skills and experience.",
     },
     {
       icon: <Briefcase size={28} />,
-      title: "Opportunity Scan",
-      desc: "Browse high-yield roles tailored to your specific mastery level.",
+      title: "Find Jobs",
+      desc: "Browse jobs that match your skills and experience level.",
     },
     {
       icon: <CheckCircle size={28} />,
-      title: "Protocol Execution",
-      desc: "Apply with one click and enter our 72-hour selection cycle.",
+      title: "Apply & Get Hired",
+      desc: "Apply with one click. Employers contact you within 3 days.",
     },
   ];
 
@@ -25,9 +25,9 @@ const JobWorking = () => {
     <section className="working-section">
       <div className="section-container">
         <header className="working-header">
-          <div className="badge">Operational Flow</div>
-          <h2>The Elite Pipeline</h2>
-          <p>Engineered for speed, efficiency, and professional excellence.</p>
+          <div className="badge">How It Works</div>
+          <h2>3 Simple Steps to Get Hired</h2>
+          <p>Fast, easy, and professional - start your career journey today.</p>
         </header>
 
         <div className="steps-container">

@@ -18,28 +18,28 @@ const SellerDashboard = () => {
   const stats = [
     {
       label: "Total Sales",
-      value: "$12,450",
+      value: "0",
       change: "+12.5%",
       icon: DollarSign,
       color: "green",
     },
     {
       label: "Total Orders",
-      value: "248",
+      value: "1",
       change: "+8.2%",
       icon: ShoppingCart,
       color: "blue",
     },
     {
       label: "Revenue",
-      value: "$8,320",
+      value: "PKR 0",
       change: "+15.3%",
       icon: TrendingUp,
       color: "purple",
     },
     {
       label: "Active Products",
-      value: "32",
+      value: "0",
       change: "+3",
       icon: Package,
       color: "orange",
@@ -54,20 +54,20 @@ const SellerDashboard = () => {
       stock: 12,
       status: "Active",
     },
-    {
-      id: 2,
-      name: "Organic Honey Jar Set",
-      price: "$28.00",
-      stock: 25,
-      status: "Active",
-    },
-    {
-      id: 3,
-      name: "Watercolor Art Print",
-      price: "$35.00",
-      stock: 0,
-      status: "Out of Stock",
-    },
+    // {
+    //   id: 2,
+    //   name: "Organic Honey Jar Set",
+    //   price: "$28.00",
+    //   stock: 25,
+    //   status: "Active",
+    // },
+    // {
+    //   id: 3,
+    //   name: "Watercolor Art Print",
+    //   price: "$35.00",
+    //   stock: 0,
+    //   status: "Out of Stock",
+    // },
   ];
 
   const recentOrders = [

@@ -34,7 +34,6 @@ const searchSchema = z.object({
 });
 
 const CleaningPage = () => {
- 
   return (
     <main className="elite-cleaning-page">
       <CleaningHero />
@@ -46,7 +45,7 @@ const CleaningPage = () => {
 };
 
 const CleaningHero = () => {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -114,7 +113,7 @@ const CleaningHero = () => {
                 min={new Date().toISOString().split("T")[0]}
               />
             </div>
-            <button type="submit" className="search-btn"  >
+            <button type="submit" className="search-btn">
               Book Service <ArrowRight size={18} />
             </button>
           </form>
@@ -134,39 +133,39 @@ const CleaningCategories = () => {
   const categories = [
     {
       id: "h-deep",
-      title: "Estate Deep Clean",
+      title: "Deep Home Cleaning",
       icon: <Home />,
-      desc: "Top-to-bottom institutional sanitation.",
+      desc: "Complete cleaning of your entire home.",
     },
     {
       id: "kitchen",
-      title: "Culinary Hygiene",
+      title: "Kitchen Cleaning",
       icon: <UtensilsCrossed />,
-      desc: "Grease and microbial eradication.",
+      desc: "Remove grease, dirt, and germs from kitchen.",
     },
     {
       id: "bath",
-      title: "Sanitary Suite",
+      title: "Bathroom Cleaning",
       icon: <Bath />,
-      desc: "Medical-grade sterilization.",
+      desc: "Deep cleaning and disinfection of bathrooms.",
     },
     {
       id: "sofa",
-      title: "Upholstery Sync",
+      title: "Sofa & Carpet Cleaning",
       icon: <Sofa />,
-      desc: "Deep fiber revitalization.",
+      desc: "Deep cleaning of sofas, carpets, and upholstery.",
     },
     {
       id: "office",
-      title: "Corporate Care",
+      title: "Office Cleaning",
       icon: <Briefcase />,
-      desc: "High-productivity environments.",
+      desc: "Keep your workspace clean and professional.",
     },
     {
       id: "move",
-      title: "Transition Protocol",
+      title: "Move In/Out Cleaning",
       icon: <Truck />,
-      desc: "Move-in/out rigorous cleaning.",
+      desc: "Complete cleaning when moving in or out.",
     },
   ];
 
@@ -174,8 +173,8 @@ const CleaningCategories = () => {
     <section className="cleaning-categories">
       <div className="container">
         <div className="section-header">
-          <h2>Service Specializations</h2>
-          <p>Curated maintenance tiers for every facet of your environment.</p>
+          <h2>Our Cleaning Services</h2>
+          <p>Choose the cleaning service that fits your needs.</p>
         </div>
 
         <div className="categories-grid">
@@ -190,7 +189,7 @@ const CleaningCategories = () => {
                 <h3>{cat.title}</h3>
                 <p>{cat.desc}</p>
                 <div className="view-more">
-                  Analyze Details <ChevronRight size={14} />
+                  View Details <ChevronRight size={14} />
                 </div>
               </div>
             </Link>
@@ -202,7 +201,7 @@ const CleaningCategories = () => {
           className="search-btn"
           onClick={() => navigate("/services/cleaning-service")}
         >
-         All Available Services<ArrowRight size={18} />
+          See All Services <ArrowRight size={18} />
         </button>
       </div>
     </section>
@@ -213,43 +212,43 @@ const TopProviders = () => {
   const providers = [
     {
       id: 1,
-      name: "Sarah Johnson",
+      name: "Sara Ali",
       exp: "5 Years",
       rating: 4.9,
       reviews: 324,
-      price: 25,
+      price: "250/hr",
       loc: "Downtown",
-      img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400",
+      img: "/imges/avatar.avif",
     },
     {
       id: 2,
-      name: "Michael Chen",
+      name: "Noor Fatima",
       exp: "7 Years",
       rating: 4.8,
       reviews: 298,
-      price: 30,
+      price: "300/hr",
       loc: "Midtown",
-      img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+      img: "/imges/avatar1.avif",
     },
     {
       id: 3,
-      name: "Emily Rodriguez",
+      name: "Saima Khan",
       exp: "4 Years",
       rating: 4.9,
       reviews: 412,
-      price: 28,
+      price: "250/hr",
       loc: "Uptown",
-      img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400",
+      img: "/imges/avatar2.avif",
     },
     {
       id: 4,
-      name: "David Kim",
+      name: "Hayat Ali",
       exp: "6 Years",
       rating: 4.7,
       reviews: 256,
-      price: 27,
+      price: "300/hr",
       loc: "Westside",
-      img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400",
+      img: "/imges/maid.avif",
     },
   ];
 
@@ -266,10 +265,10 @@ const TopProviders = () => {
               <h5>Price Bracket</h5>
               <div className="options">
                 <label>
-                  <input type="checkbox" /> $0 - $30
+                  <input type="checkbox" /> PKR0 - PKR30
                 </label>
                 <label>
-                  <input type="checkbox" /> $30 - $50
+                  <input type="checkbox" /> PKR30 - PKR50
                 </label>
                 <label>
                   <input type="checkbox" /> Premium
@@ -330,11 +329,15 @@ const TopProviders = () => {
                     </div>
                     <div className="p-footer">
                       <div className="price">
-                        <span className="val">${p.price}</span>
+                        <span className="val">PKR {p.price}</span>
                         <span className="lab">/hr</span>
                       </div>
                       <div className="p-actions">
-                        <Link to="/services/providerProfile" className="btn-sec">
+                        <Link
+                          to={`/services/providerProfile/${p.id}`}
+                          state={{ provider: p }}
+                          className="btn-sec"
+                        >
                           Profile
                         </Link>
                         <Link to="/services/maidbooking" className="btn-pri">
@@ -359,15 +362,11 @@ const CleaningWhyChooseUs = () => {
       <div className="container">
         <div className="why-box">
           <div className="why-content">
-            <span className="badge">EliteHome Advantage</span>
+            <span className="badge">Why EliteHome?</span>
             <h2>
-              Why Distinguished Clients{" "}
-              <span className="highlight">Choose Us</span>
+              Why Our Customers <span className="highlight">Choose Us</span>
             </h2>
-            <p>
-              Our commitment to environmental integrity and professional
-              excellence defines every session.
-            </p>
+            <p>We care about quality and safety in every cleaning job we do.</p>
 
             <div className="features-list">
               <div className="f-item">
@@ -375,10 +374,10 @@ const CleaningWhyChooseUs = () => {
                   <ShieldCheck />
                 </div>
                 <div className="f-text">
-                  <h4>Vetted Expertise</h4>
+                  <h4>Trusted Professionals</h4>
                   <p>
-                    All technicians undergo rigorous institutional background
-                    checks.
+                    Every cleaner is background checked and verified before they
+                    start working.
                   </p>
                 </div>
               </div>
@@ -387,10 +386,10 @@ const CleaningWhyChooseUs = () => {
                   <Sparkles />
                 </div>
                 <div className="f-text">
-                  <h4>Bio-Security Standards</h4>
+                  <h4>Safe & Eco-Friendly</h4>
                   <p>
-                    Hospital-grade, eco-validated cleaning agents as a standard
-                    protocol.
+                    We use safe, non-toxic cleaning products that are good for
+                    your family and the environment.
                   </p>
                 </div>
               </div>
@@ -399,10 +398,10 @@ const CleaningWhyChooseUs = () => {
                   <Clock />
                 </div>
                 <div className="f-text">
-                  <h4>Temporal Flexibility</h4>
+                  <h4>Flexible Timing</h4>
                   <p>
-                    Responsive scheduling to align with your elite calendar
-                    requirements.
+                    We work around your schedule. Pick a date and time that
+                    suits you best.
                   </p>
                 </div>
               </div>
@@ -410,12 +409,12 @@ const CleaningWhyChooseUs = () => {
           </div>
           <div className="why-visual">
             <img
-              src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800"
+              src="/imges/happy.avif"
               alt="Professional Cleaning"
             />
             <div className="stat-float">
-              <span className="num">10k+</span>
-              <span className="txt">Sessions Completed</span>
+              <span className="num">10,000+</span>
+              <span className="txt">Happy Customers</span>
             </div>
           </div>
         </div>

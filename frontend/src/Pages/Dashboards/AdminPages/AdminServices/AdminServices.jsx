@@ -1,7 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
 import React, { useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
+import { backend_Url } from "../../../../../Config";
+import { id } from "zod/v4/locales";
 
 const ServiceSchema = z.object({
   name: z.string().min(2, "Service name must be at least 2 characters"),
@@ -14,99 +18,6 @@ const ServiceSchema = z.object({
 });
 
 const AdminServices = () => {
-  const initialServices = [
-    {
-      id: 1,
-      name: "House Cleaning",
-      category: "Cleaning",
-      price: "PKR 2,500",
-      bookings: 342,
-      status: "active",
-      rating: 4.8,
-    },
-    {
-      id: 2,
-      name: "Cook Service",
-      category: "Cooking",
-      price: "PKR 5,000/mo",
-      bookings: 280,
-      status: "active",
-      rating: 4.9,
-    },
-    {
-      id: 3,
-      name: "Babysitter",
-      category: "Childcare",
-      price: "PKR 3,000",
-      bookings: 195,
-      status: "active",
-      rating: 4.7,
-    },
-    {
-      id: 4,
-      name: "Driver",
-      category: "Transport",
-      price: "PKR 4,000/mo",
-      bookings: 150,
-      status: "active",
-      rating: 4.6,
-    },
-    {
-      id: 5,
-      name: "Gardener",
-      category: "Gardening",
-      price: "PKR 1,500",
-      bookings: 98,
-      status: "active",
-      rating: 4.5,
-    },
-    {
-      id: 6,
-      name: "Laundry",
-      category: "Cleaning",
-      price: "PKR 1,000",
-      bookings: 210,
-      status: "inactive",
-      rating: 4.3,
-    },
-    {
-      id: 7,
-      name: "Plumber",
-      category: "Repair",
-      price: "PKR 2,000",
-      bookings: 87,
-      status: "active",
-      rating: 4.4,
-    },
-    {
-      id: 8,
-      name: "Electrician",
-      category: "Repair",
-      price: "PKR 2,500",
-      bookings: 120,
-      status: "active",
-      rating: 4.6,
-    },
-    {
-      id: 9,
-      name: "Painter",
-      category: "Renovation",
-      price: "PKR 3,500/day",
-      bookings: 55,
-      status: "inactive",
-      rating: 4.2,
-    },
-    {
-      id: 10,
-      name: "Security Guard",
-      category: "Security",
-      price: "PKR 18,000/mo",
-      bookings: 34,
-      status: "active",
-      rating: 4.7,
-    },
-  ];
-
   const categories = [
     "All",
     "Cleaning",
@@ -125,13 +36,14 @@ const AdminServices = () => {
     price: "",
     status: "active",
   };
-  const [services, setServices] = useState(initialServices);
+  const [services, setServices] = useState([]);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
   const [editItem, setEditItem] = useState(null);
 
+  const getToken = () => localStorage.getItem("token");
   const {
     register,
     handleSubmit,
@@ -142,12 +54,43 @@ const AdminServices = () => {
     defaultValues: defaults,
   });
 
-  const filtered = services.filter((s) => {
-    const matchSearch = s.name.toLowerCase().includes(search.toLowerCase());
-    const matchCat = categoryFilter === "All" || s.category === categoryFilter;
-    const matchStatus = statusFilter === "All" || s.status === statusFilter;
-    return matchSearch && matchCat && matchStatus;
-  });
+  const fetchServices = async () => {
+    try {
+      const token = getToken();
+
+      if (!token) {
+        alert("You must be logged in to view services.");
+        return;
+      }
+
+      const res = await axios.get(`${backend_Url}/api/admin/services`, {
+        headers: { "x-auth-token": token },
+      });
+
+      console.log(res.data);
+
+      if (res.data.success) {
+        setServices(res.data.data);
+      } else {
+        console.error("Failed to fetch users:", res.data.message);
+        setServices([]);
+      }
+    } catch (error) {
+      console.error("Fetch services error:", error.response || error.message);
+      alert("Failed to fetch services. Please try again.");
+    }
+  };
+
+  useEffect(() => {
+    fetchServices();
+  }, []);
+
+  // const filtered = services.filter((s) => {
+  //   const matchSearch = s.name.toLowerCase().includes(search.toLowerCase());
+  //   const matchCat = categoryFilter === "All" || s.category === categoryFilter;
+  //   const matchStatus = statusFilter === "All" || s.status === statusFilter;
+  //   return matchSearch && matchCat && matchStatus;
+  // });
 
   const openAdd = () => {
     setEditItem(null);
@@ -166,30 +109,59 @@ const AdminServices = () => {
     setShowModal(true);
   };
 
-  const onSave = (data) => {
-    if (editItem) {
-      // TODO: Backend — PUT /api/admin/services/:editItem.id
-      setServices(
-        services.map((s) => (s.id === editItem.id ? { ...s, ...data } : s)),
-      );
-    } else {
-      // TODO: Backend — POST /api/admin/services
-      setServices([
-        ...services,
-        { id: Date.now(), ...data, bookings: 0, rating: 0 },
-      ]);
+  const onSave = async (data) => {
+    try {
+      if (editItem) {
+        const token = getToken();
+        if (!token) throw new errors("No auth token found");
+        const res = await axios.put(
+          `${backend_Url}/api/admin/services/${editItem._id}`,
+          data,
+          {
+            headers: {
+              "x-auth-token": token,
+            },
+          },
+        );
+        setServices([
+          ...services,
+          { id: Date.now(), ...data, bookings: 0, rating: 0 },
+        ]);
+
+        setShowModal(false);
+      } else {
+        const token = getToken();
+        if (!token) throw new errors("No auth token found");
+        const res = await axios.post(
+          `${backend_Url}/api/admin/services`,
+          data,
+          {
+            headers: {
+              "x-auth-token": token,
+            },
+          },
+        );
+        if (res.data.success) {
+          alert("Service added successfully!");
+          fetchServices();
+          setShowModal(false);
+        }
+
+        setServices(
+          services.map((s) => (s.id === editItem.id ? { ...s, ...data } : s)),
+        );
+      }
+    } catch (error) {
+      console.error("Error fetching users:", error);
     }
-    setShowModal(false);
   };
 
   const handleDelete = (id) => {
-    // TODO: Backend — DELETE /api/admin/services/:id
     if (confirm("Delete this service?"))
       setServices(services.filter((s) => s.id !== id));
   };
 
   const toggleStatus = (id) => {
-    // TODO: Backend — PATCH /api/admin/services/:id/toggle-status
     setServices(
       services.map((s) =>
         s.id === id
@@ -294,7 +266,7 @@ const AdminServices = () => {
               color: "var(--text-muted)",
             }}
           >
-            {filtered.length} services
+            {services.length} services
           </span>
         </div>
         <table className="data-table">
@@ -310,7 +282,7 @@ const AdminServices = () => {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((s) => (
+            {services.map((s) => (
               <tr key={s.id}>
                 <td>
                   <span style={{ fontWeight: 600 }}>{s.name}</span>
@@ -336,9 +308,9 @@ const AdminServices = () => {
                 </td>
                 <td>
                   <div className="table-actions">
-                    <button className="icon-btn view" title="View">
+                    {/* <button className="icon-btn view" title="View">
                       👁
-                    </button>
+                    </button> */}
                     <button
                       className="icon-btn edit"
                       title="Edit"
@@ -361,7 +333,7 @@ const AdminServices = () => {
         </table>
         <div className="pagination">
           <span>
-            Showing 1–{filtered.length} of {filtered.length} services
+            Showing 1–{services.length} of {services.length} services
           </span>
           <div className="pagination-pages">
             <button className="page-btn active">1</button>

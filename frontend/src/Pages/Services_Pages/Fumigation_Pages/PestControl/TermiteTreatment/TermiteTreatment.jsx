@@ -102,7 +102,7 @@ const TermiteTreatment = () => {
         {/* Hero Section */}
         <section className="termite_hero">
           <div className="termite_hero_container">
-            <Link to="/fumigationPage" className="termite_back_btn">
+            <Link to="/services/fumigationpage" className="termite_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>

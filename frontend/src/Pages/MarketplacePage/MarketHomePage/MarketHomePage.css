@@ -11,8 +11,8 @@
   /* Hero Section */
   .marketplace-hero {
     background:
-      linear-gradient( rgba(15, 23, 42, 0.9) , rgba(61, 204, 156, 0.9)),
-      url("../../../../public/serviesphoto/annie-spratt-kr_88BakygA-unsplash.jpg");
+      linear-gradient(rgba(15, 23, 42, 0.9), rgba(46, 137, 107, 0.9)),
+      url("../../../../public/serviesphoto/market.jpg");
     /* background: #0f172a; */
     background-repeat: no-repeat;
     background-size: cover;

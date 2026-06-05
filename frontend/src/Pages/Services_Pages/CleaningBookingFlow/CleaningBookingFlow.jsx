@@ -17,6 +17,17 @@ import {
   ShieldCheck,
   Zap,
   Loader,
+  Home,
+  UtensilsCrossed,
+  Bath,
+  Sofa,
+  Briefcase,
+  Truck,
+  Layers,
+  Trash2,
+  Brush,
+  Wind,
+  Bed,
 } from "lucide-react";
 import "./CleaningBookingFlow.css";
 import { backend_Url } from "../../../../Config";
@@ -118,47 +129,95 @@ const CleaningBookingFlow = () => {
   };
 
   const services = [
-    "Estate Deep Clean",
-    "Culinary Hygiene",
-    "Sanitary Suite",
-    "Upholstery Sync",
-    "Corporate Care",
-    "Transition Protocol",
+    { id: "home-deep-clean", name: "Complete Home Deep Cleaning", icon: Home },
+    {
+      id: "kitchen-cleaning",
+      name: "Kitchen Deep Cleaning",
+      icon: UtensilsCrossed,
+    },
+    { id: "bathroom-cleaning", name: "Bathroom Deep Cleaning", icon: Bath },
+    { id: "sofa-cleaning", name: "Sofa & Upholstery Cleaning", icon: Sofa },
+    { id: "carpet-cleaning", name: "Carpet Shampoo Cleaning", icon: Layers },
+    { id: "office-cleaning", name: "Office Cleaning Service", icon: Briefcase },
+    { id: "move-in-out", name: "Move-In / Move-Out Cleaning", icon: Truck },
+    { id: "part-time-maid", name: "Hourly Maid Service", icon: Clock },
+    { id: "window-cleaning", name: "Professional Window Cleaning", icon: Wind },
+    { id: "post-construction", name: "Post-Construction Cleaning", icon: Zap },
+    { id: "mattress-sanitization", name: "Mattress Deep Cleaning", icon: Bed },
+    { id: "balcony-terrace", name: "Balcony & Terrace Cleaning", icon: Home },
+    { id: "curtain-steaming", name: "Curtain Steam Cleaning", icon: Wind },
+    { id: "floor-polishing", name: "Floor Polishing & Scrubbing", icon: Brush },
+    {
+      id: "fridge-cleaning",
+      name: "Fridge & Oven Deep Cleaning",
+      icon: UtensilsCrossed,
+    },
+    { id: "villa-cleaning", name: "Villa Premium Deep Cleaning", icon: Home },
+    {
+      id: "disinfection-service",
+      name: "Room Disinfection Service",
+      icon: ShieldCheck,
+    },
+    {
+      id: "commercial-kitchen",
+      name: "Restaurant Kitchen Cleaning",
+      icon: UtensilsCrossed,
+    },
+    { id: "garden-cleaning", name: "Garden & Patio Cleaning", icon: Home },
+    { id: "trash-removal", name: "Junk & Trash Removal", icon: Trash2 },
   ];
   const durations = [
     {
       id: "d1",
-      label: "Maintenance Tier (2-4h)",
+      label: "Basic (2-4 hours)",
       price: 2000,
-      desc: "Standard residential upkeep.",
+      desc: "Standard home cleaning.",
     },
     {
       id: "d2",
-      label: "Standard Sync (4-6h)",
+      label: "Standard (4-6 hours)",
       price: 4000,
-      desc: "Full apartment sanitization.",
+      desc: "Complete home cleaning.",
     },
     {
       id: "d3",
-      label: "Enterprise Tier (8h+)",
+      label: "Premium (8+ hours)",
       price: 8000,
-      desc: "Deep structural remediation.",
+      desc: "Deep cleaning for large homes.",
     },
   ];
   const providers = [
     {
       id: "1",
-      name: "Sarah Johnson",
+      name: "Sara Ali",
       rating: 4.9,
       price: 1000,
-      img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100",
+      exp: "5 Years",
+      img: "/imges/avatar.avif",
     },
     {
       id: "2",
-      name: "Michael Chen",
+      name: "Noor Fatima",
       rating: 4.8,
       price: 800,
-      img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100",
+      exp: "7 Years",
+      img: "/imges/avatar1.avif",
+    },
+    {
+      id: "3",
+      name: "Saima Khan",
+      rating: 4.9,
+      price: 900,
+      exp: "4 Years",
+      img: "/imges/avatar2.avif",
+    },
+    {
+      id: "4",
+      name: "Hayat Ali",
+      rating: 4.7,
+      price: 850,
+      exp: "6 Years",
+      img: "/imges/maid.avif",
     },
   ];
 
@@ -284,21 +343,24 @@ export { CleaningBookingFlow };
 // SUB-COMPONENTS
 const ServiceProtocolStep = ({ register, watch, services, errors }) => (
   <div className="step-view">
-    <h2>Select Service Protocol</h2>
-    <p>Define the nature of the environmental maintenance.</p>
+    <h2>Select Your Service</h2>
+    <p>Choose what cleaning service you need.</p>
     <div className="options-grid">
-      {services.map((s) => (
-        <label
-          key={s}
-          className={`box-option ${watch("service") === s ? "selected" : ""}`}
-        >
-          <input type="radio" value={s} {...register("service")} />
-          <div className="inner">
-            <Zap size={20} />
-            <span>{s}</span>
-          </div>
-        </label>
-      ))}
+      {services.map((service) => {
+        const Icon = service.icon;
+        return (
+          <label
+            key={service.id}
+            className={`box-option ${watch("service") === service.name ? "selected" : ""}`}
+          >
+            <input type="radio" value={service.name} {...register("service")} />
+            <div className="inner">
+              <Icon size={24} />
+              <span>{service.name}</span>
+            </div>
+          </label>
+        );
+      })}
     </div>
     {errors.service && (
       <span className="alert-err">{errors.service.message}</span>
@@ -349,7 +411,7 @@ const OperatorSelectionStep = ({ register, watch, providers }) => (
               <div className="p-rating">
                 <Star size={12} className="fill-emerald" /> {p.rating}
               </div>
-              <div className="p-price">Rs. {p.price}/hr</div>
+              {/* <div className="p-price">Rs. {p.price}/hr</div> */}
             </div>
           </div>
         </label>
@@ -495,7 +557,7 @@ const SuccessValidationStep = ({ watchAll, currentServicePrice }) => (
       <CheckCircle size={60} />
     </div>
     <h1>Booking Confirmed</h1>
-    <p>Your environmental maintenance  has been verified.</p>
+    <p>Your environmental maintenance has been verified.</p>
     <div className="dossier-receipt">
       <div className="receipt-line">
         <span>Ref ID:</span>{" "}

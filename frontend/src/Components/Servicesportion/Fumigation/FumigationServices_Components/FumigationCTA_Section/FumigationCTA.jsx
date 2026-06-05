@@ -10,22 +10,21 @@ const FumigationCTA = () => {
         <div className="cta-wrapper animate-up">
           <div className="cta-content">
             <div className="badge">
-              <ShieldCheck size={14} /> Immediate Deployment Available
+              <ShieldCheck size={14} /> Same Day Service Available
             </div>
             <h2>
-              Secure Your <span className="text-emerald">Perimeter</span> Today
+              Protect Your <span className="text-emerald">Home</span> Today
             </h2>
             <p>
-              Initiate the molecular eradication protocol and restore your
-              environment to optimal biosecurity levels. Certified, safe, and
-              absolute.
+              Get rid of pests fast with our safe and certified treatments. We
+              guarantee results for a pest-free home.
             </p>
             <div className="cta-buttons">
               <Link to="/services/fumigation/booking" className="btn-primary">
-                Book Execution Now <Zap size={18} />
+                Book Service Now <Zap size={18} />
               </Link>
               <a href="tel:+92000000000" className="btn-outline">
-                <Phone size={18} /> Emergency Protocol
+                <Phone size={18} /> Call for Emergency
               </a>
             </div>
           </div>

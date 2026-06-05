@@ -6,8 +6,8 @@ const AdminOverview = () => {
   const stats = [
     {
       label: "Total Users",
-      value: "14,230",
-      change: "+12.5%",
+      value: "3",
+      change: "+0.5%",
       up: true,
       icon: "👥",
       color: "#4f6ef7",
@@ -15,7 +15,7 @@ const AdminOverview = () => {
     },
     {
       label: "Active Services",
-      value: "847",
+      value: "1",
       change: "+5.2%",
       up: true,
       icon: "🛠️",
@@ -24,7 +24,7 @@ const AdminOverview = () => {
     },
     {
       label: "Jobs Posted",
-      value: "2,341",
+      value: "1",
       change: "+18.3%",
       up: true,
       icon: "💼",
@@ -33,7 +33,7 @@ const AdminOverview = () => {
     },
     {
       label: "Total Revenue",
-      value: "$98,430",
+      value: "PKR 0",
       change: "+22.1%",
       up: true,
       icon: "💰",
@@ -42,7 +42,7 @@ const AdminOverview = () => {
     },
     {
       label: "Maid Registrations",
-      value: "1,092",
+      value: "0",
       change: "-2.3%",
       up: false,
       icon: "🏠",
@@ -51,7 +51,7 @@ const AdminOverview = () => {
     },
     {
       label: "Pending Payments",
-      value: "156",
+      value: "0",
       change: "+8.7%",
       up: false,
       icon: "💳",
@@ -60,7 +60,7 @@ const AdminOverview = () => {
     },
     {
       label: "Blog Posts",
-      value: "438",
+      value: "0",
       change: "+3.1%",
       up: true,
       icon: "✏️",
@@ -69,7 +69,7 @@ const AdminOverview = () => {
     },
     {
       label: "Trainings",
-      value: "89",
+      value: "0",
       change: "+15.6%",
       up: true,
       icon: "🎓",

@@ -1,7 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import React, { useState } from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
+import { backend_Url } from "../../../../Config";
 
 const CVSchema = z.object({
   name: z.string().min(3, "Full name must be at least 3 characters"),
@@ -13,92 +15,92 @@ const CVSchema = z.object({
 });
 
 const CVManagement = () => {
-  const initialCVs = [
-    {
-      id: 1,
-      name: "Ahmed Raza",
-      profession: "Cook",
-      experience: "5 yrs",
-      city: "Lahore",
-      education: "Matric",
-      skills: ["Cooking", "Baking"],
-      status: "approved",
-      downloads: 12,
-      submitted: "May 1",
-    },
-    {
-      id: 2,
-      name: "Fatima Bibi",
-      profession: "House Maid",
-      experience: "8 yrs",
-      city: "Karachi",
-      education: "Primary",
-      skills: ["Cleaning", "Ironing"],
-      status: "approved",
-      downloads: 8,
-      submitted: "Apr 28",
-    },
-    {
-      id: 3,
-      name: "Bilal Ahmed",
-      profession: "Driver",
-      experience: "10 yrs",
-      city: "Islamabad",
-      education: "Matric",
-      skills: ["Driving", "Navigation"],
-      status: "pending",
-      downloads: 0,
-      submitted: "May 4",
-    },
-    {
-      id: 4,
-      name: "Sara Khan",
-      profession: "Babysitter",
-      experience: "3 yrs",
-      city: "Lahore",
-      education: "Intermediate",
-      skills: ["Childcare", "Teaching"],
-      status: "pending",
-      downloads: 0,
-      submitted: "May 5",
-    },
-    {
-      id: 5,
-      name: "Tariq Mehmood",
-      profession: "Gardener",
-      experience: "6 yrs",
-      city: "Rawalpindi",
-      education: "Primary",
-      skills: ["Gardening", "Planting"],
-      status: "approved",
-      downloads: 5,
-      submitted: "Apr 20",
-    },
-    {
-      id: 6,
-      name: "Nadia Hussain",
-      profession: "Cook",
-      experience: "4 yrs",
-      city: "Faisalabad",
-      education: "Matric",
-      skills: ["Cooking", "Cleaning"],
-      status: "rejected",
-      downloads: 0,
-      submitted: "May 3",
-    },
-    {
-      id: 7,
-      name: "Kamran Ali",
-      profession: "Security Guard",
-      experience: "7 yrs",
-      city: "Peshawar",
-      education: "Matric",
-      skills: ["Security", "Surveillance"],
-      status: "approved",
-      downloads: 3,
-      submitted: "Apr 15",
-    },
-  ];
+  // const initialCVs = [
+  //   {
+  //     id: 1,
+  //     name: "Ahmed Raza",
+  //     profession: "Cook",
+  //     experience: "5 yrs",
+  //     city: "Lahore",
+  //     education: "Matric",
+  //     skills: ["Cooking", "Baking"],
+  //     status: "approved",
+  //     downloads: 12,
+  //     submitted: "May 1",
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Fatima Bibi",
+  //     profession: "House Maid",
+  //     experience: "8 yrs",
+  //     city: "Karachi",
+  //     education: "Primary",
+  //     skills: ["Cleaning", "Ironing"],
+  //     status: "approved",
+  //     downloads: 8,
+  //     submitted: "Apr 28",
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Bilal Ahmed",
+  //     profession: "Driver",
+  //     experience: "10 yrs",
+  //     city: "Islamabad",
+  //     education: "Matric",
+  //     skills: ["Driving", "Navigation"],
+  //     status: "pending",
+  //     downloads: 0,
+  //     submitted: "May 4",
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Sara Khan",
+  //     profession: "Babysitter",
+  //     experience: "3 yrs",
+  //     city: "Lahore",
+  //     education: "Intermediate",
+  //     skills: ["Childcare", "Teaching"],
+  //     status: "pending",
+  //     downloads: 0,
+  //     submitted: "May 5",
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "Tariq Mehmood",
+  //     profession: "Gardener",
+  //     experience: "6 yrs",
+  //     city: "Rawalpindi",
+  //     education: "Primary",
+  //     skills: ["Gardening", "Planting"],
+  //     status: "approved",
+  //     downloads: 5,
+  //     submitted: "Apr 20",
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Nadia Hussain",
+  //     profession: "Cook",
+  //     experience: "4 yrs",
+  //     city: "Faisalabad",
+  //     education: "Matric",
+  //     skills: ["Cooking", "Cleaning"],
+  //     status: "rejected",
+  //     downloads: 0,
+  //     submitted: "May 3",
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "Kamran Ali",
+  //     profession: "Security Guard",
+  //     experience: "7 yrs",
+  //     city: "Peshawar",
+  //     education: "Matric",
+  //     skills: ["Security", "Surveillance"],
+  //     status: "approved",
+  //     downloads: 3,
+  //     submitted: "Apr 15",
+  //   },
+  // ];
 
   const professions = [
     "All",
@@ -123,12 +125,14 @@ const CVManagement = () => {
     status: "pending",
   };
 
-  const [cvs, setCVs] = useState(initialCVs);
+  const [cvs, setCVs] = useState([]);
   const [search, setSearch] = useState("");
   const [profFilter, setProfFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
   const [editItem, setEditItem] = useState(null);
+
+  const getToken = () => localStorage.getItem("token");
 
   const {
     register,
@@ -140,12 +144,43 @@ const CVManagement = () => {
     defaultValues: defaults,
   });
 
-  const filtered = cvs.filter((c) => {
-    const ms = c.name.toLowerCase().includes(search.toLowerCase());
-    const mp = profFilter === "All" || c.profession === profFilter;
-    const mst = statusFilter === "All" || c.status === statusFilter;
-    return ms && mp && mst;
-  });
+  const fetchCVs = async () => {
+    try {
+      const token = getToken();
+
+      if (!token) {
+        alert("You must be logged in to view services.");
+        return;
+      }
+
+      const res = await axios.get(`${backend_Url}/api/cv/cvs`, {
+        headers: { "x-auth-token": token },
+      });
+
+      console.log(res.data);
+
+      if (res.data.success) {
+        setCVs(res.data.data);
+      } else {
+        console.error("Failed to fetch users:", res.data.message);
+        setCVs([]);
+      }
+    } catch (error) {
+      console.error("Fetch services error:", error.response || error.message);
+      alert("Failed to fetch services. Please try again.");
+    }
+  };
+
+  useEffect(() => {
+    fetchCVs();
+  }, []);
+
+  // const filtered = cvs.filter((c) => {
+  //   const ms = c.name.toLowerCase().includes(search.toLowerCase());
+  //   const mp = profFilter === "All" || c.profession === profFilter;
+  //   const mst = statusFilter === "All" || c.status === statusFilter;
+  //   return ms && mp && mst;
+  // });
 
   const openAdd = () => {
     setEditItem(null);
@@ -241,7 +276,7 @@ const CVManagement = () => {
           },
           {
             label: "Total Downloads",
-            value: cvs.reduce((a, c) => a + c.downloads, 0),
+            value: cvs.reduce((a, c) => a + c.downloadCount, 0),
             icon: "⬇️",
             color: "#8b5cf6",
             bg: "#ede9fe",
@@ -299,13 +334,12 @@ const CVManagement = () => {
               <th>City</th>
               <th>Education</th>
               <th>Skills</th>
-              <th>Downloads</th>
               <th>Status</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            {filtered.map((c) => (
+            {cvs.map((c) => (
               <tr key={c.id}>
                 <td>
                   <div
@@ -315,21 +349,23 @@ const CVManagement = () => {
                       className="avatar"
                       style={{ background: "var(--purple)" }}
                     >
-                      {c.name[0]}
+                      {c.personalInfo?.fullName.charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <div style={{ fontWeight: 600 }}>{c.name}</div>
+                      <div style={{ fontWeight: 600 }}>
+                        {c.personalInfo?.fullName}
+                      </div>
                       <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
                         Submitted: {c.submitted}
                       </div>
                     </div>
                   </div>
                 </td>
-                <td>{c.profession}</td>
-                <td>{c.experience}</td>
-                <td>{c.city}</td>
-                <td>{c.education}</td>
-                <td>
+                <td>{c.certifications?.[0].name.toUpperCase()}</td>
+                <td>{c.experience?.[0].description.toUpperCase()}</td>
+                <td>{c.personalInfo?.address.toUpperCase()}</td>
+                <td>{c.education?.[0].degree.toUpperCase()}</td>
+                {/* <td>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
                     {c.skills.map((sk, i) => (
                       <span
@@ -341,8 +377,10 @@ const CVManagement = () => {
                       </span>
                     ))}
                   </div>
-                </td>
-                <td>{c.downloads}</td>
+                </td> */}
+
+                <td>{c.skills.toUpperCase()}</td>
+
                 <td>
                   <span className={`badge badge-${statusColors[c.status]}`}>
                     {c.status}
@@ -366,12 +404,12 @@ const CVManagement = () => {
                         </button>
                       </>
                     )}
-                    <button
+                    {/* <button
                       className="icon-btn view"
                       onClick={() => alert(`Downloading CV for ${c.name}...`)}
                     >
                       ⬇️
-                    </button>
+                    </button> */}
                     <button
                       className="icon-btn edit"
                       onClick={() => openEdit(c)}
@@ -392,7 +430,7 @@ const CVManagement = () => {
         </table>
         <div className="pagination">
           <span>
-            Showing {filtered.length} of {cvs.length} CVs
+            Showing {cvs.length} of {cvs.length} CVs
           </span>
           <div className="pagination-pages">
             <button className="page-btn active">1</button>

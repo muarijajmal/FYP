@@ -4,7 +4,13 @@ import { backend_Url } from "../../../Config";
 
 const AuthContext = createContext();
 
-const useAuth = () => useContext(AuthContext);
+const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+  return context;
+};
 
 const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -37,28 +43,38 @@ const AuthProvider = ({ children }) => {
 
   // Login function
   const login = async (loginData) => {
-    console.log(loginData);
-
-    const res = await axios.post(`${backend_Url}/api/login`, loginData);
-
-    console.log("AuthContext login response:", res);
-
-    const { token, user } = res.data;
-    localStorage.setItem("token", token);
-    setUser(user);
-    setIsAuthenticated(true);
-    return user;
+    try {
+      const res = await axios.post(`${backend_Url}/api/login`, loginData);
+      const { token, user } = res.data;
+      localStorage.setItem("token", token);
+      setUser(user);
+      setIsAuthenticated(true);
+      return user;
+    } catch (error) {
+      console.error(
+        "Login error:",
+        error.response ? error.response.data : error.message,
+      );
+      throw error;
+    }
   };
 
   // Signup function
   const signup = async (userData) => {
-    const res = await axios.post(`${backend_Url}/api/signup`, userData);
-
-    const { token, user } = res.data;
-    localStorage.setItem("token", token);
-    setUser(user);
-    setIsAuthenticated(true);
-    return user;
+    try {
+      const res = await axios.post(`${backend_Url}/api/signup`, userData);
+      const { token, user } = res.data;
+      localStorage.setItem("token", token);
+      setUser(user);
+      setIsAuthenticated(true);
+      return user;
+    } catch (error) {
+      console.error(
+        "Signup error:",
+        error.response ? error.response.data : error.message,
+      );
+      throw error;
+    }
   };
 
   // Logout function
@@ -77,7 +93,7 @@ const AuthProvider = ({ children }) => {
         login,
         signup,
         logout,
-      }}
+      }}      
     >
       {children}
     </AuthContext.Provider>

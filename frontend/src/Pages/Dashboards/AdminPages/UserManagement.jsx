@@ -1,7 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
+import { backend_Url } from "../../../../Config";
+import { useEffect } from "react";
 
 const UserSchema = z.object({
   name: z.string().min(3, "Full name must be at least 3 characters"),
@@ -13,122 +16,9 @@ const UserSchema = z.object({
 });
 
 const UserManagement = () => {
-  const initialUsers = [
-    {
-      id: 1,
-      name: "Ahmed Ali",
-      email: "ahmed@email.com",
-      phone: "0300-1234567",
-      role: "employer",
-      city: "Lahore",
-      status: "active",
-      joined: "Jan 10, 2024",
-      orders: 12,
-    },
-    {
-      id: 2,
-      name: "Sara Khan",
-      email: "sara@email.com",
-      phone: "0312-9876543",
-      role: "employer",
-      city: "Karachi",
-      status: "active",
-      joined: "Feb 5, 2024",
-      orders: 8,
-    },
-    {
-      id: 3,
-      name: "Bilal Ahmed",
-      email: "bilal@email.com",
-      phone: "0321-4567890",
-      role: "candidate",
-      city: "Islamabad",
-      status: "active",
-      joined: "Nov 20, 2023",
-      orders: 0,
-    },
-    {
-      id: 4,
-      name: "Nadia Iqbal",
-      email: "nadia@email.com",
-      phone: "0333-1112233",
-      role: "employer",
-      city: "Faisalabad",
-      status: "blocked",
-      joined: "Mar 15, 2024",
-      orders: 3,
-    },
-    {
-      id: 5,
-      name: "Tariq Mehmood",
-      email: "tariq@email.com",
-      phone: "0345-6789012",
-      role: "agent",
-      city: "Rawalpindi",
-      status: "active",
-      joined: "Dec 1, 2023",
-      orders: 0,
-    },
-    {
-      id: 6,
-      name: "Fatima Bibi",
-      email: "fatima@email.com",
-      phone: "0307-8901234",
-      role: "maid",
-      city: "Peshawar",
-      status: "active",
-      joined: "Oct 12, 2023",
-      orders: 0,
-    },
-    {
-      id: 7,
-      name: "Kamran Ali",
-      email: "kamran@email.com",
-      phone: "0315-5678901",
-      role: "candidate",
-      city: "Multan",
-      status: "active",
-      joined: "May 1, 2024",
-      orders: 0,
-    },
-    {
-      id: 8,
-      name: "Hina Malik",
-      email: "hina@email.com",
-      phone: "0300-2345678",
-      role: "employer",
-      city: "Lahore",
-      status: "active",
-      joined: "Apr 20, 2024",
-      orders: 5,
-    },
-    {
-      id: 9,
-      name: "Usman Tariq",
-      email: "usman@email.com",
-      phone: "0312-3456789",
-      role: "agent",
-      city: "Karachi",
-      status: "blocked",
-      joined: "Mar 1, 2024",
-      orders: 0,
-    },
-    {
-      id: 10,
-      name: "Rukhsana Bibi",
-      email: "rukhsana@email.com",
-      phone: "0321-5678901",
-      role: "maid",
-      city: "Lahore",
-      status: "active",
-      joined: "Feb 10, 2024",
-      orders: 0,
-    },
-  ];
-
-  const roles = ["All", "employer", "candidate", "maid", "agent", "admin"];
+  const roles = ["All", "maid", "client", "seller", "employee"];
   const roleColors = {
-    employer: "primary",
+    employee: "primary",
     candidate: "purple",
     maid: "info",
     agent: "orange",
@@ -143,12 +33,14 @@ const UserManagement = () => {
     status: "active",
   };
 
-  const [users, setUsers] = useState(initialUsers);
+  const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
   const [editItem, setEditItem] = useState(null);
+
+  const getToken = () => localStorage.getItem("token");
 
   const {
     register,
@@ -160,14 +52,39 @@ const UserManagement = () => {
     defaultValues: defaults,
   });
 
-  const filtered = users.filter((u) => {
-    const ms =
-      u.name.toLowerCase().includes(search.toLowerCase()) ||
-      u.email.toLowerCase().includes(search.toLowerCase());
-    const mr = roleFilter === "All" || u.role === roleFilter;
-    const mst = statusFilter === "All" || u.status === statusFilter;
-    return ms && mr && mst;
-  });
+  const fetchUsers = async () => {
+    try {
+      const token = getToken();
+      if (!token) throw new errors("No auth token found");
+      const res = await axios.get(`${backend_Url}/api/users`, {
+        headers: {
+          "x-auth-token": token,
+        },
+      });
+      console.log("Fetched users:", res.data);
+
+      if (res.data.success) {
+        setUsers(res.data.data);
+      } else {
+        console.error("Failed to fetch users:", res.data.message);
+        setUsers([]);
+      }
+    } catch (error) {
+      console.error("Error fetching users:", error);
+    }
+  };
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+  // const usersArray = users.filter((u) => {
+  //   const ms =
+  //     u.name.toLowerCase().includes(search.toLowerCase()) ||
+  //     u.email.toLowerCase().includes(search.toLowerCase());
+  //   const mr = roleFilter === "All" || u.role === roleFilter;
+  //   const mst = statusFilter === "All" || u.status === statusFilter;
+  //   return ms && mr && mst;
+  // });
 
   const openAdd = () => {
     setEditItem(null);
@@ -204,7 +121,7 @@ const UserManagement = () => {
       setUsers(users.filter((u) => u.id !== id));
   };
 
-  const onSave = (data) => {
+  const onSubmit = (data) => {
     if (editItem) {
       // TODO: Backend — PUT /api/admin/users/:editItem.id
       setUsers(
@@ -246,15 +163,15 @@ const UserManagement = () => {
             bg: "#e8ecff",
           },
           {
-            label: "Active",
-            value: users.filter((u) => u.status === "active").length,
+            label: "Clients",
+            value: users.filter((u) => u.role === "client").length,
             icon: "✅",
             color: "#22c55e",
             bg: "#dcfce7",
           },
           {
-            label: "Blocked",
-            value: users.filter((u) => u.status === "blocked").length,
+            label: "Sellers",
+            value: users.filter((u) => u.role === "seller").length,
             icon: "🚫",
             color: "#ef4444",
             bg: "#fee2e2",
@@ -322,7 +239,7 @@ const UserManagement = () => {
               color: "var(--text-muted)",
             }}
           >
-            {filtered.length} users
+            {users.length} users
           </span>
         </div>
         <table className="data-table">
@@ -332,15 +249,14 @@ const UserManagement = () => {
               <th>Email</th>
               <th>Phone</th>
               <th>Role</th>
-              <th>City</th>
-              <th>Orders</th>
+              <th>Address</th>
               <th>Joined</th>
               <th>Status</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            {filtered.map((u) => (
+            {users.map((u) => (
               <tr key={u.id}>
                 <td>
                   <div
@@ -359,9 +275,9 @@ const UserManagement = () => {
                                 : "var(--purple)",
                       }}
                     >
-                      {u.name[0]}
+                      {u.fullName.charAt(0).toUpperCase()}
                     </div>
-                    <span style={{ fontWeight: 600 }}>{u.name}</span>
+                    <span style={{ fontWeight: 600 }}>{u.fullName}</span>
                   </div>
                 </td>
                 <td style={{ fontSize: 12 }}>{u.email}</td>
@@ -373,9 +289,10 @@ const UserManagement = () => {
                     {u.role}
                   </span>
                 </td>
-                <td>{u.city}</td>
-                <td>{u.orders}</td>
-                <td style={{ fontSize: 12 }}>{u.joined}</td>
+                <td>{u.permanentAddress}</td>
+                <td style={{ fontSize: 12 }}>
+                  {new Date(u.createdAt).toISOString().split("T")[0]}
+                </td>
                 <td>
                   <span
                     className={`badge badge-${u.status === "active" ? "success" : "danger"}`}
@@ -412,7 +329,7 @@ const UserManagement = () => {
         </table>
         <div className="pagination">
           <span>
-            Showing {filtered.length} of {users.length} users
+            Showing {users.length} of {users.length} users
           </span>
           <div className="pagination-pages">
             <button className="page-btn active">1</button>
@@ -437,17 +354,19 @@ const UserManagement = () => {
                 ×
               </button>
             </div>
-            <form onSubmit={handleSubmit(onSave)}>
+            <form onSubmit={handleSubmit(onSubmit)}>
               <div className="modal-body">
                 <div className="form-group">
                   <label className="form-label">Full Name *</label>
                   <input
-                    className={`form-control${errors.name ? " input-error" : ""}`}
+                    className={`form-control${errors.fullName ? " input-error" : ""}`}
                     placeholder="Full name"
-                    {...register("name")}
+                    {...register("fullName")}
                   />
-                  {errors.name && (
-                    <span className="field-error">{errors.name.message}</span>
+                  {errors.fullName && (
+                    <span className="field-error">
+                      {errors.fullName.message}
+                    </span>
                   )}
                 </div>
                 <div className="form-group">
@@ -480,11 +399,13 @@ const UserManagement = () => {
                   <div className="form-group">
                     <label className="form-label">City *</label>
                     <input
-                      className={`form-control${errors.city ? " input-error" : ""}`}
-                      {...register("city")}
+                      className={`form-control${errors.permanentAddress ? " input-error" : ""}`}
+                      {...register("permanentAddress")}
                     />
-                    {errors.city && (
-                      <span className="field-error">{errors.city.message}</span>
+                    {errors.permanentAddress && (
+                      <span className="field-error">
+                        {errors.permanentAddress.message}
+                      </span>
                     )}
                   </div>
                 </div>

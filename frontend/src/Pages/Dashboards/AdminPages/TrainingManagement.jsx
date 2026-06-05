@@ -15,85 +15,85 @@ const TrainingSchema = z.object({
 });
 
 const TrainingManagement = () => {
-  const initialModules = [
-    {
-      id: 1,
-      title: "Professional Cleaning Techniques",
-      category: "Cleaning",
-      instructor: "Ustad Rafiq",
-      duration: "4 hours",
-      enrolled: 124,
-      completed: 89,
-      status: "published",
-      level: "Beginner",
-    },
-    {
-      id: 2,
-      title: "Advanced Cooking Skills",
-      category: "Cooking",
-      instructor: "Chef Kamil",
-      duration: "8 hours",
-      enrolled: 98,
-      completed: 56,
-      status: "published",
-      level: "Advanced",
-    },
-    {
-      id: 3,
-      title: "Child Safety & Care",
-      category: "Childcare",
-      instructor: "Dr. Asma",
-      duration: "6 hours",
-      enrolled: 75,
-      completed: 40,
-      status: "published",
-      level: "Intermediate",
-    },
-    {
-      id: 4,
-      title: "Defensive Driving Course",
-      category: "Transport",
-      instructor: "Ustad Ramzan",
-      duration: "10 hours",
-      enrolled: 60,
-      completed: 32,
-      status: "published",
-      level: "Intermediate",
-    },
-    {
-      id: 5,
-      title: "Home Garden Basics",
-      category: "Gardening",
-      instructor: "Ali Bakhsh",
-      duration: "3 hours",
-      enrolled: 45,
-      completed: 38,
-      status: "draft",
-      level: "Beginner",
-    },
-    {
-      id: 6,
-      title: "Security Protocols & Safety",
-      category: "Security",
-      instructor: "Col. Imran",
-      duration: "12 hours",
-      enrolled: 30,
-      completed: 12,
-      status: "published",
-      level: "Advanced",
-    },
-    {
-      id: 7,
-      title: "Customer Service Excellence",
-      category: "Soft Skills",
-      instructor: "Samina Malik",
-      duration: "5 hours",
-      enrolled: 200,
-      completed: 150,
-      status: "published",
-      level: "Beginner",
-    },
-  ];
+  // const initialModules = [
+  //   {
+  //     id: 1,
+  //     title: "Professional Cleaning Techniques",
+  //     category: "Cleaning",
+  //     instructor: "Ustad Rafiq",
+  //     duration: "4 hours",
+  //     enrolled: 124,
+  //     completed: 89,
+  //     status: "published",
+  //     level: "Beginner",
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "Advanced Cooking Skills",
+  //     category: "Cooking",
+  //     instructor: "Chef Kamil",
+  //     duration: "8 hours",
+  //     enrolled: 98,
+  //     completed: 56,
+  //     status: "published",
+  //     level: "Advanced",
+  //   },
+  //   {
+  //     id: 3,
+  //     title: "Child Safety & Care",
+  //     category: "Childcare",
+  //     instructor: "Dr. Asma",
+  //     duration: "6 hours",
+  //     enrolled: 75,
+  //     completed: 40,
+  //     status: "published",
+  //     level: "Intermediate",
+  //   },
+  //   {
+  //     id: 4,
+  //     title: "Defensive Driving Course",
+  //     category: "Transport",
+  //     instructor: "Ustad Ramzan",
+  //     duration: "10 hours",
+  //     enrolled: 60,
+  //     completed: 32,
+  //     status: "published",
+  //     level: "Intermediate",
+  //   },
+  //   {
+  //     id: 5,
+  //     title: "Home Garden Basics",
+  //     category: "Gardening",
+  //     instructor: "Ali Bakhsh",
+  //     duration: "3 hours",
+  //     enrolled: 45,
+  //     completed: 38,
+  //     status: "draft",
+  //     level: "Beginner",
+  //   },
+  //   {
+  //     id: 6,
+  //     title: "Security Protocols & Safety",
+  //     category: "Security",
+  //     instructor: "Col. Imran",
+  //     duration: "12 hours",
+  //     enrolled: 30,
+  //     completed: 12,
+  //     status: "published",
+  //     level: "Advanced",
+  //   },
+  //   {
+  //     id: 7,
+  //     title: "Customer Service Excellence",
+  //     category: "Soft Skills",
+  //     instructor: "Samina Malik",
+  //     duration: "5 hours",
+  //     enrolled: 200,
+  //     completed: 150,
+  //     status: "published",
+  //     level: "Beginner",
+  //   },
+  // ];
 
   const categories = [
     "All",
@@ -114,7 +114,7 @@ const TrainingManagement = () => {
     level: "Beginner",
     status: "draft",
   };
-  const [modules, setModules] = useState(initialModules);
+  const [modules, setModules] = useState([]);
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
@@ -130,11 +130,11 @@ const TrainingManagement = () => {
     defaultValues: defaults,
   });
 
-  const filtered = modules.filter((m) => {
-    const ms = m.title.toLowerCase().includes(search.toLowerCase());
-    const mc = catFilter === "All" || m.category === catFilter;
-    return ms && mc;
-  });
+  // const filtered = modules.filter((m) => {
+  //   const ms = m.title.toLowerCase().includes(search.toLowerCase());
+  //   const mc = catFilter === "All" || m.category === catFilter;
+  //   return ms && mc;
+  // });
 
   const openAdd = () => {
     setEditItem(null);
@@ -273,7 +273,7 @@ const TrainingManagement = () => {
               color: "var(--text-muted)",
             }}
           >
-            {filtered.length} modules
+            {modules.length} modules
           </span>
         </div>
         <table className="data-table">
@@ -292,7 +292,7 @@ const TrainingManagement = () => {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((m) => {
+            {modules.map((m) => {
               const pct =
                 m.enrolled > 0
                   ? Math.round((m.completed / m.enrolled) * 100)
@@ -383,7 +383,7 @@ const TrainingManagement = () => {
         </table>
         <div className="pagination">
           <span>
-            Showing {filtered.length} of {modules.length} modules
+            Showing {modules.length} of {modules.length} modules
           </span>
           <div className="pagination-pages">
             <button className="page-btn active">1</button>

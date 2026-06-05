@@ -7,7 +7,6 @@ const employeeProfileSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Signup",
       required: true,
-      unique: true,
     },
     fullName: {
       type: String,
@@ -286,7 +285,6 @@ const walletDetailsSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-
 // Create all models
 const EmployeeProfile = mongoose.model(
   "EmployeeProfile",
@@ -299,7 +297,6 @@ const WalletDetails = mongoose.model("WalletDetails", walletDetailsSchema);
 const Payment = mongoose.model("Payment", paymentSchema);
 const Transaction = mongoose.model("Transaction", transactionSchema);
 
-
 export {
   EmployeeProfile,
   EmployeeRating,
@@ -307,6 +304,5 @@ export {
   Job,
   Payment,
   Transaction,
- 
   WalletDetails,
 };

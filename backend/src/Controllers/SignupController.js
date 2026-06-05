@@ -18,8 +18,36 @@ const generateToken = (user) => {
 
 const createUser = async (req, res) => {
   try {
-    const { fullName, email, password, storeName, role, skills } = req.body;
+    console.log("📥 Signup request received");
+
+    const {
+      fullName,
+      email,
+      password,
+      storeName,
+      role,
+      skills,
+      storeDescription,
+      fatherHusbandName,
+      cnic,
+      currentAddress,
+      permanentAddress,
+      phone,
+      emphone,
+      cnicPhotoFront,
+      photo,
+      diseases,
+    } = req.body;
     console.log(req.body);
+
+    const uploadedPhoto = req.files?.photo?.[0]?.filename || null;
+    const uploadedCnicPhoto = req.files?.cnicPhotoFront?.[0]?.filename || null;
+    console.log("Email:", email);
+    console.log("Role:", role);
+    console.log("Files:", {
+      photo: uploadedPhoto,
+      cnicPhotoFront: uploadedCnicPhoto,
+    });
 
     // Check if user already exists
     const existingUser = await Signup.findOne({ email });
@@ -39,7 +67,17 @@ const createUser = async (req, res) => {
       email,
       password: hashedPassword,
       storeName,
+      storeDescription,
       role,
+      fatherHusbandName,
+      cnic,
+      currentAddress,
+      permanentAddress,
+      phone,
+      emphone,
+      cnicPhotoFront: uploadedCnicPhoto,
+      photo: uploadedPhoto,
+      diseases,
       skills,
     });
 
@@ -58,6 +96,16 @@ const createUser = async (req, res) => {
         role: user.role,
         storeName: user.storeName || null,
         skills: user.skills || null,
+        storeDescription: user.storeDescription || null,
+        fatherHusbandName: user.fatherHusbandName || null,
+        cnic: user.cnic || null,
+        currentAddress: user.currentAddress || null,
+        permanentAddress: user.permanentAddress || null,
+        phone: user.phone || null,
+        emphone: user.emphone || null,
+        cnicPhotoFront: user.cnicPhotoFront || null,
+        photo: user.photo || null,
+        diseases: user.diseases || null,
       },
     });
   } catch (error) {
@@ -126,20 +174,45 @@ const loginUser = async (req, res) => {
 
 const getAllUsers = async (req, res) => {
   try {
-    const savedUser = await Signup.find().select("-password");
+    const users = await Signup.find({ role: { $ne: "admin" } })
+      .select(
+        "fullName email phone role createdAt currentAddress permanentAddress",
+      )
+      .sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,
-      data: savedUser,
+      count: users.length,
+      data: users,
     });
   } catch (error) {
-    console.log("error by getting user by id", error);
+    console.error("Error getting users:", error);
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
-
 const updateUser = async (req, res) => {
   try {
-    const { fullName, email, password, storeName, skills, role } = req.body;
+    const {
+      fullName,
+      email,
+      password,
+      storeName,
+      skills,
+      role,
+      fatherHusbandName,
+      cnic,
+      currentAddress,
+      permanentAddress,
+      phone,
+      emphone,
+      cnicPhotoFront,
+      photo,
+      diseases,
+    } = req.body;
 
     const updateData = {};
 
@@ -149,6 +222,19 @@ const updateUser = async (req, res) => {
     if (storeName !== undefined) updateData.storeName = storeName;
     if (role) updateData.role = role;
     if (skills !== undefined) updateData.skills = skills;
+    if (fatherHusbandName !== undefined)
+      updateData.fatherHusbandName = fatherHusbandName;
+    if (cnic !== undefined) updateData.cnic = cnic;
+    if (currentAddress !== undefined)
+      updateData.currentAddress = currentAddress;
+    if (permanentAddress !== undefined)
+      updateData.permanentAddress = permanentAddress;
+    if (phone !== undefined) updateData.phone = phone;
+    if (emphone !== undefined) updateData.emphone = emphone;
+    if (cnicPhotoFront !== undefined)
+      updateData.cnicPhotoFront = cnicPhotoFront;
+    if (photo !== undefined) updateData.photo = photo;
+    if (diseases !== undefined) updateData.diseases = diseases;
 
     const updateUser = await Signup.findByIdAndUpdate({ id, updateData });
 
@@ -223,6 +309,16 @@ const verifyToken = async (req, res) => {
         role: user.role,
         storeName: user.storeName || null,
         skills: user.skills || null,
+        storeDescription: user.storeDescription || null,
+        fatherHusbandName: user.fatherHusbandName || null,
+        cnic: user.cnic || null,
+        currentAddress: user.currentAddress || null,
+        permanentAddress: user.permanentAddress || null,
+        phone: user.phone || null,
+        emphone: user.emphone || null,
+        cnicPhotoFront: user.cnicPhotoFront || null,
+        photo: user.photo || null,
+        diseases: user.diseases || null,
       },
     });
   } catch (error) {

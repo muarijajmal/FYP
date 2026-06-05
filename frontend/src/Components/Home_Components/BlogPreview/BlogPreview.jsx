@@ -8,14 +8,13 @@ const BlogPreview = () => {
       <div className="blog-preview-container">
         <div className="blog-preview-header">
           <div className="blog-header-content">
-            <h2 className="blog-preview-title">Elite Insights</h2>
+            <h2 className="blog-preview-title">Tips & Guides</h2>
             <p className="blog-preview-subtitle">
-              Expert knowledge on high-end household management and career
-              growth.
+              Easy tips to help you work better and find good jobs.
             </p>
           </div>
           <Link to="/pages/blogs" className="view-all-btn">
-            Explore All Articles
+            See All
           </Link>
         </div>
 
@@ -23,24 +22,21 @@ const BlogPreview = () => {
           {[
             {
               id: 1,
-              title: "The Art of Modern Butlering",
-              excerpt:
-                "How traditional roles are evolving in the 21st century smart homes.",
-              img: "https://images.unsplash.com/photo-1544911845-1f34a3eb46b1?auto=format&fit=crop&q=80&w=800",
+              title: "Become a Better Helper",
+              excerpt: "Simple ways to be more professional and get trusted.",
+              img: "/imges/blogp1.avif",
             },
             {
               id: 2,
-              title: "Molecular Cleaning Secrets",
-              excerpt:
-                "Maintaining high-end materials like marble and silk with expert precision.",
-              img: "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&q=80&w=800",
+              title: "Clean Any Home Easily",
+              excerpt: "How to clean marble, silk, and expensive items safely.",
+              img: "/imges/blogp2.avif",
             },
             {
               id: 3,
-              title: "Building Your Elite CV",
-              excerpt:
-                "Transform your experience into a compelling narrative for distinguish households.",
-              img: "https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&q=80&w=800",
+              title: "Get Your Dream Job",
+              excerpt: "Make a CV that helps you get hired by good families.",
+              img: "/imges/blogp3.avif",
             },
           ].map((post) => (
             <div key={post.id} className="blog-card">
@@ -51,7 +47,7 @@ const BlogPreview = () => {
                 <h3 className="blog-card-title">{post.title}</h3>
                 <p className="blog-card-excerpt">{post.excerpt}</p>
                 <Link to="/pages/blogs" className="read-more">
-                  Read Article
+                  Read More
                 </Link>
               </div>
             </div>

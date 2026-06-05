@@ -9,6 +9,7 @@ import {
   CheckCircle,
   AlertCircle,
   Star,
+  User,
 } from "lucide-react";
 import axios from "axios";
 import { backend_Url } from "../../../../../Config";
@@ -147,19 +148,19 @@ const JobList = () => {
                     <article key={job._id} className="employee_job_card">
                       <div className="employee_job_header">
                         <div>
-                          <h3 className="employee_job_title">{job.title}</h3>
+                          <h3 className="employee_job_title">{job.jobTitle}</h3>
                           <p className="employee_job_client">
-                            Client: {job.client}
+                            Name: {job.fullName}
                           </p>
                         </div>
                         <div className="employee_job_badges">
                           <span
-                            className={`employee_status_badge employee_status_${job.status.toLowerCase()}`}
+                            className={`employee_status_badge employee_status_${job.applicationStatus}`}
                           >
-                            {job.status}
+                            {job.applicationStatus}
                           </span>
                           <span className="employee_payment_badge">
-                            ${job.payment}
+                            {job.payment}
                           </span>
                         </div>
                       </div>
@@ -167,19 +168,19 @@ const JobList = () => {
                       <div className="employee_job_details">
                         <div className="employee_job_detail">
                           <Calendar size={14} />
-                          <span>{job.date}</span>
+                          <span>{job.createdAt}</span>
                         </div>
                         <div className="employee_job_detail">
                           <Clock size={14} />
-                          <span>{job.time}</span>
+                          <span>{job.createdAt}</span>
                         </div>
                         <div className="employee_job_detail">
-                          <MapPin size={14} />
-                          <span>{job.location}</span>
+                          <User size={14} />
+                          <span>{job.experience}</span>
                         </div>
                         <div className="employee_job_detail">
                           <DollarSign size={14} />
-                          <span>${job.payment}</span>
+                          <span>{job.jobCategory}</span>
                         </div>
                       </div>
 

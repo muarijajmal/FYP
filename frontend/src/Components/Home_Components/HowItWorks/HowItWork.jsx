@@ -4,23 +4,23 @@ import "./HowItWork.css";
 const steps = [
   {
     id: 1,
-    title: "Create Profile",
-    text: "Join our elite community and set up your professional or household profile.",
+    title: "Sign Up",
+    text: "Create your free account and tell us who you are - customer, worker, or seller.",
   },
   {
     id: 2,
-    title: "Choose Domain",
-    text: "Select from cleaning, jobs, marketplace, or training modules.",
+    title: "Pick a Service",
+    text: "Choose what you need - cleaning services, jobs, marketplace products, or training.",
   },
   {
     id: 3,
-    title: "Connect",
-    text: "Get matched with high-end services or top-tier career placements.",
+    title: "Get Connected",
+    text: "We match you with trusted service providers or the best job opportunities.",
   },
   {
     id: 4,
-    title: "Excellence",
-    text: "Enjoy seamless management and premium results every single time.",
+    title: "All Done!",
+    text: "Enjoy quality service, earn money, or grow your skills - all in one place.",
   },
 ];
 

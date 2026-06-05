@@ -6,37 +6,42 @@ const FumigationSafety = () => {
   const safetyFeatures = [
     {
       icon: Leaf,
-      title: "Eco-friendly Chemicals",
-      description: "We use environmentally safe and approved pesticides",
+      title: "Eco-Friendly Products",
+      description:
+        "We use safe and approved chemicals that are good for the environment.",
     },
     {
       icon: Shield,
-      title: "Safe for Pets & Families",
-      description: "All treatments are safe for your loved ones",
+      title: "Safe for Family & Pets",
+      description:
+        "All our treatments are completely safe for your loved ones.",
     },
     {
       icon: Award,
       title: "Certified Experts",
-      description: "Our team consists of licensed pest control professionals",
+      description:
+        "Our team has licensed and trained pest control professionals.",
     },
     {
       icon: CheckCircle,
-      title: "Professional Equipment",
-      description: "State-of-the-art fumigation equipment and technology",
+      title: "Modern Equipment",
+      description:
+        "We use the latest and safest fumigation equipment and technology.",
     },
   ];
 
   return (
     <section className="safety-section">
       <div className="container">
-          <header className="safety-header animate-up">
-            <span className="sub-tag">Quality Assurance</span>
-            <h2 className="safety-title">
-              Safety & Protection{" "}
-              <span className="text-emerald">Guaranteed</span>
-            </h2>
-            <p className="safety-subtitle">Your safety is our top priority</p>
-          </header>
+        <header className="safety-header animate-up">
+          <span className="sub-tag">Our Promise</span>
+          <h2 className="safety-title">
+            Safe & Reliable <span className="text-emerald">Pest Control</span>
+          </h2>
+          <p className="safety-subtitle">
+            Your family's safety is our number one priority
+          </p>
+        </header>
         <div className="safety-content-wrapper">
           <div className="safety-text-side">
             <div className="safety-grid">
@@ -60,13 +65,17 @@ const FumigationSafety = () => {
           </div>
           <div className="safety-visual animate-up">
             <img
-              src="https://images.unsplash.com/photo-1584622781564-1d9876a13d00?auto=format&fit=crop&q=80&w=1200"
-              alt="Safe Fumigation Environment"
+              src="/imges/fumigation.avif"
+              alt="Safe Pest Control"
               className="safety-main-img"
+              onError={(e) => {
+                e.target.src =
+                  "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800";
+              }}
             />
             <div className="safety-floating-badge">
               <span className="year">100%</span>
-              <span className="text">Bio-Safe</span>
+              <span className="text">Safe & Effective</span>
             </div>
           </div>
         </div>

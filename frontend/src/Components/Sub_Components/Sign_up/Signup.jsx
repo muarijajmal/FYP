@@ -17,24 +17,105 @@ import {
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { optional, z } from "zod";
 import axios from "axios";
 import { backend_Url } from "../../../../Config";
-import { useAuth } from "../../../Pages/Contexts/AuthContext";
+// import { useAuth } from "../../../Pages/Contexts/AuthContext";
 
 // Zod validation schema
 const signupSchema = z
   .object({
-    role: z.enum(["client", "seller", "employee", "candidate" ]),
+    role: z.enum(["client", "seller", "employee", "admin"]),
     fullName: z
       .string()
-      .min(2, "Full name must be at least 2 characters")
+      .min(5, "Full name must be at least 5 characters")
       .max(50, "Full name is too long"),
-    email: z.string().email("Please enter a valid email address"),
-    password: z.string().min(4, "Password must be at least 4 characters"),
-    confirmPassword: z.string(),
-    storeName: z.string().optional(),
+    fatherHusbandName: z
+      .string()
+      .min(5, "Father/Husband name must be at least 5 characters"),
+    cnic: z
+      .string()
+      .regex(/^\d{5}-\d{7}-\d$/, "CNIC must be in the format 12345-1234567-1"),
+
+    email: z
+      .string()
+      .email("Please enter a valid email address")
+      .refine(
+        (email) => {
+          const allowedDomains = [
+            "gmail.com",
+            "yahoo.com",
+            "hotmail.com",
+            "outlook.com",
+            "icloud.com",
+            "aol.com",
+            "protonmail.com",
+            "zoho.com",
+            "mail.com",
+            "yandex.com",
+            "gmx.com",
+            "live.com",
+            "msn.com",
+            "me.com",
+            "mac.com",
+            "inbox.com",
+          ];
+          const domain = email.split("@")[1];
+          return allowedDomains.includes(domain);
+        },
+        {
+          message:
+            "Please use a valid email provider (Gmail, Yahoo, Outlook, etc.)",
+        },
+      ),
+    cnicPhotoFront: z
+      .any({
+        message: "CNIC Photo is required",
+      })
+      .optional(),
+    photo: z
+      .any({
+        message: "Profile photo is required",
+      })
+      .optional(),
+    phone: z
+      .string()
+      .regex(/^\d{4}\d{7}$/, "Phone number must be in the format 03001234567"),
+    emphone: z
+      .string()
+      .regex(
+        /^\d{4}\d{7}$/,
+        "Emergency phone number must be in the format 03001234567",
+      ),
+    address: z
+      .string()
+      .min(10, "Current address must be at least 10 characters"),
+    permanentAddress: z
+      .string()
+      .min(10, "Permanent address must be at least 10 characters"),
+    criminalRecord: z.enum(["no", "yes"], {
+      errorMap: () => ({
+        message: "Please select an option for criminal record",
+      }),
+    }),
+    diseases: z.enum(["no", "yes"], {
+      errorMap: () => ({ message: "Please enter an option for diseases" }),
+    }),
+    password: z
+      .string({ message: "Password is required" })
+      .min(8, "Password must be at least 8 characters"),
+    confirmPassword: z.string({ message: "Please confirm your password" }),
+    storeName: z
+      .string()
+
+      .optional(),
+    storeDescription: z
+      .string()
+
+      .optional(),
+
     skills: z.string().optional(),
+
     // secureCode: z.string().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -44,7 +125,7 @@ const signupSchema = z
 
 const Signup = () => {
   const navigate = useNavigate();
-  const { signup } = useAuth();
+  // const { signup } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [resumeFile, setResumeFile] = useState(null);
@@ -64,8 +145,20 @@ const Signup = () => {
       password: "",
       confirmPassword: "",
       storeName: "",
+      storeDescription: "",
       skills: "",
-      secureCode: "",
+      fatherHusbandName: "",
+      cnic: "",
+      photo: null,
+      cnicPhotoFront: null,
+      phone: "",
+      emphone: "",
+      address: "",
+      permanentAddress: "",
+      criminalRecord: "",
+      diseases: "",
+
+      // secureCode: "",
     },
   });
 
@@ -74,7 +167,7 @@ const Signup = () => {
   const roles = [
     {
       value: "client",
-      label: "Client",
+      label: "User",
       description: "Book cleaning services and shop products",
     },
     {
@@ -87,36 +180,88 @@ const Signup = () => {
       label: "Employee",
       description: "Provide cleaning services",
     },
-    {
-      value: "candidate",
-      label: "Candidate",
-      description: "Find job opportunities",
-    },
+    // {
+    //   value: "candidate",
+    //   label: "Candidate",
+    //   description: "Find job opportunities",
+    // },
     // { value: "admin", label: "Admin", description: "Platform management" },
   ];
 
-  const handleFileChange = (e) => {
+  const handleFileChange = (fieldName, e) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setValue(fieldName, file);
+      console.log(`${fieldName} selected:`, file.name);
+    }
+  };
+
+  const handleResumeChange = (e) => {
     if (e.target.files && e.target.files[0]) {
       setResumeFile(e.target.files[0]);
+      console.log("Resume selected:", e.target.files[0].name);
     }
   };
 
   const onSubmit = async (data) => {
     try {
+      console.log("========== FORM SUBMITTED ==========");
+      console.log("Form Data:", data);
+      console.log("Selected Role:", selectedRole);
       const payload = {
         role: data.role,
         fullName: data.fullName,
         email: data.email,
         password: data.password,
         confirmPassword: data.confirmPassword,
+        fatherHusbandName: data.fatherHusbandName,
+        cnic: data.cnic,
+        phone: data.phone,
+        emphone: data.emphone,
+        currentAddress: data.address,
+        permanentAddress: data.permanentAddress,
+        criminalRecord: data.criminalRecord,
+        diseases: data.diseases,
+        cnicPhotoFront: data.cnicPhotoFront,
+        photo: data.photo,
         ...(data.role === "seller" && { storeName: data.storeName }),
         ...(data.role === "employee" && { skills: data.skills }),
         // ...(data.role === "admin" && { secureCode: data.secureCode }),
       };
 
-      const user = await signup(payload);
+      console.log("Payload for signup:", payload);
 
-      console.log("data for backend", user);
+      const formData = new FormData();
+      for (const key in payload) {
+        formData.append(key, payload[key]);
+      }
+
+      if (resumeFile) {
+        formData.append("resume", resumeFile);
+      }
+      if (payload.photo) {
+        formData.append("photo", payload.photo);
+      }
+      if (payload.cnicPhotoFront) {
+        formData.append("cnicPhotoFront", payload.cnicPhotoFront);
+      }
+
+      const res = await axios.post(`${backend_Url}/api/signup`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      console.log("Response:", res.data);
+
+      if (res.data.success) {
+        localStorage.setItem("token", res.data.token);
+        alert("✅ Account created successfully!");
+        navigate("/login");
+      }
+
+      // const user = await signup(payload);
+
+      // console.log("data for backend", user);
       setTimeout(() => {
         switch (data.role) {
           case "seller":
@@ -128,8 +273,8 @@ const Signup = () => {
           case "employee":
             navigate("/dashboard/employee");
             break;
-          case "candidate":
-            navigate("/dashboard/jobs");
+          case "admin":
+            navigate("/dashboard/admin");
             break;
           default:
             navigate("/");
@@ -186,7 +331,14 @@ const Signup = () => {
               <p>Select your identity within the EliteHome platform</p>
             </header>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="elite-form">
+            <form
+              onSubmit={handleSubmit(onSubmit, (errors) => {
+                console.log("========== FORM VALIDATION ERRORS ==========");
+                console.log("Errors:", errors);
+                alert("Please fill all required fields correctly");
+              })}
+              className="elite-form"
+            >
               <div className="role-selector">
                 <label className="section-label">Select Your Identity</label>
                 <div className="role-grid">
@@ -213,18 +365,23 @@ const Signup = () => {
               <div className="fields-grid">
                 <div className="input-group">
                   <label>Legal Full Name</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Sebastian Vael"
-                    {...register("fullName")}
-                  />
+                  <input type="text" {...register("fullName")} />
                   {errors.fullName && (
                     <span className="error-tip">{errors.fullName.message}</span>
                   )}
                 </div>
+                <div className="input-group">
+                  <label>Father/Husband Name</label>
+                  <input type="text" {...register("fatherHusbandName")} />
+                  {errors.fatherHusbandName && (
+                    <span className="error-tip">
+                      {errors.fatherHusbandName.message}
+                    </span>
+                  )}
+                </div>
 
                 <div className="input-group">
-                  <label>Corporate/Personal Email</label>
+                  <label>Email</label>
                   <input
                     type="email"
                     placeholder="name@domain.com"
@@ -234,25 +391,147 @@ const Signup = () => {
                     <span className="error-tip">{errors.email.message}</span>
                   )}
                 </div>
+                <div className="input-group">
+                  <label>CNIC Number</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 35202-1234567-8"
+                    {...register("cnic")}
+                  />
+                  {errors.cnic && (
+                    <span className="error-tip">{errors.cnic.message}</span>
+                  )}
+                </div>
+                <div className="input-group">
+                  <label>Photo</label>
+                  <input
+                    type="file"
+                    placeholder="Upload Profile Picture"
+                    {...register("photo")}
+                    onChange={(e) => handleFileChange("photo", e)}
+                  />
+                  {errors.photo && (
+                    <span className="error-tip">{errors.photo.message}</span>
+                  )}
+                </div>
+                <div className="input-group">
+                  <label>CNIC Photo(Front)</label>
+                  <input
+                    type="file"
+                    placeholder="Upload CNIC Photo"
+                    {...register("cnicPhotoFront")}
+                    onChange={(e) => handleFileChange("cnicPhotoFront", e)}
+                  />
+                  {errors.cnicPhotoFront && (
+                    <span className="error-tip">
+                      {errors.cnicPhotoFront.message}
+                    </span>
+                  )}
+                </div>
+                <div className="input-group">
+                  <label>Phone Number</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 0300-1234567"
+                    {...register("phone")}
+                  />
+                  {errors.phone && (
+                    <span className="error-tip">{errors.phone.message}</span>
+                  )}
+                </div>
+                <div className="input-group">
+                  <label>Emergency Contact</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 0300-1234567"
+                    {...register("emphone")}
+                  />
+                  {errors.emphone && (
+                    <span className="error-tip">{errors.emphone.message}</span>
+                  )}
+                </div>
+                <div className="input-group">
+                  <label>Current Address</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 123 Main Street, City"
+                    {...register("address")}
+                  />
+                  {errors.address && (
+                    <span className="error-tip">{errors.address.message}</span>
+                  )}
+                </div>
+                <div className="input-group">
+                  <label>Permanent Address</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 123 Main Street, City"
+                    {...register("permanentAddress")}
+                  />
+                  {errors.permanentAddress && (
+                    <span className="error-tip">
+                      {errors.permanentAddress.message}
+                    </span>
+                  )}
+                </div>
+                <div className="input-group">
+                  <label>Criminal Record</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. No Criminal Record"
+                    {...register("criminalRecord")}
+                  />
+                  {errors.criminalRecord && (
+                    <span className="error-tip">
+                      {errors.criminalRecord.message}
+                    </span>
+                  )}
+                </div>
+                <div className="input-group">
+                  <label>Any Diseases</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. No Chronic Diseases"
+                    {...register("diseases")}
+                  />
+                  {errors.diseases && (
+                    <span className="error-tip">{errors.diseases.message}</span>
+                  )}
+                </div>
 
                 {selectedRole === "seller" && (
-                  <div className="input-group full-width">
-                    <label>Luxury Brand/Store Name</label>
-                    <input
-                      type="text"
-                      placeholder="The Curated Collection"
-                      {...register("storeName")}
-                    />
-                  </div>
+                  <>
+                    <div className="input-group full-width">
+                      <label>Product Name</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Handcrafted Wooden Bowl"
+                        {...register("storeName")}
+                      />
+                    </div>
+                    <div className="input-group full-width">
+                      <label>Product Description</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. A beautiful handcrafted wooden bowl made from sustainable oak. ."
+                        {...register("storeDescription")}
+                      />
+                    </div>
+                  </>
                 )}
 
                 <div className="input-group">
-                  <label>Security Password</label>
+                  <label>Password</label>
                   <div className="password-wrapper">
                     <input
                       type={showPassword ? "text" : "password"}
                       {...register("password")}
                     />
+                    {errors.password && (
+                      <span className="error-tip">
+                        {errors.password.message}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
@@ -269,6 +548,11 @@ const Signup = () => {
                       type={showConfirmPassword ? "text" : "password"}
                       {...register("confirmPassword")}
                     />
+                    {errors.confirmPassword && (
+                      <span className="error-tip">
+                        {errors.confirmPassword.message}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() =>
@@ -285,16 +569,16 @@ const Signup = () => {
                 </div>
               </div>
 
-              {selectedRole === "candidate" && (
+              {selectedRole === "employee" && (
                 <div className="resume-section">
                   <label className="section-label">
-                    Professional Dossier (Resume)
+                    Professional Summary (Resume)
                   </label>
                   <div className="upload-zone">
                     <input
                       type="file"
                       id="resume-upload"
-                      onChange={handleFileChange}
+                      onChange={handleResumeChange}
                     />
                     <label htmlFor="resume-upload" className="upload-trigger">
                       <Upload size={20} />

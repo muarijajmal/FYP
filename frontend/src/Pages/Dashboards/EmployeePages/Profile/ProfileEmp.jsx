@@ -4,8 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import axios from "axios";
 import "./ProfileEmp.css";
-import { backend_Url } from "../../../../../Config";
+
 import { toast } from "react-toastify";
+import { backend_Url } from "../../../../../Config";
 
 // Zod Schema for validation
 const profileEmpSchema = z.object({
@@ -38,7 +39,7 @@ const profileEmpSchema = z.object({
 const EMPTY_PROFILE = {
   fullName: "",
   dob: "",
-  profileImage: "serviesphoto/male1.jpg",
+  profileImage: "",
   cnic: "",
   address: "",
   phone: "",
@@ -93,19 +94,24 @@ const ProfileEmp = () => {
         headers: { "x-auth-token": token },
       });
 
-      if (response.data.success) {
+      console.log("Fetch response:", response.data);
+
+      if (response.data?.success) {
         const data = response.data.data;
+        console.log("Received response:", data);
+        console.log("FullName from API:", data.fullName);
+        console.log("Email from API:", data.profileImage);
         setProfile(data);
         reset(data);
         setProfileExists(true);
+        setEdit(false);
       }
     } catch (error) {
       if (error.response?.status === 404) {
-        // Profile doesn't exist - show create form
         setProfileExists(false);
         setProfile(EMPTY_PROFILE);
         reset(EMPTY_PROFILE);
-        setEdit(true); // ✅ Auto-enable edit mode for new profile
+        setEdit(true);
       } else {
         console.error("Error fetching profile:", error);
         toast.error("Failed to load profile");
@@ -169,7 +175,7 @@ const ProfileEmp = () => {
         );
       }
 
-      if (response.data.success) {
+      if (response.data?.success) {
         const updatedProfile = response.data.data;
         setProfile(updatedProfile);
         reset(updatedProfile);
@@ -253,7 +259,7 @@ const ProfileEmp = () => {
         <section className="profile-header">
           <div className="profile-image-wrapper">
             <img
-              src={profile.profileImage || "serviesphoto/male1.jpg"}
+              src={`${backend_Url}${profile.profileImage}`}
               alt="Employee"
               className="profile-image"
             />
@@ -476,7 +482,7 @@ const ProfileEmp = () => {
               <h3>Services Offered</h3>
 
               <div className="skills-container">
-                {profile.skills.map((skill, index) => (
+                {profile.skills?.map((skill, index) => (
                   <div key={index} className="skill-item">
                     <span className="skill-badge">{skill}</span>
                     {edit && (

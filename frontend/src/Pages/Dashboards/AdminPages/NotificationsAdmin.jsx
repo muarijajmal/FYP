@@ -12,72 +12,72 @@ const NotificationSchema = z.object({
 });
 
 const NotificationsAdmin = () => {
-  const initialNotifs = [
-    {
-      id: 1,
-      title: "New User Registration",
-      message: "Ahmed Ali just registered on the platform",
-      type: "user",
-      read: false,
-      time: "2 min ago",
-    },
-    {
-      id: 2,
-      title: "Payment Received",
-      message: "Payment of PKR 5,500 received for Job #1042",
-      type: "payment",
-      read: false,
-      time: "8 min ago",
-    },
-    {
-      id: 3,
-      title: "Job Application",
-      message: "New application for 'House Cook' in Lahore",
-      type: "job",
-      read: false,
-      time: "15 min ago",
-    },
-    {
-      id: 4,
-      title: "Maid Verification Pending",
-      message: "Fatima Bibi submitted documents for verification",
-      type: "user",
-      read: false,
-      time: "30 min ago",
-    },
-    {
-      id: 5,
-      title: "New Marketplace Listing",
-      message: "Pak Supplies added 'Cleaning Kit' to marketplace",
-      type: "user",
-      read: true,
-      time: "1h ago",
-    },
-    {
-      id: 6,
-      title: "Training Completed",
-      message: "24 users completed 'Professional Cleaning Techniques'",
-      type: "training",
-      read: true,
-      time: "3h ago",
-    },
-    {
-      id: 7,
-      title: "Commission Disbursed",
-      message: "PKR 12,000 commission disbursed to 5 agents",
-      type: "payment",
-      read: true,
-      time: "5h ago",
-    },
-    {
-      id: 8,
-      title: "Low Stock Alert",
-      message: "Vacuum Cleaner stock is below 10 units",
-      type: "user",
-      read: true,
-      time: "8h ago",
-    },
-  ];
+  // const initialNotifs = [
+  //   {
+  //     id: 1,
+  //     title: "New User Registration",
+  //     message: "Ahmed Ali just registered on the platform",
+  //     type: "user",
+  //     read: false,
+  //     time: "2 min ago",
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "Payment Received",
+  //     message: "Payment of PKR 5,500 received for Job #1042",
+  //     type: "payment",
+  //     read: false,
+  //     time: "8 min ago",
+  //   },
+  //   {
+  //     id: 3,
+  //     title: "Job Application",
+  //     message: "New application for 'House Cook' in Lahore",
+  //     type: "job",
+  //     read: false,
+  //     time: "15 min ago",
+  //   },
+  //   {
+  //     id: 4,
+  //     title: "Maid Verification Pending",
+  //     message: "Fatima Bibi submitted documents for verification",
+  //     type: "user",
+  //     read: false,
+  //     time: "30 min ago",
+  //   },
+  //   {
+  //     id: 5,
+  //     title: "New Marketplace Listing",
+  //     message: "Pak Supplies added 'Cleaning Kit' to marketplace",
+  //     type: "user",
+  //     read: true,
+  //     time: "1h ago",
+  //   },
+  //   {
+  //     id: 6,
+  //     title: "Training Completed",
+  //     message: "24 users completed 'Professional Cleaning Techniques'",
+  //     type: "training",
+  //     read: true,
+  //     time: "3h ago",
+  //   },
+  //   {
+  //     id: 7,
+  //     title: "Commission Disbursed",
+  //     message: "PKR 12,000 commission disbursed to 5 agents",
+  //     type: "payment",
+  //     read: true,
+  //     time: "5h ago",
+  //   },
+  //   {
+  //     id: 8,
+  //     title: "Low Stock Alert",
+  //     message: "Vacuum Cleaner stock is below 10 units",
+  //     type: "user",
+  //     read: true,
+  //     time: "8h ago",
+  //   },
+  // ];
 
   const typeColors = {
     user: "#4f6ef7",
@@ -87,7 +87,7 @@ const NotificationsAdmin = () => {
   };
   const typeIcons = { user: "👤", payment: "💳", job: "💼", training: "🎓" };
   const defaults = { title: "", message: "", target: "all", type: "user" };
-  const [notifs, setNotifs] = useState(initialNotifs);
+  const [notifs, setNotifs] = useState([]);
   const [typeFilter, setTypeFilter] = useState("All");
   const [readFilter, setReadFilter] = useState("All");
   const [showComposeModal, setShowComposeModal] = useState(false);
@@ -189,7 +189,7 @@ const NotificationsAdmin = () => {
           },
           {
             label: "Sent to Users",
-            value: "1,230",
+            value: "0",
             icon: "📤",
             color: "#22c55e",
             bg: "#dcfce7",

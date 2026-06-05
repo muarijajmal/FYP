@@ -18,7 +18,10 @@ const ProductCard = ({
 
   return (
     <article className="elite-product-card shadow-sm">
-      <Link to={`/marketplace/product/${product.id}`} className="product-image-link">
+      <Link
+        to={`/marketplace/product/${product.id}`}
+        className="product-image-link"
+      >
         <div className="product-image-container">
           {imageError ? (
             <div className="product-fallback-image">
@@ -40,7 +43,9 @@ const ProductCard = ({
               <span className="badge-discount">{product.discount}% OFF</span>
             )}
             {product.newArrival && <span className="badge-new">NEW</span>}
-            {product.bestSeller && <span className="badge-bestseller">BEST SELLER</span>}
+            {product.bestSeller && (
+              <span className="badge-bestseller">BEST SELLER</span>
+            )}
           </div>
 
           {/* Wishlist Button */}
@@ -51,28 +56,35 @@ const ProductCard = ({
               onToggleWishlist?.(product.id);
             }}
             className={`elite-wishlist-btn ${isInWishlist ? "active" : ""}`}
-            aria-label="Toggle Wishlist"
+            aria-label="Save to Wishlist"
           >
-            <Heart className={`heart-icon ${isInWishlist ? "filled" : ""}`} size={18} />
+            <Heart
+              className={`heart-icon ${isInWishlist ? "filled" : ""}`}
+              size={18}
+            />
           </button>
         </div>
       </Link>
 
       <div className="product-details">
         <div className="product-meta">
-          {/* <span className="product-category-tag">{product.category.replace("-", " ")}</span> */}
           <div className="product-rating">
             <Star className="star-filled" size={12} />
             <span className="rating-num">{product.rating}</span>
-            <span className="review-count">({product.reviews})</span>
+            <span className="review-count">({product.reviews} reviews)</span>
           </div>
         </div>
 
-        <Link to={`/marketplace/product/${product.id}`} className="product-title-link">
+        <Link
+          to={`/market/marketplace/product/${product.id}`}
+          className="product-title-link"
+        >
           <h3 className="product-title">{product.name}</h3>
         </Link>
 
-        <p className="product-vendor">by <strong>{product.seller}</strong></p>
+        {/* <p className="product-vendor">
+          Sold by <strong>{product.seller}</strong>
+        </p> */}
 
         <div className="product-logistics">
           <div className="logistic-item">
@@ -92,7 +104,9 @@ const ProductCard = ({
               <span className="val">{product.price.toLocaleString()}</span>
             </div>
             {product.originalPrice && (
-              <span className="old-price">PKR {product.originalPrice.toLocaleString()}</span>
+              <span className="old-price">
+                PKR {product.originalPrice.toLocaleString()}
+              </span>
             )}
           </div>
 
@@ -103,9 +117,9 @@ const ProductCard = ({
               onAddToCart?.(product);
             }}
             className={`elite-cart-add-btn ${isInCart ? "in-cart" : ""}`}
-            aria-label="Add to cart"
+            aria-label="Add to Cart"
           >
-            {isInCart ? <ShoppingCart size={20} /> : <ShoppingCart size={20} />}
+            <ShoppingCart size={20} />
           </button>
         </div>
       </div>

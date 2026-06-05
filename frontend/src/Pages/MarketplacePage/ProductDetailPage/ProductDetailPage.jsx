@@ -266,7 +266,7 @@ const ProductDetailPage = () => {
 
                 <button
                   type="button"
-                  onClick={() => navigate("/marketplace/cart")}
+                  onClick={() => navigate(`/market/marketplace/cart`)}
                   className="buy-now-btn"
                 >
                   Buy Now

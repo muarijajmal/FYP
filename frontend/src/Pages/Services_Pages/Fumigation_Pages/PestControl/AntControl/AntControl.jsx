@@ -101,7 +101,7 @@ const AntControl = () => {
         {/* Hero Section */}
         <section className="ant_hero">
           <div className="ant_hero_container">
-            <Link to="/fumigationPage" className="ant_back_btn">
+            <Link to="/services/fumigationpage" className="ant_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>

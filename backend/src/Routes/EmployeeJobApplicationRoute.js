@@ -21,7 +21,7 @@ EmployeeJobApplicationRoute.use(authMiddleware);
 
 // GET routes
 EmployeeJobApplicationRoute.get("/myapplications", getMyApplications);
-EmployeeJobApplicationRoute.get("/application/:id", getApplicationById);
+EmployeeJobApplicationRoute.get("/application", getApplicationById);
 EmployeeJobApplicationRoute.get("/all", getAllApplications); // Admin only
 
 // PUT routes

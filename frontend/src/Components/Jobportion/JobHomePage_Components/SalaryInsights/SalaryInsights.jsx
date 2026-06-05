@@ -5,25 +5,25 @@ import { TrendingUp, DollarSign, ArrowUpRight, Activity } from "lucide-react";
 const SalaryInsights = () => {
   const salaryInsights = [
     {
-      role: "Molecular Sanitarian",
+      role: "Professional Cleaner",
       salary: "PKR 45,000 - 65,000",
       trend: "+8.4%",
       intensity: "High Demand",
     },
     {
-      role: "Estate Curator",
+      role: "Housekeeping Supervisor",
       salary: "PKR 40,000 - 55,000",
       trend: "+6.1%",
       intensity: "Premium",
     },
     {
-      role: "Textile Specialist",
+      role: "Laundry Specialist",
       salary: "PKR 35,000 - 45,000",
       trend: "+12.2%",
       intensity: "Rising",
     },
     {
-      role: "Eco-Control Expert",
+      role: "Pest Control Expert",
       salary: "PKR 50,000 - 75,000",
       trend: "+5.3%",
       intensity: "Stable",
@@ -35,8 +35,8 @@ const SalaryInsights = () => {
       <div className="section-container">
         <header className="section-head">
           <div className="title-box">
-            <h2>Yield Intelligence</h2>
-            <p>Data-driven compensation metrics for professional growth.</p>
+            <h2>Salary Guide</h2>
+            <p>See how much you can earn in different jobs.</p>
           </div>
         </header>
 
@@ -63,7 +63,7 @@ const SalaryInsights = () => {
               </div>
 
               <div className="card-footer">
-                <p>Market benchmark per month</p>
+                <p>Monthly salary range</p>
                 <button className="expand-btn">
                   <ArrowUpRight size={16} />
                 </button>

@@ -6,7 +6,7 @@ const signupSchema = new mongoose.Schema(
   {
     role: {
       type: String,
-      enum: ["client", "seller", "employee", "candidate" , "admin"],
+      enum: ["client", "seller", "employee",  "admin"],
       default: "client",
     },
     fullName: {
@@ -22,8 +22,51 @@ const signupSchema = new mongoose.Schema(
     password: {
       type: String,
     },
-
+    fatherHusbandName: {
+      type: String,
+      trim: true,
+    },
+    cnic: {
+      type: String,
+      trim: true,
+    },
+    currentAddress: {
+      type: String,
+      trim: true,
+    },
+    permanentAddress: {
+      type: String,
+      trim: true,
+    },
+    phone: {
+      type: String,
+      trim: true,
+    },
+    emphone: {
+      type: String,
+      trim: true,
+    },
+    cnicPhotoFront: {
+      type: String,
+      default: null,
+    },
+    photo: {
+      type: String,
+      default: null,
+    },
+    diseases: {
+      type: String,
+      trim: true,
+    },
     storeName: {
+      type: String,
+      trim: true,
+    },
+    criminalRecord: {
+      type: String,
+      trim: true,
+    },
+    storeDescription: {
       type: String,
       trim: true,
     },

@@ -30,7 +30,7 @@ const Services = () => {
           <Route path="/services" element={<ServicesPage />} />
           {/* cleaning routes */}
           <Route path="/cleaningpage" element={<CleaningPage />} />
-          <Route path="/providerProfile" element={<ProviderProfile />} />
+          <Route path="/providerProfile/:id" element={<ProviderProfile />} />
           <Route path="/cleaning-service" element={<CleaningServices />} />
           <Route
             path="/cleaning/service/:serviceId"

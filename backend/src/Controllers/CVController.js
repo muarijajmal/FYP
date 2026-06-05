@@ -110,9 +110,9 @@ const createCV = async (req , res) => {
 
 const getUserCVs = async (req, res) => {
   try {
-    const { userId } = req.params;
+    // const { userId } = req.params;
 
-    const cvs = await CV.find({ user: userId }).sort({ createdAt: -1 });
+    const cvs = await CV.find().sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,

@@ -84,13 +84,13 @@ const getMyApplications = async (req, res) => {
   try {
     console.log("=== GET MY APPLICATIONS ===");
     console.log("req.user:", req.user);
-    console.log("req.user.email:", req.user?.email);
+    console.log("req.user.email:", req.user.email);
     const employeeId = req.user?.id;
-    const employeeEmail = req.user.email;
+   
 
-    console.log("📋 Fetching applications for employee:", employeeEmail);
+    console.log("📋 Fetching applications for employee:",req.user.email);
 
-    if (!employeeEmail && !employeeId) {
+    if (!employeeId) {
       return res.status(401).json({
         success: false,
         message: "User not authenticated",
@@ -100,15 +100,15 @@ const getMyApplications = async (req, res) => {
     let applications = [];
 
     // Search by email
-    if (employeeEmail) {
+    if (employeeId ) {
       applications = await EmployeeJobApplication.find({
-        email: employeeEmail,
+       user: req.user.email,
       }).sort({ createdAt: -1 });
     }
     // Search by employee code
-    else if (employeeEmail) {
+    else if (req.user?.employeecode) {
       applications = await EmployeeJobApplication.find({
-        employeecode: employeeEmail,
+        employeecode: req.user.employeecode,
       }).sort({ createdAt: -1 });
     }
 
@@ -134,6 +134,7 @@ const getApplicationById = async (req, res) => {
   try {
     const { id } = req.params;
     const employeeEmail = req.user?.email;
+    const employeecode = req.user?.employeecode;
 
     const application = await EmployeeJobApplication.findById(id);
 

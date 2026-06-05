@@ -7,9 +7,7 @@ import { toast } from "react-toastify";
 import "./JobAlertSubscription.css";
 
 const emailSchema = z.object({
-  email: z
-    .string()
-    .email("Please enter a valid institutional or personal email."),
+  email: z.string().email("Please enter a valid email address."),
 });
 
 const JobAlertSubscription = () => {
@@ -23,10 +21,9 @@ const JobAlertSubscription = () => {
   });
 
   const onSubmit = async (data) => {
-    // Simulate real integration
     await new Promise((resolve) => setTimeout(resolve, 800));
     console.log("Subscription request:", data);
-    toast.success("Intelligence feed frequency established. Check your inbox.");
+    toast.success("You're subscribed! Check your inbox for job alerts.");
     reset();
   };
 
@@ -44,10 +41,10 @@ const JobAlertSubscription = () => {
             </div>
 
             <div className="text-area">
-              <h2>Master the Marketplace</h2>
+              <h2>Get Job Alerts</h2>
               <p>
-                Configure instant intelligence alerts. Be the first to intercept
-                high-yield openings matching your specialty protocols.
+                Get the latest job notifications directly in your inbox. Never
+                miss a good opportunity.
               </p>
             </div>
 
@@ -55,16 +52,16 @@ const JobAlertSubscription = () => {
               <div className="input-field">
                 <input
                   type="email"
-                  placeholder="Intercept frequency: your@email.com"
+                  placeholder="Enter your email address"
                   {...register("email")}
                   className={errors.email ? "error" : ""}
                 />
                 <button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? (
-                    "Syncing..."
+                    "Subscribing..."
                   ) : (
                     <>
-                      <span>Establish Flux</span>
+                      <span>Subscribe</span>
                       <Send size={18} />
                     </>
                   )}
@@ -76,7 +73,7 @@ const JobAlertSubscription = () => {
             </form>
 
             <p className="privacy-note">
-              Zero noise policy. encrypted delivery. Instant opt-out.
+              No spam. Safe & secure. Unsubscribe anytime.
             </p>
           </div>
         </div>

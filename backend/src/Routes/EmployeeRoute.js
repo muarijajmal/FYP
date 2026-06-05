@@ -6,6 +6,7 @@ import {
   createProfile,
   createSupportTicket,
   createTransaction,
+  getAllMaid,
   getDashboardStats,
   getEmployeeRating,
   getMyJobs,
@@ -46,6 +47,7 @@ EmployeeRoutes.use(authMiddleware);
 EmployeeRoutes.get("/profile", getProfile);
 EmployeeRoutes.post("/profile", upload.single("profileImage"), createProfile);
 EmployeeRoutes.put("/profile", upload.single("profileImage"), updateProfile);
+EmployeeRoutes.get("/allmaid", getAllMaid);
 
 // ============ RATING & REVIEWS ROUTES ============
 EmployeeRoutes.get("/rating", getEmployeeRating);

@@ -103,7 +103,7 @@ const BeeWaspRemoval = () => {
         {/* Hero Section */}
         <section className="bee_wasp_hero">
           <div className="bee_wasp_hero_container">
-            <Link to="/fumigationPage" className="bee_wasp_back_btn">
+            <Link to="/services/fumigationpage" className="bee_wasp_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>

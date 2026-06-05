@@ -1,6 +1,7 @@
 import React from "react";
 import "./TopCompanies.css";
 import { Briefcase, Star, ChevronRight, Verified } from "lucide-react";
+
 const TopCompanies = () => {
   const topAgencies = [
     {
@@ -8,39 +9,40 @@ const TopCompanies = () => {
       jobs: 45,
       rating: 4.9,
       logo: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=100&h=100&fit=crop",
-      specialty: "Residential",
+      specialty: "Home Cleaning",
     },
     {
       name: "Elite Clean Services",
       jobs: 38,
       rating: 4.8,
       logo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=100&h=100&fit=crop",
-      specialty: "Commercial",
+      specialty: "Office Cleaning",
     },
     {
-      name: "Fresh Start cleaning",
+      name: "Fresh Start Cleaning",
       jobs: 32,
       rating: 4.7,
       logo: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=100&h=100&fit=crop",
-      specialty: "Deep Clean",
+      specialty: "Deep Cleaning",
     },
     {
       name: "Pro Clean Solutions",
       jobs: 28,
       rating: 4.8,
       logo: "https://images.unsplash.com/photo-1554469384-e58fac16e23a?w=100&h=100&fit=crop",
-      specialty: "Hospitality",
+      specialty: "Hotel Cleaning",
     },
   ];
+
   return (
     <section className="top-companies-section">
       <div className="section-container">
         <header className="section-head">
           <div className="title-area">
-            <h2>Hiring Protagonists</h2>
+            <h2>Top Hiring Companies</h2>
             <p>
-              Collaborating with the industry's most prestigious service
-              providers.
+              Work with the best and most trusted service providers in your
+              area.
             </p>
           </div>
         </header>
@@ -61,7 +63,7 @@ const TopCompanies = () => {
                 <div className="agency-stats">
                   <div className="stat">
                     <Briefcase size={14} />
-                    <span>{agency.jobs} Openings</span>
+                    <span>{agency.jobs} Jobs Available</span>
                   </div>
                   <div className="stat rating">
                     <Star size={14} fill="#f59e0b" />
@@ -70,7 +72,7 @@ const TopCompanies = () => {
                 </div>
               </div>
               <button className="view-jobs-btn">
-                <span>View Portfolio</span>
+                <span>View Jobs</span>
                 <ChevronRight size={16} />
               </button>
             </div>

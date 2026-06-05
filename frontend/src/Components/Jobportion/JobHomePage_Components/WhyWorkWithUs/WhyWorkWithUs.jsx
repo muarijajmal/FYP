@@ -12,26 +12,26 @@ const WhyWorkWithUs = () => {
   const features = [
     {
       icon: CheckCircle2,
-      title: "Verified Authority",
-      desc: "Connect exclusively with background-checked corporate and estate entities.",
+      title: "Verified Employers",
+      desc: "Work only with trusted and verified families and companies.",
       color: "#10b981",
     },
     {
       icon: DollarSign,
-      title: "Yield Optimisation",
-      desc: "Tiered compensation models ensuring fair market value for elite skills.",
+      title: "Good Salary",
+      desc: "Get fair pay that matches your skills and experience.",
       color: "#3b82f6",
     },
     {
       icon: Clock,
-      title: "Active Dynamics",
-      desc: "Engineered flexibility: choose from full-spectrum or modular shifts.",
+      title: "Flexible Timing",
+      desc: "Choose full-time, part-time, or flexible shifts that suit you.",
       color: "#f59e0b",
     },
     {
       icon: TrendingUp,
-      title: "Protocol Mastery",
-      desc: "Exclusive training pathways to elevate standard skillsets to elite mastery.",
+      title: "Skill Development",
+      desc: "Free training to improve your skills and grow your career.",
       color: "#8b5cf6",
     },
   ];
@@ -40,11 +40,11 @@ const WhyWorkWithUs = () => {
     <section className="why-work-section">
       <div className="section-container">
         <header className="section-head">
-          <div className="badge">Specialist Advantage</div>
-          <h2>Why Architect Your Career with EliteHome?</h2>
+          <div className="badge">Why Choose Us</div>
+          <h2>Why Work with EliteHome?</h2>
           <p>
-            We've deconstructed standard employment to build a more resilient
-            ecosystem for specialists.
+            We make it easy for you to find good jobs, get fair pay, and grow
+            your career.
           </p>
         </header>
 

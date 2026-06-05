@@ -22,10 +22,10 @@ const FeaturedJobCard = ({ job }) => {
       <div className="card-top">
         <div className="company-info">
           <div className="logo-box">
-            <img src={job.logo} alt={job.company} />
+            <img src={job.logo} alt={job.title} />
           </div>
           <div className="name-box">
-            <h3>{job.company}</h3>
+            <h3>{job.title}</h3>
             <div className="rating">
               <Star size={12} className="star-filled" />
               <span>{job.rating}</span>

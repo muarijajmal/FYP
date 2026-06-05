@@ -23,70 +23,70 @@ const CockroachControl = () => {
 
   const processSteps = [
     {
-      title: "Inspection & Assessment",
+      title: "Inspection",
       description:
-        "Thorough inspection to identify cockroach species, entry points, and infestation severity",
+        "We check your home to find where cockroaches are hiding and how bad the problem is.",
     },
     {
-      title: "Customized Treatment Plan",
+      title: "Custom Treatment Plan",
       description:
-        "Develop targeted treatment strategy based on your specific situation",
+        "We make a plan that works best for your home and your situation.",
     },
     {
       title: "Professional Treatment",
       description:
-        "Apply eco-friendly gel baits, sprays, and dusts in targeted areas",
+        "We apply safe gel baits, sprays, and powders in the right places.",
     },
     {
       title: "Follow-up & Prevention",
       description:
-        "Scheduled follow-ups and preventive measures to ensure long-term results",
+        "We visit again to make sure cockroaches are gone and give tips to keep them away.",
     },
   ];
 
   const benefits = [
-    "Elimination of disease-carrying pests",
+    "Get rid of disease-carrying cockroaches",
     "Safe for children and pets",
     "Long-lasting protection",
     "Eco-friendly treatment methods",
-    "Professional certified technicians",
+    "Certified professional technicians",
     "90-day service warranty",
   ];
 
   const safetyPoints = [
-    "EPA-approved pesticides only",
-    "Pet and child-safe formulations",
-    "Minimal odor treatments",
-    "No need to vacate premises",
-    "Professional safety equipment used",
-    "Detailed safety briefing provided",
+    "We use only approved and safe pesticides",
+    "Safe for pets and children",
+    "No strong smells",
+    "No need to leave your home",
+    "Technicians use proper safety equipment",
+    "Full safety instructions provided",
   ];
 
   const faqs = [
     {
       question: "How long does the treatment take?",
       answer:
-        "Cockroach control treatment typically takes 1-2 hours depending on the property size and infestation level. Our technicians work efficiently while ensuring thorough coverage.",
+        "Cockroach treatment usually takes 1-2 hours depending on your home size and how bad the problem is. Our team works efficiently while making sure every area is covered.",
     },
     {
       question: "When will I see results?",
       answer:
-        "You'll notice a significant reduction in cockroach activity within 24-48 hours. Complete elimination typically occurs within 7-14 days as the treatment reaches all hiding spots.",
+        "You will see fewer cockroaches within 24-48 hours. Complete removal usually takes 7-14 days as the treatment reaches all hiding spots.",
     },
     {
       question: "Is the treatment safe for my family?",
       answer:
-        "Yes, absolutely. We use EPA-approved, family-safe products. While the treatment is being applied, we recommend keeping pets and children away from treated areas for 2-3 hours.",
+        "Yes, absolutely. We use family-safe products. During treatment, we suggest keeping kids and pets away from treated areas for 2-3 hours.",
     },
     {
       question: "Do I need to prepare my home?",
       answer:
-        "Minimal preparation is needed. We recommend cleaning kitchen surfaces, storing food items, and providing access to areas where cockroaches have been spotted. Our team will guide you through the process.",
+        "Only a little preparation needed. Clean kitchen surfaces, put away food, and give us access to areas where you've seen cockroaches. Our team will guide you.",
     },
     {
       question: "What's included in the warranty?",
       answer:
-        "Our 90-day warranty includes free follow-up treatments if cockroaches return. We also provide preventive advice and inspection during this period.",
+        "Our 90-day warranty includes free follow-up treatments if cockroaches come back. We also give prevention advice during this period.",
     },
   ];
 
@@ -96,15 +96,15 @@ const CockroachControl = () => {
 
   const handleBookService = () => {
     navigate("/services/fumigation/booking");
-    alert("Happy booking");
   };
+
   return (
     <>
       <div className="cockroach_control">
         {/* Hero Section */}
         <section className="cockroach_hero">
           <div className="cockroach_hero_container">
-            <Link to="/services/fumigationPage" className="cockroach_back_btn">
+            <Link to="/services/fumigationpage" className="cockroach_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>
@@ -117,9 +117,8 @@ const CockroachControl = () => {
               </h1>
             </div>
             <p className="cockroach_hero_subtitle">
-              Professional cockroach elimination and prevention with guaranteed
-              results. Safe, effective treatment by certified pest control
-              experts.
+              Professional cockroach removal with guaranteed results. Safe and
+              effective treatment by certified pest control experts.
             </p>
           </div>
         </section>
@@ -130,19 +129,18 @@ const CockroachControl = () => {
             <div className="cockroach_description_grid">
               <div className="cockroach_description_content">
                 <h2 className="cockroach_section_title">
-                  Complete Cockroach Elimination
+                  Complete Cockroach Removal
                 </h2>
                 <p className="cockroach_description_text">
-                  Cockroaches are more than just a nuisance—they carry diseases,
-                  contaminate food, and multiply rapidly. Our professional
-                  cockroach control service eliminates current infestations and
-                  prevents future problems.
+                  Cockroaches are dangerous - they carry diseases, contaminate
+                  food, and multiply fast. Our professional service removes
+                  current cockroaches and stops future problems.
                 </p>
                 <p className="cockroach_description_text">
-                  Using advanced gel baits, targeted sprays, and proven
-                  treatment methods, we target cockroaches at their source. Our
-                  eco-friendly approach is safe for your family and pets while
-                  being deadly effective against all cockroach species.
+                  We use advanced gel baits, targeted sprays, and proven methods
+                  to kill cockroaches at their source. Our eco-friendly approach
+                  is safe for your family and pets but very effective against
+                  all cockroach types.
                 </p>
                 <div className="cockroach_features">
                   <div className="cockroach_feature">
@@ -170,9 +168,9 @@ const CockroachControl = () => {
         <section className="cockroach_process">
           <div className="cockroach_container">
             <div className="cockroach_section_header">
-              <h2 className="cockroach_section_title">Our Treatment Process</h2>
+              <h2 className="cockroach_section_title">How We Work</h2>
               <p className="cockroach_section_subtitle">
-                A systematic 4-step approach to complete cockroach elimination
+                A simple 4-step process to remove cockroaches completely
               </p>
             </div>
             <div className="cockroach_process_grid">
@@ -225,7 +223,7 @@ const CockroachControl = () => {
         <section className="cockroach_pricing">
           <div className="cockroach_container">
             <div className="cockroach_section_header">
-              <h2 className="cockroach_section_title">Transparent Pricing</h2>
+              <h2 className="cockroach_section_title">Clear Pricing</h2>
               <p className="cockroach_section_subtitle">
                 Affordable rates with no hidden charges
               </p>
@@ -233,12 +231,12 @@ const CockroachControl = () => {
             <div className="cockroach_pricing_card">
               <div className="cockroach_price">Starting from PKR 2,500</div>
               <p className="cockroach_price_subtitle">
-                For standard residential treatment
+                For standard home treatment
               </p>
               <div className="cockroach_price_grid">
                 <div className="cockroach_price_item">
                   <CheckCircle size={20} />
-                  <span>Complete property inspection</span>
+                  <span>Complete home inspection</span>
                 </div>
                 <div className="cockroach_price_item">
                   <CheckCircle size={20} />
@@ -254,8 +252,7 @@ const CockroachControl = () => {
                 </div>
               </div>
               <p className="cockroach_price_note">
-                *Final pricing may vary based on property size and infestation
-                severity
+                *Final price may vary based on home size and infestation level
               </p>
             </div>
           </div>
@@ -296,7 +293,7 @@ const CockroachControl = () => {
         <section className="cockroach_cta">
           <div className="cockroach_cta_container">
             <h2 className="cockroach_cta_title">
-              Ready to Eliminate Cockroaches?
+              Ready to Get Rid of Cockroaches?
             </h2>
             <p className="cockroach_cta_subtitle">
               Book your professional cockroach control service today and enjoy a

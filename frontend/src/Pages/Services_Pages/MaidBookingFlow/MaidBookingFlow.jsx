@@ -24,20 +24,20 @@ import "./MaidBookingFlow.css";
 import axios from "axios";
 import { backend_Url } from "../../../../Config";
 
-// 1. ELITE VALIDATION SCHEMA
+// Validation Schema
 const maidBookingSchema = z.object({
-  serviceType: z.string().min(1, "Please select a service role."),
-  tenure: z.string().min(1, "Tenure package is required."),
-  maidId: z.string().min(1, "Please select an available professional."),
-  colony: z.string().min(1, "Colony identification is mandatory."),
-  houseNumber: z.string().min(1, "House number required."),
-  nearbyIdentifier: z.string().min(1, "Landmark identification required."),
+  serviceType: z.string().min(1, "Please select a service type."),
+  tenure: z.string().min(1, "Please select a package."),
+  maidId: z.string().min(1, "Please select a maid."),
+  colony: z.string().min(1, "Please select your area."),
+  houseNumber: z.string().min(1, "House number is required."),
+  nearbyIdentifier: z.string().min(1, "Landmark is required."),
   startDate: z.string().min(1, "Start date is required."),
-  preferredTime: z.string().min(1, "Preferred visit window required."),
+  preferredTime: z.string().min(1, "Please select a time."),
   phone: z
     .string()
-    .min(11, "Valid contact protocol required.")
-    .max(11, "Valid contact protocol required."),
+    .min(11, "Phone number must be 11 digits.")
+    .max(11, "Phone number must be 11 digits."),
   paymentMethod: z.enum(["jazzcash", "easypaisa", "cash_protocol"]),
   specialInstructions: z.string().optional(),
 });
@@ -73,12 +73,12 @@ const MaidBookingFlow = () => {
   const watchAll = watch();
 
   const steps = [
-    { id: "role", label: "Role", fields: ["serviceType"] },
-    { id: "tenure", label: "Tenure", fields: ["tenure"] },
-    { id: "operator", label: "Professional", fields: ["maidId"] },
+    { id: "role", label: "Service", fields: ["serviceType"] },
+    { id: "tenure", label: "Package", fields: ["tenure"] },
+    { id: "operator", label: "Maid", fields: ["maidId"] },
     {
       id: "logistics",
-      label: "Coordinates",
+      label: "Location",
       fields: [
         "colony",
         "houseNumber",
@@ -89,7 +89,7 @@ const MaidBookingFlow = () => {
       ],
     },
     { id: "transaction", label: "Payment", fields: ["paymentMethod"] },
-    { id: "complete", label: "Verification", fields: [] },
+    { id: "complete", label: "Done", fields: [] },
   ];
 
   const nextStep = async () => {
@@ -107,75 +107,92 @@ const MaidBookingFlow = () => {
 
   const onSubmit = async (data) => {
     setIsSyncing(true);
+
+    const res = await axios.post(`${backend_Url}/api/maidbooking/create`, data);
+    console.log(res);
+
     setTimeout(() => {
       setIsSyncing(false);
       setCurrentStep(steps.length - 1);
     }, 1500);
-
-    const res = await axios.post(`${backend_Url}/api/maidbooking/create`, data);
-    console.log(res);
-    
   };
 
-  // Mock Assets
+  // Service Types
   const roles = [
     {
       id: "general",
-      label: "Full Maintenance",
+      label: "General Housekeeping",
       icon: <CheckCircle size={20} />,
     },
-    {
-      id: "cooking",
-      label: "Culinary Professional",
-      icon: <Coffee size={20} />,
-    },
-    { id: "nanny", label: "Baby Monitoring", icon: <Baby size={20} /> },
-    { id: "expert", label: "Deep-Sanitization", icon: <Zap size={20} /> },
+    { id: "cooking", label: "Cooking & Kitchen", icon: <Coffee size={20} /> },
+    { id: "nanny", label: "Child Care", icon: <Baby size={20} /> },
+    { id: "expert", label: "Deep Cleaning", icon: <Zap size={20} /> },
     { id: "elder", label: "Elderly Care", icon: <Heart size={20} /> },
   ];
 
+  // Packages
   const packages = [
     {
       id: "daily",
-      label: "Standard Daily (4h)",
+      label: "Daily (4 hours)",
       price: 1500,
-      desc: "Single day operational slot.",
+      desc: "One day service.",
     },
     {
       id: "weekly",
-      label: "Weekly Protocol (6 Days)",
+      label: "Weekly (6 days)",
       price: 8500,
-      desc: "Sustained weekly maintenance.",
+      desc: "Full week service.",
     },
     {
       id: "monthly",
-      label: "Elite Monthly (Elite)",
+      label: "Monthly (30 days)",
       price: 32000,
-      desc: "Institutional 30-day engagement.",
+      desc: "Complete month service.",
     },
   ];
 
+  // Maids List
   const maids = [
     {
-      id: "m1",
-      name: "Fatima Bi",
-      rating: 4.8,
-      experience: "8y",
-      img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100",
-    },
-    {
-      id: "m2",
-      name: "Zainab Khan",
+      id: 1,
+      name: "Sara Ali",
+      exp: "5 Years",
       rating: 4.9,
-      experience: "5y",
-      img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100",
+      reviews: 324,
+      price: "250/hr",
+      loc: "Downtown",
+      img: "/imges/avatar.avif",
     },
     {
-      id: "m3",
-      name: "Razia Sultana",
+      id: 2,
+      name: "Noor Fatima",
+      exp: "7 Years",
+      rating: 4.8,
+      reviews: 298,
+      price: "300/hr",
+      loc: "Midtown",
+      img: "/imges/avatar1.avif",
+    },
+    {
+      id: 3,
+      name: "Saima Khan",
+      exp: "4 Years",
+      rating: 4.9,
+      reviews: 412,
+      price: "250/hr",
+      loc: "Uptown",
+      img: "/imges/avatar2.avif",
+    },
+    {
+      id: 4,
+      name: "Hayat Ali",
+      exp: "6 Years",
       rating: 4.7,
-      experience: "12y",
-      img: "https://images.unsplash.com/photo-1554151228-14d9def656ec?w=100",
+      reviews: 256,
+      price: "300/hr",
+      loc: "Westside",
+      img: "/imges/maid.avif",
     },
   ];
 
@@ -187,11 +204,11 @@ const MaidBookingFlow = () => {
       <div className="container">
         <header className="booking-status-bar">
           <Link to="/services/services" className="exit-btn">
-            <ArrowLeft size={16} /> Exit Module
+            <ArrowLeft size={16} /> Back to Services
           </Link>
           <div className="system-identity">
             <ShieldCheck size={20} className="text-emerald" />
-            <span>Maid Deployment Module v1.2</span>
+            <span>Hire a Maid</span>
           </div>
         </header>
 
@@ -214,23 +231,20 @@ const MaidBookingFlow = () => {
           {currentStep > 0 && currentStep < 5 && (
             <div className="selection-summary-banner">
               <div className="s-info">
-                <span className="s-label">Role:</span>
+                <span className="s-label">Service:</span>
                 <span className="s-title">
                   {roles.find((r) => r.id === watchAll.serviceType)?.label ||
                     "Not Selected"}
                 </span>
               </div>
               <div className="s-price">
-                <span className="s-label">Est. Fee:</span>
+                <span className="s-label">Total Price:</span>
                 <span className="s-amt">Rs. {currentPrice}</span>
               </div>
             </div>
           )}
 
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="booking-card shadow-2xl"
-          >
+          <form onSubmit={handleSubmit(onSubmit)} className="booking-card">
             {currentStep === 0 && (
               <RoleSelectionStep
                 register={register}
@@ -270,7 +284,7 @@ const MaidBookingFlow = () => {
               <footer className="form-controls">
                 {currentStep > 0 && (
                   <button type="button" onClick={prevStep} className="btn-back">
-                    Backward
+                    Go Back
                   </button>
                 )}
                 <button
@@ -284,9 +298,9 @@ const MaidBookingFlow = () => {
                   {isSyncing ? (
                     <Loader size={18} className="spin" />
                   ) : currentStep === 4 ? (
-                    "Finalize Hire"
+                    "Confirm Booking"
                   ) : (
-                    "Proceed Forward"
+                    "Continue"
                   )}
                   {!isSyncing && <ChevronRight size={18} />}
                 </button>
@@ -301,11 +315,12 @@ const MaidBookingFlow = () => {
 
 export { MaidBookingFlow };
 
-// SUB-COMPONENTS
+// ============ SUB-COMPONENTS ============
+
 const RoleSelectionStep = ({ register, watch, roles, errors }) => (
   <div className="step-view">
-    <h2>Select Service Role</h2>
-    <p>Define the primary responsibilities for the professional.</p>
+    <h2>Select Service Type</h2>
+    <p>What kind of help do you need?</p>
     <div className="options-grid">
       {roles.map((r) => (
         <label
@@ -328,8 +343,8 @@ const RoleSelectionStep = ({ register, watch, roles, errors }) => (
 
 const TenurePackageStep = ({ register, watch, packages }) => (
   <div className="step-view">
-    <h2>Operational Tenure</h2>
-    <p>Select the duration package for the engagement.</p>
+    <h2>Select Package</h2>
+    <p>Choose how long you need the service.</p>
     <div className="vertical-stack">
       {packages.map((p) => (
         <label
@@ -353,8 +368,8 @@ const TenurePackageStep = ({ register, watch, packages }) => (
 
 const MaidOperatorStep = ({ register, watch, maids }) => (
   <div className="step-view">
-    <h2>Verified Professional Selection</h2>
-    <p>Choose an available operator based on history and rating.</p>
+    <h2>Select a Maid</h2>
+    <p>Choose from our verified and trusted professionals.</p>
     <div className="horizontal-list">
       {maids.map((m) => (
         <label
@@ -369,7 +384,7 @@ const MaidOperatorStep = ({ register, watch, maids }) => (
               <div className="p-rating">
                 <Star size={12} className="fill-emerald" /> {m.rating}
               </div>
-              <div className="p-badge">{m.experience} Exp.</div>
+              <div className="p-badge">{m.experience} experience</div>
             </div>
           </div>
         </label>
@@ -381,52 +396,60 @@ const MaidOperatorStep = ({ register, watch, maids }) => (
 const LocationLogisticsStep = ({ register, errors }) => {
   const colonies = [
     "Four Season",
-    "Allied Housing",
-    "Sahgal City",
-    "Cannel View",
     "Jahangir Kalan",
     "Dasoha",
+    "Allied Housing",
+    "Sehgal City",
+    "Canal View",
+    "Bypass",
   ];
+
   return (
     <div className="step-view">
-      <h2>Location & Logistics Coordinates</h2>
-      <p>Specify the deployment destination and start window.</p>
+      <h2>Location & Schedule</h2>
+      <p>Tell us where and when you need the maid.</p>
       <div className="form-matrix">
         <div className="field-row">
           <div className="input-wrap">
             <label>
-              <Calendar size={14} /> Commencement Date
+              <Calendar size={14} /> Start Date
             </label>
             <input
               type="date"
               {...register("startDate")}
               min={new Date().toISOString().split("T")[0]}
             />
+            {errors.startDate && (
+              <span className="alert-err">{errors.startDate.message}</span>
+            )}
           </div>
           <div className="input-wrap">
             <label>
-              <Clock size={14} /> Daily Window
+              <Clock size={14} /> Preferred Time
             </label>
             <select {...register("preferredTime")}>
-              <option value="">Select Time Window</option>
+              <option value="">Select Time</option>
               <option value="morning">Morning (8am - 12pm)</option>
               <option value="afternoon">Afternoon (12pm - 4pm)</option>
               <option value="evening">Evening (4pm - 8pm)</option>
-              <option value="full-day">Full Day Protocol</option>
+              <option value="full-day">Full Day</option>
             </select>
+            {errors.preferredTime && (
+              <span className="alert-err">{errors.preferredTime.message}</span>
+            )}
           </div>
         </div>
 
         <div className="field-row">
           <div className="input-wrap">
             <label>
-              <MapPin size={14} /> Select Colony
+              <MapPin size={14} /> Select Area
             </label>
             <select {...register("colony")}>
-              <option value="">Select Housing Society</option>
+              <option value="">Select Colony / Area</option>
               {colonies.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  Samamdari Road, {c}
                 </option>
               ))}
             </select>
@@ -435,7 +458,7 @@ const LocationLogisticsStep = ({ register, errors }) => {
             )}
           </div>
           <div className="input-wrap">
-            <label>House / Flat Identity</label>
+            <label>House / Flat Number</label>
             <input
               type="text"
               placeholder="e.g. House #15B, Street 3"
@@ -448,10 +471,10 @@ const LocationLogisticsStep = ({ register, errors }) => {
         </div>
 
         <div className="input-wrap">
-          <label>Nearby Identifier (Landmark)</label>
+          <label>Nearby Landmark</label>
           <input
             type="text"
-            placeholder="e.g. Near Community Center, Gate 2"
+            placeholder="e.g. Near Mosque, Community Center"
             {...register("nearbyIdentifier")}
           />
           {errors.nearbyIdentifier && (
@@ -460,7 +483,7 @@ const LocationLogisticsStep = ({ register, errors }) => {
         </div>
 
         <div className="input-wrap">
-          <label>Direct Contact Protocol</label>
+          <label>Phone Number</label>
           <input type="tel" placeholder="03XX XXXXXXX" {...register("phone")} />
           {errors.phone && (
             <span className="alert-err">{errors.phone.message}</span>
@@ -473,13 +496,17 @@ const LocationLogisticsStep = ({ register, errors }) => {
 
 const TransactionProtocolStep = ({ register, watch }) => (
   <div className="step-view">
-    <h2>Transaction Protocol</h2>
-    <p>Select your local settlement method.</p>
+    <h2>Payment Method</h2>
+    <p>Choose how you want to pay.</p>
     <div className="payment-grid">
       {[
         { id: "jazzcash", label: "JazzCash", icon: <CreditCard /> },
         { id: "easypaisa", label: "EasyPaisa", icon: <Zap /> },
-        { id: "cash_protocol", label: "On-Site Cash", icon: <CheckCircle /> },
+        {
+          id: "cash_protocol",
+          label: "Cash on Service",
+          icon: <CheckCircle />,
+        },
       ].map((method) => (
         <label
           key={method.id}
@@ -498,9 +525,9 @@ const TransactionProtocolStep = ({ register, watch }) => (
       ))}
     </div>
     <div className="instruction-box">
-      <label>Specific Dossier Notes (Optional)</label>
+      <label>Special Instructions (Optional)</label>
       <textarea
-        placeholder="e.g. Specific allergies mentioned, key placement details..."
+        placeholder="e.g., Any allergies in family, special requests, etc."
         {...register("specialInstructions")}
         rows={4}
       />
@@ -513,11 +540,11 @@ const FinalValidationReceipt = ({ watchAll, currentPrice }) => (
     <div className="success-icon">
       <CheckCircle size={60} />
     </div>
-    <h1>Engagement Registered</h1>
-    <p>Your institutional maid service dossier has been verified.</p>
+    <h1>Booking Confirmed!</h1>
+    <p>Your maid service has been booked successfully.</p>
     <div className="dossier-receipt">
       <div className="receipt-line">
-        <span>Dossier ID:</span>{" "}
+        <span>Booking ID:</span>
         <strong>
           #MH-{Math.random().toString(36).substr(2, 9).toUpperCase()}
         </strong>
@@ -526,20 +553,20 @@ const FinalValidationReceipt = ({ watchAll, currentPrice }) => (
         <span>Service:</span> <strong>{watchAll.serviceType}</strong>
       </div>
       <div className="receipt-line">
-        <span>Location:</span>{" "}
+        <span>Location:</span>
         <strong>
           {watchAll.houseNumber}, {watchAll.colony}
         </strong>
       </div>
       <div className="receipt-line">
-        <span>Package:</span> <strong>Rs. {currentPrice}</strong>
+        <span>Total Price:</span> <strong>Rs. {currentPrice}</strong>
       </div>
       <div className="receipt-line">
-        <span>Commences:</span> <strong>{watchAll.startDate}</strong>
+        <span>Start Date:</span> <strong>{watchAll.startDate}</strong>
       </div>
     </div>
     <Link to="/services/services" className="return-home">
-      Return to Central Services
+      Back to Services
     </Link>
   </div>
 );

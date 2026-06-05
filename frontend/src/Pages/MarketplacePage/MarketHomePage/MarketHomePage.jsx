@@ -28,7 +28,7 @@ import "./MarketHomePage.css";
 import { categories, products } from "../CategoryProductsPage/marketData";
 
 const searchSchema = z.object({
-  query: z.string().max(100, "Search query is too long"),
+  query: z.string().max(100, "Search is too long"),
 });
 
 const MarketHomePage = () => {
@@ -139,21 +139,19 @@ const MarketHomePage = () => {
   return (
     <div className="marketplace-page">
       {/* Hero Section */}
-     
       <section className="marketplace-hero">
         <div className="market-container">
           <div className="hero-flex">
             <div className="hero-text animate-up">
-              <span className="elite-badge">Elite Home Marketplace</span>
+              <span className="elite-badge">EliteHome Marketplace</span>
               <h1>
-                EliteHome <span className="text-emerald">Boutique</span> Store
+                Shop <span className="text-emerald">HandMade Products</span>
               </h1>
               <p>
-                Buy unique products from trusted local vendors and independent
-                creators across Pakistan..
+                Buy unique products from trusted local sellers across Pakistan.
               </p>
 
-              {/* Advanced Search with React Hook Form & Zod */}
+              {/* Search Box */}
               <form
                 onSubmit={handleSubmit(onSearchSubmit)}
                 className="elite-search-box"
@@ -162,15 +160,15 @@ const MarketHomePage = () => {
                 <input
                   {...register("query")}
                   type="text"
-                  placeholder="Hunt for masterpiece decor, organic treats, or custom gifts..."
+                  placeholder="Search for products like pickles, gifts, home decor..."
                 />
                 <button type="submit" className="elite-search-btn">
-                  Find Excellence
+                  Search
                 </button>
               </form>
 
               <div className="hero-shortcuts">
-                <span className="sc-lbl">Trending:</span>
+                <span className="sc-lbl">Popular:</span>
                 {categories.slice(0, 3).map((cat) => (
                   <button
                     key={cat.id}
@@ -189,7 +187,7 @@ const MarketHomePage = () => {
         </div>
       </section>
 
-      {/* Categories Horizontal */}
+      {/* Categories */}
       <section className="categories-grid-section">
         <div className="market-container">
           <div className="categories-scroller">
@@ -206,7 +204,7 @@ const MarketHomePage = () => {
         categories={categories.map((c) => ({ id: c.id, name: c.name }))}
       />
 
-      {/* Featured Masterpieces */}
+      {/* Featured Products */}
       {featuredProducts.length > 0 &&
         selectedCategory === "all" &&
         !searchQuery && (
@@ -217,16 +215,19 @@ const MarketHomePage = () => {
                   <TrendingUp size={24} className="text-emerald" />
                   <div>
                     <h2>
-                      Artisan <span className="text-emerald">Masterpieces</span>
+                      Featured <span className="text-emerald">Products</span>
                     </h2>
                     <p>
-                      Curated selections from our most acclaimed partner
-                      studios.
+                      Our most popular and highly-rated items from trusted
+                      sellers.
                     </p>
                   </div>
                 </div>
-                <Link to="/market/marketplace?filter=featured" className="elite-link">
-                  View Collection <ArrowRight size={16} />
+                <Link
+                  to="/market/marketplace?filter=featured"
+                  className="elite-link"
+                >
+                  View All <ArrowRight size={16} />
                 </Link>
               </header>
               <div className="featured-scroll-grid">
@@ -245,7 +246,7 @@ const MarketHomePage = () => {
           </section>
         )}
 
-      {/* Trending & Bestsellers Row */}
+      {/* Trending & Best Sellers */}
       <section className="market-info-grid">
         <div className="market-container">
           <div className="info-cols">
@@ -253,7 +254,7 @@ const MarketHomePage = () => {
               <header className="market-section-header compact">
                 <div className="h-left">
                   <Zap size={20} className="text-orange" />
-                  <h3>Viral Trends</h3>
+                  <h3>Trending Now</h3>
                 </div>
               </header>
               <div className="vertical-product-list">
@@ -274,7 +275,7 @@ const MarketHomePage = () => {
               <header className="market-section-header compact">
                 <div className="h-left">
                   <Sparkles size={20} className="text-emerald" />
-                  <h3>Customer Favorites</h3>
+                  <h3>Best Sellers</h3>
                 </div>
               </header>
               <div className="vertical-product-list">
@@ -294,7 +295,7 @@ const MarketHomePage = () => {
         </div>
       </section>
 
-      {/* Main Grid Section */}
+      {/* All Products Grid */}
       <section className="main-inventory">
         <div className="market-container">
           <header className="market-section-header">
@@ -302,12 +303,9 @@ const MarketHomePage = () => {
               <Package size={24} className="text-emerald" />
               <div>
                 <h2>
-                  Global <span className="text-emerald">Inventory</span>
+                  All <span className="text-emerald">Products</span>
                 </h2>
-                <p>
-                  Browse all available products from our verified merchant
-                  network.
-                </p>
+                <p>Browse all available products from our verified sellers.</p>
               </div>
             </div>
           </header>
@@ -320,7 +318,7 @@ const MarketHomePage = () => {
               }}
               className={`i-tab ${selectedCategory === "all" ? "active" : ""}`}
             >
-              All Assets
+              All Items
             </button>
             {categories.map((category) => (
               <button
@@ -354,10 +352,10 @@ const MarketHomePage = () => {
           ) : (
             <div className="market-empty-state">
               <Package size={64} strokeWidth={1} />
-              <h3>Protocol Failure: No items detected</h3>
+              <h3>No products found</h3>
               <p>
-                Re-adjust your filter parameters or search constraints to locate
-                products.
+                Try changing your search or filter options to find what you're
+                looking for.
               </p>
               <button
                 onClick={() => {
@@ -368,42 +366,42 @@ const MarketHomePage = () => {
                 }}
                 className="reset-market-btn"
               >
-                Clear Search & Filters
+                Clear All Filters
               </button>
             </div>
           )}
         </div>
       </section>
 
-      {/* Partner CTA */}
+      {/* Become a Seller CTA */}
       <section className="merchant-cta">
         <div className="market-container">
           <div className="cta-card shadow-lg">
             <div className="cta-text">
               <h2>
-                Join the <span className="text-emerald">Elite Merchant</span>{" "}
-                Network
+                Become a <span className="text-emerald">Seller</span> on
+                EliteHome
               </h2>
               <p>
-                Scale your artisan business with our sophisticated logistics and
-                high-network customer base.
+                Sell your homemade products to thousands of customers across
+                Pakistan.
               </p>
               <div className="cta-pts">
                 <span>
-                  <CheckCircle size={14} className="text-emerald" /> Zero
-                  listing latency
+                  <CheckCircle size={14} className="text-emerald" /> Free
+                  registration
                 </span>
                 <span>
-                  <CheckCircle size={14} className="text-emerald" /> Elite
-                  marketing tools
+                  <CheckCircle size={14} className="text-emerald" /> Marketing
+                  support
                 </span>
                 <span>
-                  <CheckCircle size={14} className="text-emerald" /> Secured
+                  <CheckCircle size={14} className="text-emerald" /> Secure
                   payments
                 </span>
               </div>
               <Link to="/signup?type=seller" className="cta-btn">
-                Register as Merchant <ArrowRight size={18} />
+                Register as Seller <ArrowRight size={18} />
               </Link>
             </div>
             <div className="cta-img-placeholder">
@@ -417,13 +415,16 @@ const MarketHomePage = () => {
         </div>
       </section>
 
-      {/* Floating Tactical Cart */}
+      {/* Floating Cart */}
       {cart.length > 0 && (
-        <Link to="/market/marketplace/cart" className="tactical-cart animate-up">
+        <Link
+          to="/market/marketplace/cart"
+          className="tactical-cart animate-up"
+        >
           <ShoppingBag size={20} />
           <div className="cart-stack">
             <span className="count">{cart.length} ITEMS</span>
-            <span className="total">VIEW BAG</span>
+            <span className="total">VIEW CART</span>
           </div>
         </Link>
       )}

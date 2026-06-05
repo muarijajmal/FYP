@@ -99,7 +99,7 @@ const MosquitoControl = () => {
         {/* Hero Section */}
         <section className="mosquito_hero">
           <div className="mosquito_hero_container">
-            <Link to="/fumigationPage" className="mosquito_back_btn">
+            <Link to="/services/fumigationpage" className="mosquito_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>

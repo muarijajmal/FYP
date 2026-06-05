@@ -14,33 +14,33 @@ const FumigationFeatures = () => {
   const navigate = useNavigate();
   const services = [
     {
-      title: "Residential Clearing",
+      title: "Home Pest Control",
       icon: <Home size={32} />,
-      desc: "Comprehensive molecular cleansing for family homes, eliminating nests and bio-threats at the source.",
+      desc: "Complete pest removal for your home. We kill bugs and pests at the source.",
       features: [
-        "Eco-Safe Chemical Load",
-        "48-Hour Residual Protection",
-        "Pet-Friendly Protocols",
+        "Safe for Kids & Pets",
+        "48-Hour Protection",
+        "Eco-Friendly Products",
       ],
     },
     {
-      title: "Commercial Eradication",
+      title: "Office & Commercial",
       icon: <Building2 size={32} />,
-      desc: "Industrial-grade pest denial systems for offices, restaurants, and retail spaces with zero downtime options.",
+      desc: "Professional pest control for offices, restaurants, and shops. No business interruption.",
       features: [
-        "Discreet Night Deployment",
-        "Compliance Certification",
-        "Quarterly Maintenance",
+        "Night Service Available",
+        "Safety Certificate",
+        "Monthly Check-ups",
       ],
     },
     {
-      title: "Logistics & Warehouse",
+      title: "Warehouse & Storage",
       icon: <Warehouse size={32} />,
-      desc: "High-volume treatment protocols for storage facilities and transit hubs. Protecting inventory integrity.",
+      desc: "Heavy-duty pest control for godowns and storage facilities. Protect your stock.",
       features: [
-        "Pallet-Level Treatment",
-        "Thermal Fogging",
-        "Systemic Monitoring",
+        "Complete Coverage",
+        "Deep Fogging Treatment",
+        "Regular Monitoring",
       ],
     },
   ];
@@ -49,13 +49,14 @@ const FumigationFeatures = () => {
     <section className="fumigation-features-section">
       <div className="container">
         <div className="section-header animate-up">
-          <span className="sub-tag">Service Spectrum</span>
+          <span className="sub-tag">Our Services</span>
           <h2>
-            Specialized <span className="text-emerald">Pest Denial</span> Units
+            Complete <span className="text-emerald">Pest Control</span>{" "}
+            Solutions
           </h2>
           <p>
-            Deploying targeted chemical engineering to secure your perimeter
-            against biological incursions.
+            We remove all types of pests from your home, office, or warehouse.
+            Safe, fast, and effective.
           </p>
         </div>
 
@@ -75,8 +76,11 @@ const FumigationFeatures = () => {
                   </li>
                 ))}
               </ul>
-              <button className="unit-trigger" onClick={()=> navigate("/services/fumigation/booking")}>
-                Deploy Unit <Zap size={14} />
+              <button
+                className="unit-trigger"
+                onClick={() => navigate("/services/fumigation/booking")}
+              >
+                Book This Service <Zap size={14} />
               </button>
             </div>
           ))}

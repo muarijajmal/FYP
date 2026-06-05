@@ -46,6 +46,7 @@
     }
 
     .sidebar-header {
+      width: 100%;
       padding: 10px 0;
       display: flex;
       align-items: center;
@@ -54,25 +55,35 @@
 
       .sidebar-logo {
         display: flex;
-        flex-direction: column;
+        gap: 12px;
         align-items: center;
-        justify-content: center;
+        justify-content: end;
 
         .logo-icon {
           background: #10b981;
           color: white;
-          width: 36px;
-          height: 36px;
-          border-radius: 10px;
+          width: 100px;
+          height: 40px;
+          border-radius: 12px;
           display: flex;
           align-items: center;
           justify-content: center;
         }
 
         .logo-text {
-          font-weight: 800;
-          font-size: 1.15rem;
           color: #0f172a;
+          display: flex;
+          flex-direction: column;
+
+          h2 {
+            font-size: 1.25rem;
+           
+          }
+          p {
+            font-size: 10px;
+            color: #64748b;
+            
+          }
         }
       }
 

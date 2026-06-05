@@ -5,20 +5,20 @@ import { Award, CheckCircle, ShieldCheck, Lock, UserCheck } from "lucide-react";
 const SafetyVerification = () => {
   const safetyPoints = [
     {
-      title: "Institutional Vetting",
-      desc: "Rigorous background checks for every hiring entity.",
+      title: "Employer Background Check",
+      desc: "We verify every employer before they can hire.",
     },
     {
-      title: "Financial Shield",
-      desc: "Secure transaction processing through elite gateways.",
+      title: "Secure Payments",
+      desc: "Your payments are safe and protected.",
     },
     {
-      title: "24/7 Intelligence Support",
-      desc: "Operational guidance available globally at all hours.",
+      title: "24/7 Support",
+      desc: "We're here to help you anytime, day or night.",
     },
     {
-      title: "Artisan Rights Protocol",
-      desc: "Standardised contracts protecting professional specialists.",
+      title: "Worker Rights Protection",
+      desc: "Clear contracts that protect your rights as a worker.",
     },
   ];
 
@@ -28,11 +28,10 @@ const SafetyVerification = () => {
         <div className="safety-card">
           <div className="safety-grid">
             <div className="safety-content">
-              <div className="badge">Trust Architecture</div>
-              <h2>Zero-Variance Safety</h2>
+              <div className="badge">Your Safety Matters</div>
+              <h2>We Keep You Safe & Secure</h2>
               <p>
-                We've engineered the industry's most robust verification
-                framework to ensure your professional security and peace of
+                We verify everyone on our platform so you can work with peace of
                 mind.
               </p>
 
@@ -66,7 +65,7 @@ const SafetyVerification = () => {
                   <Award size={20} />
                 </div>
               </div>
-              <div className="seal-text">EliteHome Certified Network</div>
+              <div className="seal-text">EliteHome Trusted Network</div>
             </div>
           </div>
         </div>

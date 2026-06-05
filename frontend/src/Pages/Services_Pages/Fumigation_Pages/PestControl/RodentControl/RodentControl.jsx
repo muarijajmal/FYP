@@ -101,7 +101,7 @@ const RodentControl = () => {
         {/* Hero Section */}
         <section className="rodent_hero">
           <div className="rodent_hero_container">
-            <Link to="/fumigationPage" className="rodent_back_btn">
+            <Link to="/services/fumigationpage" className="rodent_back_btn">
               <ArrowLeft size={20} />
               Back to Services
             </Link>

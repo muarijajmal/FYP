@@ -33,14 +33,13 @@ const ServiceHero = () => {
     <section className="services-hero">
       <div className="container">
         <div className="hero-content">
-          <span className="badge">Institutional Care</span>
+          <span className="badge">Professional Home Services</span>
           <h1>
-            Elite <span className="accent">Environmental</span> Solutions
+            Premium <span className="accent">Home Care</span> Solutions
           </h1>
           <p>
-            Standardizing luxury household maintenance through
-            professional-grade cleaning protocols and scientific fumigation
-            systems for discerning residences.
+            Professional cleaning and pest control services for your home and
+            office. Safe, reliable, and trusted by hundreds of families.
           </p>
         </div>
       </div>
@@ -54,8 +53,8 @@ const ServicesOverview = () => {
     <section className="services-overview">
       <div className="container">
         <header className="section-header">
-          <h2>Our Core Specializations</h2>
-          <p>Precision-engineered services for the modern estate.</p>
+          <h2>Our Main Services</h2>
+          <p>Professional services for your home and workplace.</p>
         </header>
 
         <div className="services-grid">
@@ -71,28 +70,27 @@ const ServicesOverview = () => {
               </div>
             </div>
             <div className="card-body">
-              <h3>Bespoke Cleaning</h3>
+              <h3>Home & Office Cleaning</h3>
               <p>
-                Professional environmental remediation for homes, offices, and
-                high-traffic commercial spaces using pH-balanced, eco-certified
-                agents.
+                Professional cleaning for homes, offices, and commercial spaces.
+                We use safe, eco-friendly products.
               </p>
               <ul className="service-list">
                 <li>
-                  <CheckCircle2 size={14} /> White-Glove Residential Care
+                  <CheckCircle2 size={14} /> Complete Home Cleaning
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Corporate Sanitation Protocols
+                  <CheckCircle2 size={14} /> Office & Commercial Cleaning
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Deep-Tissue Estate Refresh
+                  <CheckCircle2 size={14} /> Deep Cleaning Service
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Specialized Surface Restoration
+                  <CheckCircle2 size={14} /> Special Surface Cleaning
                 </li>
               </ul>
               <Link to="/services/cleaningPage" className="explore-btn">
-                Initialize Cleaning <ArrowRight size={18} />
+                Book Cleaning <ArrowRight size={18} />
               </Link>
             </div>
           </article>
@@ -109,37 +107,39 @@ const ServicesOverview = () => {
               </div>
             </div>
             <div className="card-body">
-              <h3>Scientific Fumigation</h3>
+              <h3>Pest Control Services</h3>
               <p>
-                Advanced bio-security measures to insulate your property from
-                persistent infestations and microscopic contaminants.
+                Advanced pest control to protect your home from insects,
+                termites, and other pests. Safe for kids and pets.
               </p>
               <ul className="service-list">
                 <li>
-                  <CheckCircle2 size={14} /> Structural Pest Eradication
+                  <CheckCircle2 size={14} /> Complete Pest Removal
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Bio-Safe Commercial Fogging
+                  <CheckCircle2 size={14} /> Commercial Pest Control
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Subterranean Termite Shields
+                  <CheckCircle2 size={14} /> Termite Treatment
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Seasonal Infestation Prevention
+                  <CheckCircle2 size={14} /> Seasonal Pest Prevention
                 </li>
               </ul>
               <Link
                 to="/services/fumigationPage"
                 className="explore-btn emerald"
               >
-                Initialize Fumigation <ArrowRight size={18} />
+                Book Pest Control <ArrowRight size={18} />
               </Link>
             </div>
           </article>
+
+          {/* Maid Services */}
           <article className="service-card maid">
             <div className="card-image">
               <img
-                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800"
+                src="/imges/maid.avif"
                 alt="Maid Services"
               />
               <div className="overlay-icon">
@@ -147,28 +147,27 @@ const ServicesOverview = () => {
               </div>
             </div>
             <div className="card-body">
-              <h3>Institutional Maid Care</h3>
+              <h3>Maid & Helper Services</h3>
               <p>
-                Vetted domestic professionals for sustained household
-                maintenance, culinary support, and specialized family care
-                protocols.
+                Verified and trained domestic helpers for your home. Full-time,
+                part-time, or on-demand services available.
               </p>
               <ul className="service-list">
                 <li>
-                  <CheckCircle2 size={14} /> Full-Time Residency Protocols
+                  <CheckCircle2 size={14} /> Full-Time Maid Service
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Culinary Hygiene Experts
+                  <CheckCircle2 size={14} /> Cooking & Kitchen Help
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Elderly & Monitoring Care
+                  <CheckCircle2 size={14} /> Elderly Care Support
                 </li>
                 <li>
-                  <CheckCircle2 size={14} /> Monthly Tenure Engagements
+                  <CheckCircle2 size={14} /> Monthly Hiring Available
                 </li>
               </ul>
               <Link to="/services/maidbooking" className="explore-btn">
-                Hire Personnel <ArrowRight size={18} />
+                Hire Helper <ArrowRight size={18} />
               </Link>
             </div>
           </article>
@@ -182,23 +181,23 @@ const ServiceProcess = () => {
   const steps = [
     {
       icon: <MousePointerClick />,
-      title: "Protocol Selection",
-      desc: "Choose between standardized cleaning or targeted fumigation tiers.",
+      title: "Choose Service",
+      desc: "Select cleaning, pest control, or maid service.",
     },
     {
       icon: <CalendarCheck />,
-      title: "Schedule Sync",
-      desc: "Align our expert team with your institutional or residential calendar.",
+      title: "Pick Date & Time",
+      desc: "Choose a time that works for you.",
     },
     {
       icon: <ShieldCheck />,
-      title: "Expert Deployment",
-      desc: "Our certified technicians execute the authorized service blueprint.",
+      title: "We Send Expert",
+      desc: "Our verified professional visits your home.",
     },
     {
       icon: <CheckCircle2 />,
-      title: "Quality Audit",
-      desc: "Comprehensive post-service verification to ensure elite standards.",
+      title: "Service Complete",
+      desc: "We check quality to ensure you're happy.",
     },
   ];
 
@@ -206,8 +205,8 @@ const ServiceProcess = () => {
     <section className="service-process">
       <div className="container">
         <header className="section-header center">
-          <h2>Operational Standard</h2>
-          <p>The 4-step blueprint to institutional excellence.</p>
+          <h2>How It Works</h2>
+          <p>Simple 4-step process to get your service done.</p>
         </header>
 
         <div className="process-grid">
@@ -229,18 +228,18 @@ const WhyChooseUs = () => {
   const benefits = [
     {
       icon: <UserCheck />,
-      title: "Certified Personnel",
-      desc: "All staff undergo rigorous background screening and proprietary training.",
+      title: "Verified Professionals",
+      desc: "All our workers are background checked and properly trained.",
     },
     {
       icon: <Leaf />,
-      title: "Eco-Safe Bio-Security",
-      desc: "We exclusively utilize non-toxic, hospital-grade sanitation products.",
+      title: "Safe & Eco-Friendly",
+      desc: "We use non-toxic, safe products for your family and pets.",
     },
     {
       icon: <Clock />,
-      title: "Rapid Response Sync",
-      desc: "Optimized logistics for minimal disruption to your daily operations.",
+      title: "Quick Service",
+      desc: "Fast response and minimal disruption to your daily routine.",
     },
   ];
 
@@ -250,12 +249,9 @@ const WhyChooseUs = () => {
         <div className="why-grid">
           <div className="why-intro">
             <h2>
-              The Elite <span className="accent">Advantage</span>
+              Why Choose <span className="accent">EliteHome?</span>
             </h2>
-            <p>
-              Why distinguished clients unify their service needs through our
-              platform.
-            </p>
+            <p>Trusted by hundreds of families for quality home services.</p>
           </div>
           <div className="benefits-list">
             {benefits.map((b, i) => (
@@ -280,18 +276,18 @@ const ServiceCallToAction = () => {
       <div className="container">
         <div className="cta-box">
           <h2>
-            Ready to <span className="accent">Synchronize</span> Your Space?
+            Ready to <span className="accent">Book</span> Your Service?
           </h2>
           <p>
-            Initialize your first service protocol with our expert
-            administration today.
+            Schedule your first service with us today. Quick, easy, and
+            reliable.
           </p>
           <div className="cta-actions">
             <Link to="/services/cleaningPage" className="cta-btn primary">
-              Schedule Cleaning Session
+              Book Cleaning Service
             </Link>
             <Link to="/services/fumigationPage" className="cta-btn secondary">
-              Protocol: Fumigation
+              Book Pest Control
             </Link>
           </div>
         </div>

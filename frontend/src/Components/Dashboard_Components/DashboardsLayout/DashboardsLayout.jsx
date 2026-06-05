@@ -15,6 +15,11 @@ const DashboardsLayout = ({
   const location = useLocation();
   const navigate = useNavigate();
 
+  const handleLogout = () => {
+    console.log("you are logout");
+    navigate("/");
+  }
+
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
   return (
@@ -32,9 +37,10 @@ const DashboardsLayout = ({
             <div className="logo-icon">
               <Shield size={24} />
             </div>
-            <span className="logo-text" onClick={() => navigate("/")}>
-              EliteHome
-            </span>
+            <div className="logo-text" onClick={() => navigate("/")}>
+              <h2>EliteHome</h2>
+              <p>User Dashboard</p>
+            </div>
           </div>
           <button className="sidebar-close lg:hidden" onClick={toggleSidebar}>
             <X size={20} />
@@ -61,10 +67,10 @@ const DashboardsLayout = ({
         </nav>
 
         <div className="sidebar-footer">
-          <Link to="/" className="logout-btn">
+          <button className="logout-btn" onClick={handleLogout}>
             <LogOut size={20} />
             <span>Logout</span>
-          </Link>
+          </button>
         </div>
       </aside>
 
@@ -86,7 +92,7 @@ const DashboardsLayout = ({
 
           <div className="nav-right">
             <button className="nav-icon-btn">
-              <Bell size={20} />
+              <Bell size={20} onClick={() => setActivePage("notifications")} />
               <span className="nav-badge"></span>
             </button>
 

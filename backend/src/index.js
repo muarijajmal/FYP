@@ -29,6 +29,7 @@ import { EmployeeRoutes } from "./Routes/EmployeeRoute.js";
 import { ChatRoutes } from "./Routes/ChatRoute.js";
 import { fileURLToPath } from "url";
 import path from "path";
+import { AdminRoutes } from "./Routes/AdminRoute.js";
 
 //connect MOnGODB
 connectDB();
@@ -48,6 +49,7 @@ app.use("/api/maidbooking", maidBookingRoutes);
 app.use("/api/client", ClientRoutes);
 app.use("/api/employee", EmployeeRoutes);
 app.use("/api/chat", ChatRoutes);
+app.use("/api/admin", AdminRoutes);
 
 const port = 5000;
 app.listen(port, () => {

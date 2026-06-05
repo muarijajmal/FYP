@@ -32,7 +32,7 @@
       inset: 0;
       background:
         linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)),
-        url("https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=1600");
+        url("../../../../public/imges/signup.avif");
       background-size: cover;
       background-position: center;
       opacity: 0.95;
@@ -60,8 +60,6 @@
           justify-content: center;
           box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
           /* color: #059669; */
-
-          
         }
 
         .logo-text-auth {
@@ -314,7 +312,7 @@
           text-decoration: none;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-      margin-bottom: 20px;
+          margin-bottom: 20px;
           opacity: 0.7;
           &:hover {
             opacity: 1;

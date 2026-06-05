@@ -167,7 +167,7 @@ const ClientOverview = ({ setActivePage, cart = [] }) => {
   return (
     <div className="overview-container">
       <div className="overview-header">
-        <h1>Welcome Back, Muarij!</h1>
+        <h1>Welcome Back, dear customer!</h1>
         <p>Here's what's happening with your services today.</p>
       </div>
 
